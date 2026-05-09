@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="81" viewBox="0 0 81 81" fill="none" aria-hidden="true">
+  <path
+    stroke="currentColor"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M18 58h44M18 58V20"
+  />
+  <path stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m22 50 10-14 12 8 12-16" />
+  <circle cx="32" cy="36" r="2.8" fill="currentColor" />
+  <circle cx="44" cy="44" r="2.8" fill="currentColor" />
+  <circle cx="56" cy="28" r="2.8" fill="currentColor" />
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="81" viewBox="0 0 81 81" fill="none" aria-hidden="true">
+  <!-- AI tab: rounded bubble + eyes -->
+  <path
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M27 46H22s-7 0-7 8V30q0-6 6.5-6h42q7 0 7 7v29q1 10-13 11H54"
+  />
+  <path
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="m36 64-8-21h43"
+  />
+  <circle cx="33.5" cy="36" r="2" fill="currentColor" />
+  <circle cx="47.5" cy="36" r="2" fill="currentColor" />
+</svg>

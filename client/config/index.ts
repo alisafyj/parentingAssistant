@@ -1,6 +1,7 @@
 import { defineConfig, type UserConfigExport } from '@tarojs/cli'
 
 import devConfig from './dev'
+import { ensureMiniVendorsJs } from './ensure-mini-vendors-js'
 import prodConfig from './prod'
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
@@ -30,6 +31,10 @@ export default defineConfig<'vite'>(async (merge, { command, mode }) => {
     },
     framework: 'react',
     compiler: 'vite',
+    modifyViteConfig (viteConfig) {
+      viteConfig.plugins ??= []
+      ;(viteConfig.plugins as unknown[]).push(ensureMiniVendorsJs())
+    },
     mini: {
       postcss: {
         pxtransform: {

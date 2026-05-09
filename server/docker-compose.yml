@@ -1,0 +1,34 @@
+# 本地开发：PostgreSQL + Redis（与 .env 中 DB_* / REDIS_* 对齐）
+# 使用：在 server 目录执行 docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: xiaozhou-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: your_postgres_password
+      POSTGRES_DB: xiaozhou_baby
+    ports:
+      - '5432:5432'
+    volumes:
+      - xiaozhou_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d xiaozhou_baby']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: xiaozhou-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - xiaozhou_redis_data:/data
+    command: redis-server --appendonly yes
+
+volumes:
+  xiaozhou_pg_data:
+  xiaozhou_redis_data:
