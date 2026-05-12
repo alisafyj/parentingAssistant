@@ -12,19 +12,21 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { SKIP_RESPONSE_WRAP_KEY } from '../decorators/skip-response-wrap.decorator';
 
+/** 与 .cursorrules 一致的成功业务码（HTTP 层仍为 2xx，仅响应体语义） */
+export const API_SUCCESS_CODE = 200 as const;
+
+export const API_SUCCESS_MESSAGE = 'success' as const;
+
 /**
- * 将 Controller 返回值统一包装为：
- * `{ code: HTTP 状态码（默认 200）, data, message: 'ok' }`
+ * 成功响应统一信封：`{ code: 200, data, message: 'success' }`
  *
- * - 与 {@link AllExceptionsFilter} 的错误体 `code` 使用同一语义（对齐 .cursorrules）；
- * - `@HttpCode(204)` / NO_CONTENT 不包装，避免破坏「无响应体」约定；
- * - 若返回值已是 `{ code, data, message }` 信封，则不再二次包装；
- * - `StreamableFile`、{@link SkipResponseWrap} 标记的接口原样透传。
- *
- * Nest 通过 `@HttpCode()` 写入的元数据由 {@link HTTP_CODE_METADATA} 标识。
+ * 说明：
+ * - `code` 固定为 200，表示业务成功（与 .cursorrules 中成功枚举一致）；
+ * - HTTP 状态码仍可依 `@HttpCode()` 为 201 等，但响应体 `code` 仍用 200，避免双体系混淆时以本拦截器为准；
+ * - `@HttpCode(204)` 不包装，避免无响应体语义被破坏。
  */
 @Injectable()
-export class TransformResponseInterceptor implements NestInterceptor {
+export class TransformInterceptor implements NestInterceptor {
   constructor(private readonly reflector: Reflector) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
@@ -43,13 +45,13 @@ export class TransformResponseInterceptor implements NestInterceptor {
           return data;
         }
 
-        const status =
+        const httpStatus =
           this.reflector.getAllAndOverride<number>(HTTP_CODE_METADATA, [
             context.getHandler(),
             context.getClass(),
           ]) ?? HttpStatus.OK;
 
-        if (status === HttpStatus.NO_CONTENT) {
+        if (httpStatus === HttpStatus.NO_CONTENT) {
           return data;
         }
 
@@ -66,9 +68,9 @@ export class TransformResponseInterceptor implements NestInterceptor {
         }
 
         return {
-          code: status,
+          code: API_SUCCESS_CODE,
           data: data ?? null,
-          message: 'ok',
+          message: API_SUCCESS_MESSAGE,
         };
       }),
     );

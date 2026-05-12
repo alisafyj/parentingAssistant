@@ -48,10 +48,16 @@ export class WeChatService {
    * - 缺字段              → 400 Bad Request
    */
   async code2Session(code: string): Promise<WeChatSession> {
-    const appid = this.config.get<string>('WECHAT_APP_ID');
-    const secret = this.config.get<string>('WECHAT_APP_SECRET');
+    const appid =
+      this.config.get<string>('WECHAT_APP_ID') ??
+      this.config.get<string>('WX_APP_ID');
+    const secret =
+      this.config.get<string>('WECHAT_APP_SECRET') ??
+      this.config.get<string>('WX_APP_SECRET');
     if (!appid || !secret) {
-      throw new Error('WECHAT_APP_ID / WECHAT_APP_SECRET 未配置');
+      throw new Error(
+        '请在环境变量中配置 WECHAT_APP_ID / WECHAT_APP_SECRET（或兼容 WX_APP_ID / WX_APP_SECRET）',
+      );
     }
 
     let raw: WeChatSessionRaw;
@@ -99,7 +105,9 @@ export class WeChatService {
 
   /** 校验解密后 watermark.appid 是否与本服务一致 */
   verifyWatermarkAppId(watermarkAppId: string): boolean {
-    const appid = this.config.get<string>('WECHAT_APP_ID');
+    const appid =
+      this.config.get<string>('WECHAT_APP_ID') ??
+      this.config.get<string>('WX_APP_ID');
     return !!appid && appid === watermarkAppId;
   }
 }

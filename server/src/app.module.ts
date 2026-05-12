@@ -1,14 +1,14 @@
 import { BullModule } from '@nestjs/bull';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { APP_GUARD } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CommonModule } from './common/common.module';
-import { TransformResponseInterceptor } from './common/interceptors/transform-response.interceptor';
 import { AuthModule } from './modules/auth/auth.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
+import { BabyModule } from './modules/baby/baby.module';
 import { RedisModule } from './modules/redis/redis.module';
 import { UserModule } from './modules/user/user.module';
 
@@ -43,6 +43,7 @@ import { UserModule } from './modules/user/user.module';
     CommonModule,
     RedisModule,
     UserModule,
+    BabyModule,
     AuthModule,
   ],
   controllers: [AppController],
@@ -51,10 +52,6 @@ import { UserModule } from './modules/user/user.module';
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
-    },
-    {
-      provide: APP_INTERCEPTOR,
-      useClass: TransformResponseInterceptor,
     },
   ],
 })

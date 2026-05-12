@@ -51,7 +51,7 @@ export class AuthService {
    * 1) code → 微信 code2session → openid / session_key
    * 2) session_key 解密 encryptedData → 拿到手机号明文
    * 3) Upsert User（手机号加密入库 + 哈希索引）
-   * 4) 缓存 session_key 到 Redis（key: session:wx:{userId}）
+   * 4) 缓存 session_key 到 Redis（key: wx:session:{userId}）
    * 5) 签发 access + refresh，refresh jti 写入 Redis 白名单
    */
   async loginWithWeChat(dto: WeChatLoginDto): Promise<LoginResult> {
