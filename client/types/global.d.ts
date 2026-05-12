@@ -23,7 +23,8 @@ declare namespace NodeJS {
      * @see https://taro-docs.jd.com/docs/next/env-mode-config#特殊环境变量-taro_app_id
      */
     TARO_APP_ID: string
+    /** 后端 API 根路径，如 http://127.0.0.1:3000/api */
+    TARO_APP_API: string
   }
 }
-
 

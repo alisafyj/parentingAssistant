@@ -1,0 +1,167 @@
+import Taro from '@tarojs/taro'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type PropsWithChildren,
+} from 'react'
+import * as AuthApi from '../api/auth'
+import type { WxLoginPayload } from '../api/auth'
+import {
+  STORAGE_CURRENT_BABY,
+  STORAGE_USER_INFO,
+} from '../constants/storage-keys'
+import type { CurrentBabyState, UserInfo } from '../types/user'
+import {
+  clearPersistedAuth,
+  persistLoginSuccess,
+  readAuthSnapshot,
+  subscribeAuthSnapshot,
+} from '../utils/token-sync'
+
+export interface AppContextValue {
+  accessToken: string
+  refreshToken: string
+  userInfo: UserInfo | null
+  currentBaby: CurrentBabyState | null
+  isGuest: boolean
+  loginWithWeChat: (payload: WxLoginPayload) => Promise<void>
+  logout: () => Promise<void>
+  enterGuestMode: () => void
+  setUserInfo: (u: UserInfo | null) => void
+  setCurrentBaby: (b: CurrentBabyState | null) => void
+  refreshCurrentBabyWeekAge: () => Promise<void>
+}
+
+const AppContext = createContext<AppContextValue | undefined>(undefined)
+
+/**
+ * 全局应用状态：Token、用户、当前宝宝及游客标记。
+ * 与 Taro 本地缓存双向同步；无感刷新 Token 由 request + subscribeAuthSnapshot 回灌。
+ */
+export function AppProvider({ children }: PropsWithChildren) {
+  const snap0 = readAuthSnapshot()
+  const [accessToken, setAccessToken] = useState(snap0.accessToken)
+  const [refreshToken, setRefreshToken] = useState(snap0.refreshToken)
+  const [userInfo, setUserInfoState] = useState<UserInfo | null>(snap0.userInfo)
+  const [currentBaby, setCurrentBabyState] = useState<CurrentBabyState | null>(
+    snap0.currentBaby,
+  )
+  const [isGuest, setIsGuest] = useState(snap0.isGuest)
+
+  useEffect(() => {
+    return subscribeAuthSnapshot((snap) => {
+      if (!snap) {
+        setAccessToken('')
+        setRefreshToken('')
+        setUserInfoState(null)
+        setCurrentBabyState(null)
+        setIsGuest(true)
+        return
+      }
+      setAccessToken(snap.accessToken)
+      setRefreshToken(snap.refreshToken)
+      setUserInfoState(snap.userInfo)
+      setCurrentBabyState(snap.currentBaby)
+      setIsGuest(snap.isGuest)
+    })
+  }, [])
+
+  const setUserInfo = useCallback((u: UserInfo | null) => {
+    setUserInfoState(u)
+    if (u) {
+      Taro.setStorageSync(STORAGE_USER_INFO, JSON.stringify(u))
+    } else {
+      Taro.removeStorageSync(STORAGE_USER_INFO)
+    }
+  }, [])
+
+  const setCurrentBaby = useCallback((b: CurrentBabyState | null) => {
+    setCurrentBabyState(b)
+    if (b) {
+      Taro.setStorageSync(STORAGE_CURRENT_BABY, JSON.stringify(b))
+    } else {
+      Taro.removeStorageSync(STORAGE_CURRENT_BABY)
+    }
+  }, [])
+
+  const loginWithWeChat = useCallback(async (payload: WxLoginPayload) => {
+    const data = await AuthApi.wxLogin(payload)
+    persistLoginSuccess(data)
+  }, [])
+
+  const logout = useCallback(async () => {
+    const snap = readAuthSnapshot()
+    try {
+      await AuthApi.logoutRemote(
+        snap.refreshToken || undefined,
+      )
+    } catch {
+      /* 仍清本地 */
+    }
+    clearPersistedAuth()
+  }, [])
+
+  const enterGuestMode = useCallback(() => {
+    clearPersistedAuth()
+  }, [])
+
+  const refreshCurrentBabyWeekAge = useCallback(async () => {
+    const snap = readAuthSnapshot()
+    const babyId = snap.currentBaby?.id
+    if (!babyId) {
+      return
+    }
+    const data = await AuthApi.getBabyWeekAge(babyId)
+    const next: CurrentBabyState = {
+      ...(snap.currentBaby ?? { id: babyId }),
+      id: data.babyId,
+      weekNumber: data.weekNumber,
+      dayInWeek: data.dayInWeek,
+      daysSinceBirth: data.daysSinceBirth,
+    }
+    setCurrentBaby(next)
+  }, [setCurrentBaby])
+
+  const value = useMemo<AppContextValue>(
+    () => ({
+      accessToken,
+      refreshToken,
+      userInfo,
+      currentBaby,
+      isGuest,
+      loginWithWeChat,
+      logout,
+      enterGuestMode,
+      setUserInfo,
+      setCurrentBaby,
+      refreshCurrentBabyWeekAge,
+    }),
+    [
+      accessToken,
+      refreshToken,
+      userInfo,
+      currentBaby,
+      isGuest,
+      loginWithWeChat,
+      logout,
+      enterGuestMode,
+      setUserInfo,
+      setCurrentBaby,
+      refreshCurrentBabyWeekAge,
+    ],
+  )
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>
+}
+
+export function useAppContext(): AppContextValue {
+  const ctx = useContext(AppContext)
+  if (!ctx) {
+    throw new Error('useAppContext 必须在 AppProvider 子树内使用')
+  }
+  return ctx
+}
