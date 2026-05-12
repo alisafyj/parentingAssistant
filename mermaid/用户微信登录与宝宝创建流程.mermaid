@@ -1,0 +1,17 @@
+flowchart TD
+    A[用户打开小程序] --> B[获取微信code]
+    B --> C[后端请求微信API获取openid/unionid]
+    C --> D{用户是否已存在?}
+    D -- 否 --> E[创建user记录]
+    D -- 是 --> F[更新登录信息]
+    F --> G[生成JWT令牌]
+    E --> G
+    G --> H["缓存session到Redis<br/>key: user:session:{uid}"]
+    H --> I[返回用户信息+宝宝列表]
+    I --> J[用户点击“新建宝宝”]
+    J --> K[填写乳名/生日/性别等信息]
+    K --> L[写入baby表]
+    L --> M[写入baby_member表<br/>角色=owner]
+    M --> N["清除Redis缓存<br/>user:{uid}:babies"]
+    N --> O[返回创建成功]
+    O --> P[首页展示新宝宝]

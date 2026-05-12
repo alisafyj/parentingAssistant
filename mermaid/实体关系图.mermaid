@@ -1,0 +1,145 @@
+erDiagram
+    USER {
+        uuid id PK
+        string openid UK
+        string unionid
+        string nickname
+        string avatar_url
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    BABY {
+        uuid id PK
+        string name
+        date birth_date
+        date expected_date
+        int gender
+        int feeding_type
+        text allergy_info
+        string avatar_url
+        uuid created_by FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    BABY_MEMBER {
+        uuid id PK
+        uuid baby_id FK
+        uuid user_id FK
+        string role
+        jsonb permissions
+        timestamptz joined_at
+    }
+
+    FEEDING_RECORD {
+        uuid id PK
+        uuid baby_id FK
+        int type
+        timestamptz start_time
+        timestamptz end_time
+        int amount
+        jsonb food_detail
+        text note
+        timestamptz created_at
+    }
+
+    SLEEP_RECORD {
+        uuid id PK
+        uuid baby_id FK
+        timestamptz start_time
+        timestamptz end_time
+        int duration_min
+        int quality
+        text note
+        timestamptz created_at
+    }
+
+    GROWTH_RECORD {
+        uuid id PK
+        uuid baby_id FK
+        date record_date
+        decimal weight_kg
+        decimal height_cm
+        decimal head_circum_cm
+        text note
+        timestamptz created_at
+    }
+
+    GAME {
+        uuid id PK
+        int module
+        string title
+        text description
+        int min_age_month
+        int max_age_month
+        int duration_min
+        text materials
+        jsonb steps
+        text tips
+        string cover_image
+        int status
+        timestamptz created_at
+    }
+
+    PLAN {
+        uuid id PK
+        uuid baby_id FK
+        uuid creator_id FK
+        uuid game_id FK
+        int module
+        int plan_type
+        string title
+        text description
+        date scheduled_date
+        time scheduled_time
+        boolean is_completed
+        timestamptz completed_at
+        text note
+        int sort_order
+        timestamptz created_at
+    }
+
+    MEAL_PLAN {
+        uuid id PK
+        uuid baby_id FK
+        date plan_date
+        int meal_type
+        string food_name
+        jsonb ingredients
+        int amount
+        text note
+        timestamptz created_at
+    }
+
+    INVITATION {
+        uuid id PK
+        uuid baby_id FK
+        uuid inviter_id FK
+        string invitee_phone
+        string code UK
+        int status
+        timestamptz expires_at
+        timestamptz created_at
+    }
+
+    MILESTONE_EVENT {
+        uuid id PK
+        int age_week
+        int age_month
+        int module
+        text content
+        int importance
+    }
+
+    USER ||--o{ BABY_MEMBER : "has"
+    BABY ||--o{ BABY_MEMBER : "contains"
+    BABY ||--o{ FEEDING_RECORD : "records"
+    BABY ||--o{ SLEEP_RECORD : "records"
+    BABY ||--o{ GROWTH_RECORD : "records"
+    BABY ||--o{ PLAN : "owns"
+    BABY ||--o{ MEAL_PLAN : "owns"
+    USER ||--o{ PLAN : "creates"
+    GAME ||--o{ PLAN : "references"
+    USER ||--o{ INVITATION : "sends"
+    BABY ||--o{ INVITATION : "receives"

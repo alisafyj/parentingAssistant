@@ -1,0 +1,16 @@
+flowchart TD
+    A[用户进入早教TAB/本周计划] --> B[计算宝宝当前周龄]
+    B --> C{"Redis是否有本周计划缓存?<br/>baby:{bid}:weekly_plan"}
+    C -- 否 --> D{本周计划是否已写入DB?}
+    D -- 否 --> E[根据周龄从game表<br/>按5个模块各取1个游戏]
+    E --> F["批量插入plan表<br/>plan_type=1, scheduled_date=本周"]
+    F --> G[标记本周已生成]
+    D -- 是 --> G
+    G --> H["缓存本周计划到Redis<br/>TTL=本周剩余时间"]
+    H --> I[返回计划列表+进度]
+    C -- 是 --> I
+    I --> J["用户完成某个游戏"]
+    J --> K[点击“完成”]
+    K --> L["更新plan表<br/>is_completed=true, completed_at=now()"]
+    L --> M[刷新缓存<br/>更新进度计数]
+    M --> N[返回新进度]

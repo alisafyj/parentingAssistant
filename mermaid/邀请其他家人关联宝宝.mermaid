@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant A as 家长A(Owner)
+    participant S as 后端服务
+    participant DB as PostgreSQL
+    participant Redis as Redis
+    participant B as 被邀请人B
+
+    A->>S: 点击邀请家人(选择宝宝)
+    S->>DB: 生成邀请码并写入invitation表
+    S->>Redis: 缓存邀请码+过期时间<br/>invite:code:{code}
+    S-->>A: 返回邀请链接/邀请码
+    A->>B: 分享邀请码/小程序卡片
+    B->>S: 点击链接/输入邀请码
+    S->>Redis: 检验邀请码有效性
+    alt 邀请有效
+        S->>DB: 查询invitation详情
+        S->>DB: 检查B是否已是成员
+        alt 不是成员
+            S->>DB: 新增baby_member记录
+            S->>Redis: 删除邀请码缓存
+            S->>Redis: 删除B的宝宝列表缓存
+            S-->>B: 关联成功，跳转首页
+        else 已是成员
+            S-->>B: 您已经是该宝宝的家人
+        end
+    else 无效/过期
+        S-->>B: 邀请码无效或已过期
+    end

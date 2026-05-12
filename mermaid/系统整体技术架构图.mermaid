@@ -1,0 +1,33 @@
+graph TB
+    subgraph 客户端
+        A[微信小程序]
+    end
+    
+    subgraph 网关层
+        B[Nginx/API Gateway]
+    end
+    
+    subgraph 应用层
+        C[NestJS 主服务]
+        D[TypeORM]
+    end
+    
+    subgraph 存储层
+        E[(PostgreSQL)]
+        F[(Redis)]
+        G[文件存储 OSS/COS]
+    end
+    
+    subgraph 外部服务
+        H[微信API<br/>登录/获取手机号]
+        I[AI服务<br/>推荐/分析]
+    end
+    
+    A <--> B
+    B <--> C
+    C <--> D
+    D <--> E
+    C <--> F
+    C <--> G
+    C <--> H
+    C <--> I

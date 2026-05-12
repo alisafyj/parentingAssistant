@@ -1,0 +1,23 @@
+flowchart TD
+    A[用户登录] --> B[请求首页]
+    B --> C{Redis 是否有<br/>宝宝列表缓存?}
+    C -- 是 --> D[读取缓存]
+    C -- 否 --> E["查询 PostgreSQL<br/>user->baby_member->baby"]
+    E --> F["写入 Redis<br/>user:{uid}:babies"]
+    F --> D
+    D --> G[前端选择/切换宝宝]
+    G --> H["计算宝宝当前周龄<br/>（基于 birth_date/expected_date）"]
+    H --> I{Redis 是否有<br/>今日计划缓存?}
+    I -- 是 --> J[返回今日计划列表]
+    I -- 否 --> K{本周计划是否<br/>已生成?}
+    K -- 否 --> L["根据周龄 + game 表<br/>按模块生成 plan_type=1 计划"]
+    L --> M[写入计划表并缓存]
+    K -- 是 --> M
+    M --> N["Redis 缓存<br/>baby:{bid}:today_plan"]
+    N --> J
+    J --> O[同时查询喂养/睡眠<br/>今日聚合数据]
+    O --> P{缓存存在?}
+    P -- 否 --> Q["DB 聚合查询<br/>feeding_record/sleep_record 今日记录"]
+    Q --> R[写入短缓存]
+    P -- 是 --> R
+    R --> S[返回首页全部数据]

@@ -1,0 +1,14 @@
+flowchart LR
+    A[用户在生长TAB] --> B[点击“添加记录”]
+    B --> C[填入日期、体重/身高/头围]
+    C --> D[提交]
+    D --> E[写入growth_record表<br/>唯一约束 baby_id+record_date]
+    E --> F["删除生长图表缓存<br/>baby:{bid}:growth_chart"]
+    F --> G[返回成功]
+    G --> H[前端重取图表数据]
+    H --> I{Redis缓存?}
+    I -- 否 --> J["查询最近6个月<br/>growth_record"]
+    J --> K["生成图表JSON数据<br/>（日期+体重/身高序列）"]
+    K --> L["写入Redis<br/>TTL 10分钟"]
+    L --> M[返回图表数据]
+    I -- 是 --> M
