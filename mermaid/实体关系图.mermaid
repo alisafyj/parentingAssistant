@@ -5,8 +5,19 @@ erDiagram
         string unionid
         string nickname
         string avatar_url
+        string phone_encrypted
+        string phone_hash
+        timestamptz last_login_at
         timestamptz created_at
         timestamptz updated_at
+    }
+
+    ACCESS_TOKEN_REVOCATION {
+        uuid id PK
+        string jti UK
+        uuid user_id FK
+        timestamptz expires_at
+        timestamptz created_at
     }
 
     BABY {
@@ -133,6 +144,7 @@ erDiagram
     }
 
     USER ||--o{ BABY_MEMBER : "has"
+    USER ||--o{ ACCESS_TOKEN_REVOCATION : "revokes"
     BABY ||--o{ BABY_MEMBER : "contains"
     BABY ||--o{ FEEDING_RECORD : "records"
     BABY ||--o{ SLEEP_RECORD : "records"

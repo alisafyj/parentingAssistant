@@ -60,6 +60,44 @@ export class User extends BaseEntity {
   avatarUrl?: string | null;
 
   /**
+   * 手机号密文（AES-256-GCM）。
+   * 仅在拿到微信 encryptedData 解密后由服务端再次加密入库；
+   * 任何日志、异常、API 输出**均不得**包含明文手机号（PRD 12.5）。
+   */
+  @Column({
+    name: 'phone_encrypted',
+    type: 'varchar',
+    length: 512,
+    nullable: true,
+    select: false,
+    comment: '手机号密文（AES-256-GCM）',
+  })
+  phoneEncrypted?: string | null;
+
+  /**
+   * 手机号哈希（SHA-256 + 全局 pepper）。
+   * 仅用于唯一性检索/去重，不可反推。
+   */
+  @Index('idx_users_phone_hash')
+  @Column({
+    name: 'phone_hash',
+    type: 'varchar',
+    length: 64,
+    nullable: true,
+    comment: '手机号哈希（SHA-256）',
+  })
+  phoneHash?: string | null;
+
+  /** 最近一次登录时间 */
+  @Column({
+    name: 'last_login_at',
+    type: 'timestamptz',
+    nullable: true,
+    comment: '最近登录时间',
+  })
+  lastLoginAt?: Date | null;
+
+  /**
    * 软删除时间。
    * 注销操作先打 deletedAt，再由后台任务进行物理清理（PRD 12.5）。
    */
