@@ -1,11 +1,11 @@
 import { post, get } from '../utils/request'
 import type { LoginTokensPayload } from '../utils/token-sync'
 
-/** 微信登录入参（getPhoneNumber + wx.login） */
+/** 微信登录入参：仅 code 即可；携带 encryptedData+iv 时可同步绑定手机号 */
 export interface WxLoginPayload {
   code: string
-  encryptedData: string
-  iv: string
+  encryptedData?: string
+  iv?: string
   nickname?: string
   avatarUrl?: string
 }

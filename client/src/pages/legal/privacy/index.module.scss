@@ -1,0 +1,47 @@
+.scroll {
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.header {
+  padding: 32rpx 32rpx 24rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #4a3432;
+  margin-bottom: 12rpx;
+}
+
+.meta {
+  display: block;
+  font-size: 24rpx;
+  color: #b3b3b3;
+}
+
+.section {
+  padding: 0 32rpx 28rpx;
+}
+
+.sectionTitle {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #4a3432;
+  margin-bottom: 12rpx;
+}
+
+.p {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.65;
+  color: #5c534f;
+  margin-bottom: 12rpx;
+  text-align: justify;
+}
+
+.pad {
+  height: 48rpx;
+}

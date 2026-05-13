@@ -49,26 +49,30 @@ export class AuthService {
    * 微信小程序登录主流程
    *
    * 1) code → 微信 code2session → openid / session_key
-   * 2) session_key 解密 encryptedData → 拿到手机号明文
-   * 3) Upsert User（手机号加密入库 + 哈希索引）
+   * 2) 若提供 encryptedData + iv：解密手机号；否则仅 openid 登录（手机号后续可再绑定）
+   * 3) Upsert User
    * 4) 缓存 session_key 到 Redis（key: wx:session:{userId}）
-   * 5) 签发 access + refresh，refresh jti 写入 Redis 白名单
+   * 5) 签发 access + refresh
    */
   async loginWithWeChat(dto: WeChatLoginDto): Promise<LoginResult> {
     const session = await this.wechat.code2Session(dto.code);
 
-    const phoneInfo = this.wechatCrypto.decryptPhoneInfo(
-      session.sessionKey,
-      dto.iv,
-      dto.encryptedData,
-    );
+    let phone: string | undefined;
+    if (dto.encryptedData && dto.iv) {
+      const phoneInfo = this.wechatCrypto.decryptPhoneInfo(
+        session.sessionKey,
+        dto.iv,
+        dto.encryptedData,
+      );
+      phone = phoneInfo.phoneNumber;
+    }
 
     const user = await this.users.upsertFromWeChat({
       openid: session.openid,
       unionid: session.unionid,
       nickname: dto.nickname,
       avatarUrl: dto.avatarUrl,
-      phone: phoneInfo.phoneNumber,
+      phone: phone ?? null,
     });
 
     await this.tokenStore.saveWeChatSessionKey(user.id, session.sessionKey);

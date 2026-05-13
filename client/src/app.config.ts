@@ -1,6 +1,8 @@
 export default defineAppConfig({
   pages: [
     'pages/welcome/index',
+    'pages/legal/privacy/index',
+    'pages/legal/terms/index',
     'pages/baby/create/index',
     'pages/index/index',
     'pages/growth/index',

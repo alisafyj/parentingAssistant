@@ -29,6 +29,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  min-height: 48vh;
 }
 
 .valueList {
@@ -99,68 +100,120 @@
   color: #857d80;
 }
 
-/* 操作区：在卡片内水平居中；垂直方向与内容对齐，按钮与文字在主轴居中 */
+/* 操作区：主按钮区可伸展，协议固定在卡片最底部 */
 .actionBlock {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 280rpx;
+}
+
+.actionMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.agreeFooter {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 28rpx;
+  border-top: 1rpx solid #f0ecec;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 协议勾选：左框右文，置于卡片底栏 */
+.agreeRow {
+  width: 88%;
+  max-width: 620rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.checkHit {
+  flex-shrink: 0;
+  padding: 4rpx 12rpx 8rpx 0;
+}
+
+.checkHitHover {
+  opacity: 0.85;
+}
+
+.checkBox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #d4c8c8;
+  background: #fff;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkBoxOn {
+  border-color: #f17c7c;
+  background: rgba(241, 124, 124, 0.12);
+}
+
+.checkMark {
+  font-size: 24rpx;
+  line-height: 1;
+  color: #f17c7c;
+  font-weight: 700;
+}
+
+.agreeTextWrap {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2rpx;
+}
+
+.agreeText {
+  font-size: 24rpx;
+  line-height: 1.55;
+  color: #857d80;
+}
+
+.agreeLink {
+  color: #f17c7c;
+  font-weight: 500;
+}
+
+.loginBtnWrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
+  margin-bottom: 24rpx;
 }
 
-.loginBtnWrap {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-bottom: 36rpx;
+.loginTrigger {
+  width: 88%;
+  max-width: 620rpx;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 26rpx 40rpx;
+  line-height: 1.2;
+  background: #f17c7c;
+  border-radius: 999rpx;
+  box-shadow: 0 12rpx 28rpx rgba(241, 124, 124, 0.35);
+}
 
-  :global {
-    .nut-button {
-      /* 不占满屏宽，居中胶囊按钮 */
-      width: 88%;
-      max-width: 620rpx;
-      margin-left: auto;
-      margin-right: auto;
-      border-radius: 999rpx !important;
-      box-shadow: 0 12rpx 28rpx rgba(241, 124, 124, 0.35);
-      border: none !important;
-      font-weight: 600;
-      letter-spacing: 0.5rpx;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
+.loginTriggerHover {
+  opacity: 0.92;
+}
 
-    .nut-button.nut-button-large {
-      padding-top: 26rpx;
-      padding-bottom: 26rpx;
-    }
-
-    /* 一行内：loading 图标 + 文案整体居中 */
-    .nut-button-wrap {
-      flex: 1;
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 12rpx;
-    }
-
-    .nut-button-children {
-      flex: 0 0 auto !important;
-      width: auto !important;
-      max-width: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-  }
+.loginTriggerDisabled {
+  opacity: 0.45;
+  box-shadow: none;
 }
 
 .loginBtnInner {
@@ -204,4 +257,109 @@
   color: #b3b3b3;
   margin-left: 6rpx;
   line-height: 1;
+}
+
+/* 隐私政策 / 用户协议 · 底部弹层 */
+.legalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.legalMask {
+  flex: 1;
+  min-height: 80rpx;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.legalPanel {
+  display: flex;
+  flex-direction: column;
+  max-height: 78vh;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -8rpx 40rpx rgba(0, 0, 0, 0.1);
+}
+
+.legalHeader {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28rpx 24rpx 20rpx 32rpx;
+  border-bottom: 1rpx solid #f0ecec;
+}
+
+.legalHeaderText {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.legalTitle {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #4a3432;
+  margin-bottom: 8rpx;
+}
+
+.legalMeta {
+  display: block;
+  font-size: 22rpx;
+  color: #b3b3b3;
+}
+
+.legalCloseBtn {
+  flex-shrink: 0;
+  padding: 8rpx 16rpx;
+}
+
+.legalCloseLabel {
+  font-size: 28rpx;
+  color: #f17c7c;
+  font-weight: 500;
+}
+
+.legalScroll {
+  height: 52vh;
+  width: 100%;
+}
+
+.legalBody {
+  padding: 24rpx 32rpx 8rpx;
+  box-sizing: border-box;
+}
+
+.legalSection {
+  margin-bottom: 28rpx;
+}
+
+.legalSectionTitle {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #4a3432;
+  margin-bottom: 12rpx;
+}
+
+.legalParagraph {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.65;
+  color: #5c534f;
+  margin-bottom: 12rpx;
+  text-align: justify;
+}
+
+.legalScrollPad {
+  height: 32rpx;
 }

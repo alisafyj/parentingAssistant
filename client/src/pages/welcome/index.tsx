@@ -1,25 +1,19 @@
-import { Image, Text, View } from '@tarojs/components'
+import { Image, ScrollView, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { Button } from '@nutui/nutui-react-taro'
 import { useCallback, useRef, useState } from 'react'
+import {
+  LEGAL_META,
+  PRIVACY_CLAUSES,
+  USER_AGREEMENT_CLAUSES,
+  type LegalClause,
+} from '../../constants/legal-documents'
 import { useAppContext } from '../../context/AppContext'
-import { ApiBusinessError } from '../../types/api'
 import iconData from '../../assets/login/icon_data.png'
 import iconReminder from '../../assets/login/icon_reminder.png'
 import iconSync from '../../assets/login/icon_sync.png'
 import iconWechat from '../../assets/login/icon_wechat.png'
 import { readAuthSnapshot } from '../../utils/token-sync'
 import styles from './index.module.scss'
-
-/**
- * 微信 getPhoneNumber 回调 detail（与 Taro/微信文档一致）
- * @see https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/getPhoneNumber.html
- */
-interface GetPhoneNumberDetail {
-  errMsg?: string
-  encryptedData?: string
-  iv?: string
-}
 
 const VALUE_ITEMS = [
   {
@@ -45,77 +39,89 @@ const VALUE_ITEMS = [
   },
 ] as const
 
-/** 欢迎页即登录价值传递页（微信授权 + 游客入口） */
+type LegalSheetType = 'privacy' | 'terms' | null
+
+function LegalBody({ clauses }: { clauses: LegalClause[] }) {
+  return (
+    <View className={styles.legalBody}>
+      {clauses.map((sec) => (
+        <View key={sec.title} className={styles.legalSection}>
+          <Text className={styles.legalSectionTitle}>{sec.title}</Text>
+          {sec.paragraphs.map((p, i) => (
+            <Text key={`${sec.title}-${i}`} className={styles.legalParagraph}>
+              {p}
+            </Text>
+          ))}
+        </View>
+      ))}
+    </View>
+  )
+}
+
+/** 欢迎页：协议勾选 + 微信 code 登录（不拉取手机号授权） */
 export default function WelcomePage() {
   const { loginWithWeChat, enterGuestMode } = useAppContext()
   const [loginLoading, setLoginLoading] = useState(false)
+  const [agreedToTerms, setAgreedToTerms] = useState(false)
+  const [legalSheet, setLegalSheet] = useState<LegalSheetType>(null)
   const busyRef = useRef(false)
 
-  const handleGetPhoneNumber = useCallback(
-    async (e: { detail: GetPhoneNumberDetail }) => {
-      if (busyRef.current || loginLoading) {
-        return
+  const openPrivacy = useCallback(() => {
+    setLegalSheet('privacy')
+  }, [])
+
+  const openTerms = useCallback(() => {
+    setLegalSheet('terms')
+  }, [])
+
+  const closeLegal = useCallback(() => {
+    setLegalSheet(null)
+  }, [])
+
+  const toggleAgree = useCallback(() => {
+    setAgreedToTerms((v) => !v)
+  }, [])
+
+  const handleWeChatLogin = useCallback(async () => {
+    if (busyRef.current || loginLoading) {
+      return
+    }
+
+    if (!agreedToTerms) {
+      void Taro.showToast({
+        title: '请先阅读并勾选《隐私政策》与《用户协议》',
+        icon: 'none',
+      })
+      return
+    }
+
+    busyRef.current = true
+    setLoginLoading(true)
+    void Taro.showLoading({ title: '登录中…', mask: true })
+
+    try {
+      const loginRes = await Taro.login()
+      const code = loginRes.code
+      if (!code) {
+        throw new Error('获取登录凭证失败')
       }
 
-      const { errMsg, encryptedData, iv } = e.detail ?? {}
+      await loginWithWeChat({ code })
 
-      if (errMsg !== 'getPhoneNumber:ok') {
-        void Taro.showToast({
-          title: '需要授权手机号才能提供个性化服务',
-          icon: 'none',
-        })
-        return
+      const baby = readAuthSnapshot().currentBaby
+      if (baby?.id) {
+        await Taro.reLaunch({ url: '/pages/index/index' })
+      } else {
+        await Taro.reLaunch({ url: '/pages/baby/create/index' })
       }
-
-      if (!encryptedData || !iv) {
-        void Taro.showToast({
-          title: '授权数据异常，请重试',
-          icon: 'none',
-        })
-        return
-      }
-
-      busyRef.current = true
-      setLoginLoading(true)
-      void Taro.showLoading({ title: '登录中…', mask: true })
-
-      try {
-        const loginRes = await Taro.login()
-        const code = loginRes.code
-        if (!code) {
-          throw new Error('获取登录凭证失败')
-        }
-
-        await loginWithWeChat({
-          code,
-          encryptedData,
-          iv,
-        })
-
-        void Taro.hideLoading()
-        setLoginLoading(false)
-        busyRef.current = false
-
-        const baby = readAuthSnapshot().currentBaby
-        if (baby?.id) {
-          await Taro.reLaunch({ url: '/pages/index/index' })
-        } else {
-          await Taro.reLaunch({ url: '/pages/baby/create/index' })
-        }
-      } catch (err) {
-        void Taro.hideLoading()
-        setLoginLoading(false)
-        busyRef.current = false
-        if (!(err instanceof ApiBusinessError)) {
-          void Taro.showToast({
-            title: '登录失败，请重试',
-            icon: 'none',
-          })
-        }
-      }
-    },
-    [loginLoading, loginWithWeChat],
-  )
+    } catch {
+      /* 业务/网络错误由 request 拦截器统一 Toast */
+    } finally {
+      void Taro.hideLoading()
+      setLoginLoading(false)
+      busyRef.current = false
+    }
+  }, [agreedToTerms, loginLoading, loginWithWeChat])
 
   const handleSkipGuest = useCallback(() => {
     if (loginLoading || busyRef.current) {
@@ -124,6 +130,13 @@ export default function WelcomePage() {
     enterGuestMode()
     void Taro.reLaunch({ url: '/pages/index/index' })
   }, [enterGuestMode, loginLoading])
+
+  const privacySheet = legalSheet === 'privacy'
+  const legalTitle = privacySheet ? '隐私政策' : '用户协议'
+  const legalSub = `更新日期：${
+    privacySheet ? LEGAL_META.updateDatePrivacy : LEGAL_META.updateDateTerms
+  }`
+  const legalClauses = privacySheet ? PRIVACY_CLAUSES : USER_AGREEMENT_CLAUSES
 
   return (
     <View className={styles.page}>
@@ -148,37 +161,101 @@ export default function WelcomePage() {
           </View>
 
           <View className={styles.actionBlock}>
-            <View className={styles.loginBtnWrap}>
-              <Button
-                type='primary'
-                fill='solid'
-                color='#F17C7C'
-                size='large'
-                openType='getPhoneNumber'
-                onGetPhoneNumber={handleGetPhoneNumber}
-                loading={loginLoading}
-                disabled={loginLoading}
-              >
-                <View className={styles.loginBtnInner}>
-                  {!loginLoading ? (
-                    <Image
-                      className={styles.loginWechatIcon}
-                      src={iconWechat}
-                      mode='aspectFit'
-                    />
-                  ) : null}
-                  <Text className={styles.loginBtnText}>微信一键登录</Text>
+            <View className={styles.actionMain}>
+              <View className={styles.loginBtnWrap}>
+                <View
+                  className={`${styles.loginTrigger} ${
+                    !agreedToTerms || loginLoading
+                      ? styles.loginTriggerDisabled
+                      : ''
+                  }`}
+                  onClick={handleWeChatLogin}
+                  hoverClass={styles.loginTriggerHover}
+                  hoverStayTime={100}
+                >
+                  <View className={styles.loginBtnInner}>
+                    {!loginLoading ? (
+                      <Image
+                        className={styles.loginWechatIcon}
+                        src={iconWechat}
+                        mode='aspectFit'
+                      />
+                    ) : null}
+                    <Text className={styles.loginBtnText}>微信一键登录</Text>
+                  </View>
                 </View>
-              </Button>
+              </View>
+
+              <View className={styles.skipRow} onClick={handleSkipGuest}>
+                <Text className={styles.skipText}>暂不登录</Text>
+                <Text className={styles.skipArrow}>{'>'}</Text>
+              </View>
             </View>
 
-            <View className={styles.skipRow} onClick={handleSkipGuest}>
-              <Text className={styles.skipText}>暂不登录</Text>
-              <Text className={styles.skipArrow}>{'>'}</Text>
+            <View className={styles.agreeFooter}>
+              <View className={styles.agreeRow}>
+                <View
+                  className={styles.checkHit}
+                  onClick={toggleAgree}
+                  hoverClass={styles.checkHitHover}
+                  hoverStayTime={70}
+                >
+                  <View
+                    className={`${styles.checkBox} ${agreedToTerms ? styles.checkBoxOn : ''}`}
+                  >
+                    {agreedToTerms ? (
+                      <Text className={styles.checkMark}>✓</Text>
+                    ) : null}
+                  </View>
+                </View>
+                <View className={styles.agreeTextWrap}>
+                  <Text className={styles.agreeText}>
+                    <Text>我已阅读并同意</Text>
+                    <Text className={styles.agreeLink} onClick={openPrivacy}>
+                      《隐私政策》
+                    </Text>
+                    <Text>与</Text>
+                    <Text className={styles.agreeLink} onClick={openTerms}>
+                      《用户协议》
+                    </Text>
+                  </Text>
+                </View>
+              </View>
             </View>
           </View>
         </View>
       </View>
+
+      {legalSheet ? (
+        <View className={styles.legalOverlay} catchMove>
+          <View
+            className={styles.legalMask}
+            catchMove
+            onClick={closeLegal}
+          />
+          <View className={styles.legalPanel} catchMove>
+            <View className={styles.legalHeader}>
+              <View className={styles.legalHeaderText}>
+                <Text className={styles.legalTitle}>{legalTitle}</Text>
+                <Text className={styles.legalMeta}>{legalSub}</Text>
+              </View>
+              <View className={styles.legalCloseBtn} onClick={closeLegal}>
+                <Text className={styles.legalCloseLabel}>关闭</Text>
+              </View>
+            </View>
+            <ScrollView
+              className={styles.legalScroll}
+              scrollY
+              enhanced
+              showScrollbar
+              bounces={false}
+            >
+              <LegalBody clauses={legalClauses} />
+              <View className={styles.legalScrollPad} />
+            </ScrollView>
+          </View>
+        </View>
+      ) : null}
     </View>
   )
 }
