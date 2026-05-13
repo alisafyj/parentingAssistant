@@ -1,11 +1,12 @@
+import { Transform } from 'class-transformer';
 import { IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 
 /**
  * 微信小程序登录入参
  *
- * - code            : wx.login() 拿到的临时登录凭证，5 分钟内有效
- * - encryptedData   : 可选，getPhoneNumber 得到的手机号密文
- * - iv              : 可选，与 encryptedData 成对出现；二者都缺省则仅按 openid 建档/登录
+ * - code            : 必填，wx.login()
+ * - encryptedData/iv: 可选且须成对出现；用于 getPhoneNumber 解密绑定手机号
+ * - 二者均不传时    : 仅按 openid 登录/建档，不要求手机号
  */
 export class WeChatLoginDto {
   @IsString()
@@ -13,12 +14,18 @@ export class WeChatLoginDto {
   @MaxLength(128)
   code!: string;
 
+  @Transform(({ value }) =>
+    value === '' || value === null || value === undefined ? undefined : value,
+  )
   @IsOptional()
   @IsString()
   @MinLength(1)
   @MaxLength(2048)
   encryptedData?: string;
 
+  @Transform(({ value }) =>
+    value === '' || value === null || value === undefined ? undefined : value,
+  )
   @IsOptional()
   @IsString()
   @MinLength(1)

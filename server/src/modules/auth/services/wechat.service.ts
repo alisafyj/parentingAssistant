@@ -48,15 +48,30 @@ export class WeChatService {
    * - 缺字段              → 400 Bad Request
    */
   async code2Session(code: string): Promise<WeChatSession> {
-    const appid =
+    const appid = (
       this.config.get<string>('WECHAT_APP_ID') ??
-      this.config.get<string>('WX_APP_ID');
-    const secret =
+      this.config.get<string>('WX_APP_ID') ??
+      ''
+    ).trim();
+    const secret = (
       this.config.get<string>('WECHAT_APP_SECRET') ??
-      this.config.get<string>('WX_APP_SECRET');
+      this.config.get<string>('WX_APP_SECRET') ??
+      ''
+    ).trim();
     if (!appid || !secret) {
+      this.logger.error(
+        `微信配置缺失：appid=${Boolean(appid)} secretLen=${secret.length}`,
+      );
       throw new Error(
         '请在环境变量中配置 WECHAT_APP_ID / WECHAT_APP_SECRET（或兼容 WX_APP_ID / WX_APP_SECRET）',
+      );
+    }
+
+    const jsCode = (code ?? '').trim();
+    if (!jsCode) {
+      throw new HttpException(
+        '微信登录 code 为空',
+        HttpStatus.BAD_REQUEST,
       );
     }
 
@@ -67,7 +82,7 @@ export class WeChatService {
           params: {
             appid,
             secret,
-            js_code: code,
+            js_code: jsCode,
             grant_type: 'authorization_code',
           },
           timeout: 5000,
@@ -76,13 +91,30 @@ export class WeChatService {
       raw = response.data;
     } catch (err) {
       this.logger.error(
-        `调用微信 code2session 失败：${(err as Error).message}`,
+        `调用微信 code2session HTTP 层失败：${(err as Error).message}`,
       );
       throw new ServiceUnavailableException('微信登录服务暂时不可用');
     }
 
+    /**
+     * 微信返回 errcode 时，请在服务端日志中核对下列常见码（勿将 errmsg 原样返回给前端）：
+     * - 40029 : js_code 无效（过期、已使用过、或与 appid 不匹配的小程序 session）
+     * - 40163 : code 已被使用
+     * - 40013 : 无效的 appid（配置错误或未 trim 拼进引号）
+     * - 40125 : 无效的 secret（务必与公众平台「开发管理 - 开发设置」中小程序 AppSecret 完全一致，无空格）
+     * - 510300/其他 : 以微信返回 errmsg 为准
+     */
     if (raw.errcode && raw.errcode !== 0) {
-      this.logger.warn(`微信 code2session 业务错误 errcode=${raw.errcode}`);
+      this.logger.warn(
+        [
+          '微信 code2session 业务失败',
+          `errcode=${raw.errcode}`,
+          `errmsg=${raw.errmsg ?? '(empty)'}`,
+          `请求 appid=${appid}`,
+          `已配置 AppSecret 长度=${secret.length}`,
+          `js_code 长度=${jsCode.length}`,
+        ].join(' | '),
+      );
       throw new HttpException(
         '微信登录凭证无效，请重试',
         HttpStatus.BAD_REQUEST,
@@ -90,6 +122,9 @@ export class WeChatService {
     }
 
     if (!raw.openid || !raw.session_key) {
+      this.logger.warn(
+        `微信 code2session 返回缺少 openid/session_key，原始键：${Object.keys(raw).join(',')}`,
+      );
       throw new HttpException(
         '微信登录返回数据异常',
         HttpStatus.BAD_REQUEST,
@@ -105,9 +140,13 @@ export class WeChatService {
 
   /** 校验解密后 watermark.appid 是否与本服务一致 */
   verifyWatermarkAppId(watermarkAppId: string): boolean {
-    const appid =
+    const appid = (
       this.config.get<string>('WECHAT_APP_ID') ??
-      this.config.get<string>('WX_APP_ID');
-    return !!appid && appid === watermarkAppId;
+      this.config.get<string>('WX_APP_ID') ??
+      ''
+    ).trim();
+    return (
+      !!appid && appid === (watermarkAppId ?? '').trim()
+    );
   }
 }

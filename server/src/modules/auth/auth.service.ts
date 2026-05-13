@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Injectable,
   Logger,
   UnauthorizedException,
@@ -10,10 +11,7 @@ import { User } from '../user/entities/user.entity';
 import { UserService } from '../user/user.service';
 import { AuthTokenStore } from './auth-token.store';
 import { WeChatLoginDto } from './dto/wechat-login.dto';
-import {
-  JwtPayload,
-  JwtTokenType,
-} from './interfaces/jwt-payload.interface';
+import { JwtPayload, JwtTokenType } from './interfaces/jwt-payload.interface';
 import { WeChatCryptoService } from './services/wechat-crypto.service';
 import { WeChatService } from './services/wechat.service';
 
@@ -55,14 +53,22 @@ export class AuthService {
    * 5) 签发 access + refresh
    */
   async loginWithWeChat(dto: WeChatLoginDto): Promise<LoginResult> {
+    const hasEnc = Boolean(dto.encryptedData);
+    const hasIv = Boolean(dto.iv);
+    if (hasEnc !== hasIv) {
+      throw new BadRequestException(
+        'encryptedData 与 iv 须同时提供以绑定手机号，或同时省略（仅使用 code 登录）',
+      );
+    }
+
     const session = await this.wechat.code2Session(dto.code);
 
     let phone: string | undefined;
-    if (dto.encryptedData && dto.iv) {
+    if (hasEnc && hasIv) {
       const phoneInfo = this.wechatCrypto.decryptPhoneInfo(
         session.sessionKey,
-        dto.iv,
-        dto.encryptedData,
+        dto.iv!,
+        dto.encryptedData!,
       );
       phone = phoneInfo.phoneNumber;
     }
@@ -110,7 +116,10 @@ export class AuthService {
       throw new UnauthorizedException('Token 类型不正确');
     }
 
-    const valid = await this.tokenStore.isRefreshValid(payload.sub, payload.jti);
+    const valid = await this.tokenStore.isRefreshValid(
+      payload.sub,
+      payload.jti,
+    );
     if (!valid) {
       throw new UnauthorizedException('Refresh Token 已失效');
     }

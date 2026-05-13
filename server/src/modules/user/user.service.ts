@@ -38,7 +38,8 @@ export class UserService {
 
   /**
    * 微信登录核心写入逻辑：openid 存在则更新登录信息，不存在则建档。
-   * 手机号经 SHA-256 哈希后存 phone_hash，加密后存 phone_encrypted。
+   * 仅当传入明文 phone（一般来自微信手机号解密）时更新 phoneHash / phoneEncrypted；
+   * 未传 phone 时**不覆盖**库内已有手机号，便于「先 code 登录、后续再补绑手机」。
    */
   async upsertFromWeChat(input: WeChatLoginUpsertInput): Promise<User> {
     let user = await this.findByOpenid(input.openid);

@@ -13,7 +13,7 @@ import { WeChatLoginDto } from './dto/wechat-login.dto';
  * 认证相关 HTTP 接口
  *
  * 路由前缀（main.ts 设置 `app.setGlobalPrefix('api')` 后实际为 `/api/auth/...`）：
- * - POST /auth/login    微信一键登录（公开）
+ * - POST /auth/login    微信登录（公开）：仅需 code；可选 encryptedData+iv 绑定手机号
  * - POST /auth/refresh  刷新 access token（公开，凭 refresh token 自身鉴权）
  * - POST /auth/logout   登出（需登录，把当前 access 加黑名单）
  */
@@ -37,10 +37,7 @@ export class AuthController {
 
   @Post('logout')
   @HttpCode(HttpStatus.OK)
-  async logout(
-    @CurrentUser() user: AuthUser,
-    @Body() body: LogoutDto,
-  ) {
+  async logout(@CurrentUser() user: AuthUser, @Body() body: LogoutDto) {
     await this.authService.logout(
       user.userId,
       user.jti,
