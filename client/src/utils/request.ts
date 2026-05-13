@@ -91,7 +91,7 @@ function clearSessionAndGoLogin(reason: string): void {
   clearPersistedAuth()
   void Taro.showToast({ title: reason, icon: 'none', duration: 2000 })
   setTimeout(() => {
-    void Taro.reLaunch({ url: '/pages/login/index' })
+    void Taro.reLaunch({ url: '/pages/welcome/index' })
   }, 400)
 }
 

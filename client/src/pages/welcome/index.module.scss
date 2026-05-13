@@ -1,0 +1,207 @@
+/* 整页背景图 + 底部白卡片叠层（设计稿：背景覆盖全屏） */
+.page {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  background-color: #fff5f0;
+  background-image: url('../../assets/login/welcome-hero-bg.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+}
+
+/* 白卡片贴底，盖住背景下半部分 */
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  background: #fff;
+  border-radius: 64rpx 64rpx 0 0;
+  box-shadow:
+    0 -12rpx 48rpx rgba(241, 124, 124, 0.12),
+    0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+  padding: 56rpx 48rpx calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.sheetInner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.valueList {
+  margin-bottom: 40rpx;
+}
+
+.valueRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-bottom: 36rpx;
+  margin-bottom: 36rpx;
+  border-bottom: 1rpx dashed #eee;
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.iconCircle {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.valueIconImg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  flex-shrink: 0;
+}
+
+
+.valueTexts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10rpx;
+}
+
+.valueTitle {
+  display: block;
+  width: 100%;
+  font-size: 36rpx;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #4a3432;
+}
+
+.valueSubtitle {
+  display: block;
+  width: 100%;
+  font-size: 24rpx;
+  line-height: 1.45;
+  font-weight: 400;
+  color: #857d80;
+}
+
+/* 操作区：在卡片内水平居中；垂直方向与内容对齐，按钮与文字在主轴居中 */
+.actionBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.loginBtnWrap {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 36rpx;
+
+  :global {
+    .nut-button {
+      /* 不占满屏宽，居中胶囊按钮 */
+      width: 88%;
+      max-width: 620rpx;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 999rpx !important;
+      box-shadow: 0 12rpx 28rpx rgba(241, 124, 124, 0.35);
+      border: none !important;
+      font-weight: 600;
+      letter-spacing: 0.5rpx;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .nut-button.nut-button-large {
+      padding-top: 26rpx;
+      padding-bottom: 26rpx;
+    }
+
+    /* 一行内：loading 图标 + 文案整体居中 */
+    .nut-button-wrap {
+      flex: 1;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12rpx;
+    }
+
+    .nut-button-children {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+  }
+}
+
+.loginBtnInner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.loginWechatIcon {
+  width: 54rpx;
+  height: 54rpx;
+  display: block;
+  flex-shrink: 0;
+}
+
+.loginBtnText {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.skipRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 0 0;
+  width: 100%;
+}
+
+.skipText {
+  font-size: 26rpx;
+  color: #b3b3b3;
+}
+
+.skipArrow {
+  font-size: 26rpx;
+  color: #b3b3b3;
+  margin-left: 6rpx;
+  line-height: 1;
+}

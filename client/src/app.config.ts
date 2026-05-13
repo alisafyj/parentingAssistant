@@ -1,7 +1,7 @@
 export default defineAppConfig({
   pages: [
     'pages/welcome/index',
-    'pages/login/index',
+    'pages/baby/create/index',
     'pages/index/index',
     'pages/growth/index',
     'pages/ai-assistant/index',
