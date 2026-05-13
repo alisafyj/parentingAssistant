@@ -100,7 +100,7 @@
   color: #857d80;
 }
 
-/* 操作区：主按钮区可伸展，协议固定在卡片最底部 */
+/* 操作区：主按钮区可伸展 */
 .actionBlock {
   flex: 1;
   display: flex;
@@ -117,17 +117,31 @@
   justify-content: flex-start;
 }
 
-.agreeFooter {
+/* 协议在登录按钮上方，符合「先同意再授权」 */
+.agreeAboveLogin {
   flex-shrink: 0;
-  margin-top: auto;
-  padding-top: 28rpx;
-  border-top: 1rpx solid #f0ecec;
   width: 100%;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28rpx;
+  padding-bottom: 28rpx;
+  border-bottom: 1rpx solid #f0ecec;
 }
 
-/* 协议勾选：左框右文，置于卡片底栏 */
+.wechatPrivacyHintWrap {
+  width: 88%;
+  max-width: 620rpx;
+  margin-top: 16rpx;
+}
+
+.wechatPrivacyHint {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.55;
+  color: #a8a0a0;
+}
+
 .agreeRow {
   width: 88%;
   max-width: 620rpx;
@@ -193,6 +207,29 @@
   justify-content: center;
   width: 100%;
   margin-bottom: 24rpx;
+}
+
+/* 原生 Button（plain）：支持 open-type=getPhoneNumber，避免默认主色盖住自定义样式 */
+.loginPhoneBtn {
+  width: 88%;
+  max-width: 620rpx;
+  margin: 0 auto;
+  padding: 26rpx 40rpx;
+  line-height: 1.2;
+  background: #f17c7c !important;
+  border: none !important;
+  border-radius: 999rpx;
+  box-shadow: 0 12rpx 28rpx rgba(241, 124, 124, 0.35);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  &::after {
+    display: none;
+    border: none !important;
+  }
 }
 
 .loginTrigger {

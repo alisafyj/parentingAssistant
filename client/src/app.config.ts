@@ -1,4 +1,6 @@
 export default defineAppConfig({
+  /** 启用隐私相关能力（含 getPhoneNumber 与隐私协议链路），需同时在微信公众平台配置隐私协议 */
+  __usePrivacyCheck__: true,
   pages: [
     'pages/welcome/index',
     'pages/legal/privacy/index',
