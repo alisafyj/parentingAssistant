@@ -141,6 +141,20 @@ erDiagram
         int module
         text content
         int importance
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    BABY_MILESTONE {
+        uuid id PK
+        uuid baby_id FK
+        uuid milestone_event_id FK
+        uuid recorded_by FK
+        int week_number
+        date achieved_date
+        text note
+        timestamptz created_at
+        timestamptz updated_at
     }
 
     USER ||--o{ BABY_MEMBER : "has"
@@ -151,7 +165,10 @@ erDiagram
     BABY ||--o{ GROWTH_RECORD : "records"
     BABY ||--o{ PLAN : "owns"
     BABY ||--o{ MEAL_PLAN : "owns"
+    BABY ||--o{ BABY_MILESTONE : "achieves"
     USER ||--o{ PLAN : "creates"
+    USER ||--o{ BABY_MILESTONE : "records"
     GAME ||--o{ PLAN : "references"
+    MILESTONE_EVENT ||--o{ BABY_MILESTONE : "defines"
     USER ||--o{ INVITATION : "sends"
     BABY ||--o{ INVITATION : "receives"

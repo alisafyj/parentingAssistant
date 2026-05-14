@@ -1,4 +1,4 @@
-import { post } from '../utils/request'
+import { get, post } from '../utils/request'
 
 export type BabyProfileMode = 'born' | 'due'
 export type BabyGender = 'male' | 'female' | 'undisclosed'
@@ -23,26 +23,23 @@ export interface CreateBabyResult {
   babies: CreatedBabyItem[]
 }
 
+export interface BabyListItem {
+  id: string
+  name: string
+  birthDate?: string | null
+  expectedDate?: string | null
+  avatarUrl?: string | null
+  role?: string
+}
+
 /** 创建宝宝档案（支持多胞胎同批创建） */
 export function createBabyProfile(
   data: CreateBabyPayload,
 ): Promise<CreateBabyResult> {
   return post<CreateBabyResult>('/baby', data)
 }
-import type { CurrentBabyState } from '../types/user'
 
-/** 占位：宝宝档案列表（后续对接 GET /baby 等） */
-export async function listBabies(): Promise<CurrentBabyState[]> {
-  return Promise.reject(
-    new Error('[baby] listBabies 尚未对接后端，请在 api/baby.ts 中实现'),
-  )
-}
-
-/** 占位：创建宝宝（后续对接 POST /baby 等） */
-export async function createBaby(
-  _payload: Record<string, unknown>,
-): Promise<CurrentBabyState> {
-  return Promise.reject(
-    new Error('[baby] createBaby 尚未对接后端，请在 api/baby.ts 中实现'),
-  )
+/** 当前用户可访问的宝宝列表 */
+export function listBabies(): Promise<BabyListItem[]> {
+  return get<BabyListItem[]>('/baby')
 }

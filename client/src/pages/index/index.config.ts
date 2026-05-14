@@ -1,3 +1,6 @@
 export default definePageConfig({
-  navigationBarTitleText: '首页'
+  navigationStyle: 'custom',
+  navigationBarTitleText: '首页',
+  enablePullDownRefresh: true,
+  backgroundColor: '#fff8f5',
 })

@@ -1,6 +1,7 @@
-import { Column, Entity, Index } from 'typeorm';
+import { Column, Entity, Index, OneToMany } from 'typeorm';
 import { BaseEntity } from '../../../common/entities/base.entity';
 import { GameModule } from '../enums/game-module.enum';
+import { BabyMilestone } from './baby-milestone.entity';
 
 /**
  * 里程碑事件定义（运营内容库）
@@ -60,4 +61,8 @@ export class MilestoneEvent extends BaseEntity {
     comment: '重要程度 1-5',
   })
   importance!: number;
+
+  /** 宝宝个人达成记录 */
+  @OneToMany(() => BabyMilestone, (milestone) => milestone.milestoneEvent)
+  babyMilestones?: BabyMilestone[];
 }

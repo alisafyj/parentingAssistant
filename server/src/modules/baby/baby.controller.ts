@@ -20,6 +20,15 @@ export class BabyController {
   constructor(private readonly babyService: BabyService) {}
 
   /**
+   * 当前用户可访问的宝宝列表（首页初始化使用）
+   * GET /api/baby
+   */
+  @Get()
+  async list(@CurrentUser() user: AuthUser) {
+    return this.babyService.listForUser(user.userId);
+  }
+
+  /**
    * 创建宝宝档案（支持多胞胎同批；需登录）
    * POST /api/baby
    */

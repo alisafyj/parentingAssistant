@@ -10,6 +10,7 @@ import { typeOrmSslOption } from './config/database-env.util';
 import { AuthModule } from './modules/auth/auth.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { BabyModule } from './modules/baby/baby.module';
+import { HomeModule } from './modules/home/home.module';
 import { RedisModule } from './modules/redis/redis.module';
 import { UserModule } from './modules/user/user.module';
 
@@ -52,6 +53,7 @@ import { UserModule } from './modules/user/user.module';
     RedisModule,
     UserModule,
     BabyModule,
+    HomeModule,
     AuthModule,
   ],
   controllers: [AppController],

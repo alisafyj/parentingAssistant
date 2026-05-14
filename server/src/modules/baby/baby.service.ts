@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { computeWeekAge } from '../../common/utils/week-age.util';
+import { RedisService } from '../redis/redis.service';
 import { CreateBabyDto } from './dto/create-baby.dto';
 import { BabyMemberRole } from './enums/baby-member-role.enum';
 import { BabyProfileMode } from './enums/baby-profile-mode.enum';
@@ -28,10 +29,22 @@ export interface CreateBabyProfilesResult {
   babies: BabyCreatedItem[];
 }
 
+export interface BabyListItem {
+  id: string;
+  name: string;
+  birthDate?: string | null;
+  expectedDate?: string | null;
+  avatarUrl?: string | null;
+  role?: BabyMemberRole;
+}
+
 @Injectable()
 export class BabyService {
+  private static readonly BABY_LIST_CACHE_TTL_SECONDS = 300;
+
   constructor(
     private readonly dataSource: DataSource,
+    private readonly redis: RedisService,
     @InjectRepository(Baby)
     private readonly babyRepo: Repository<Baby>,
     @InjectRepository(BabyMember)
@@ -90,7 +103,7 @@ export class BabyService {
   ): Promise<CreateBabyProfilesResult> {
     this.validateCreateDates(dto);
 
-    return this.dataSource.transaction(async (manager) => {
+    const result = await this.dataSource.transaction(async (manager) => {
       const babies: BabyCreatedItem[] = [];
 
       for (const nick of dto.babies) {
@@ -120,6 +133,78 @@ export class BabyService {
 
       return { babies };
     });
+
+    await this.invalidateUserBabiesCache(userId);
+
+    return result;
+  }
+
+  /** 当前用户可访问的宝宝列表：首页进入时优先读取此接口 */
+  async listForUser(userId: string): Promise<BabyListItem[]> {
+    const cacheKey = BabyService.userBabiesCacheKey(userId);
+    const cached = await this.redis.get(cacheKey);
+    if (cached) {
+      try {
+        return JSON.parse(cached) as BabyListItem[];
+      } catch {
+        await this.redis.del(cacheKey);
+      }
+    }
+
+    const members = await this.memberRepo.find({
+      where: { userId },
+      relations: ['baby'],
+      order: { joinedAt: 'ASC' },
+    });
+
+    const babies = members
+      .filter((member) => Boolean(member.baby))
+      .map((member) => ({
+        id: member.baby!.id,
+        name: member.baby!.name,
+        birthDate: member.baby!.birthDate ?? null,
+        expectedDate: member.baby!.expectedDate ?? null,
+        avatarUrl: member.baby!.avatarUrl ?? null,
+        role: member.role,
+      }));
+
+    await this.redis.setex(
+      cacheKey,
+      BabyService.BABY_LIST_CACHE_TTL_SECONDS,
+      JSON.stringify(babies),
+    );
+
+    return babies;
+  }
+
+  async assertUserCanAccessBaby(babyId: string, userId: string): Promise<Baby> {
+    const baby = await this.babyRepo.findOne({ where: { id: babyId } });
+    if (!baby) {
+      throw new BusinessException(404, '宝宝不存在');
+    }
+
+    const isMember = await this.memberRepo.exist({
+      where: { babyId, userId },
+    });
+    const isCreator = baby.createdBy === userId;
+    if (!isMember && !isCreator) {
+      throw new BusinessException(403, '无权查看该宝宝档案');
+    }
+
+    return baby;
+  }
+
+  async getDefaultBabyForUser(userId: string): Promise<Baby> {
+    const babies = await this.listForUser(userId);
+    const first = babies[0];
+    if (!first) {
+      throw new BusinessException(404, '请先创建宝宝档案');
+    }
+    return this.assertUserCanAccessBaby(first.id, userId);
+  }
+
+  private async invalidateUserBabiesCache(userId: string): Promise<void> {
+    await this.redis.del(BabyService.userBabiesCacheKey(userId));
   }
 
   /** 校验模式与日期字段一致性（预产期不得早于服务器「今天」） */
@@ -177,5 +262,9 @@ export class BabyService {
       0,
       0,
     );
+  }
+
+  private static userBabiesCacheKey(userId: string): string {
+    return `user:${userId}:babies`;
   }
 }

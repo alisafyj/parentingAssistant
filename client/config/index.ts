@@ -35,6 +35,11 @@ export default defineConfig<'vite'>(async (merge) => {
           from: 'src/assets/create/',
           to: 'assets/create/',
         },
+        /** 首页仪表盘静态图标与背景 */
+        {
+          from: 'src/assets/home/',
+          to: 'assets/home/',
+        },
       ],
       options: {},
     },

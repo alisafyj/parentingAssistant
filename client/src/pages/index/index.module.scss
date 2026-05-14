@@ -1,0 +1,464 @@
+.page {
+  min-height: 100vh;
+  background: #fff;
+  color: #22242a;
+}
+
+.hero {
+  position: relative;
+  height: 118rpx;
+  box-sizing: content-box;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx;
+}
+
+.babyStatus {
+  font-size: 30rpx;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #1f2329;
+}
+
+.birthDays {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #22242a;
+}
+
+.birthArrow {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.55);
+  color: #6e7890;
+  font-size: 42rpx;
+  line-height: 42rpx;
+}
+
+.sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -10rpx;
+  padding: 22rpx 24rpx calc(30rpx + env(safe-area-inset-bottom));
+  border-radius: 28rpx 28rpx 0 0;
+  background: #fff;
+}
+
+.weekScroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: 24rpx;
+}
+
+.weekList {
+  display: inline-flex;
+  gap: 16rpx;
+  padding: 4rpx 2rpx 12rpx;
+}
+
+.weekCard {
+  position: relative;
+  width: 120rpx;
+  height: 114rpx;
+  box-sizing: border-box;
+  border: 2rpx solid #eef0f4;
+  border-radius: 18rpx;
+  background: #fff;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 20rpx rgba(37, 42, 52, 0.05);
+  overflow: hidden;
+}
+
+.weekCardActive {
+  width: 132rpx;
+  height: 124rpx;
+  border-color: #f08da0;
+  box-shadow:
+    0 8rpx 24rpx rgba(240, 141, 160, 0.16),
+    inset 0 0 0 1rpx rgba(240, 141, 160, 0.2);
+}
+
+.weekCardLocked {
+  opacity: 0.45;
+  filter: blur(0.3px);
+}
+
+.weekCheck {
+  position: absolute;
+  top: 10rpx;
+  right: 12rpx;
+  font-size: 22rpx;
+  color: #6d6f78;
+}
+
+.weekTitle {
+  display: block;
+  font-size: 27rpx;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #2a2d34;
+}
+
+.weekCardActive .weekTitle {
+  color: #e95e75;
+  font-size: 31rpx;
+}
+
+.weekRange {
+  margin-top: 9rpx;
+  font-size: 20rpx;
+  color: #9297a1;
+}
+
+.weekDots {
+  display: flex;
+  align-items: center;
+  gap: 7rpx;
+  margin-top: 14rpx;
+}
+
+.weekDotPast,
+.weekDotToday,
+.weekDotFuture {
+  width: 7rpx;
+  height: 7rpx;
+  border-radius: 50%;
+}
+
+.weekDotPast {
+  background: #b8bcc4;
+}
+
+.weekDotToday {
+  width: 14rpx;
+  height: 14rpx;
+  background: #ff5c72;
+  box-shadow: 0 3rpx 8rpx rgba(255, 92, 114, 0.35);
+}
+
+.weekDotFuture {
+  background: #d9dce2;
+}
+
+.mainCard {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 146rpx;
+  margin-bottom: 20rpx;
+  padding: 26rpx 22rpx;
+  border-radius: 22rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  box-shadow:
+    0 10rpx 32rpx rgba(37, 42, 52, 0.08),
+    0 2rpx 8rpx rgba(37, 42, 52, 0.04);
+}
+
+.cardIcon {
+  width: 78rpx;
+  height: 78rpx;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+}
+
+.cardBody {
+  flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
+}
+
+.cardBodyWide {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle {
+  display: block;
+  font-size: 30rpx;
+  line-height: 1.35;
+  font-weight: 800;
+  color: #25272e;
+}
+
+.cardText {
+  display: block;
+  margin-top: 9rpx;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #555c69;
+}
+
+.pillButton,
+.pillDone {
+  min-width: 136rpx;
+  height: 60rpx;
+  border-radius: 22rpx;
+  padding: 0 18rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff7385 0%, #ff536d 100%);
+  box-shadow: 0 8rpx 18rpx rgba(255, 83, 109, 0.24);
+}
+
+.pillDone {
+  background: linear-gradient(135deg, #b7d9c5 0%, #75bf93 100%);
+}
+
+.pillBurst {
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.faqActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 14rpx;
+}
+
+.smallButton {
+  height: 48rpx;
+  padding: 0 22rpx;
+  border: 2rpx solid #d8dbe1;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  color: #68707e;
+  font-size: 23rpx;
+  background: #fff;
+}
+
+.noteCard {
+  position: relative;
+  box-sizing: border-box;
+  margin: 24rpx 6rpx 22rpx;
+  padding: 36rpx 24rpx 16rpx;
+  border-radius: 18rpx;
+  background:
+    radial-gradient(circle at right bottom, rgba(255, 218, 116, 0.45), transparent 30%),
+    linear-gradient(135deg, #fff8df 0%, #fffdf0 100%);
+  box-shadow:
+    0 10rpx 24rpx rgba(176, 139, 64, 0.14),
+    0 2rpx 8rpx rgba(176, 139, 64, 0.08);
+  overflow: visible;
+}
+
+.todayTag {
+  position: absolute;
+  left: 24rpx;
+  top: -18rpx;
+  min-width: 76rpx;
+  height: 38rpx;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0bf;
+  color: #85661f;
+  font-size: 23rpx;
+  font-weight: 700;
+  box-shadow: 0 4rpx 10rpx rgba(180, 134, 38, 0.12);
+}
+
+.actionRow {
+  min-height: 70rpx;
+  display: flex;
+  align-items: center;
+  border-bottom: 1rpx dashed rgba(151, 126, 72, 0.2);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.actionIcon {
+  width: 52rpx;
+  height: 52rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.actionText {
+  flex: 1;
+  min-width: 0;
+  font-size: 25rpx;
+  line-height: 1.4;
+  color: #3c3f47;
+}
+
+.actionLink {
+  margin-left: 14rpx;
+  color: #df6578;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+.actionLinkBlue {
+  color: #5b9ac6;
+}
+
+.actionLinkPurple {
+  color: #8a72bd;
+}
+
+.reportButton {
+  height: 70rpx;
+  border-radius: 18rpx;
+  border: 2rpx solid #f4c6cf;
+  background: #fff8fa;
+  color: #d75168;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  font-size: 29rpx;
+  font-weight: 800;
+  box-shadow: 0 6rpx 18rpx rgba(215, 81, 104, 0.06);
+}
+
+.reportIcon {
+  width: 38rpx;
+  height: 38rpx;
+}
+
+.quoteCard {
+  position: relative;
+  min-height: 128rpx;
+  margin-top: 24rpx;
+  border-radius: 18rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22rpx 52rpx 18rpx;
+  box-sizing: border-box;
+}
+
+.quoteBg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.quoteText {
+  position: relative;
+  z-index: 1;
+  display: block;
+  text-align: center;
+  font-size: 26rpx;
+  line-height: 1.55;
+  color: #2c3038;
+  font-weight: 700;
+}
+
+.quoteRefresh {
+  position: relative;
+  z-index: 1;
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: #d76578;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.refreshIcon {
+  width: 26rpx;
+  height: 26rpx;
+}
+
+.disclaimer {
+  display: block;
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #b0a9a8;
+}
+
+.loadingBox,
+.guestBox {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  color: #7b7f89;
+  font-size: 28rpx;
+}
+
+.guestTitle {
+  font-size: 34rpx;
+  color: #25272e;
+  font-weight: 800;
+}
+
+.guestText {
+  margin-top: 18rpx;
+  color: #7b7f89;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.guestButton {
+  margin-top: 34rpx;
+  height: 72rpx;
+  padding: 0 44rpx;
+  border-radius: 36rpx;
+  background: #ff5f77;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+}
