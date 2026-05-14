@@ -1,7 +1,7 @@
 import type { BaseEventOrig } from '@tarojs/components'
 import { Button, Image, ScrollView, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   LEGAL_META,
   PRIVACY_CLAUSES,
@@ -9,11 +9,15 @@ import {
   type LegalClause,
 } from '../../constants/legal-documents'
 import { useAppContext } from '../../context/AppContext'
-import iconData from '../../assets/login/icon_data.png'
-import iconReminder from '../../assets/login/icon_reminder.png'
-import iconSync from '../../assets/login/icon_sync.png'
 import { readAuthSnapshot } from '../../utils/token-sync'
 import styles from './index.module.scss'
+
+/** 小程序根目录静态资源，构建时 copy 至 dist/assets/login（勿 import png，避免打进 js） */
+const LOGIN_IMG = '/assets/login'
+
+function loginPng(file: string): string {
+  return `${LOGIN_IMG}/${file}`
+}
 
 const VALUE_ITEMS = [
   {
@@ -21,49 +25,36 @@ const VALUE_ITEMS = [
     title: '与宝宝当前周龄同步',
     subtitle: '内容精准推送',
     iconClass: styles.iconPink,
-    iconSrc: iconSync,
+    iconSrc: loginPng('icon_sync.png'),
   },
   {
     key: 'growth',
     title: '记录生长曲线',
     subtitle: '数据安全云同步',
     iconClass: styles.iconBlue,
-    iconSrc: iconData,
+    iconSrc: loginPng('icon_data.png'),
   },
   {
     key: 'remind',
     title: '订阅疫苗、儿保等',
     subtitle: '重要提醒',
     iconClass: styles.iconYellow,
-    iconSrc: iconReminder,
+    iconSrc: loginPng('icon_reminder.png'),
   },
 ] as const
 
 type LegalSheetType = 'privacy' | 'terms' | null
 
-/** 微信宿主（仅小程序端存在），用于打开隐私指引全文 */
+/** 微信宿主：getPrivacySetting（手机号能力前置检测） */
 type WxHost = {
-  openPrivacyContract?: (opts: {
-    success?: () => void
+  getPrivacySetting?: (opts: {
+    success?: (r: { needAuthorization: boolean; errMsg?: string }) => void
     fail?: (e: { errMsg?: string }) => void
   }) => void
 }
 
 function getWxHost(): WxHost | undefined {
   return (globalThis as unknown as { wx?: WxHost }).wx
-}
-
-function compareSdkVersion(version: string, minimum: string): number {
-  const pa = version.split('.').map((n) => parseInt(n, 10) || 0)
-  const pb = minimum.split('.').map((n) => parseInt(n, 10) || 0)
-  for (let i = 0; i < 3; i++) {
-    const x = pa[i] ?? 0
-    const y = pb[i] ?? 0
-    if (x !== y) {
-      return x > y ? 1 : -1
-    }
-  }
-  return 0
 }
 
 function LegalBody({ clauses }: { clauses: LegalClause[] }) {
@@ -86,13 +77,14 @@ function LegalBody({ clauses }: { clauses: LegalClause[] }) {
 /** 获取手机号授权事件 detail（与 Taro ButtonProps 对齐，避免裸 any） */
 type GetPhoneNumberDetail = {
   errMsg: string
+  errno?: number
   encryptedData?: string
   iv?: string
 }
 
 /**
- * 欢迎页：业务协议勾选 + 微信隐私授权（基础库 2.32.3+ 与手机号按钮耦合）+ 手机号一键登录 + 游客模式。
- * getPhoneNumber 须用原生 button，子节点仅 Text，避免部分基础库不弹授权框。
+ * 欢迎页：业务协议勾选 → 微信隐私同意（如需）→ 手机号一键登录 + 游客。
+ * 真机上耦合 open-type 可能未先完成隐私授权，故拆成独立「隐私同意」按钮再调 getPhoneNumber。
  */
 export default function WelcomePage() {
   const isWeapp = process.env.TARO_ENV === 'weapp'
@@ -101,21 +93,35 @@ export default function WelcomePage() {
   const [loginLoading, setLoginLoading] = useState(false)
   const [agreedToTerms, setAgreedToTerms] = useState(false)
   const [legalSheet, setLegalSheet] = useState<LegalSheetType>(null)
+  /** 是否已调用 getPrivacySetting 得到结果（避免首屏闪错按钮） */
+  const [wxPrivacyChecked, setWxPrivacyChecked] = useState(!isWeapp)
+  /** 是否已满足微信侧隐私授权 */
+  const [wxPrivacyReady, setWxPrivacyReady] = useState(!isWeapp)
   const busyRef = useRef(false)
 
-  /** 基础库 ≥2.32.3 支持 open-type 与隐私同意耦合，否则单独 getPhoneNumber 易被隐私未授权直接 fail */
-  const phoneButtonOpenType = useMemo(() => {
+  useEffect(() => {
     if (!isWeapp) {
-      return 'getPhoneNumber' as const
+      setWxPrivacyChecked(true)
+      setWxPrivacyReady(true)
+      return
     }
-    try {
-      const { SDKVersion = '0.0.0' } = Taro.getSystemInfoSync()
-      return compareSdkVersion(SDKVersion, '2.32.3') >= 0
-        ? ('getPhoneNumber|agreePrivacyAuthorization' as const)
-        : ('getPhoneNumber' as const)
-    } catch {
-      return 'getPhoneNumber' as const
+    const wxh = getWxHost()
+    if (!wxh?.getPrivacySetting) {
+      setWxPrivacyChecked(true)
+      setWxPrivacyReady(true)
+      return
     }
+    wxh.getPrivacySetting({
+      success: (res) => {
+        setWxPrivacyReady(!res.needAuthorization)
+        setWxPrivacyChecked(true)
+      },
+      fail: (e) => {
+        console.error('[getPrivacySetting]', e?.errMsg ?? e)
+        setWxPrivacyReady(true)
+        setWxPrivacyChecked(true)
+      },
+    })
   }, [isWeapp])
 
   const openPrivacy = useCallback(() => {
@@ -134,27 +140,6 @@ export default function WelcomePage() {
     setAgreedToTerms((v) => !v)
   }, [])
 
-  /** 打开微信官方《小程序用户隐私保护指引》全文 */
-  const openWeChatPrivacyContract = useCallback(() => {
-    const wxh = getWxHost()
-    if (!wxh?.openPrivacyContract) {
-      void Taro.showToast({
-        title: '请升级微信客户端后重试',
-        icon: 'none',
-      })
-      return
-    }
-    wxh.openPrivacyContract({
-      fail: (e) => {
-        console.error('[openPrivacyContract]', e?.errMsg ?? e)
-        void Taro.showToast({
-          title: '暂时无法打开隐私指引',
-          icon: 'none',
-        })
-      },
-    })
-  }, [])
-
   /** 未勾选业务协议时：不挂载 getPhoneNumber，仅提示 */
   const handleRequireAgreement = useCallback(() => {
     void Taro.showToast({
@@ -163,32 +148,59 @@ export default function WelcomePage() {
     })
   }, [])
 
-  const toastForGetPhoneErrMsg = useCallback((errMsg: string) => {
-    const msg = errMsg ?? ''
-    const lower = msg.toLowerCase()
-    if (lower.includes('privacy')) {
+  const toastForGetPhoneFailure = useCallback(
+    (detail: GetPhoneNumberDetail) => {
+      const msg = detail.errMsg ?? ''
+      const lower = msg.toLowerCase()
+      const errno = detail.errno
+
+      /**
+       * 公众平台未在「用户隐私保护指引」中声明手机号等 API 范围（与 getPhoneNumber 一致）。
+       * @see https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/
+       */
+      if (
+        errno === 112 
+        ||
+        lower.includes('api scope is not declared') ||
+        lower.includes('not declared in the privacy agreement')
+      ) {
+        void Taro.showModal({
+          title: '需在后台声明手机号',
+          showCancel: false,
+          confirmText: '知道了',
+        })
+        return
+      }
+      if (lower.includes('privacy')) {
+        void Taro.showToast({
+          title: '请先同意隐私协议',
+          icon: 'none',
+        })
+        return
+      }
+      if (msg === 'getPhoneNumber:fail user deny') {
+        void Taro.showToast({
+          title: '需要授权手机号才能提供个性化服务哦',
+          icon: 'none',
+        })
+        return
+      }
       void Taro.showToast({
-        title: '请先同意隐私协议',
+        title: '当前环境暂不支持手机号登录，请在真机上测试',
         icon: 'none',
       })
-      return
-    }
-    if (msg === 'getPhoneNumber:fail user deny') {
-      void Taro.showToast({
-        title: '需要授权手机号才能提供个性化服务哦',
-        icon: 'none',
-      })
-      return
-    }
-    void Taro.showToast({
-      title: '当前环境暂不支持手机号登录，请在真机上测试',
-      icon: 'none',
-    })
-  }, [])
+    },
+    [],
+  )
 
   const handleAgreePrivacyAuthorization = useCallback(
-    (_e: BaseEventOrig) => {
-      console.error('[agreePrivacyAuthorization] detail:', _e.detail)
+    (e: BaseEventOrig) => {
+      console.error('[agreePrivacyAuthorization] detail:', e.detail)
+      setWxPrivacyReady(true)
+      void Taro.showToast({
+        title: '请继续点击「微信一键登录」',
+        icon: 'none',
+      })
     },
     [],
   )
@@ -199,6 +211,7 @@ export default function WelcomePage() {
    */
   const handleGetPhoneNumber = useCallback(
     async (e: BaseEventOrig<GetPhoneNumberDetail>) => {
+      console.log('handleGetPhoneNumber', e)
       if (busyRef.current || loginLoading) {
         return
       }
@@ -210,7 +223,7 @@ export default function WelcomePage() {
 
       const { errMsg, encryptedData, iv } = e.detail
       if (errMsg !== 'getPhoneNumber:ok') {
-        toastForGetPhoneErrMsg(errMsg)
+        toastForGetPhoneFailure(e.detail as GetPhoneNumberDetail)
         return
       }
       if (!encryptedData || !iv) {
@@ -248,7 +261,7 @@ export default function WelcomePage() {
         busyRef.current = false
       }
     },
-    [loginLoading, loginWithWeChat, toastForGetPhoneErrMsg],
+    [loginLoading, loginWithWeChat, toastForGetPhoneFailure],
   )
 
   const handleSkipGuest = useCallback(() => {
@@ -268,6 +281,11 @@ export default function WelcomePage() {
 
   return (
     <View className={styles.page}>
+      <Image
+        className={styles.heroBg}
+        src={loginPng('welcome-hero-bg.png')}
+        mode='aspectFill'
+      />
       <View className={styles.sheet}>
         <View className={styles.sheetInner}>
           <View className={styles.valueList}>
@@ -290,49 +308,7 @@ export default function WelcomePage() {
 
           <View className={styles.actionBlock}>
             <View className={styles.actionMain}>
-             
-
-              <View className={styles.loginBtnWrap}>
-                {agreedToTerms ? (
-                  <Button
-                    plain
-                    className={`${styles.loginPhoneBtn} ${
-                      loginLoading ? styles.loginTriggerDisabled : ''
-                    }`}
-                    hoverClass={styles.loginTriggerHover}
-                    hoverStayTime={100}
-                    openType={phoneButtonOpenType}
-                    disabled={loginLoading}
-                    onAgreePrivacyAuthorization={
-                      phoneButtonOpenType ===
-                      'getPhoneNumber|agreePrivacyAuthorization'
-                        ? handleAgreePrivacyAuthorization
-                        : undefined
-                    }
-                    onGetPhoneNumber={handleGetPhoneNumber}
-                  >
-                    <Text className={styles.loginBtnText}>微信一键登录</Text>
-                  </Button>
-                ) : (
-                  <View
-                    className={`${styles.loginTrigger} ${styles.loginTriggerDisabled}`}
-                    onClick={handleRequireAgreement}
-                    hoverClass={styles.loginTriggerHover}
-                    hoverStayTime={100}
-                  >
-                    <View className={styles.loginBtnInner}>
-                      <Text className={styles.loginBtnText}>微信一键登录</Text>
-                    </View>
-                  </View>
-                )}
-              </View>
-
-              <View className={styles.skipRow} onClick={handleSkipGuest}>
-                <Text className={styles.skipText}>暂不登录</Text>
-                <Text className={styles.skipArrow}>{'>'}</Text>
-              </View>
-            </View>
-            <View className={styles.agreeAboveLogin}>
+              <View className={styles.agreeAboveLogin}>
                 <View className={styles.agreeRow}>
                   <View
                     className={styles.checkHit}
@@ -361,21 +337,65 @@ export default function WelcomePage() {
                     </Text>
                   </View>
                 </View>
-                {/* {isWeapp ? (
-                  <View className={styles.wechatPrivacyHintWrap}>
-                    <Text className={styles.wechatPrivacyHint}>
-                      使用手机号登录前，微信将要求您确认
-                      <Text
-                        className={styles.agreeLink}
-                        onClick={openWeChatPrivacyContract}
-                      >
-                        《小程序用户隐私保护指引》
-                      </Text>
-                      。基础库 2.32.3+ 下，点击「微信一键登录」将依次完成隐私授权与手机号授权。
-                    </Text>
-                  </View>
-                ) : null} */}
               </View>
+
+              <View className={styles.loginBtnWrap}>
+                {agreedToTerms ? (
+                  isWeapp && !wxPrivacyChecked ? (
+                    <View className={styles.loginPrivacyLoading}>
+                      <Text className={styles.loginPrivacyLoadingText}>
+                        正在检查隐私授权状态…
+                      </Text>
+                    </View>
+                  ) : isWeapp && !wxPrivacyReady ? (
+                    <Button
+                      plain
+                      className={styles.wxPrivacyAgreeBtn}
+                      hoverClass={styles.loginTriggerHover}
+                      hoverStayTime={100}
+                      openType='agreePrivacyAuthorization'
+                      onAgreePrivacyAuthorization={
+                        handleAgreePrivacyAuthorization
+                      }
+                    >
+                      <Text className={styles.wxPrivacyAgreeBtnText}>
+                        同意《小程序用户隐私保护指引》
+                      </Text>
+                    </Button>
+                  ) : (
+                    <Button
+                      plain
+                      className={`${styles.loginPhoneBtn} ${
+                        loginLoading ? styles.loginTriggerDisabled : ''
+                      }`}
+                      hoverClass={styles.loginTriggerHover}
+                      hoverStayTime={100}
+                      openType='getPhoneNumber'
+                      disabled={loginLoading}
+                      onGetPhoneNumber={handleGetPhoneNumber}
+                    >
+                      <Text className={styles.loginBtnText}>微信一键登录</Text>
+                    </Button>
+                  )
+                ) : (
+                  <View
+                    className={`${styles.loginTrigger} ${styles.loginTriggerDisabled}`}
+                    onClick={handleRequireAgreement}
+                    hoverClass={styles.loginTriggerHover}
+                    hoverStayTime={100}
+                  >
+                    <View className={styles.loginBtnInner}>
+                      <Text className={styles.loginBtnText}>微信一键登录</Text>
+                    </View>
+                  </View>
+                )}
+              </View>
+
+              <View className={styles.skipRow} onClick={handleSkipGuest}>
+                <Text className={styles.skipText}>暂不登录</Text>
+                <Text className={styles.skipArrow}>{'>'}</Text>
+              </View>
+            </View>
           </View>
         </View>
       </View>

@@ -25,13 +25,23 @@ export default defineConfig<'vite'>(async (merge, { command, mode }) => {
     },
     copy: {
       patterns: [
+        /** 欢迎页 PNG 体积大，勿通过 import 打进 js；复制为静态资源由 Image 引用 */
+        {
+          from: 'src/assets/login/',
+          to: 'assets/login/',
+        },
       ],
-      options: {
-      }
+      options: {},
     },
     framework: 'react',
     compiler: 'vite',
     modifyViteConfig (viteConfig) {
+      viteConfig.build ??= {}
+      /**
+       * 禁止把图片等资源以 base64 内联进 wxss/js。
+       * 欢迎页背景与多枚 PNG 曾被内联，单页体积 >5MB，真机调试上传报 80051（source 超过 2MB 限制）。
+       */
+      viteConfig.build.assetsInlineLimit = 0
       viteConfig.plugins ??= []
       ;(viteConfig.plugins as unknown[]).push(ensureMiniVendorsJs())
     },

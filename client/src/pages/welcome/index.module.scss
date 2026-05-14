@@ -1,13 +1,20 @@
-/* 整页背景图 + 底部白卡片叠层（设计稿：背景覆盖全屏） */
+/* 整页背景：大图用组件 Image 引用，避免 SCSS url() 被编译成 base64 撑爆 wxss（真机调试 80051） */
 .page {
   position: relative;
   box-sizing: border-box;
   min-height: 100vh;
   background-color: #fff5f0;
-  background-image: url('../../assets/login/welcome-hero-bg.png');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center top;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
 
 /* 白卡片贴底，盖住背景下半部分 */
@@ -129,19 +136,6 @@
   border-bottom: 1rpx solid #f0ecec;
 }
 
-.wechatPrivacyHintWrap {
-  width: 88%;
-  max-width: 620rpx;
-  margin-top: 16rpx;
-}
-
-.wechatPrivacyHint {
-  display: block;
-  font-size: 22rpx;
-  line-height: 1.55;
-  color: #a8a0a0;
-}
-
 .agreeRow {
   width: 88%;
   max-width: 620rpx;
@@ -209,7 +203,47 @@
   margin-bottom: 24rpx;
 }
 
-/* 原生 Button（plain）：支持 open-type=getPhoneNumber，避免默认主色盖住自定义样式 */
+.loginPrivacyLoading {
+  width: 88%;
+  max-width: 620rpx;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.loginPrivacyLoadingText {
+  font-size: 26rpx;
+  color: #a8a0a0;
+  text-align: center;
+}
+
+/* 微信官方隐私同意（须在 getPhoneNumber 之前完成） */
+.wxPrivacyAgreeBtn {
+  width: 88%;
+  max-width: 620rpx;
+  margin: 0 auto;
+  padding: 24rpx 32rpx;
+  line-height: 1.3;
+  background: #fff !important;
+  border: 2rpx solid #f17c7c !important;
+  border-radius: 999rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::after {
+    display: none;
+    border: none !important;
+  }
+}
+
+.wxPrivacyAgreeBtnText {
+  color: #f17c7c;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+/* 原生 Button（plain）：支持 open-type=getPhoneNumber */
 .loginPhoneBtn {
   width: 88%;
   max-width: 620rpx;
