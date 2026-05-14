@@ -5,7 +5,7 @@ import { ensureMiniVendorsJs } from './ensure-mini-vendors-js'
 import prodConfig from './prod'
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
-export default defineConfig<'vite'>(async (merge, { command, mode }) => {
+export default defineConfig<'vite'>(async (merge) => {
   const baseConfig: UserConfigExport<'vite'> = {
     projectName: 'client',
     date: '2026-5-9',
@@ -29,6 +29,11 @@ export default defineConfig<'vite'>(async (merge, { command, mode }) => {
         {
           from: 'src/assets/login/',
           to: 'assets/login/',
+        },
+        /** 创建宝宝档案页图标同样以静态资源引用，避免小图被内联进 js/wxss */
+        {
+          from: 'src/assets/create/',
+          to: 'assets/create/',
         },
       ],
       options: {},

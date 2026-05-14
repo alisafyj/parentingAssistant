@@ -179,14 +179,20 @@ async function requestOnce<T>(
     header['Content-Type'] = 'application/json'
   }
 
+  const fullUrl = buildFullUrl(options.url)
   let res: Taro.request.SuccessCallbackResult<ApiEnvelope<T>>
   try {
     res = await Taro.request<ApiEnvelope<T>>({
       ...options,
-      url: buildFullUrl(options.url),
+      url: fullUrl,
       header,
     })
-  } catch {
+  } catch (err) {
+    console.error('[request] 网络异常', {
+      url: fullUrl,
+      method: options.method,
+      err,
+    })
     void Taro.showToast({ title: '网络异常', icon: 'none' })
     throw new ApiBusinessError(0, '网络异常')
   }
