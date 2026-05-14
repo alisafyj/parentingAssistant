@@ -1,8 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { computeWeekAge } from '../../common/utils/week-age.util';
+import { CreateBabyDto } from './dto/create-baby.dto';
+import { BabyMemberRole } from './enums/baby-member-role.enum';
+import { BabyProfileMode } from './enums/baby-profile-mode.enum';
 import { BabyMember } from './entities/baby-member.entity';
 import { Baby } from './entities/baby.entity';
 
@@ -14,9 +17,21 @@ export interface BabyWeekAgeView {
   daysSinceBirth: number;
 }
 
+/** POST /baby 单条结果的精简视图 */
+export interface BabyCreatedItem {
+  id: string;
+  name: string;
+}
+
+/** POST /baby 成功载荷 */
+export interface CreateBabyProfilesResult {
+  babies: BabyCreatedItem[];
+}
+
 @Injectable()
 export class BabyService {
   constructor(
+    private readonly dataSource: DataSource,
     @InjectRepository(Baby)
     private readonly babyRepo: Repository<Baby>,
     @InjectRepository(BabyMember)
@@ -26,7 +41,10 @@ export class BabyService {
   /**
    * 校验当前用户是否可访问该宝宝（创建者或 baby_member），再返回周龄。
    */
-  async getWeekAgeForUser(babyId: string, userId: string): Promise<BabyWeekAgeView> {
+  async getWeekAgeForUser(
+    babyId: string,
+    userId: string,
+  ): Promise<BabyWeekAgeView> {
     const baby = await this.babyRepo.findOne({
       where: { id: babyId },
     });
@@ -44,7 +62,10 @@ export class BabyService {
     }
 
     if (!baby.birthDate) {
-      throw new BusinessException(400, '宝宝尚未出生或未录入出生日期，无法计算周龄');
+      throw new BusinessException(
+        400,
+        '宝宝尚未出生或未录入出生日期，无法计算周龄',
+      );
     }
 
     const { weekNumber, dayInWeek, daysSinceBirth } = computeWeekAge(
@@ -57,5 +78,104 @@ export class BabyService {
       dayInWeek,
       daysSinceBirth,
     };
+  }
+
+  /**
+   * 建档：每笔宝宝写 `babies` + 当前用户的 `baby_members`（Owner），事务保证原子性。
+   * 来源：PRD 2.2 / mermaid `用户微信登录与宝宝创建流程`。
+   */
+  async createProfiles(
+    userId: string,
+    dto: CreateBabyDto,
+  ): Promise<CreateBabyProfilesResult> {
+    this.validateCreateDates(dto);
+
+    return this.dataSource.transaction(async (manager) => {
+      const babies: BabyCreatedItem[] = [];
+
+      for (const nick of dto.babies) {
+        const entity = manager.create(Baby, {
+          name: nick.name,
+          birthDate:
+            dto.mode === BabyProfileMode.BORN ? dto.birthDate ?? null : null,
+          expectedDate:
+            dto.mode === BabyProfileMode.DUE ? dto.expectedDate ?? null : null,
+          gender: dto.gender,
+          feedingType: dto.feedingType ?? null,
+          allergyInfo: dto.allergyInfo ?? null,
+          createdBy: userId,
+        });
+        const saved = await manager.save(Baby, entity);
+
+        const member = manager.create(BabyMember, {
+          babyId: saved.id,
+          userId,
+          role: BabyMemberRole.OWNER,
+          permissions: null,
+        });
+        await manager.save(BabyMember, member);
+
+        babies.push({ id: saved.id, name: saved.name });
+      }
+
+      return { babies };
+    });
+  }
+
+  /** 校验模式与日期字段一致性（预产期不得早于服务器「今天」） */
+  private validateCreateDates(dto: CreateBabyDto): void {
+    if (dto.mode === BabyProfileMode.BORN) {
+      if (!dto.birthDate) {
+        throw new BusinessException(400, '已出生模式须填写 birthDate');
+      }
+      if (
+        dto.expectedDate !== undefined &&
+        dto.expectedDate !== null &&
+        dto.expectedDate !== ''
+      ) {
+        throw new BusinessException(400, '已出生模式请勿传 expectedDate');
+      }
+      return;
+    }
+
+    if (dto.mode === BabyProfileMode.DUE) {
+      if (!dto.expectedDate) {
+        throw new BusinessException(400, '预产期模式须填写 expectedDate');
+      }
+      if (
+        dto.birthDate !== undefined &&
+        dto.birthDate !== null &&
+        dto.birthDate !== ''
+      ) {
+        throw new BusinessException(400, '预产期模式请勿传 birthDate');
+      }
+
+      const dueMs = BabyService.parseLocalYmdToStartMs(dto.expectedDate);
+      const todayMs = BabyService.startOfLocalTodayMs();
+      if (dueMs < todayMs) {
+        throw new BusinessException(400, '预产期不得早于今天');
+      }
+    }
+  }
+
+  private static parseLocalYmdToStartMs(ymd: string): number {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd.trim());
+    if (!m) {
+      throw new BusinessException(400, `日期格式须为 YYYY-MM-DD`);
+    }
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    return new Date(y, mo - 1, d).setHours(0, 0, 0, 0);
+  }
+
+  private static startOfLocalTodayMs(): number {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).setHours(
+      0,
+      0,
+      0,
+      0,
+    );
   }
 }
