@@ -26,6 +26,7 @@ export interface CreateBabyResult {
 export interface BabyListItem {
   id: string
   name: string
+  gender: BabyGender
   birthDate?: string | null
   expectedDate?: string | null
   avatarUrl?: string | null

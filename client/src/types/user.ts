@@ -11,6 +11,7 @@ export interface UserInfo {
 export interface CurrentBabyState {
   id: string
   name?: string
+  gender?: 'male' | 'female' | 'undisclosed'
   weekNumber?: number
   dayInWeek?: number
   daysSinceBirth?: number

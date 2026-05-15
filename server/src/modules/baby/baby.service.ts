@@ -32,6 +32,7 @@ export interface CreateBabyProfilesResult {
 export interface BabyListItem {
   id: string;
   name: string;
+  gender: Baby['gender'];
   birthDate?: string | null;
   expectedDate?: string | null;
   avatarUrl?: string | null;
@@ -162,6 +163,7 @@ export class BabyService {
       .map((member) => ({
         id: member.baby!.id,
         name: member.baby!.name,
+        gender: member.baby!.gender,
         birthDate: member.baby!.birthDate ?? null,
         expectedDate: member.baby!.expectedDate ?? null,
         avatarUrl: member.baby!.avatarUrl ?? null,
@@ -265,6 +267,6 @@ export class BabyService {
   }
 
   private static userBabiesCacheKey(userId: string): string {
-    return `user:${userId}:babies`;
+    return `user:${userId}:babies:v2`;
   }
 }

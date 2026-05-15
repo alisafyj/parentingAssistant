@@ -4,62 +4,6 @@
   color: #22242a;
 }
 
-.hero {
-  position: relative;
-  height: 118rpx;
-  box-sizing: content-box;
-  overflow: hidden;
-}
-
-.heroBg {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.heroContent {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 32rpx;
-}
-
-.babyStatus {
-  font-size: 30rpx;
-  line-height: 1.3;
-  font-weight: 800;
-  color: #1f2329;
-}
-
-.birthDays {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  font-size: 26rpx;
-  line-height: 1.2;
-  font-weight: 600;
-  color: #22242a;
-}
-
-.birthArrow {
-  width: 48rpx;
-  height: 48rpx;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.55);
-  color: #6e7890;
-  font-size: 42rpx;
-  line-height: 42rpx;
-}
-
 .sheet {
   position: relative;
   z-index: 2;
@@ -97,6 +41,16 @@
   overflow: hidden;
 }
 
+.weekCardTodo {
+  border-color: #eef0f4;
+  background: linear-gradient(180deg, #fff 0%, #fdfdfd 100%);
+}
+
+.weekCardCompleted {
+  border-color: #e6edf0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
+}
+
 .weekCardActive {
   width: 132rpx;
   height: 124rpx;
@@ -113,15 +67,27 @@
 
 .weekCheck {
   position: absolute;
-  top: 10rpx;
-  right: 12rpx;
-  font-size: 22rpx;
-  color: #6d6f78;
+  top: 6rpx;
+  right: -2rpx;
+  z-index: 2;
+  width: 18rpx;
+  height: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.weekCheckIcon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  flex-shrink: 0;
 }
 
 .weekTitle {
   display: block;
-  font-size: 27rpx;
+  font-size: 24rpx;
   line-height: 1.2;
   font-weight: 800;
   color: #2a2d34;
@@ -130,6 +96,14 @@
 .weekCardActive .weekTitle {
   color: #e95e75;
   font-size: 31rpx;
+}
+
+.weekCardCompleted .weekTitle {
+  color: #333942;
+}
+
+.weekCardTodo .weekTitle {
+  color: #343841;
 }
 
 .weekRange {
@@ -277,8 +251,8 @@
 .noteCard {
   position: relative;
   box-sizing: border-box;
-  margin: 24rpx 6rpx 22rpx;
-  padding: 36rpx 24rpx 16rpx;
+  margin: 26rpx 10rpx 24rpx;
+  padding: 36rpx 24rpx 44rpx;
   border-radius: 18rpx;
   background:
     radial-gradient(circle at right bottom, rgba(255, 218, 116, 0.45), transparent 30%),
@@ -287,6 +261,21 @@
     0 10rpx 24rpx rgba(176, 139, 64, 0.14),
     0 2rpx 8rpx rgba(176, 139, 64, 0.08);
   overflow: visible;
+  transform: rotate(-0.8deg);
+}
+
+.noteCard::after {
+  content: '';
+  position: absolute;
+  right: -1rpx;
+  bottom: -1rpx;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 18rpx 0 18rpx 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.42) 45%, transparent 46%),
+    linear-gradient(135deg, #fff4bf 0%, #efcf6e 100%);
+  box-shadow: -8rpx -8rpx 18rpx rgba(184, 144, 55, 0.12);
 }
 
 .todayTag {
@@ -304,6 +293,7 @@
   font-size: 23rpx;
   font-weight: 700;
   box-shadow: 0 4rpx 10rpx rgba(180, 134, 38, 0.12);
+  transform: rotate(0.8deg);
 }
 
 .actionRow {
@@ -311,6 +301,7 @@
   display: flex;
   align-items: center;
   border-bottom: 1rpx dashed rgba(151, 126, 72, 0.2);
+  transform: rotate(0.8deg);
 
   &:last-child {
     border-bottom: none;
@@ -327,6 +318,7 @@
 .actionText {
   flex: 1;
   min-width: 0;
+  margin: 24rpx 0;
   font-size: 25rpx;
   line-height: 1.4;
   color: #3c3f47;
@@ -398,7 +390,7 @@
   font-size: 26rpx;
   line-height: 1.55;
   color: #2c3038;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .quoteRefresh {

@@ -237,7 +237,7 @@ export default function BabyCreatePage() {
       const result = await createBabyProfile(payload)
       const firstBaby = result.babies[0]
       if (firstBaby) {
-        setCurrentBaby({ id: firstBaby.id, name: firstBaby.name })
+        setCurrentBaby({ id: firstBaby.id, name: firstBaby.name, gender })
       }
       void Taro.showToast({ title: '创建成功', icon: 'success', duration: 900 })
       setTimeout(() => {

@@ -1,6 +1,6 @@
 import { Image, ScrollView, Text, View } from '@tarojs/components'
 import Taro, { useDidShow, usePullDownRefresh } from '@tarojs/taro'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { listBabies } from '../../api/baby'
 import {
   achieveMilestone,
@@ -10,12 +10,13 @@ import {
   type TodayActionType,
   type WeekDotState,
 } from '../../api/home'
+import { BabyStatusBar } from '../../components/BabyStatusBar'
 import { useAppContext } from '../../context/AppContext'
 import styles from './index.module.scss'
 
 const HOME_ASSET_DIR = '/assets/home'
 const ASSETS = {
-  topBg: `${HOME_ASSET_DIR}/home_top_bg.png`,
+  weekCompleted: `${HOME_ASSET_DIR}/completed_checkmark_icon.png`,
   milestone: `${HOME_ASSET_DIR}/icon_milestone_star.png`,
   faq: `${HOME_ASSET_DIR}/icon_faq_question.png`,
   game: `${HOME_ASSET_DIR}/icon_game_controller.png`,
@@ -26,14 +27,6 @@ const ASSETS = {
   refresh: `${HOME_ASSET_DIR}/icon_refresh_change.png`,
   quoteBg: `${HOME_ASSET_DIR}/encouragement_card_bg.png`,
 } as const
-
-function getStatusBarHeight(): number {
-  try {
-    return Taro.getSystemInfoSync().statusBarHeight ?? 0
-  } catch {
-    return 0
-  }
-}
 
 function actionIcon(type: TodayActionType | string): string {
   if (type === 'vaccine') {
@@ -60,7 +53,6 @@ function dotClass(dot: WeekDotState): string {
 
 export default function Index() {
   const { currentBaby, setCurrentBaby, isGuest } = useAppContext()
-  const statusBarHeight = useMemo(getStatusBarHeight, [])
   const [dashboard, setDashboard] = useState<HomeDashboard | null>(null)
   const [selectedWeek, setSelectedWeek] = useState<number | undefined>()
   const [loading, setLoading] = useState(false)
@@ -85,7 +77,7 @@ export default function Index() {
             return
           }
           babyId = first.id
-          setCurrentBaby({ id: first.id, name: first.name })
+          setCurrentBaby({ id: first.id, name: first.name, gender: first.gender })
         }
 
         const data = await getHomeDashboard({
@@ -96,6 +88,7 @@ export default function Index() {
         setCurrentBaby({
           id: data.baby.id,
           name: data.baby.name,
+          gender: data.baby.gender,
           weekNumber: data.baby.weekNumber,
           dayInWeek: data.baby.dayInWeek,
           daysSinceBirth: data.baby.daysSinceBirth,
@@ -201,22 +194,13 @@ export default function Index() {
 
   return (
     <View className={styles.page}>
-      <View
-        className={styles.hero}
-        style={{ paddingTop: `${statusBarHeight + 18}px` }}
+      <BabyStatusBar
+        name={dashboard.baby.name}
+        ageLabel={dashboard.baby.ageLabel}
+        daysSinceBirth={dashboard.baby.daysSinceBirth}
+        gender={dashboard.baby.gender}
         onClick={navigateGrowth}
-      >
-        <Image className={styles.heroBg} src={ASSETS.topBg} mode="aspectFill" />
-        <View className={styles.heroContent}>
-          <Text className={styles.babyStatus}>
-            {dashboard.baby.name} · {dashboard.baby.ageLabel}
-          </Text>
-          <View className={styles.birthDays}>
-            <Text>出生第{dashboard.baby.daysSinceBirth}天</Text>
-            <Text className={styles.birthArrow}>›</Text>
-          </View>
-        </View>
-      </View>
+      />
 
       <View className={styles.sheet}>
         <ScrollView
@@ -231,12 +215,21 @@ export default function Index() {
                 key={week.weekNumber}
                 className={[
                   styles.weekCard,
+                  week.completed ? styles.weekCardCompleted : styles.weekCardTodo,
                   week.selected ? styles.weekCardActive : '',
                   week.locked ? styles.weekCardLocked : '',
                 ].join(' ')}
                 onClick={() => void handleWeekClick(week.weekNumber, week.locked)}
               >
-                {week.completed ? <Text className={styles.weekCheck}>✓</Text> : null}
+                {week.completed ? (
+                  <View className={styles.weekCheck}>
+                    <Image
+                      className={styles.weekCheckIcon}
+                      src={ASSETS.weekCompleted}
+                      mode="aspectFit"
+                    />
+                  </View>
+                ) : null}
                 <Text className={styles.weekTitle}>第{week.weekNumber}周</Text>
                 <Text className={styles.weekRange}>{week.dateRange}</Text>
                 <View className={styles.weekDots}>

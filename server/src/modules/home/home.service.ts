@@ -38,6 +38,7 @@ export interface HomeDashboardView {
   baby: {
     id: string;
     name: string;
+    gender: Baby['gender'];
     weekNumber: number;
     dayInWeek: number;
     daysSinceBirth: number;
@@ -135,6 +136,7 @@ export class HomeService {
       baby: {
         id: baby.id,
         name: baby.name,
+        gender: baby.gender,
         weekNumber: current.weekNumber,
         dayInWeek: current.dayInWeek,
         daysSinceBirth: current.daysSinceBirth,
@@ -466,7 +468,7 @@ export class HomeService {
     weekNumber: number,
     todayYmd: string,
   ): string {
-    return `baby:${babyId}:home_dashboard:${weekNumber}:${todayYmd}`;
+    return `baby:${babyId}:home_dashboard:v2:${weekNumber}:${todayYmd}`;
   }
 
   private static parseLocalYmd(ymd: string): Date {

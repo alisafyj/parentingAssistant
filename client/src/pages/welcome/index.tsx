@@ -308,37 +308,6 @@ export default function WelcomePage() {
 
           <View className={styles.actionBlock}>
             <View className={styles.actionMain}>
-              <View className={styles.agreeAboveLogin}>
-                <View className={styles.agreeRow}>
-                  <View
-                    className={styles.checkHit}
-                    onClick={toggleAgree}
-                    hoverClass={styles.checkHitHover}
-                    hoverStayTime={70}
-                  >
-                    <View
-                      className={`${styles.checkBox} ${agreedToTerms ? styles.checkBoxOn : ''}`}
-                    >
-                      {agreedToTerms ? (
-                        <Text className={styles.checkMark}>✓</Text>
-                      ) : null}
-                    </View>
-                  </View>
-                  <View className={styles.agreeTextWrap}>
-                    <Text className={styles.agreeText}>
-                      <Text>我已阅读并同意</Text>
-                      <Text className={styles.agreeLink} onClick={openPrivacy}>
-                        《隐私政策》
-                      </Text>
-                      <Text>与</Text>
-                      <Text className={styles.agreeLink} onClick={openTerms}>
-                        《用户协议》
-                      </Text>
-                    </Text>
-                  </View>
-                </View>
-              </View>
-
               <View className={styles.loginBtnWrap}>
                 {agreedToTerms ? (
                   isWeapp && !wxPrivacyChecked ? (
@@ -394,6 +363,36 @@ export default function WelcomePage() {
               <View className={styles.skipRow} onClick={handleSkipGuest}>
                 <Text className={styles.skipText}>暂不登录</Text>
                 <Text className={styles.skipArrow}>{'>'}</Text>
+              </View>
+            </View>
+          </View>
+          <View className={styles.agreeBottom}>
+            <View className={styles.agreeRow}>
+              <View
+                className={styles.checkHit}
+                onClick={toggleAgree}
+                hoverClass={styles.checkHitHover}
+                hoverStayTime={70}
+              >
+                <View
+                  className={`${styles.checkBox} ${agreedToTerms ? styles.checkBoxOn : ''}`}
+                >
+                  {agreedToTerms ? (
+                    <Text className={styles.checkMark}>✓</Text>
+                  ) : null}
+                </View>
+              </View>
+              <View className={styles.agreeTextWrap}>
+                <Text className={styles.agreeText}>
+                  <Text>我已阅读并同意</Text>
+                  <Text className={styles.agreeLink} onClick={openPrivacy}>
+                    《隐私政策》
+                  </Text>
+                  <Text>与</Text>
+                  <Text className={styles.agreeLink} onClick={openTerms}>
+                    《用户协议》
+                  </Text>
+                </Text>
               </View>
             </View>
           </View>

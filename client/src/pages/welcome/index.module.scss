@@ -122,18 +122,18 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
+  padding-top: 72rpx;
 }
 
-/* 协议在登录按钮上方，符合「先同意再授权」 */
-.agreeAboveLogin {
+.agreeBottom {
   flex-shrink: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 28rpx;
-  padding-bottom: 28rpx;
-  border-bottom: 1rpx solid #f0ecec;
+  margin-top: 28rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid #f0ecec;
 }
 
 .agreeRow {
@@ -141,12 +141,13 @@
   max-width: 620rpx;
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
 }
 
 .checkHit {
   flex-shrink: 0;
-  padding: 4rpx 12rpx 8rpx 0;
+  padding: 8rpx 12rpx 8rpx 0;
 }
 
 .checkHitHover {
@@ -180,7 +181,8 @@
 .agreeTextWrap {
   flex: 1;
   min-width: 0;
-  padding-top: 2rpx;
+  display: flex;
+  align-items: center;
 }
 
 .agreeText {
@@ -200,7 +202,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  margin-bottom: 24rpx;
+  margin-bottom: 20rpx;
 }
 
 .loginPrivacyLoading {
@@ -314,7 +316,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  padding: 8rpx 0 0;
+  padding: 8rpx 0 16rpx;
   width: 100%;
 }
 
