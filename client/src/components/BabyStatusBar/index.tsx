@@ -26,6 +26,7 @@ interface BabyStatusBarProps {
   ageLabel: string
   daysSinceBirth: number
   gender?: BabyGender
+  backgroundSrc?: string
   onClick?: () => void
 }
 
@@ -35,6 +36,7 @@ export function BabyStatusBar({
   ageLabel,
   daysSinceBirth,
   gender = 'undisclosed',
+  backgroundSrc = `${HOME_ASSET_DIR}/home_top_bg.png`,
   onClick,
 }: BabyStatusBarProps) {
   const statusBarHeight = useMemo(getStatusBarHeight, [])
@@ -49,7 +51,7 @@ export function BabyStatusBar({
       {/* 顶部背景必须用 Image：小程序 wxss 中 url() 本地路径往往无法正确加载，且易触发大图内联/体积问题 */}
       <Image
         className={styles.heroBg}
-        src={`${HOME_ASSET_DIR}/home_top_bg.png`}
+        src={backgroundSrc}
         mode='aspectFill'
       />
       <View className={styles.heroContent}>

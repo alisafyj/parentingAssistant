@@ -40,6 +40,11 @@ export default defineConfig<'vite'>(async (merge) => {
           from: 'src/assets/home/',
           to: 'assets/home/',
         },
+        /** 成长模块顶部背景与记录图标 */
+        {
+          from: 'src/assets/growth/',
+          to: 'assets/growth/',
+        },
       ],
       options: {},
     },

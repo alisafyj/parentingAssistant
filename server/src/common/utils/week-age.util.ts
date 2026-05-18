@@ -34,11 +34,12 @@ function parseLocalDateYmd(ymd: string): number {
 
 /** 服务器「今天」0 点本地时间戳 */
 function startOfLocalDay(d: Date): number {
-  return new Date(
-    d.getFullYear(),
-    d.getMonth(),
-    d.getDate(),
-  ).setHours(0, 0, 0, 0);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).setHours(
+    0,
+    0,
+    0,
+    0,
+  );
 }
 
 /**

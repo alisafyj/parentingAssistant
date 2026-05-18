@@ -79,7 +79,10 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    * 执行任意 Redis 命令（用于 RedisBloom `BF.*` 等扩展命令）。
    * 调用方需自行处理返回类型与模块不存在时的异常。
    */
-  call(command: string, ...args: (string | Buffer | number)[]): Promise<unknown> {
+  call(
+    command: string,
+    ...args: (string | Buffer | number)[]
+  ): Promise<unknown> {
     /* RedisBloom 等扩展命令；ioredis 类型定义未覆盖全部 argv */
     return this.client.call(command, ...(args as [string, ...string[]]));
   }

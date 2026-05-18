@@ -1,4 +1,8 @@
-import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  Logger,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
   createCipheriv,
@@ -34,15 +38,11 @@ export class EncryptionService {
   constructor(private readonly config: ConfigService) {
     const rawKey = this.config.get<string>('APP_ENCRYPTION_KEY');
     if (!rawKey) {
-      throw new Error(
-        'APP_ENCRYPTION_KEY 未配置，无法初始化字段加密服务',
-      );
+      throw new Error('APP_ENCRYPTION_KEY 未配置，无法初始化字段加密服务');
     }
     const keyBuf = Buffer.from(rawKey, 'hex');
     if (keyBuf.length !== 32) {
-      throw new Error(
-        'APP_ENCRYPTION_KEY 必须是 64 个 hex 字符（即 32 字节）',
-      );
+      throw new Error('APP_ENCRYPTION_KEY 必须是 64 个 hex 字符（即 32 字节）');
     }
     this.key = keyBuf;
     this.pepper = this.config.get<string>('APP_ENCRYPTION_HASH_PEPPER') ?? '';
@@ -74,7 +74,10 @@ export class EncryptionService {
       const data = Buffer.from(dataB64, 'base64');
       const decipher = createDecipheriv('aes-256-gcm', this.key, iv);
       decipher.setAuthTag(authTag);
-      const decrypted = Buffer.concat([decipher.update(data), decipher.final()]);
+      const decrypted = Buffer.concat([
+        decipher.update(data),
+        decipher.final(),
+      ]);
       return decrypted.toString('utf8');
     } catch (err) {
       this.logger.error('字段解密失败（详细原因不外发）');

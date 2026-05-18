@@ -21,7 +21,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
-    const response = ctx.getResponse<{ status: (c: number) => { json: (b: unknown) => void } }>();
+    const response = ctx.getResponse<{
+      status: (c: number) => { json: (b: unknown) => void };
+    }>();
 
     let status: number;
     let message: string;
@@ -55,7 +57,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
     if (typeof res === 'object' && res !== null && 'message' in res) {
       const raw = (res as { message: string | string[] }).message;
-      return Array.isArray(raw) ? raw[0] : (raw ?? exception.message);
+      return Array.isArray(raw) ? raw[0] : raw ?? exception.message;
     }
     return exception.message;
   }

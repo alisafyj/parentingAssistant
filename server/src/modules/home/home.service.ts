@@ -269,9 +269,7 @@ export class HomeService {
     return {
       id: game?.id,
       title: game?.title ?? fallback.title,
-      description:
-        game?.description ??
-        fallback.description,
+      description: game?.description ?? fallback.description,
     };
   }
 
@@ -333,7 +331,9 @@ export class HomeService {
         id: `sleep-summary-${todayYmd}`,
         type: 'sleep',
         icon: 'moon',
-        text: `昨晚总睡眠 ${HomeService.formatHours(sleepMinutes)} 小时，今天可以安排规律小睡`,
+        text: `昨晚总睡眠 ${HomeService.formatHours(
+          sleepMinutes,
+        )} 小时，今天可以安排规律小睡`,
         actionText: '记录睡眠',
       });
     } else {
@@ -423,12 +423,17 @@ export class HomeService {
       const locked = week > currentWeek + 4;
       items.push({
         weekNumber: week,
-        dateRange: `${startDate.getMonth() + 1}.${startDate.getDate()}-${endDate.getMonth() + 1}.${endDate.getDate()}`,
+        dateRange: `${startDate.getMonth() + 1}.${startDate.getDate()}-${
+          endDate.getMonth() + 1
+        }.${endDate.getDate()}`,
         selected: week === selectedWeek,
         completed: week < currentWeek,
         locked,
         dots: Array.from({ length: 7 }, (_, day) => {
-          if (week < currentWeek || (week === currentWeek && day < currentDayInWeek)) {
+          if (
+            week < currentWeek ||
+            (week === currentWeek && day < currentDayInWeek)
+          ) {
             return 'past';
           }
           if (week === currentWeek && day === currentDayInWeek) {
@@ -488,6 +493,8 @@ export class HomeService {
 
   private static toYmd(date: Date): string {
     const pad = (n: number) => String(n).padStart(2, '0');
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+      date.getDate(),
+    )}`;
   }
 }

@@ -1,9 +1,16 @@
 flowchart LR
-    A[用户在生长TAB] --> B[点击“添加记录”]
+    A[用户在生长TAB] --> A1["GET /api/growth/dashboard<br/>包含 growth.latest / growth.charts / growth.history"]
+    A1 --> A2{Redis图表缓存?}
+    A2 -- 否 --> A3["查询最近6个月<br/>growth_record"]
+    A3 --> A4["生成图表JSON数据<br/>用户点 + 静态P15/P50/P85参考线"]
+    A4 --> A5["写入Redis<br/>baby:{bid}:growth_chart<br/>TTL 10分钟"]
+    A5 --> A6[返回图表数据]
+    A2 -- 是 --> A6
+    A6 --> B[点击“添加记录”]
     B --> C[填入日期、体重/身高/头围]
-    C --> D[提交]
+    C --> D["POST /api/growth/baby/:babyId/growth-records"]
     D --> E[写入growth_record表<br/>唯一约束 baby_id+record_date]
-    E --> F["删除生长图表缓存<br/>baby:{bid}:growth_chart"]
+    E --> F["删除生长图表缓存<br/>baby:{bid}:growth_chart<br/>并清理 baby:{bid}:home_dashboard:*"]
     F --> G[返回成功]
     G --> H[前端重取图表数据]
     H --> I{Redis缓存?}

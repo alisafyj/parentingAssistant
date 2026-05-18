@@ -69,10 +69,7 @@ export class WeChatService {
 
     const jsCode = (code ?? '').trim();
     if (!jsCode) {
-      throw new HttpException(
-        '微信登录 code 为空',
-        HttpStatus.BAD_REQUEST,
-      );
+      throw new HttpException('微信登录 code 为空', HttpStatus.BAD_REQUEST);
     }
 
     let raw: WeChatSessionRaw;
@@ -123,12 +120,11 @@ export class WeChatService {
 
     if (!raw.openid || !raw.session_key) {
       this.logger.warn(
-        `微信 code2session 返回缺少 openid/session_key，原始键：${Object.keys(raw).join(',')}`,
+        `微信 code2session 返回缺少 openid/session_key，原始键：${Object.keys(
+          raw,
+        ).join(',')}`,
       );
-      throw new HttpException(
-        '微信登录返回数据异常',
-        HttpStatus.BAD_REQUEST,
-      );
+      throw new HttpException('微信登录返回数据异常', HttpStatus.BAD_REQUEST);
     }
 
     return {
@@ -145,8 +141,6 @@ export class WeChatService {
       this.config.get<string>('WX_APP_ID') ??
       ''
     ).trim();
-    return (
-      !!appid && appid === (watermarkAppId ?? '').trim()
-    );
+    return !!appid && appid === (watermarkAppId ?? '').trim();
   }
 }

@@ -17,9 +17,7 @@ import { BabyProfileMode } from '../enums/baby-profile-mode.enum';
 
 /** 单笔宝宝小名（多胞胎每项一条） */
 export class CreateBabyNicknameDto {
-  @Transform(({ value }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @MinLength(1)
   @MaxLength(32)
@@ -61,9 +59,7 @@ export class CreateBabyDto {
   feedingType?: FeedingType;
 
   /** 第二步选填，最多 100 字（对齐前端设计稿） */
-  @Transform(({ value }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsOptional()
   @IsString()
   @MaxLength(100)

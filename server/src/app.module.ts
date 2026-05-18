@@ -10,6 +10,7 @@ import { typeOrmSslOption } from './config/database-env.util';
 import { AuthModule } from './modules/auth/auth.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { BabyModule } from './modules/baby/baby.module';
+import { GrowthModule } from './modules/growth/growth.module';
 import { HomeModule } from './modules/home/home.module';
 import { RedisModule } from './modules/redis/redis.module';
 import { UserModule } from './modules/user/user.module';
@@ -22,7 +23,8 @@ import { UserModule } from './modules/user/user.module';
       inject: [ConfigService],
       useFactory: (config: ConfigService) => {
         const url =
-          config.get<string>('DATABASE_URL') ?? config.get<string>('DATABASE_URI');
+          config.get<string>('DATABASE_URL') ??
+          config.get<string>('DATABASE_URI');
         if (!url?.trim()) {
           throw new Error(
             '请配置 DATABASE_URL（PostgreSQL 连接串），例如：postgresql://user:pass@127.0.0.1:5432/xiaozhou_baby',
@@ -53,6 +55,7 @@ import { UserModule } from './modules/user/user.module';
     RedisModule,
     UserModule,
     BabyModule,
+    GrowthModule,
     HomeModule,
     AuthModule,
   ],

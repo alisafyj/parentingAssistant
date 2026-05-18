@@ -1,10 +1,16 @@
 flowchart TD
-    A[用户在成长TAB] --> B{选择喂养 or 睡眠}
+    A[用户进入成长TAB] --> A1["GET /api/growth/dashboard<br/>读取宝宝状态、喂养/睡眠今日汇总、生长曲线"]
+    A1 --> A2{Redis今日汇总缓存?}
+    A2 -- 命中 --> A3[返回首屏数据]
+    A2 -- 未命中 --> A4[DB聚合今日喂养/睡眠记录]
+    A4 --> A5["写入Redis<br/>baby:{bid}:feed_summary:{today}<br/>baby:{bid}:sleep_summary:{today}<br/>TTL 1分钟"]
+    A5 --> A3
+    A3 --> B{选择喂养 or 睡眠}
     B -- 喂养 --> C[点击“记录喂养”]
     C --> D[填入类型、时间、奶量等]
-    D --> E[提交数据]
+    D --> E["POST /api/growth/baby/:babyId/feeding-records"]
     E --> F[写入feeding_record表]
-    F --> G["异步删除Redis今日汇总缓存<br/>baby:{bid}:feed_summary:{today}"]
+    F --> G["删除Redis今日汇总缓存<br/>baby:{bid}:feed_summary:{today}<br/>并清理 baby:{bid}:home_dashboard:*"]
     G --> H[返回新记录]
     H --> I[前端重新请求今日汇总]
     I --> J[缓存未命中]
@@ -14,9 +20,9 @@ flowchart TD
     
     B -- 睡眠 --> N[点击“记录睡眠”]
     N --> O[填入开始/结束时间、质量]
-    O --> P[提交]
+    O --> P["POST /api/growth/baby/:babyId/sleep-records"]
     P --> Q[写入sleep_record表]
-    Q --> R[异步删除睡觉汇总缓存]
+    Q --> R["删除今日睡眠汇总缓存<br/>并清理 baby:{bid}:home_dashboard:*"]
     R --> S[前端重取今日汇总]
     S --> T[缓存未命中 -> DB聚合 -> 写缓存]
     T --> U[返回]
