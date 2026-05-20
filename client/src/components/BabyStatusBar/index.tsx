@@ -2,7 +2,6 @@ import { Image, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useMemo } from 'react'
 import type { BabyGender } from '../../api/baby'
-import styles from './index.module.scss'
 
 const CREATE_ASSET_DIR = '/assets/create'
 const HOME_ASSET_DIR = '/assets/home'
@@ -12,6 +11,19 @@ const GENDER_ICON: Record<BabyGender, string | null> = {
   female: `${CREATE_ASSET_DIR}/icon_girl.png`,
   undisclosed: null,
 }
+
+/** 全局样式类名（见 baby-status-bar.scss，由 app.scss 引入） */
+const S = {
+  hero: 'babyStatusBar-hero',
+  heroBg: 'babyStatusBar-heroBg',
+  heroContent: 'babyStatusBar-heroContent',
+  babyInfo: 'babyStatusBar-babyInfo',
+  genderIcon: 'babyStatusBar-genderIcon',
+  babyStatus: 'babyStatusBar-babyStatus',
+  birthDays: 'babyStatusBar-birthDays',
+  birthDaysText: 'babyStatusBar-birthDaysText',
+  birthArrow: 'babyStatusBar-birthArrow',
+} as const
 
 function getStatusBarHeight(): number {
   try {
@@ -44,28 +56,24 @@ export function BabyStatusBar({
 
   return (
     <View
-      className={styles.hero}
+      className={S.hero}
       style={{ paddingTop: `${statusBarHeight + 18}px` }}
       onClick={onClick}
     >
-      {/* 顶部背景必须用 Image：小程序 wxss 中 url() 本地路径往往无法正确加载，且易触发大图内联/体积问题 */}
-      <Image
-        className={styles.heroBg}
-        src={backgroundSrc}
-        mode='aspectFill'
-      />
-      <View className={styles.heroContent}>
-        <View className={styles.babyInfo}>
+      {/* 顶部背景必须用 Image：小程序 wxss 中 url() 本地路径往往无法正确加载 */}
+      <Image className={S.heroBg} src={backgroundSrc} mode='aspectFill' />
+      <View className={S.heroContent}>
+        <View className={S.babyInfo}>
           {genderIcon ? (
-            <Image className={styles.genderIcon} src={genderIcon} mode='aspectFit' />
+            <Image className={S.genderIcon} src={genderIcon} mode='aspectFit' />
           ) : null}
-          <Text className={styles.babyStatus}>
+          <Text className={S.babyStatus}>
             {name} · {ageLabel}
           </Text>
         </View>
-        <View className={styles.birthDays}>
-          <Text>出生第{daysSinceBirth}天</Text>
-          <Text className={styles.birthArrow}>›</Text>
+        <View className={S.birthDays}>
+          <Text className={S.birthDaysText}>出生第{daysSinceBirth}天</Text>
+          <Text className={`${S.birthDaysText} ${S.birthArrow}`}>›</Text>
         </View>
       </View>
     </View>

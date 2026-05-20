@@ -13,9 +13,11 @@ export default defineAppConfig({
     'pages/mine/index',
   ],
   window: {
+    /** 全站隐藏微信自带顶部导航，由各页自定义顶栏（如 BabyStatusBar） */
+    navigationStyle: 'custom',
     navigationBarBackgroundColor: '#FFD1D1',
     navigationBarTextStyle: 'black',
-    navigationBarTitleText: '小周育儿'
+    navigationBarTitleText: '小周育儿',
   },
   tabBar: {
     color: '#999',

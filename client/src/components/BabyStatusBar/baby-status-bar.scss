@@ -1,11 +1,15 @@
-.hero {
+/**
+ * 宝宝状态条全局样式（非 CSS Modules）
+ * 挂到 app.scss，避免样式落在 common.wxss 而页面未加载。
+ */
+.babyStatusBar-hero {
   position: relative;
   height: 128rpx;
   box-sizing: content-box;
   overflow: hidden;
 }
 
-.heroBg {
+.babyStatusBar-heroBg {
   position: absolute;
   left: 0;
   top: 0;
@@ -14,7 +18,7 @@
   z-index: 0;
 }
 
-.heroContent {
+.babyStatusBar-heroContent {
   position: relative;
   z-index: 1;
   height: 100%;
@@ -24,21 +28,21 @@
   padding: 0 32rpx;
 }
 
-.babyInfo {
+.babyStatusBar-babyInfo {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
 }
 
-.genderIcon {
+.babyStatusBar-genderIcon {
   width: 56rpx;
   height: 56rpx;
   margin-right: 14rpx;
   flex-shrink: 0;
 }
 
-.babyStatus {
+.babyStatusBar-babyStatus {
   flex: 1;
   min-width: 0;
   font-size: 30rpx;
@@ -47,21 +51,24 @@
   color: #1f2329;
 }
 
-.birthDays {
+.babyStatusBar-birthDays {
   display: flex;
   align-items: center;
-  gap: 12rpx;
   margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.babyStatusBar-birthDaysText {
   font-size: 26rpx;
   line-height: 1.2;
   font-weight: 600;
   color: #22242a;
-  flex-shrink: 0;
 }
 
-.birthArrow {
+.babyStatusBar-birthArrow {
   width: 48rpx;
   height: 48rpx;
+  margin-left: 12rpx;
   border-radius: 50%;
   display: flex;
   align-items: center;
