@@ -15,8 +15,29 @@ import { CreateGrowthRecordDto } from './dto/create-growth-record.dto';
 import { CreateSleepRecordDto } from './dto/create-sleep-record.dto';
 import { GrowthDashboardQueryDto } from './dto/growth-dashboard-query.dto';
 import { GrowthRecord } from './entities/growth-record.entity';
-
-type GrowthMetric = 'weightKg' | 'heightCm' | 'headCircumCm';
+import {
+  buildAgeLabel,
+  addDays,
+  addMonths,
+  daysBetweenInclusive,
+  monthAge,
+  parseLocalYmd,
+  startOfLocalDay,
+  toYmd,
+  withHour,
+} from './utils/growth-date.util';
+import {
+  buildStaticReferenceLines,
+  readMetric,
+  type GrowthMetric,
+} from './utils/growth-chart.util';
+import {
+  durationText,
+  formatMinutes,
+  formatSolidDetail,
+  formatTime,
+  toNumberOrNull,
+} from './utils/growth-format.util';
 
 export interface GrowthRecordView {
   id: string;
@@ -135,8 +156,8 @@ export class GrowthService {
       throw new BusinessException(400, '成长模块第一版暂不支持预产期模式');
     }
 
-    const today = GrowthService.startOfLocalDay(new Date());
-    const todayYmd = GrowthService.toYmd(today);
+    const today = startOfLocalDay(new Date());
+    const todayYmd = toYmd(today);
     const weekAge = computeWeekAge(baby.birthDate);
 
     const [feeding, sleep, growth] = await Promise.all([
@@ -153,7 +174,7 @@ export class GrowthService {
         weekNumber: weekAge.weekNumber,
         dayInWeek: weekAge.dayInWeek,
         daysSinceBirth: weekAge.daysSinceBirth,
-        ageLabel: GrowthService.buildAgeLabel(
+        ageLabel: buildAgeLabel(
           baby.birthDate,
           weekAge.daysSinceBirth,
         ),
@@ -286,7 +307,7 @@ export class GrowthService {
     babyId: string,
     day: Date,
   ): Promise<Omit<FeedingSummaryView, 'date'>> {
-    const ymd = GrowthService.toYmd(day);
+    const ymd = toYmd(day);
     const cacheKey = GrowthService.feedingSummaryCacheKey(babyId, ymd);
     const cached = await this.redis.get(cacheKey);
     if (cached) {
@@ -298,7 +319,7 @@ export class GrowthService {
     }
 
     const start = day;
-    const end = GrowthService.addDays(day, 1);
+    const end = addDays(day, 1);
     const records = await this.feedingRepo
       .createQueryBuilder('record')
       .where('record.baby_id = :babyId', { babyId })
@@ -337,7 +358,7 @@ export class GrowthService {
     babyId: string,
     day: Date,
   ): Promise<Omit<SleepSummaryView, 'date'>> {
-    const ymd = GrowthService.toYmd(day);
+    const ymd = toYmd(day);
     const cacheKey = GrowthService.sleepSummaryCacheKey(babyId, ymd);
     const cached = await this.redis.get(cacheKey);
     if (cached) {
@@ -349,7 +370,7 @@ export class GrowthService {
     }
 
     const start = day;
-    const end = GrowthService.addDays(day, 1);
+    const end = addDays(day, 1);
     const records = await this.sleepRepo
       .createQueryBuilder('record')
       .where('record.baby_id = :babyId', { babyId })
@@ -405,15 +426,12 @@ export class GrowthService {
       }
     }
 
-    const since = GrowthService.addMonths(
-      GrowthService.startOfLocalDay(new Date()),
-      -6,
-    );
+    const since = addMonths(startOfLocalDay(new Date()), -6);
     const records = await this.growthRepo
       .createQueryBuilder('record')
       .where('record.baby_id = :babyId', { babyId })
       .andWhere('record.record_date >= :since', {
-        since: GrowthService.toYmd(since),
+        since: toYmd(since),
       })
       .orderBy('record.record_date', 'ASC')
       .getMany();
@@ -455,7 +473,7 @@ export class GrowthService {
     babyId: string,
     recordedAt: Date,
   ): Promise<void> {
-    const ymd = GrowthService.toYmd(GrowthService.startOfLocalDay(recordedAt));
+    const ymd = toYmd(startOfLocalDay(recordedAt));
     await Promise.all([
       this.redis.del(GrowthService.feedingSummaryCacheKey(babyId, ymd)),
       this.redis.del(GrowthService.sleepSummaryCacheKey(babyId, ymd)),
@@ -468,12 +486,12 @@ export class GrowthService {
     startTime: Date,
     endTime: Date | null,
   ): Promise<void> {
-    const startDay = GrowthService.startOfLocalDay(startTime);
-    const endDay = GrowthService.startOfLocalDay(endTime ?? new Date());
-    const days = GrowthService.daysBetweenInclusive(startDay, endDay);
+    const startDay = startOfLocalDay(startTime);
+    const endDay = startOfLocalDay(endTime ?? new Date());
+    const days = daysBetweenInclusive(startDay, endDay);
     await Promise.all([
       ...days.flatMap((day) => {
-        const ymd = GrowthService.toYmd(day);
+        const ymd = toYmd(day);
         return [
           this.redis.del(GrowthService.sleepSummaryCacheKey(babyId, ymd)),
           this.redis.del(GrowthService.feedingSummaryCacheKey(babyId, ymd)),
@@ -499,7 +517,7 @@ export class GrowthService {
       amount: record.amount ?? null,
       foodDetail: record.foodDetail ?? null,
       note: record.note ?? null,
-      displayTime: GrowthService.formatTime(record.startTime),
+      displayTime: formatTime(record.startTime),
       displayText: GrowthService.formatFeedingRecord(record),
     };
   }
@@ -521,9 +539,9 @@ export class GrowthService {
     return {
       id: record.id,
       recordDate: record.recordDate,
-      weightKg: GrowthService.toNumberOrNull(record.weightKg),
-      heightCm: GrowthService.toNumberOrNull(record.heightCm),
-      headCircumCm: GrowthService.toNumberOrNull(record.headCircumCm),
+      weightKg: toNumberOrNull(record.weightKg),
+      heightCm: toNumberOrNull(record.heightCm),
+      headCircumCm: toNumberOrNull(record.headCircumCm),
       note: record.note ?? null,
       createdAt: record.createdAt.toISOString(),
     };
@@ -534,7 +552,7 @@ export class GrowthService {
       return `配方奶${record.amount ? ` ${record.amount}ml` : ''}`;
     }
     if (record.type === FeedingRecordType.BREAST) {
-      return `母乳${GrowthService.durationText(
+      return `母乳${durationText(
         record.startTime,
         record.endTime,
       )}`;
@@ -543,7 +561,7 @@ export class GrowthService {
       return `瓶喂母乳${record.amount ? ` ${record.amount}ml` : ''}`;
     }
     if (record.type === FeedingRecordType.SOLID) {
-      return GrowthService.formatSolidDetail(record.foodDetail);
+      return formatSolidDetail(record.foodDetail);
     }
     return record.amount ? `饮水 ${record.amount}ml` : '饮水/其他';
   }
@@ -554,54 +572,20 @@ export class GrowthService {
     }
     const startHour = record.startTime.getHours();
     const type = startHour >= 20 || startHour < 8 ? '夜间睡眠' : '小睡';
-    return `${type} ${GrowthService.formatMinutes(record.durationMin)}`;
+    return `${type} ${formatMinutes(record.durationMin)}`;
   }
 
   private static formatSleepTime(record: SleepRecord): string {
-    const start = GrowthService.formatTime(record.startTime);
+    const start = formatTime(record.startTime);
     if (!record.endTime) {
       return `${start} - 进行中`;
     }
-    return `${start} - ${GrowthService.formatTime(record.endTime)}`;
+    return `${start} - ${formatTime(record.endTime)}`;
   }
 
   private static buildSolidSummary(records: FeedingRecord[]): string | null {
     const solid = records.find((item) => item.type === FeedingRecordType.SOLID);
-    return solid ? GrowthService.formatSolidDetail(solid.foodDetail) : null;
-  }
-
-  private static formatSolidDetail(
-    detail?: Record<string, unknown> | null,
-  ): string {
-    if (!detail) {
-      return '辅食';
-    }
-    const foodName = GrowthService.stringField(detail, 'foodName') ?? '辅食';
-    const spoons = GrowthService.numberField(detail, 'spoons');
-    const grams = GrowthService.numberField(detail, 'grams');
-    if (spoons !== null) {
-      return `${foodName} ${spoons}勺`;
-    }
-    if (grams !== null) {
-      return `${foodName} ${grams}g`;
-    }
-    return foodName;
-  }
-
-  private static stringField(
-    data: Record<string, unknown>,
-    key: string,
-  ): string | null {
-    const value = data[key];
-    return typeof value === 'string' && value.trim() ? value.trim() : null;
-  }
-
-  private static numberField(
-    data: Record<string, unknown>,
-    key: string,
-  ): number | null {
-    const value = data[key];
-    return typeof value === 'number' && Number.isFinite(value) ? value : null;
+    return solid ? formatSolidDetail(solid.foodDetail) : null;
   }
 
   private static buildLatestGrowth(
@@ -612,9 +596,9 @@ export class GrowthService {
     );
     const pick = (metric: GrowthMetric): number | null => {
       const matched = desc.find(
-        (item) => GrowthService.readMetric(item, metric) !== null,
+        (item) => readMetric(item, metric) !== null,
       );
-      return matched ? GrowthService.readMetric(matched, metric) : null;
+      return matched ? readMetric(matched, metric) : null;
     };
     return {
       weightKg: pick('weightKg'),
@@ -632,7 +616,7 @@ export class GrowthService {
     const points = records
       .map((record) => ({
         date: record.recordDate,
-        value: GrowthService.readMetric(record, metric),
+        value: readMetric(record, metric),
       }))
       .filter(
         (point): point is { date: string; value: number } =>
@@ -642,58 +626,8 @@ export class GrowthService {
     return {
       unit: metric === 'weightKg' ? 'kg' : 'cm',
       points,
-      referenceLines: GrowthService.buildStaticReferenceLines(
-        GrowthService.monthAge(birthDate),
-        metric,
-      ),
+      referenceLines: buildStaticReferenceLines(monthAge(birthDate), metric),
     };
-  }
-
-  private static buildStaticReferenceLines(
-    currentMonth: number,
-    metric: GrowthMetric,
-  ): GrowthChartView['charts'][GrowthMetric]['referenceLines'] {
-    const start = Math.max(0, currentMonth - 5);
-    const months = Array.from({ length: 6 }, (_, index) => start + index);
-    const offsets: Record<'P15' | 'P50' | 'P85', number> = {
-      P15: -0.8,
-      P50: 0,
-      P85: 0.8,
-    };
-    return (['P15', 'P50', 'P85'] as const).map((label) => ({
-      label,
-      points: months.map((month) => ({
-        month,
-        value: GrowthService.referenceValue(metric, month, offsets[label]),
-      })),
-    }));
-  }
-
-  private static referenceValue(
-    metric: GrowthMetric,
-    month: number,
-    offset: number,
-  ): number {
-    if (metric === 'weightKg') {
-      return Number((3.4 + month * 0.72 + offset).toFixed(2));
-    }
-    if (metric === 'heightCm') {
-      return Number((50 + month * 2.55 + offset * 2).toFixed(1));
-    }
-    return Number((34 + month * 0.95 + offset * 1.2).toFixed(1));
-  }
-
-  private static readMetric(
-    record: GrowthRecord,
-    metric: GrowthMetric,
-  ): number | null {
-    if (metric === 'weightKg') {
-      return GrowthService.toNumberOrNull(record.weightKg);
-    }
-    if (metric === 'heightCm') {
-      return GrowthService.toNumberOrNull(record.heightCm);
-    }
-    return GrowthService.toNumberOrNull(record.headCircumCm);
   }
 
   private static overlapMinutes(
@@ -708,16 +642,10 @@ export class GrowthService {
   }
 
   private static nightOverlapMinutes(record: SleepRecord, day: Date): number {
-    const prevNightStart = GrowthService.withHour(
-      GrowthService.addDays(day, -1),
-      20,
-    );
-    const prevNightEnd = GrowthService.withHour(day, 8);
-    const currentNightStart = GrowthService.withHour(day, 20);
-    const currentNightEnd = GrowthService.withHour(
-      GrowthService.addDays(day, 1),
-      8,
-    );
+    const prevNightStart = withHour(addDays(day, -1), 20);
+    const prevNightEnd = withHour(day, 8);
+    const currentNightStart = withHour(day, 20);
+    const currentNightEnd = withHour(addDays(day, 1), 8);
     return (
       GrowthService.overlapMinutes(record, prevNightStart, prevNightEnd) +
       GrowthService.overlapMinutes(record, currentNightStart, currentNightEnd)
@@ -734,118 +662,12 @@ export class GrowthService {
     return value.toFixed(2);
   }
 
-  private static toNumberOrNull(value?: string | null): number | null {
-    if (value === undefined || value === null) {
-      return null;
-    }
-    const n = Number(value);
-    return Number.isFinite(n) ? n : null;
-  }
-
   private static parseDateTime(value: string, message: string): Date {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) {
       throw new BusinessException(400, message);
     }
     return date;
-  }
-
-  private static durationText(start: Date, end?: Date | null): string {
-    if (!end) {
-      return '';
-    }
-    return ` ${GrowthService.formatMinutes(
-      Math.round((end.getTime() - start.getTime()) / 60_000),
-    )}`;
-  }
-
-  private static formatMinutes(minutes: number): string {
-    if (minutes < 60) {
-      return `${minutes}分钟`;
-    }
-    return `${(minutes / 60).toFixed(1).replace(/\.0$/, '')}h`;
-  }
-
-  private static formatTime(date: Date): string {
-    const h = String(date.getHours()).padStart(2, '0');
-    const m = String(date.getMinutes()).padStart(2, '0');
-    return `${h}:${m}`;
-  }
-
-  private static buildAgeLabel(
-    birthDateYmd: string,
-    daysSinceBirth: number,
-  ): string {
-    const birth = GrowthService.parseLocalYmd(birthDateYmd);
-    const today = GrowthService.startOfLocalDay(new Date());
-    let months =
-      (today.getFullYear() - birth.getFullYear()) * 12 +
-      today.getMonth() -
-      birth.getMonth();
-    if (today.getDate() < birth.getDate()) {
-      months -= 1;
-    }
-    months = Math.max(0, months);
-    const weekInMonth = Math.floor((Math.max(0, daysSinceBirth) % 30) / 7) + 1;
-    return `${months}个月第${weekInMonth}周`;
-  }
-
-  private static monthAge(birthDateYmd: string): number {
-    const birth = GrowthService.parseLocalYmd(birthDateYmd);
-    const today = GrowthService.startOfLocalDay(new Date());
-    let months =
-      (today.getFullYear() - birth.getFullYear()) * 12 +
-      today.getMonth() -
-      birth.getMonth();
-    if (today.getDate() < birth.getDate()) {
-      months -= 1;
-    }
-    return Math.max(0, months);
-  }
-
-  private static parseLocalYmd(ymd: string): Date {
-    const [year, month, day] = ymd.split('-').map(Number);
-    return new Date(year, month - 1, day);
-  }
-
-  private static startOfLocalDay(date: Date): Date {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  }
-
-  private static addDays(date: Date, days: number): Date {
-    const next = new Date(date);
-    next.setDate(next.getDate() + days);
-    return next;
-  }
-
-  private static daysBetweenInclusive(start: Date, end: Date): Date[] {
-    const days: Date[] = [];
-    let cursor = GrowthService.startOfLocalDay(start);
-    const limit = GrowthService.startOfLocalDay(end).getTime();
-    while (cursor.getTime() <= limit) {
-      days.push(cursor);
-      cursor = GrowthService.addDays(cursor, 1);
-    }
-    return days;
-  }
-
-  private static addMonths(date: Date, months: number): Date {
-    const next = new Date(date);
-    next.setMonth(next.getMonth() + months);
-    return next;
-  }
-
-  private static withHour(date: Date, hour: number): Date {
-    const next = new Date(date);
-    next.setHours(hour, 0, 0, 0);
-    return next;
-  }
-
-  private static toYmd(date: Date): string {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
   }
 
   private static feedingSummaryCacheKey(babyId: string, ymd: string): string {

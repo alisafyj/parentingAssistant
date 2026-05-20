@@ -1,0 +1,328 @@
+/**
+ * 成长页业务 Hook：数据加载、离线队列、表单与弹窗状态
+ */
+import Taro, { useDidShow, usePullDownRefresh } from '@tarojs/taro'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { listBabies } from '../../../api/baby'
+import {
+  createFeedingRecord,
+  createGrowthRecord,
+  createSleepRecord,
+  getGrowthDashboard,
+  type CreateFeedingRecordPayload,
+  type CreateGrowthRecordPayload,
+  type CreateSleepRecordPayload,
+  type GrowthDashboard,
+  type GrowthMetric,
+} from '../../../api/growth'
+import { useAppContext } from '../../../context/AppContext'
+import { ApiBusinessError } from '../../../types/api'
+import {
+  enqueueGrowthOfflineRecord,
+  flushGrowthOfflineQueue,
+  readGrowthOfflineQueue,
+} from '../../../utils/growth-offline-queue'
+import { resolveGrowthHeaderBg } from '../constants'
+import type {
+  FeedingFormState,
+  GrowthFormState,
+  GrowthModalKey,
+  GrowthTabKey,
+  SleepFormState,
+} from '../types'
+import { buildGrowthChartViewData } from '../utils/chart'
+import { combineLocalDateTime, numberOrUndefined } from '../utils/date'
+import {
+  createEmptyFeedingForm,
+  createEmptyGrowthForm,
+  createEmptySleepForm,
+} from '../utils/form-factory'
+import { createGuestGrowthDashboard } from '../utils/sample-dashboard'
+
+export function useGrowthPage() {
+  const { currentBaby, setCurrentBaby, isGuest } = useAppContext()
+  const [activeTab, setActiveTab] = useState<GrowthTabKey>('feeding')
+  const [activeMetric, setActiveMetric] = useState<GrowthMetric>('weightKg')
+  const [dashboard, setDashboard] = useState<GrowthDashboard | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [modal, setModal] = useState<GrowthModalKey>(null)
+  const [feedingForm, setFeedingForm] = useState(createEmptyFeedingForm)
+  const [sleepForm, setSleepForm] = useState(createEmptySleepForm)
+  const [growthForm, setGrowthForm] = useState(createEmptyGrowthForm)
+  const [sleepTimerStart, setSleepTimerStart] = useState<string | null>(null)
+  const [timerNow, setTimerNow] = useState(Date.now())
+  const [offlineCount, setOfflineCount] = useState(readGrowthOfflineQueue().length)
+
+  const headerBg = resolveGrowthHeaderBg(activeTab)
+  const currentDashboard = dashboard ?? (isGuest ? createGuestGrowthDashboard() : null)
+  const babyId = currentDashboard?.baby.id
+
+  const loadDashboard = useCallback(
+    async (silent = false) => {
+      if (isGuest) {
+        setDashboard(createGuestGrowthDashboard())
+        return
+      }
+      if (!silent) {
+        setLoading(true)
+      }
+      try {
+        let nextBabyId = currentBaby?.id
+        if (!nextBabyId) {
+          const babies = await listBabies()
+          const first = babies[0]
+          if (!first) {
+            void Taro.reLaunch({ url: '/pages/baby/create/index' })
+            return
+          }
+          nextBabyId = first.id
+          setCurrentBaby({ id: first.id, name: first.name, gender: first.gender })
+        }
+        const data = await getGrowthDashboard({ babyId: nextBabyId })
+        setDashboard(data)
+        setCurrentBaby({
+          id: data.baby.id,
+          name: data.baby.name,
+          gender: data.baby.gender,
+          weekNumber: data.baby.weekNumber,
+          dayInWeek: data.baby.dayInWeek,
+          daysSinceBirth: data.baby.daysSinceBirth,
+        })
+      } finally {
+        if (!silent) {
+          setLoading(false)
+        }
+      }
+    },
+    [currentBaby?.id, isGuest, setCurrentBaby],
+  )
+
+  const syncOfflineQueue = useCallback(async () => {
+    if (isGuest) {
+      return
+    }
+    const result = await flushGrowthOfflineQueue()
+    setOfflineCount(result.remaining)
+    if (result.synced > 0) {
+      void Taro.showToast({ title: `已同步${result.synced}条记录`, icon: 'none' })
+      await loadDashboard(true)
+    }
+  }, [isGuest, loadDashboard])
+
+  useDidShow(() => {
+    void syncOfflineQueue().finally(() => {
+      void loadDashboard(true)
+    })
+  })
+
+  usePullDownRefresh(() => {
+    void syncOfflineQueue()
+      .finally(() => loadDashboard(true))
+      .finally(() => Taro.stopPullDownRefresh())
+  })
+
+  useEffect(() => {
+    const handler = (res: { isConnected: boolean }) => {
+      if (res.isConnected) {
+        void syncOfflineQueue()
+      }
+    }
+    Taro.onNetworkStatusChange(handler)
+    return () => {
+      Taro.offNetworkStatusChange?.(handler)
+    }
+  }, [syncOfflineQueue])
+
+  useEffect(() => {
+    if (!sleepTimerStart) {
+      return undefined
+    }
+    const timer = setInterval(() => {
+      setTimerNow(Date.now())
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [sleepTimerStart])
+
+  const requireLogin = useCallback((): boolean => {
+    if (!isGuest) {
+      return false
+    }
+    void Taro.showModal({
+      title: '登录后保存记录',
+      content: '登录后可以云端同步宝宝的喂养、睡眠和生长数据。',
+      confirmText: '去登录',
+      success: (res) => {
+        if (res.confirm) {
+          void Taro.reLaunch({ url: '/pages/welcome/index' })
+        }
+      },
+    })
+    return true
+  }, [isGuest])
+
+  const openModal = useCallback(
+    (next: Exclude<GrowthModalKey, null>) => {
+      if (requireLogin()) {
+        return
+      }
+      if (next === 'feeding') {
+        setFeedingForm(createEmptyFeedingForm())
+      }
+      if (next === 'sleep') {
+        setSleepForm(createEmptySleepForm())
+      }
+      if (next === 'growth') {
+        setGrowthForm(createEmptyGrowthForm())
+      }
+      setModal(next)
+    },
+    [requireLogin],
+  )
+
+  const saveWithOffline = useCallback(
+    async (
+      kind: 'feeding' | 'sleep' | 'growth',
+      payload:
+        | CreateFeedingRecordPayload
+        | CreateSleepRecordPayload
+        | CreateGrowthRecordPayload,
+    ) => {
+      if (!babyId) {
+        return
+      }
+      try {
+        if (kind === 'feeding') {
+          await createFeedingRecord(babyId, payload as CreateFeedingRecordPayload)
+        } else if (kind === 'sleep') {
+          await createSleepRecord(babyId, payload as CreateSleepRecordPayload)
+        } else {
+          await createGrowthRecord(babyId, payload as CreateGrowthRecordPayload)
+        }
+        void Taro.showToast({ title: '记录成功', icon: 'success' })
+        setModal(null)
+        await loadDashboard(true)
+      } catch (err) {
+        const shouldQueue =
+          !(err instanceof ApiBusinessError) || err.code === 0 || err.code >= 500
+        if (!shouldQueue) {
+          return
+        }
+        const count = enqueueGrowthOfflineRecord({
+          babyId,
+          kind,
+          payload: payload as CreateFeedingRecordPayload &
+            CreateSleepRecordPayload &
+            CreateGrowthRecordPayload,
+        })
+        setOfflineCount(count)
+        setModal(null)
+        void Taro.showToast({ title: '已暂存，联网后同步', icon: 'none' })
+      }
+    },
+    [babyId, loadDashboard],
+  )
+
+  const handleSubmitFeeding = useCallback(async () => {
+    const startTime = combineLocalDateTime(feedingForm.date, feedingForm.time)
+    const payload: CreateFeedingRecordPayload = {
+      type: feedingForm.type,
+      startTime,
+      note: feedingForm.note || undefined,
+    }
+    if (feedingForm.type === 'breast') {
+      payload.endTime = combineLocalDateTime(feedingForm.date, feedingForm.endTime)
+    } else if (feedingForm.type === 'formula') {
+      payload.amount = numberOrUndefined(feedingForm.amount)
+    } else if (feedingForm.type === 'solid') {
+      payload.foodDetail = {
+        foodName: feedingForm.foodName || '辅食',
+        spoons: numberOrUndefined(feedingForm.spoons),
+        grams: numberOrUndefined(feedingForm.grams),
+      }
+    }
+    await saveWithOffline('feeding', payload)
+  }, [feedingForm, saveWithOffline])
+
+  const handleSubmitSleep = useCallback(async () => {
+    await saveWithOffline('sleep', {
+      startTime: combineLocalDateTime(sleepForm.startDate, sleepForm.startTime),
+      endTime: combineLocalDateTime(sleepForm.endDate, sleepForm.endTime),
+      quality: sleepForm.quality,
+      note: sleepForm.note || undefined,
+    })
+  }, [sleepForm, saveWithOffline])
+
+  const handleSubmitGrowth = useCallback(async () => {
+    const payload: CreateGrowthRecordPayload = {
+      recordDate: growthForm.recordDate,
+      weightKg: numberOrUndefined(growthForm.weightKg),
+      heightCm: numberOrUndefined(growthForm.heightCm),
+      headCircumCm: numberOrUndefined(growthForm.headCircumCm),
+      note: growthForm.note || undefined,
+    }
+    if (
+      payload.weightKg === undefined &&
+      payload.heightCm === undefined &&
+      payload.headCircumCm === undefined
+    ) {
+      void Taro.showToast({ title: '至少填写一项数据', icon: 'none' })
+      return
+    }
+    await saveWithOffline('growth', payload)
+  }, [growthForm, saveWithOffline])
+
+  const handleStartSleep = useCallback(() => {
+    if (requireLogin()) {
+      return
+    }
+    setSleepTimerStart(new Date().toISOString())
+    setTimerNow(Date.now())
+  }, [requireLogin])
+
+  const handleWakeUp = useCallback(async () => {
+    if (!sleepTimerStart) {
+      return
+    }
+    const start = sleepTimerStart
+    setSleepTimerStart(null)
+    await saveWithOffline('sleep', {
+      startTime: start,
+      endTime: new Date().toISOString(),
+      quality: 'good',
+    })
+  }, [sleepTimerStart, saveWithOffline])
+
+  const chartData = useMemo(
+    () => buildGrowthChartViewData(currentDashboard, activeMetric),
+    [activeMetric, currentDashboard],
+  )
+
+  return {
+    loading,
+    activeTab,
+    setActiveTab,
+    activeMetric,
+    setActiveMetric,
+    headerBg,
+    currentDashboard,
+    modal,
+    setModal,
+    feedingForm,
+    setFeedingForm,
+    sleepForm,
+    setSleepForm,
+    growthForm,
+    setGrowthForm,
+    sleepTimerStart,
+    timerNow,
+    offlineCount,
+    syncOfflineQueue,
+    openModal,
+    handleSubmitFeeding,
+    handleSubmitSleep,
+    handleSubmitGrowth,
+    handleStartSleep,
+    handleWakeUp,
+    chartData,
+  }
+}

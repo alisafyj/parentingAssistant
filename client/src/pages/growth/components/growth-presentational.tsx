@@ -1,0 +1,100 @@
+/**
+ * 成长页通用展示组件（无业务请求，仅渲染）
+ */
+import { Image, Text, View } from '@tarojs/components'
+import type { ReactNode } from 'react'
+import styles from '../index.module.scss'
+
+export interface StatItemProps {
+  icon: string
+  label: string
+  value: string
+  sub?: string
+  color: string
+}
+
+export function StatItem({ icon, label, value, sub, color }: StatItemProps) {
+  return (
+    <View className={styles.statItem}>
+      <View className={styles.iconCircle}>
+        <Image className={styles.iconCircleImg} src={icon} mode='aspectFill' />
+      </View>
+      <Text className={styles.statLabel}>{label}</Text>
+      <Text className={styles.statValue} style={{ color }}>
+        {value}
+        {sub ? <Text className={styles.statSub}> {sub}</Text> : null}
+      </Text>
+    </View>
+  )
+}
+
+export interface GrowthStatProps {
+  icon: string
+  label: string
+  value: number | null
+  unit: string
+  tone: 'green' | 'blue' | 'purple'
+}
+
+export function GrowthStat({ icon, label, value, unit, tone }: GrowthStatProps) {
+  return (
+    <View className={`${styles.growthStat} ${styles[`growthStat${tone}`]}`}>
+      <Image src={icon} mode='aspectFit' />
+      <View>
+        <Text className={styles.growthStatLabel}>{label}</Text>
+        <Text className={styles.growthStatValue}>
+          {value ?? '--'}
+          <Text>{unit}</Text>
+        </Text>
+        <Text className={styles.growthStatSub}>今天</Text>
+      </View>
+    </View>
+  )
+}
+
+export interface TimelineRowProps {
+  time: string
+  icon: string
+  title: string
+  value: string
+}
+
+export function TimelineRow({ time, icon, title, value }: TimelineRowProps) {
+  return (
+    <View className={styles.timelineRow}>
+      <Text className={styles.timelineTime}>{time}</Text>
+      <View className={styles.timelineIconClip}>
+        <Image className={styles.iconCircleImg} src={icon} mode='aspectFill' />
+      </View>
+      <Text className={styles.timelineTitle}>{title}</Text>
+      <Text className={styles.timelineValue}>{value}</Text>
+      <Text className={styles.rowArrow}>›</Text>
+    </View>
+  )
+}
+
+export interface RecordSectionProps {
+  title: string
+  children: ReactNode
+}
+
+export function RecordSection({ title, children }: RecordSectionProps) {
+  return (
+    <View className={styles.recordSection}>
+      <View className={styles.recordTitle}>
+        <Text className={styles.recordBar} />
+        <Text>{title}</Text>
+        <Text className={styles.recordFold}>⌃</Text>
+      </View>
+      <View className={styles.timeline}>{children}</View>
+    </View>
+  )
+}
+
+export function EmptyLine({ text }: { text: string }) {
+  return (
+    <View className={styles.emptyLine}>
+      <Text>{text}</Text>
+    </View>
+  )
+}
