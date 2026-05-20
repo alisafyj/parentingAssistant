@@ -2,6 +2,7 @@ import { Column, Entity, Index, OneToMany } from 'typeorm';
 import { BaseEntity } from '../../../common/entities/base.entity';
 import { GameModule } from '../enums/game-module.enum';
 import { GameStatus } from '../enums/game-status.enum';
+import { GameLog } from './game-log.entity';
 import { Plan } from './plan.entity';
 
 /**
@@ -16,6 +17,7 @@ import { Plan } from './plan.entity';
  */
 @Entity({ name: 'games' })
 @Index('idx_games_module_age', ['module', 'minAgeMonth', 'maxAgeMonth'])
+@Index('idx_games_module_week', ['module', 'minAgeWeek', 'maxAgeWeek'])
 @Index('idx_games_status', ['status'])
 export class Game extends BaseEntity {
   /** 所属能力模块（大运动/精细动作/语言/认知/社交） */
@@ -34,6 +36,10 @@ export class Game extends BaseEntity {
   @Column({ type: 'text', nullable: true, comment: '游戏描述' })
   description?: string | null;
 
+  /** 游戏目的（如「锻炼颈部力量与视觉追踪」） */
+  @Column({ type: 'text', nullable: true, comment: '游戏目的' })
+  purpose?: string | null;
+
   /** 适用最小月龄（含） */
   @Column({
     name: 'min_age_month',
@@ -49,6 +55,36 @@ export class Game extends BaseEntity {
     comment: '最大月龄（含）',
   })
   maxAgeMonth!: number;
+
+  /** 适用最小周龄（含），用于 0-1 岁精准推荐 */
+  @Column({
+    name: 'min_age_week',
+    type: 'int',
+    nullable: true,
+    comment: '最小周龄（含）',
+  })
+  minAgeWeek?: number | null;
+
+  /** 适用最大周龄（含），用于 0-1 岁精准推荐 */
+  @Column({
+    name: 'max_age_week',
+    type: 'int',
+    nullable: true,
+    comment: '最大周龄（含）',
+  })
+  maxAgeWeek?: number | null;
+
+  /**
+   * 能力标签（JSONB）。
+   * 例：["大运动", "感官认知"]，便于前端展示与运营检索。
+   */
+  @Column({
+    name: 'ability_tags',
+    type: 'jsonb',
+    nullable: true,
+    comment: '能力标签',
+  })
+  abilityTags?: string[] | null;
 
   /** 单次游戏预计时长（分钟） */
   @Column({
@@ -78,6 +114,28 @@ export class Game extends BaseEntity {
   @Column({ type: 'text', nullable: true, comment: '注意事项' })
   tips?: string | null;
 
+  /** 安全提示列表（JSONB），用于详情页分条展示 */
+  @Column({
+    name: 'safety_tips',
+    type: 'jsonb',
+    nullable: true,
+    comment: '安全提示列表',
+  })
+  safetyTips?: string[] | null;
+
+  /** 进阶变体（JSONB），用于详情页扩展玩法 */
+  @Column({
+    name: 'advanced_variants',
+    type: 'jsonb',
+    nullable: true,
+    comment: '进阶变体',
+  })
+  advancedVariants?: Array<Record<string, unknown>> | null;
+
+  /** 内容来源 / 参考依据 */
+  @Column({ type: 'text', nullable: true, comment: '内容来源' })
+  source?: string | null;
+
   /** 封面图（OSS/COS 链接） */
   @Column({
     name: 'cover_image',
@@ -100,4 +158,8 @@ export class Game extends BaseEntity {
   /** 引用了该游戏的计划列表（一般为反向查询用） */
   @OneToMany(() => Plan, (plan) => plan.game)
   plans?: Plan[];
+
+  /** 该游戏产生的互动记录 */
+  @OneToMany(() => GameLog, (log) => log.game)
+  logs?: GameLog[];
 }

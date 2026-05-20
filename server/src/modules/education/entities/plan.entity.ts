@@ -5,12 +5,15 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Baby } from '../../baby/entities/baby.entity';
 import { User } from '../../user/entities/user.entity';
 import { Game } from './game.entity';
 import { GameModule } from '../enums/game-module.enum';
+import { GameLog } from './game-log.entity';
+import { PlanStatus } from '../enums/plan-status.enum';
 import { PlanType } from '../enums/plan-type.enum';
 
 /**
@@ -33,6 +36,7 @@ import { PlanType } from '../enums/plan-type.enum';
 @Entity({ name: 'plans' })
 @Index('idx_plans_baby_date', ['babyId', 'scheduledDate'])
 @Index('idx_plans_baby_week', ['babyId', 'weekNumber'])
+@Index('idx_plans_baby_status', ['babyId', 'status'])
 @Index('idx_plans_creator', ['creatorId'])
 export class Plan {
   /** 主键 UUID */
@@ -75,6 +79,15 @@ export class Plan {
   })
   planType!: PlanType;
 
+  /** 计划状态（planned / joined / interacted / skipped） */
+  @Column({
+    type: 'enum',
+    enum: PlanStatus,
+    default: PlanStatus.PLANNED,
+    comment: '计划状态',
+  })
+  status!: PlanStatus;
+
   /** 计划标题 */
   @Column({ type: 'varchar', length: 128, comment: '计划标题' })
   title!: string;
@@ -112,7 +125,12 @@ export class Plan {
   })
   weekNumber?: number | null;
 
-  /** 是否已完成 */
+  /**
+   * 是否已完成。
+   *
+   * @deprecated 早教 P0 起以 status=interacted 表示已互动；保留本字段兼容既有查询，
+   * 后续迁移稳定后可移除。
+   */
   @Column({
     name: 'is_completed',
     type: 'boolean',
@@ -129,6 +147,15 @@ export class Plan {
     comment: '完成时间',
   })
   completedAt?: Date | null;
+
+  /** 完成时表情反馈（P0：表情 + 备注） */
+  @Column({
+    type: 'varchar',
+    length: 32,
+    nullable: true,
+    comment: '完成时表情反馈',
+  })
+  emotion?: string | null;
 
   /** 完成时备注（家长记录的「宝宝反应」） */
   @Column({ type: 'text', nullable: true, comment: '完成备注' })
@@ -170,4 +197,8 @@ export class Plan {
   })
   @JoinColumn({ name: 'game_id' })
   game?: Game | null;
+
+  /** 该计划对应的互动记录 */
+  @OneToMany(() => GameLog, (log) => log.plan)
+  logs?: GameLog[];
 }

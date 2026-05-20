@@ -32,7 +32,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     return super.canActivate(context);
   }
 
-  handleRequest<TUser>(err: unknown, user: TUser, info: unknown): TUser {
+  handleRequest<TUser>(err: unknown, user: TUser): TUser {
     if (err || !user) {
       throw new UnauthorizedException('未登录或登录已过期');
     }

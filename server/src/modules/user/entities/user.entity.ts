@@ -5,6 +5,7 @@ import { Baby } from '../../baby/entities/baby.entity';
 import { Invitation } from '../../invitation/entities/invitation.entity';
 import { Plan } from '../../education/entities/plan.entity';
 import { BabyMilestone } from '../../education/entities/baby-milestone.entity';
+import { GameLog } from '../../education/entities/game-log.entity';
 
 /**
  * 用户实体
@@ -119,6 +120,10 @@ export class User extends BaseEntity {
   /** 该用户创建的早教/亲子计划 */
   @OneToMany(() => Plan, (plan) => plan.creator)
   createdPlans?: Plan[];
+
+  /** 该用户记录的早教互动 */
+  @OneToMany(() => GameLog, (log) => log.user)
+  gameLogs?: GameLog[];
 
   /** 该用户记录的宝宝里程碑 */
   @OneToMany(() => BabyMilestone, (milestone) => milestone.recorder)

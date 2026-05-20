@@ -15,6 +15,7 @@ import { SleepRecord } from '../../sleep/entities/sleep-record.entity';
 import { GrowthRecord } from '../../growth/entities/growth-record.entity';
 import { Plan } from '../../education/entities/plan.entity';
 import { BabyMilestone } from '../../education/entities/baby-milestone.entity';
+import { GameLog } from '../../education/entities/game-log.entity';
 import { MealPlan } from '../../nutrition/entities/meal-plan.entity';
 import { Invitation } from '../../invitation/entities/invitation.entity';
 import { FeedingType } from '../enums/feeding-type.enum';
@@ -142,6 +143,10 @@ export class Baby extends BaseEntity {
   /** 早教/亲子计划 */
   @OneToMany(() => Plan, (plan) => plan.baby)
   plans?: Plan[];
+
+  /** 早教游戏互动记录 */
+  @OneToMany(() => GameLog, (log) => log.baby)
+  gameLogs?: GameLog[];
 
   /** 宝宝已达成的里程碑记录 */
   @OneToMany(() => BabyMilestone, (milestone) => milestone.baby)
