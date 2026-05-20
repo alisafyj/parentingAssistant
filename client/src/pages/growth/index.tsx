@@ -69,27 +69,29 @@ interface GrowthFormState {
   note: string
 }
 
+/** 成长页静态资源（构建时 copy 至 dist/assets/growth） */
 const GROWTH_ASSET_DIR = '/assets/growth'
 const ASSETS = {
   feedingBg: `${GROWTH_ASSET_DIR}/feeding_top_bg.png`,
   sleepBg: `${GROWTH_ASSET_DIR}/sleep_top_bg.png`,
   growthBg: `${GROWTH_ASSET_DIR}/growth_top_bg.png`,
-  feedingRecord: `${GROWTH_ASSET_DIR}/feeding_record_icon.png`,
-  breastfeeding: `${GROWTH_ASSET_DIR}/breastfeeding_icon.png`,
-  formula: `${GROWTH_ASSET_DIR}/formula_milk_icon.png`,
-  solid: `${GROWTH_ASSET_DIR}/solid_food_icon.png`,
-  totalMilk: `${GROWTH_ASSET_DIR}/total_milk_icon.png`,
-  startSleep: `${GROWTH_ASSET_DIR}/start_sleep_icon.png`,
-  sleepPattern: `${GROWTH_ASSET_DIR}/sleep_pattern_icon.png`,
-  totalSleep: `${GROWTH_ASSET_DIR}/total_sleep_icon.png`,
-  nightSleep: `${GROWTH_ASSET_DIR}/night_sleep_icon.png`,
-  nap: `${GROWTH_ASSET_DIR}/nap_icon.png`,
-  noonNap: `${GROWTH_ASSET_DIR}/noon_nap_icon.png`,
-  nightNap: `${GROWTH_ASSET_DIR}/night_nap_icon.png`,
-  weight: `${GROWTH_ASSET_DIR}/weight_icon.png`,
-  height: `${GROWTH_ASSET_DIR}/height_icon.png`,
-  head: `${GROWTH_ASSET_DIR}/head_circumference_icon.png`,
-  milestoneTree: `${GROWTH_ASSET_DIR}/milestone_tree_icon.png`,
+  /** 喂养：主按钮「记录本次喂养」 */
+  feedingRecord: `${GROWTH_ASSET_DIR}/feeding_record_button_icon.png`,
+  totalMilk: `${GROWTH_ASSET_DIR}/total_milk_drop_icon.png`,
+  breastfeeding: `${GROWTH_ASSET_DIR}/breastfeeding_mother_icon.png`,
+  formula: `${GROWTH_ASSET_DIR}/formula_bottle_blue_icon.png`,
+  solid: `${GROWTH_ASSET_DIR}/solid_food_bowl_icon.png`,
+  startSleep: `${GROWTH_ASSET_DIR}/sleep_start_button_icon.png`,
+  sleepPattern: `${GROWTH_ASSET_DIR}/sleep_pattern_grid_icon.png`,
+  sleepHistory: `${GROWTH_ASSET_DIR}/sleep_history_icon.png`,
+  totalSleep: `${GROWTH_ASSET_DIR}/total_sleep_blue_icon.png`,
+  nightSleep: `${GROWTH_ASSET_DIR}/night_sleep_purple_icon.png`,
+  nap: `${GROWTH_ASSET_DIR}/nap_green_icon.png`,
+  height: `${GROWTH_ASSET_DIR}/growth_height_icon.png`,
+  head: `${GROWTH_ASSET_DIR}/growth_head_icon.png`,
+  /** 体重暂无独立资源，暂用绿色睡眠圆标（与 growthStatgreen 色调一致） */
+  weight: `${GROWTH_ASSET_DIR}/nap_green_icon.png`,
+  milestoneTree: `${GROWTH_ASSET_DIR}/milestone_tree_illustration.png`,
 } as const
 
 const TAB_LIST: Array<{ key: TabKey; label: string }> = [
@@ -161,7 +163,7 @@ function feedingIcon(type: FeedingRecordType): string {
 }
 
 function sleepIcon(displayText: string): string {
-  return displayText.includes('夜间') ? ASSETS.nightSleep : ASSETS.noonNap
+  return displayText.includes('夜间') ? ASSETS.nightSleep : ASSETS.nap
 }
 
 function createEmptyFeedingForm(): FeedingFormState {
@@ -700,13 +702,23 @@ export default function GrowthPage() {
     return (
       <View className={styles.tabContent}>
         <View className={styles.primaryAction} onClick={() => openModal('feeding')}>
-          <Image className={styles.primaryIcon} src={ASSETS.feedingRecord} mode='aspectFit' />
+          <Image
+            className={`${styles.primaryIcon} ${styles.iconGlyph}`}
+            src={ASSETS.feedingRecord}
+            mode='aspectFit'
+          />
           <Text>记录本次喂养</Text>
         </View>
 
         <View className={styles.summaryCard}>
           <View className={styles.cardHeader}>
-            <Image className={styles.cardHeaderIcon} src={ASSETS.feedingRecord} mode='aspectFit' />
+            <View className={`${styles.iconCircle} ${styles.iconCircleSm}`}>
+              <Image
+                className={styles.iconCircleImg}
+                src={ASSETS.feedingRecord}
+                mode='aspectFill'
+              />
+            </View>
             <Text>今日已喂 </Text>
             <Text className={styles.emphasis}>{summary.totalCount}</Text>
             <Text> 次</Text>
@@ -733,14 +745,18 @@ export default function GrowthPage() {
           </View>
           {summary.solidSummary ? (
             <View className={styles.solidLine}>
-              <Image src={ASSETS.solid} mode='aspectFit' />
+              <View className={styles.iconSolidClip}>
+                <Image className={styles.iconCircleImg} src={ASSETS.solid} mode='aspectFill' />
+              </View>
               <Text>辅食：{summary.solidSummary}</Text>
             </View>
           ) : null}
         </View>
 
         <View className={styles.entryCard}>
-          <Image className={styles.entryIcon} src={ASSETS.solid} mode='aspectFit' />
+          <View className={styles.entryIconClip}>
+            <Image className={styles.iconCircleImg} src={ASSETS.solid} mode='aspectFill' />
+          </View>
           <View className={styles.entryText}>
             <Text className={styles.entryTitle}>开始尝试辅食？点击定制辅食计划</Text>
             <Text className={styles.entrySub}>第一版先展示入口，后续接入排敏计划</Text>
@@ -773,11 +789,21 @@ export default function GrowthPage() {
       <View className={styles.tabContent}>
         <View className={styles.sleepActionRow}>
           <View className={styles.primaryActionSleep} onClick={handleStartSleep}>
-            <Image className={styles.primaryIcon} src={ASSETS.startSleep} mode='aspectFit' />
+            <Image
+              className={`${styles.primaryIcon} ${styles.iconGlyph}`}
+              src={ASSETS.startSleep}
+              mode='aspectFit'
+            />
             <Text>开始睡觉</Text>
           </View>
           <View className={styles.historyAction} onClick={() => openModal('sleep')}>
-            <Image src={ASSETS.sleepPattern} mode='aspectFit' />
+            <View className={styles.historyIconClip}>
+              <Image
+                className={styles.iconCircleImg}
+                src={ASSETS.sleepHistory}
+                mode='aspectFill'
+              />
+            </View>
             <Text>补录历史</Text>
             <Text>›</Text>
           </View>
@@ -809,7 +835,13 @@ export default function GrowthPage() {
         </View>
 
         <View className={`${styles.entryCard} ${styles.sleepEntry}`}>
-          <Image className={styles.entryIconWide} src={ASSETS.sleepPattern} mode='aspectFit' />
+          <View className={styles.entryIconWideClip}>
+            <Image
+              className={styles.iconCircleImg}
+              src={ASSETS.sleepPattern}
+              mode='aspectFill'
+            />
+          </View>
           <View className={styles.entryText}>
             <Text className={styles.entryTitle}>查看睡眠规律</Text>
             <Text className={styles.entrySub}>了解宝宝的睡眠模式与规律</Text>
@@ -941,7 +973,11 @@ export default function GrowthPage() {
         </View>
 
         <View className={styles.entryCard}>
-          <Image className={styles.entryIcon} src={ASSETS.milestoneTree} mode='aspectFit' />
+          <Image
+            className={styles.entryIconMilestone}
+            src={ASSETS.milestoneTree}
+            mode='aspectFit'
+          />
           <View className={styles.entryText}>
             <Text className={styles.entryTitle}>里程碑技能树</Text>
             <Text className={styles.entrySub}>探索宝宝的成长里程碑</Text>
@@ -1011,7 +1047,9 @@ export default function GrowthPage() {
               }`}
               onClick={() => setFeedingForm((prev) => ({ ...prev, type: item.type }))}
             >
-              <Image src={item.icon} mode='aspectFit' />
+              <View className={styles.iconSolidClip}>
+                <Image className={styles.iconCircleImg} src={item.icon} mode='aspectFill' />
+              </View>
               <Text>{item.label}</Text>
             </View>
           ))}
@@ -1261,7 +1299,9 @@ function StatItem({
 }) {
   return (
     <View className={styles.statItem}>
-      <Image className={styles.statIcon} src={icon} mode='aspectFit' />
+      <View className={styles.iconCircle}>
+        <Image className={styles.iconCircleImg} src={icon} mode='aspectFill' />
+      </View>
       <Text className={styles.statLabel}>{label}</Text>
       <Text className={styles.statValue} style={{ color }}>
         {value}
@@ -1313,7 +1353,9 @@ function TimelineRow({
   return (
     <View className={styles.timelineRow}>
       <Text className={styles.timelineTime}>{time}</Text>
-      <Image className={styles.timelineIcon} src={icon} mode='aspectFit' />
+      <View className={styles.timelineIconClip}>
+        <Image className={styles.iconCircleImg} src={icon} mode='aspectFill' />
+      </View>
       <Text className={styles.timelineTitle}>{title}</Text>
       <Text className={styles.timelineValue}>{value}</Text>
       <Text className={styles.rowArrow}>›</Text>
