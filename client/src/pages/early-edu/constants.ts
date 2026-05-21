@@ -1,0 +1,36 @@
+/**
+ * 早教页常量：Tab、筛选项与视觉文案。
+ */
+import type { EarlyEduTabItem, AgeRangeOption, ModuleFilterOption } from './types'
+
+export const EARLY_EDU_TABS: EarlyEduTabItem[] = [
+  { key: 'weekly', label: '本周计划' },
+  { key: 'library', label: '游戏库' },
+  { key: 'mine', label: '我的计划' },
+]
+
+export const AGE_RANGE_OPTIONS: AgeRangeOption[] = [
+  { key: '0-3', label: '0-3个月', minAgeMonth: 0, maxAgeMonth: 3 },
+  { key: '4-6', label: '4-6个月', minAgeMonth: 4, maxAgeMonth: 6 },
+  { key: '7-9', label: '7-9个月', minAgeMonth: 7, maxAgeMonth: 9 },
+  { key: '10-12', label: '10-12个月', minAgeMonth: 10, maxAgeMonth: 12 },
+  { key: '13-18', label: '13-18个月', minAgeMonth: 13, maxAgeMonth: 18 },
+]
+
+export const MODULE_FILTER_OPTIONS: ModuleFilterOption[] = [
+  { module: 'gross_motor', label: '大运动' },
+  { module: 'fine_motor', label: '精细运动' },
+  { module: 'cognitive', label: '感官认知' },
+  { module: 'language', label: '语言启蒙' },
+  { module: 'social_emotional', label: '社交' },
+]
+
+export const MODULE_EMOJI: Record<string, string> = {
+  gross_motor: '🏃',
+  fine_motor: '✋',
+  cognitive: '👁',
+  language: '💬',
+  social_emotional: '👪',
+}
+
+export const WEEKEND_PLACEHOLDER_COUNT = 2

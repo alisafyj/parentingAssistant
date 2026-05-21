@@ -1,0 +1,107 @@
+/**
+ * Tab2：游戏库。
+ */
+import { Image, Input, ScrollView, Text, View } from '@tarojs/components'
+import type { GameListItemView, GameModule } from '../../../../api/education'
+import { AGE_RANGE_OPTIONS, MODULE_EMOJI, MODULE_FILTER_OPTIONS } from '../../constants'
+import styles from '../../index.module.scss'
+
+export interface GameLibraryTabProps {
+  games: GameListItemView[]
+  selectedAgeKey: string
+  selectedModule?: GameModule
+  keyword: string
+  onAgeChange: (key: string) => void
+  onModuleChange: (module?: GameModule) => void
+  onKeywordChange: (value: string) => void
+  onOpenGame: (gameId: string) => void
+}
+
+export function GameLibraryTab({
+  games,
+  selectedAgeKey,
+  selectedModule,
+  keyword,
+  onAgeChange,
+  onModuleChange,
+  onKeywordChange,
+  onOpenGame,
+}: GameLibraryTabProps) {
+  return (
+    <View>
+      <View className={styles.libraryHero}>
+        <View>
+          <Text className={styles.libraryTitle}>游戏库</Text>
+          <Text className={styles.librarySub}>科学游戏 · 快乐成长</Text>
+        </View>
+        <Text className={styles.libraryBaby}>👶</Text>
+      </View>
+
+      <View className={styles.searchBox}>
+        <Text className={styles.searchIcon}>⌕</Text>
+        <Input
+          className={styles.searchInput}
+          value={keyword}
+          placeholder='搜索游戏名称'
+          onInput={(e) => onKeywordChange(e.detail.value)}
+        />
+      </View>
+
+      <ScrollView className={styles.ageScroll} scrollX enhanced showScrollbar={false}>
+        <View className={styles.ageList}>
+          {AGE_RANGE_OPTIONS.map((item) => (
+            <View
+              key={item.key}
+              className={`${styles.ageChip} ${
+                selectedAgeKey === item.key ? styles.ageChipActive : ''
+              }`}
+              onClick={() => onAgeChange(item.key)}
+            >
+              <Text>{item.label}</Text>
+            </View>
+          ))}
+        </View>
+      </ScrollView>
+
+      <ScrollView className={styles.moduleScroll} scrollX enhanced showScrollbar={false}>
+        <View className={styles.moduleList}>
+          {MODULE_FILTER_OPTIONS.map((item) => {
+            const active = selectedModule === item.module
+            return (
+              <View
+                key={item.module}
+                className={`${styles.moduleChip} ${active ? styles.moduleChipActive : ''}`}
+                onClick={() => onModuleChange(active ? undefined : item.module)}
+              >
+                <Text>{MODULE_EMOJI[item.module]}</Text>
+                <Text>{item.label}</Text>
+                {active ? <Text>✓</Text> : null}
+              </View>
+            )
+          })}
+        </View>
+      </ScrollView>
+
+      <View className={styles.gameGrid}>
+        {games.map((game) => (
+          <View key={game.id} className={styles.gameCard} onClick={() => onOpenGame(game.id)}>
+            <View className={styles.gameCover}>
+              {game.coverImage ? (
+                <Image className={styles.gameCoverImage} src={game.coverImage} mode='aspectFill' />
+              ) : (
+                <Text className={styles.gameCoverEmoji}>{MODULE_EMOJI[game.module]}</Text>
+              )}
+            </View>
+            <View className={styles.gameCardBody}>
+              <Text className={styles.gameTitle}>{game.title}</Text>
+              <View className={styles.gameTag}>
+                <Text>{MODULE_EMOJI[game.module]} {game.moduleLabel}</Text>
+              </View>
+              <Text className={styles.bookmark}>{game.isBookmarked ? '🔖' : '♡'}</Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    </View>
+  )
+}

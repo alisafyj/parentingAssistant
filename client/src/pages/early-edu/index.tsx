@@ -1,9 +1,101 @@
-import { View, Text } from '@tarojs/components'
+/**
+ * 早教页入口：三 Tab 容器，具体 UI 拆分到 components。
+ */
+import { ScrollView, Text, View } from '@tarojs/components'
+import { useCallback } from 'react'
+import type { PlanItemView } from '../../api/education'
+import { BabyStatusBar } from '../../components/business/baby-status-bar'
+import { EarlyEduTabs } from './components/EarlyEduTabs'
+import { GameLibraryTab } from './components/game-library/GameLibraryTab'
+import { MyPlanTab } from './components/my-plan/MyPlanTab'
+import { GameDetailSheet } from './components/shared/GameDetailSheet'
+import { PlayedFeedbackModal } from './components/shared/PlayedFeedbackModal'
+import { WeeklyPlanTab } from './components/weekly-plan/WeeklyPlanTab'
+import { useEarlyEduPage } from './hooks/use-early-edu-page'
+import styles from './index.module.scss'
 
 export default function EarlyEduPage() {
+  const page = useEarlyEduPage()
+
+  const handleOpenPlan = useCallback(
+    (plan: PlanItemView) => {
+      if (plan.gameId) {
+        void page.openDetail(plan.gameId)
+      }
+    },
+    [page],
+  )
+
+  const handleGoWeekly = useCallback(() => {
+    page.setActiveTab('weekly')
+  }, [page])
+
+  const baby = page.weeklyPlan?.baby
+
   return (
-    <View>
-      <Text>早教游戏</Text>
+    <View className={styles.page}>
+      {baby ? (
+        <BabyStatusBar
+          name={baby.name}
+          ageLabel={baby.ageLabel}
+          daysSinceBirth={baby.daysSinceBirth}
+          gender={baby.gender}
+        />
+      ) : (
+        <View className={styles.guestHeader}>
+          <Text className={styles.guestHeaderTitle}>早教游戏</Text>
+          <Text className={styles.guestHeaderSub}>科学游戏 · 快乐成长</Text>
+        </View>
+      )}
+
+      <View className={styles.sheet}>
+        <EarlyEduTabs activeTab={page.activeTab} onTabChange={page.setActiveTab} />
+        <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
+          {page.activeTab === 'weekly' ? (
+            <WeeklyPlanTab
+              weeklyPlan={page.weeklyPlan}
+              isGuest={page.isGuest}
+              onRequireLogin={page.requireLogin}
+              onOpenPlan={handleOpenPlan}
+              onJoinPlan={page.joinPlan}
+              onInteractPlan={page.openFeedback}
+            />
+          ) : null}
+          {page.activeTab === 'library' ? (
+            <GameLibraryTab
+              games={page.libraryGames}
+              selectedAgeKey={page.selectedAgeKey}
+              selectedModule={page.selectedModule}
+              keyword={page.keyword}
+              onAgeChange={page.setSelectedAgeKey}
+              onModuleChange={page.setSelectedModule}
+              onKeywordChange={page.setKeyword}
+              onOpenGame={(gameId) => void page.openDetail(gameId)}
+            />
+          ) : null}
+          {page.activeTab === 'mine' ? (
+            <MyPlanTab
+              items={page.myPlanItems}
+              isGuest={page.isGuest}
+              onRequireLogin={page.requireLogin}
+              onGoWeekly={handleGoWeekly}
+              onOpenPlan={handleOpenPlan}
+              onInteractPlan={page.openFeedback}
+            />
+          ) : null}
+        </ScrollView>
+      </View>
+
+      {page.detail ? (
+        <GameDetailSheet detail={page.detail} onClose={page.closeDetail} />
+      ) : null}
+      {page.feedbackPlan ? (
+        <PlayedFeedbackModal
+          plan={page.feedbackPlan}
+          onClose={page.closeFeedback}
+          onSubmit={page.submitFeedback}
+        />
+      ) : null}
     </View>
   )
 }

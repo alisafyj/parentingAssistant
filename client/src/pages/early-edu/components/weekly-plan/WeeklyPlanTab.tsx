@@ -1,0 +1,119 @@
+/**
+ * Tab1：本周计划。
+ */
+import { Text, View } from '@tarojs/components'
+import type { PlanItemView, WeeklyPlanView } from '../../../../api/education'
+import { WEEKEND_PLACEHOLDER_COUNT } from '../../constants'
+import styles from '../../index.module.scss'
+import { GamePlanCard } from '../shared/GamePlanCard'
+
+export interface WeeklyPlanTabProps {
+  weeklyPlan: WeeklyPlanView | null
+  isGuest: boolean
+  onRequireLogin: () => void
+  onOpenPlan: (plan: PlanItemView) => void
+  onJoinPlan: (plan: PlanItemView) => void
+  onInteractPlan: (plan: PlanItemView) => void
+}
+
+export function WeeklyPlanTab({
+  weeklyPlan,
+  isGuest,
+  onRequireLogin,
+  onOpenPlan,
+  onJoinPlan,
+  onInteractPlan,
+}: WeeklyPlanTabProps) {
+  if (isGuest) {
+    return (
+      <View className={styles.guestPanel}>
+        <Text className={styles.guestTitle}>登录后生成专属本周计划</Text>
+        <Text className={styles.guestText}>
+          根据宝宝周龄安排每日小游戏，玩过后还能同步成长记录。
+        </Text>
+        <View className={styles.guestButton} onClick={onRequireLogin}>
+          <Text>去登录</Text>
+        </View>
+      </View>
+    )
+  }
+
+  if (!weeklyPlan) {
+    return (
+      <View className={styles.loadingBox}>
+        <Text>正在生成本周计划...</Text>
+      </View>
+    )
+  }
+
+  const featured = weeklyPlan.today.featured ?? weeklyPlan.plans[0] ?? null
+  const others = weeklyPlan.today.others.length
+    ? weeklyPlan.today.others
+    : weeklyPlan.plans.filter((item) => item.id !== featured?.id).slice(0, 2)
+
+  return (
+    <View>
+      <View className={styles.weekThemeCard}>
+        <Text className={styles.balloon}>🎈</Text>
+        <View className={styles.themeCopy}>
+          <Text className={styles.themeTitle}>
+            第 {weeklyPlan.week.weekNumber} 周 · {weeklyPlan.week.themeTitle}
+          </Text>
+          <Text className={styles.themeDesc}>{weeklyPlan.week.themeDescription}</Text>
+        </View>
+        <Text className={styles.starDecor}>⭐</Text>
+      </View>
+
+      <View className={styles.progressCard}>
+        {weeklyPlan.skillProgress.slice(0, 3).map((item) => {
+          const percent = Math.min(100, Math.round((item.done / item.total) * 100))
+          return (
+            <View key={item.module} className={styles.progressItem}>
+              <Text className={styles.progressLabel}>{item.label}</Text>
+              <View className={styles.progressTrack}>
+                <View className={styles.progressFill} style={{ width: `${percent}%` }} />
+              </View>
+              <Text className={styles.progressText}>
+                {item.done}/{item.total}
+              </Text>
+            </View>
+          )
+        })}
+      </View>
+
+      <Text className={styles.sectionTitle}>今天（{weeklyPlan.today.weekdayLabel}）</Text>
+      {featured ? (
+        <GamePlanCard
+          plan={featured}
+          variant='large'
+          onOpen={onOpenPlan}
+          onJoin={onJoinPlan}
+          onInteract={onInteractPlan}
+        />
+      ) : null}
+
+      <View className={styles.sideGrid}>
+        {others.map((item) => (
+          <GamePlanCard
+            key={item.id}
+            plan={item}
+            onOpen={onOpenPlan}
+            onJoin={onJoinPlan}
+            onInteract={onInteractPlan}
+          />
+        ))}
+      </View>
+
+      <Text className={styles.sectionTitle}>周末活动（周六 - 周日）</Text>
+      <View className={styles.weekendGrid}>
+        {Array.from({ length: WEEKEND_PLACEHOLDER_COUNT }, (_, index) => (
+          <View key={index} className={styles.weekendPlaceholder}>
+            <Text className={styles.placeholderIcon}>🎈</Text>
+            <Text className={styles.placeholderTitle}>还没玩？</Text>
+            <Text className={styles.placeholderDesc}>随时可以开始</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  )
+}

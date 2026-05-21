@@ -1,0 +1,715 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff7f1 0%, #fff 42%);
+  color: #24262f;
+}
+
+.guestHeader {
+  padding: 92rpx 36rpx 40rpx;
+  background:
+    radial-gradient(circle at 86% 30%, rgba(255, 214, 145, 0.85), transparent 20%),
+    linear-gradient(135deg, #fff0e9 0%, #fff9f2 100%);
+}
+
+.guestHeaderTitle {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.guestHeaderSub {
+  display: block;
+  margin-top: 10rpx;
+  color: #8b7a72;
+  font-size: 26rpx;
+}
+
+.sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -8rpx;
+  padding: 0 24rpx 32rpx;
+  border-radius: 34rpx 34rpx 0 0;
+  background: #fff;
+}
+
+.tabs {
+  display: flex;
+  height: 92rpx;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.tabItem {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  color: #6f7480;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.tabItemActive {
+  color: #ef756d;
+  font-weight: 900;
+}
+
+.tabItemActive::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -18rpx;
+  width: 70rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: #ff8a7c;
+  transform: translateX(-50%);
+}
+
+.contentScroll {
+  height: calc(100vh - 260rpx);
+}
+
+.guestPanel,
+.loadingBox,
+.emptyPlan {
+  margin: 28rpx 4rpx;
+  padding: 46rpx 32rpx;
+  border-radius: 30rpx;
+  background: #fff8f4;
+  text-align: center;
+}
+
+.guestTitle,
+.emptyTitle {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.guestText,
+.emptyText {
+  display: block;
+  margin-top: 14rpx;
+  color: #8b7a72;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.guestButton,
+.weeklyCta {
+  margin: 28rpx auto 0;
+  padding: 22rpx 34rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #ff8d7f, #ff6f6f);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.weekThemeCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 28rpx 4rpx 22rpx;
+  padding: 28rpx;
+  border-radius: 30rpx;
+  background: linear-gradient(135deg, #fff1eb, #fff7f6);
+  box-shadow: 0 14rpx 34rpx rgba(234, 114, 108, 0.1);
+}
+
+.balloon,
+.starDecor {
+  width: 96rpx;
+  font-size: 58rpx;
+  text-align: center;
+}
+
+.themeCopy {
+  flex: 1;
+}
+
+.themeTitle {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.themeDesc {
+  display: block;
+  margin-top: 10rpx;
+  color: #826e68;
+  font-size: 24rpx;
+}
+
+.progressCard {
+  display: flex;
+  margin: 0 4rpx 30rpx;
+  padding: 22rpx;
+  border-radius: 26rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(31, 35, 45, 0.06);
+}
+
+.progressItem {
+  flex: 1;
+  padding: 0 10rpx;
+}
+
+.progressLabel,
+.progressText {
+  display: block;
+  color: #5d6370;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.progressTrack {
+  height: 10rpx;
+  margin: 12rpx 0 8rpx;
+  border-radius: 999rpx;
+  background: #edf3f2;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #68d1bc, #ff8d7f);
+}
+
+.sectionTitle {
+  display: block;
+  margin: 28rpx 4rpx 18rpx;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.planCard {
+  position: relative;
+  display: flex;
+  min-height: 190rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(37, 42, 52, 0.07);
+  overflow: hidden;
+}
+
+.planCardLarge {
+  min-height: 250rpx;
+  background: linear-gradient(135deg, #fff3e6, #fff8f2);
+}
+
+.planCardMine {
+  border: 2rpx solid #edf5f3;
+}
+
+.planDone {
+  background: #f4fbf7;
+}
+
+.planJoined {
+  background: #fff;
+}
+
+.planSkipped,
+.planPlanned {
+  opacity: 1;
+}
+
+.planCover {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #eaf7ff, #fff3e8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.planCardLarge .planCover {
+  width: 240rpx;
+  height: 190rpx;
+}
+
+.planCoverImage,
+.gameCoverImage,
+.detailImage {
+  width: 100%;
+  height: 100%;
+}
+
+.planCoverEmoji,
+.gameCoverEmoji,
+.detailEmoji {
+  font-size: 64rpx;
+}
+
+.planInfo {
+  flex: 1;
+  min-width: 0;
+  padding-left: 24rpx;
+}
+
+.planTitle,
+.gameTitle {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.modulePill,
+.gameTag {
+  display: inline-flex;
+  margin-top: 12rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eaf9f4;
+  color: #43a993;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.planDesc {
+  display: block;
+  margin-top: 14rpx;
+  color: #766e6a;
+  font-size: 24rpx;
+  line-height: 1.45;
+}
+
+.durationText {
+  display: block;
+  margin-top: 18rpx;
+  color: #8a8f98;
+  font-size: 22rpx;
+}
+
+.planActionArea {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.circleButton {
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #ff7b73;
+  font-size: 34rpx;
+  box-shadow: 0 8rpx 22rpx rgba(228, 102, 96, 0.12);
+}
+
+.tryButton {
+  padding: 18rpx 24rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #ff847a, #ff6d6b);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.doneMark {
+  width: 78rpx;
+  height: 78rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dff7ed;
+  color: #49bf9b;
+  font-size: 50rpx;
+  font-weight: 900;
+}
+
+.statusText {
+  margin-top: 12rpx;
+  color: #55a58e;
+  font-size: 24rpx;
+}
+
+.sideGrid,
+.weekendGrid,
+.gameGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.sideGrid .planCard {
+  width: calc(50% - 10rpx);
+  box-sizing: border-box;
+  min-height: 210rpx;
+  display: block;
+}
+
+.sideGrid .planCover {
+  width: 100%;
+  height: 110rpx;
+}
+
+.sideGrid .planInfo {
+  padding: 14rpx 0 0;
+}
+
+.weekendPlaceholder {
+  width: calc(50% - 10rpx);
+  box-sizing: border-box;
+  padding: 28rpx;
+  border: 2rpx dashed #efd7ce;
+  border-radius: 26rpx;
+  background: #fffdfa;
+  text-align: center;
+}
+
+.placeholderIcon,
+.emptyIcon {
+  display: block;
+  font-size: 52rpx;
+}
+
+.placeholderTitle {
+  display: block;
+  margin-top: 8rpx;
+  color: #8d6a5d;
+  font-weight: 800;
+}
+
+.placeholderDesc {
+  color: #9a918d;
+  font-size: 24rpx;
+}
+
+.libraryHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 10rpx 20rpx;
+}
+
+.libraryTitle {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.librarySub {
+  display: block;
+  margin-top: 8rpx;
+  color: #95867d;
+  font-size: 26rpx;
+}
+
+.libraryBaby {
+  font-size: 72rpx;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  height: 78rpx;
+  margin: 0 4rpx 24rpx;
+  padding: 0 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 28rpx rgba(37, 42, 52, 0.08);
+}
+
+.searchIcon {
+  margin-right: 14rpx;
+  color: #9aa0a8;
+  font-size: 34rpx;
+}
+
+.searchInput {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.ageScroll,
+.moduleScroll {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.ageList,
+.moduleList {
+  display: inline-flex;
+  gap: 18rpx;
+  padding: 4rpx 4rpx 12rpx;
+}
+
+.ageChip,
+.moduleChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 18rpx 24rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  color: #7a7f87;
+  font-size: 26rpx;
+  box-shadow: 0 8rpx 22rpx rgba(37, 42, 52, 0.06);
+}
+
+.ageChipActive {
+  background: linear-gradient(135deg, #ffad75, #ff8a69);
+  color: #fff;
+}
+
+.moduleChipActive {
+  background: #e9faf3;
+  color: #32a887;
+}
+
+.gameCard {
+  position: relative;
+  width: calc(50% - 10rpx);
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+  min-height: 326rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(37, 42, 52, 0.08);
+  overflow: hidden;
+}
+
+.gameCover {
+  height: 190rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fff0e6, #eef9ff);
+}
+
+.gameCardBody {
+  position: relative;
+  padding: 18rpx;
+}
+
+.bookmark {
+  position: absolute;
+  right: 18rpx;
+  bottom: 18rpx;
+  color: #777;
+  font-size: 34rpx;
+}
+
+.calendarStrip {
+  display: flex;
+  margin: 26rpx 4rpx;
+  padding: 22rpx 12rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 28rpx rgba(37, 42, 52, 0.07);
+}
+
+.calendarDay {
+  flex: 1;
+  text-align: center;
+  color: #6f7480;
+}
+
+.calendarDayActive {
+  color: #fff;
+}
+
+.calendarDayActive .calendarDate {
+  background: #ff746e;
+  color: #fff;
+}
+
+.calendarLabel,
+.calendarDate,
+.calendarDot {
+  display: block;
+}
+
+.calendarDate {
+  width: 68rpx;
+  height: 68rpx;
+  margin: 10rpx auto 4rpx;
+  border-radius: 50%;
+  line-height: 68rpx;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.mineList {
+  display: block;
+}
+
+.weeklyCta {
+  width: auto;
+  text-align: center;
+  background: #fff3e7;
+  color: #8b5d40;
+}
+
+.sheetOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+.sheetMask {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 20, 28, 0.35);
+}
+
+.detailPanel,
+.feedbackPanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 82vh;
+  border-radius: 34rpx 34rpx 0 0;
+  background: #fff;
+  overflow: hidden;
+}
+
+.detailHero {
+  height: 230rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fff0e4, #eaf8ff);
+}
+
+.detailScroll {
+  max-height: 52vh;
+  padding: 28rpx;
+}
+
+.detailHeader {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.detailTitle,
+.feedbackTitle {
+  font-size: 38rpx;
+  font-weight: 900;
+}
+
+.detailText,
+.safeTip,
+.sourceText,
+.feedbackSub {
+  display: block;
+  margin-top: 18rpx;
+  color: #666d78;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.stepList {
+  margin-top: 22rpx;
+}
+
+.stepItem {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.stepIndex {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #ff857b;
+  color: #fff;
+  line-height: 44rpx;
+  text-align: center;
+  font-weight: 900;
+}
+
+.stepText {
+  flex: 1;
+  padding-left: 16rpx;
+  color: #4f5661;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.detailClose {
+  margin: 18rpx 28rpx 34rpx;
+  padding: 22rpx;
+  border-radius: 999rpx;
+  background: #ff7d74;
+  color: #fff;
+  text-align: center;
+  font-weight: 900;
+}
+
+.feedbackPanel {
+  padding: 34rpx 28rpx calc(38rpx + env(safe-area-inset-bottom));
+}
+
+.emotionRow {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 28rpx;
+}
+
+.emotionChip {
+  flex: 1;
+  padding: 16rpx 0;
+  border-radius: 18rpx;
+  background: #f6f7f9;
+  text-align: center;
+  color: #6f7480;
+  font-size: 24rpx;
+}
+
+.emotionChipActive {
+  background: #fff0e7;
+  color: #ff756d;
+  font-weight: 900;
+}
+
+.feedbackTextarea {
+  width: 100%;
+  height: 150rpx;
+  box-sizing: border-box;
+  margin-top: 24rpx;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  background: #f8f8fa;
+  font-size: 26rpx;
+}
+
+.feedbackActions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.cancelButton,
+.submitButton {
+  flex: 1;
+  padding: 22rpx 0;
+  border-radius: 999rpx;
+  text-align: center;
+  font-weight: 900;
+}
+
+.cancelButton {
+  background: #f2f3f5;
+  color: #777;
+}
+
+.submitButton {
+  background: linear-gradient(135deg, #ff8a78, #ff6b6b);
+  color: #fff;
+}

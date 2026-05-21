@@ -10,6 +10,7 @@ import { typeOrmSslOption } from './config/database-env.util';
 import { AuthModule } from './modules/auth/auth.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { BabyModule } from './modules/baby/baby.module';
+import { EducationModule } from './modules/education/education.module';
 import { GrowthModule } from './modules/growth/growth.module';
 import { HomeModule } from './modules/home/home.module';
 import { RedisModule } from './modules/redis/redis.module';
@@ -56,6 +57,7 @@ import { UserModule } from './modules/user/user.module';
     UserModule,
     BabyModule,
     GrowthModule,
+    EducationModule,
     HomeModule,
     AuthModule,
   ],

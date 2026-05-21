@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Between, Repository } from 'typeorm';
+import { Between, In, Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
@@ -14,6 +14,7 @@ import { MilestoneEvent } from '../education/entities/milestone-event.entity';
 import { Plan } from '../education/entities/plan.entity';
 import { GameStatus } from '../education/enums/game-status.enum';
 import { GameModule } from '../education/enums/game-module.enum';
+import { PlanStatus } from '../education/enums/plan-status.enum';
 import { PlanType } from '../education/enums/plan-type.enum';
 import { AchieveMilestoneDto } from './dto/achieve-milestone.dto';
 import { HomeDashboardQueryDto } from './dto/home-dashboard-query.dto';
@@ -128,7 +129,7 @@ export class HomeService {
 
     const [milestoneCard, gameCard, todayActions] = await Promise.all([
       this.buildMilestoneCard(baby.id, selectedWeek),
-      this.buildGameCard(selectedWeek, current.daysSinceBirth),
+      this.buildGameCard(baby.id, selectedWeek, current.daysSinceBirth),
       this.buildTodayActions(baby.id, selectedWeek),
     ]);
 
@@ -252,9 +253,39 @@ export class HomeService {
   }
 
   private async buildGameCard(
+    babyId: string,
     weekNumber: number,
     daysSinceBirth: number,
   ): Promise<HomeDashboardView['gameCard']> {
+    const todayYmd = HomeService.toYmd(HomeService.startOfLocalDay(new Date()));
+    const todayPlan =
+      (await this.planRepo.findOne({
+        where: {
+          babyId,
+          scheduledDate: todayYmd,
+          status: In([PlanStatus.JOINED, PlanStatus.INTERACTED]),
+        },
+        order: { sortOrder: 'ASC', createdAt: 'ASC' },
+      })) ??
+      (await this.planRepo.findOne({
+        where: {
+          babyId,
+          scheduledDate: todayYmd,
+          planType: PlanType.WEEKLY,
+          status: PlanStatus.PLANNED,
+        },
+        order: { sortOrder: 'ASC', createdAt: 'ASC' },
+      }));
+
+    if (todayPlan) {
+      return {
+        id: todayPlan.id,
+        title: todayPlan.title,
+        description:
+          todayPlan.description ?? `游戏：${todayPlan.title}；目的：亲子互动。`,
+      };
+    }
+
     const ageMonth = Math.max(0, Math.floor(daysSinceBirth / 30));
     const game = await this.gameRepo.findOne({
       where: {
@@ -282,12 +313,21 @@ export class HomeService {
     const start = today;
     const end = HomeService.addDays(today, 1);
 
-    const [plans, sleepMinutes, feedingCount] = await Promise.all([
-      this.planRepo.find({
+    const [joinedPlan, weeklyPlan, sleepMinutes, feedingCount] = await Promise.all([
+      this.planRepo.findOne({
         where: {
           babyId,
           scheduledDate: todayYmd,
-          planType: PlanType.DAILY,
+          status: In([PlanStatus.JOINED, PlanStatus.INTERACTED]),
+        },
+        order: { sortOrder: 'ASC', createdAt: 'ASC' },
+      }),
+      this.planRepo.findOne({
+        where: {
+          babyId,
+          scheduledDate: todayYmd,
+          planType: PlanType.WEEKLY,
+          status: PlanStatus.PLANNED,
         },
         order: { sortOrder: 'ASC', createdAt: 'ASC' },
       }),
@@ -307,13 +347,15 @@ export class HomeService {
       },
     ];
 
-    if (plans[0]) {
+    const todayGamePlan = joinedPlan ?? weeklyPlan;
+    if (todayGamePlan) {
+      const done = todayGamePlan.status === PlanStatus.INTERACTED;
       actions.push({
-        id: plans[0].id,
+        id: todayGamePlan.id,
         type: 'game',
         icon: 'music',
-        text: `今天和宝宝试试「${plans[0].title}」`,
-        actionText: plans[0].isCompleted ? '已完成' : '开始游戏',
+        text: `今天和宝宝试试「${todayGamePlan.title}」`,
+        actionText: done ? '已完成' : '开始游戏',
       });
     } else {
       const fallback = pickStaticGame(weekNumber);

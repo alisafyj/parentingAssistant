@@ -1,16 +1,18 @@
 flowchart TD
     A[用户进入早教TAB/本周计划] --> B[计算宝宝当前周龄]
-    B --> C{"Redis是否有本周计划缓存?<br/>baby:{bid}:weekly_plan"}
-    C -- 否 --> D{本周计划是否已写入DB?}
-    D -- 否 --> E[根据周龄从game表<br/>按5个模块各取1个游戏]
-    E --> F["批量插入plan表<br/>plan_type=1, scheduled_date=本周"]
+    B --> C{"Redis是否有本周计划缓存?<br/>baby:{bid}:weekly_plan:{week}"}
+    C -- 是 --> I[返回计划列表+简化进度]
+    C -- 否 --> D{"本周 plans 是否已写入DB?<br/>plan_type=weekly + week_number"}
+    D -- 否 --> E[根据周龄从 games 表<br/>按 5 个模块各取 1 个已发布游戏]
+    E --> F["批量插入 plans<br/>status=planned<br/>scheduled_date=本周一至周五"]
     F --> G[标记本周已生成]
     D -- 是 --> G
-    G --> H["缓存本周计划到Redis<br/>TTL=本周剩余时间"]
-    H --> I[返回计划列表+进度]
-    C -- 是 --> I
-    I --> J["用户完成某个游戏"]
-    J --> K[点击“完成”]
-    K --> L["更新plan表<br/>is_completed=true, completed_at=now()"]
-    L --> M[刷新缓存<br/>更新进度计数]
-    M --> N[返回新进度]
+    G --> H["缓存本周计划到 Redis<br/>TTL=本周剩余时间"]
+    H --> I
+    I --> J[用户点击「加入计划」]
+    J --> K["更新 plan.status=joined"]
+    K --> M[刷新 weekly_plan 与首页缓存]
+    I --> L[用户点击「我们玩过啦」]
+    L --> N["写入 game_logs<br/>plan.status=interacted<br/>completed_at=now"]
+    N --> M
+    M --> O[返回新进度与列表]
