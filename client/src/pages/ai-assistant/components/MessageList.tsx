@@ -14,6 +14,7 @@ import styles from '../index.module.scss'
 export interface MessageListProps {
   messages: AiMessageView[]
   generating: boolean
+  streamingText: string
   onFollowUpClick: (question: string) => void
 }
 
@@ -29,6 +30,7 @@ function isFivePartAnswer(value: unknown): value is FivePartAnswer {
 export function MessageList({
   messages,
   generating,
+  streamingText,
   onFollowUpClick,
 }: MessageListProps) {
   return (
@@ -70,9 +72,11 @@ export function MessageList({
           <View className={styles.robotAvatarSmall}>
             <Text>🤖</Text>
           </View>
-          <View className={styles.loadingBubble}>
-            <Text>正在整理回答...</Text>
-            <Text className={styles.loadingDots}>•••</Text>
+          <View className={styles.streamingBubble}>
+            <Text className={styles.streamingText}>
+              {streamingText || '正在整理回答...'}
+            </Text>
+            <Text className={styles.streamingCursor}>|</Text>
           </View>
         </View>
       ) : null}

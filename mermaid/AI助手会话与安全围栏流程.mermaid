@@ -22,7 +22,7 @@ flowchart TD
     P -- 命中 --> Q[展示全屏紧急就医卡片]
     Q --> R[拨打电话入口]
 
-    P -- 未命中 --> S[POST /api/ai/sessions/:id/messages]
+    P -- 未命中 --> S[POST /api/ai/sessions/:id/messages/stream]
     S --> T[后端鉴权与宝宝权限校验]
     T --> U[后端安全围栏检查]
     U -- 命中 --> V[返回 emergency JSON]
@@ -34,14 +34,18 @@ flowchart TD
     X --> Z[构造五段式 Prompt]
     Y --> Z
 
-    Z --> AA[调用 DeepSeek Chat API]
-    AA --> AB{响应是否为结构化 JSON}
-    AB -- 否 --> AC[后端按兜底模板转为五段式结构]
-    AB -- 是 --> AD[校验五段式字段与追问按钮]
-    AC --> AE[保存用户消息与 AI 消息]
-    AD --> AE
-    AE --> AF[返回结构化五段式回答]
-    AF --> AG[前端渲染 AI 卡片与追问按钮]
+    Z --> AA[POST /api/ai/sessions/:id/messages/stream 建立 SSE 流]
+    AA --> AB[DeepSeek 流式生成 JSON]
+    AB --> AC[后端增量提取可读展示文本]
+    AC --> AD[event:delta 推送展示文本]
+    AD --> AE[前端逐段渲染流式气泡]
+    AB --> AF{流式结束后 JSON 是否完整}
+    AF -- 否 --> AG[后端按兜底模板转为五段式结构]
+    AF -- 是 --> AH[校验五段式字段与追问按钮]
+    AG --> AI[保存用户消息与 AI 消息]
+    AH --> AI
+    AI --> AJ[event:done 返回结构化五段式回答]
+    AJ --> AK[前端切换为五段式卡片与追问按钮]
 
     subgraph 安全规则
         S1[前端预检只做体验拦截]

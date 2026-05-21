@@ -8,7 +8,7 @@ import {
   AiSafetyFlag,
   createAiSession,
   getAiSession,
-  sendAiMessage,
+  sendAiMessageStream,
   type AiMessageView,
   type EmergencyResponse,
 } from '../../../api/ai'
@@ -22,6 +22,7 @@ export interface UseAiAssistantPageResult {
   presetCollapsed: boolean
   inputValue: string
   messages: AiMessageView[]
+  streamingText: string
   emergency: EmergencyResponse | null
   generating: boolean
   isGuest: boolean
@@ -57,6 +58,7 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
   const [presetCollapsed, setPresetCollapsed] = useState(false)
   const [inputValue, setInputValue] = useState('')
   const [messages, setMessages] = useState<AiMessageView[]>([])
+  const [streamingText, setStreamingText] = useState('')
   const [emergency, setEmergency] = useState<EmergencyResponse | null>(null)
   const [generating, setGenerating] = useState(false)
 
@@ -120,6 +122,7 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     const detail = await createAiSession(currentBaby?.id)
     setSessionId(detail.id)
     setMessages([])
+    setStreamingText('')
     setEmergency(null)
     setPresetCollapsed(false)
     setInputValue('')
@@ -161,22 +164,43 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
       }
 
       setGenerating(true)
+      setStreamingText('')
       try {
         const id = await ensureSession()
-        const result = await sendAiMessage(id, content)
-        if (result.emergency) {
-          setEmergency(result.emergency)
-        }
-        if (result.contextExpired) {
-          void Taro.showToast({ title: '已开启新的上下文', icon: 'none' })
-        }
-        setMessages((prev) => [
-          ...prev.filter((item) => item.id !== localMessage.id),
-          result.userMessage,
-          result.assistantMessage,
-        ])
+        await sendAiMessageStream(id, content, {
+          onMeta: (data) => {
+            if (data.contextExpired) {
+              void Taro.showToast({ title: '已开启新的上下文', icon: 'none' })
+            }
+          },
+          onDelta: ({ displayText }) => {
+            setStreamingText(displayText)
+          },
+          onEmergency: (data) => {
+            setEmergency(data.emergency)
+            setStreamingText('')
+            setMessages((prev) => [
+              ...prev.filter((item) => item.id !== localMessage.id),
+              data.userMessage,
+              data.assistantMessage,
+            ])
+          },
+          onDone: (data) => {
+            setStreamingText('')
+            setMessages((prev) => [
+              ...prev.filter((item) => item.id !== localMessage.id),
+              data.userMessage,
+              data.assistantMessage,
+            ])
+          },
+          onError: (message) => {
+            setStreamingText('')
+            void Taro.showToast({ title: message, icon: 'none' })
+          },
+        })
       } finally {
         setGenerating(false)
+        setStreamingText('')
       }
     },
     [ensureSession, generating, inputValue, isGuest, requireLogin],
@@ -207,6 +231,7 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     presetCollapsed,
     inputValue,
     messages,
+    streamingText,
     emergency,
     generating,
     isGuest,

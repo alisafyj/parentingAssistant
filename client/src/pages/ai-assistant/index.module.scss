@@ -341,6 +341,40 @@
   letter-spacing: 4rpx;
 }
 
+.streamingBubble {
+  margin-left: 16rpx;
+  max-width: calc(100% - 88rpx);
+  padding: 20rpx 24rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10rpx 24rpx rgba(104, 87, 217, 0.08);
+  display: flex;
+  align-items: flex-end;
+  gap: 4rpx;
+}
+
+.streamingText {
+  flex: 1;
+  color: #3f4460;
+  font-size: 26rpx;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.streamingCursor {
+  color: #7465df;
+  font-size: 28rpx;
+  line-height: 1.2;
+  animation: streamingBlink 1s step-end infinite;
+}
+
+@keyframes streamingBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .inputWrap {
   flex-shrink: 0;
   padding: 16rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));

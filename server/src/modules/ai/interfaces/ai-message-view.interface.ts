@@ -1,0 +1,34 @@
+import { AiMessageRole } from '../enums/ai-message-role.enum';
+import { AiSafetyFlag } from '../enums/ai-safety-flag.enum';
+import { FivePartAnswer } from './five-part-answer.interface';
+
+/** AI 消息前端视图。 */
+export interface AiMessageView {
+  id: string;
+  role: AiMessageRole;
+  content: string;
+  structuredContent?: FivePartAnswer | Record<string, unknown> | null;
+  safetyFlag: AiSafetyFlag;
+  createdAt: Date;
+}
+
+export interface AiSessionListItem {
+  id: string;
+  title: string;
+  summary: string;
+  updatedAt: Date;
+}
+
+export interface AiSessionListView {
+  items: AiSessionListItem[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export interface AiSessionDetailView {
+  id: string;
+  title: string;
+  babyId: string;
+  messages: AiMessageView[];
+}

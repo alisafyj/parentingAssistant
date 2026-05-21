@@ -44,6 +44,7 @@ export default function AiAssistantPage() {
           <MessageList
             messages={page.messages}
             generating={page.generating}
+            streamingText={page.streamingText}
             onFollowUpClick={page.sendQuestion}
           />
           <PresetQuestionPanel

@@ -10,7 +10,10 @@ import {
   ParseUUIDPipe,
   Post,
   Query,
+  Res,
 } from '@nestjs/common';
+import type { Response } from 'express';
+import { SkipResponseWrap } from '../../common/decorators/skip-response-wrap.decorator';
 import {
   AuthUser,
   CurrentUser,
@@ -19,6 +22,16 @@ import { AiService } from './ai.service';
 import { CreateAiSessionDto } from './dto/create-ai-session.dto';
 import { ListAiSessionsQueryDto } from './dto/list-ai-sessions-query.dto';
 import { SendAiMessageDto } from './dto/send-ai-message.dto';
+import type { AiStreamEventName } from './interfaces/ai-stream-events.interface';
+
+function writeSseEvent(
+  res: Response,
+  event: AiStreamEventName,
+  data: unknown,
+): void {
+  res.write(`event: ${event}\n`);
+  res.write(`data: ${JSON.stringify(data)}\n\n`);
+}
 
 @Controller('ai')
 export class AiController {
@@ -68,5 +81,40 @@ export class AiController {
     @Body() dto: SendAiMessageDto,
   ) {
     return this.aiService.sendMessage(user.userId, sessionId, dto);
+  }
+
+  /**
+   * 流式发送消息（SSE）。
+   *
+   * 小程序端通过 enableChunked + onChunkReceived 消费事件流。
+   */
+  @Post('sessions/:id/messages/stream')
+  @SkipResponseWrap()
+  async sendMessageStream(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) sessionId: string,
+    @Body() dto: SendAiMessageDto,
+    @Res() res: Response,
+  ): Promise<void> {
+    res.status(200);
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders();
+
+    try {
+      await this.aiService.sendMessageStream(
+        user.userId,
+        sessionId,
+        dto,
+        (event, data) => writeSseEvent(res, event, data),
+      );
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'AI 服务暂时不可用，请稍后再试';
+      writeSseEvent(res, 'error', { message });
+    } finally {
+      res.end();
+    }
   }
 }

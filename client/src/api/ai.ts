@@ -2,6 +2,10 @@
  * AI 助手 API 封装。
  */
 import { del, get, post } from '../utils/request'
+import {
+  sendAiMessageStreamRequest,
+  type AiStreamRequestHandlers,
+} from '../utils/ai-stream-request'
 
 export enum AiMessageRole {
   USER = 1,
@@ -95,4 +99,12 @@ export function sendAiMessage(
   return post<SendAiMessageResult>(`/ai/sessions/${sessionId}/messages`, {
     content,
   })
+}
+
+export function sendAiMessageStream(
+  sessionId: string,
+  content: string,
+  handlers: AiStreamRequestHandlers,
+): Promise<void> {
+  return sendAiMessageStreamRequest(sessionId, content, handlers)
 }
