@@ -1,16 +1,34 @@
 /**
- * 我的页（占位）：自定义顶栏，不展示微信默认导航。
+ * 我的页（占位）：顶栏固定，内容区独立滚动。
  */
-import { Text, View } from '@tarojs/components'
-import { PageSafeTop } from '../../components/business/page-safe-top'
+import { ScrollView, Text, View } from '@tarojs/components'
+import Taro from '@tarojs/taro'
+import { useMemo } from 'react'
 import styles from './index.module.scss'
 
+function getHeaderPaddingTop(): string {
+  try {
+    const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
+    return `${height + 18}px`
+  } catch {
+    return '92rpx'
+  }
+}
+
 export default function MinePage() {
+  const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
+
   return (
-    <PageSafeTop>
-      <View className={styles.page}>
+    <View className={styles.page}>
+      <View className={styles.headerWrap} style={{ paddingTop: headerPaddingTop }}>
         <Text className={styles.title}>我的</Text>
       </View>
-    </PageSafeTop>
+
+      <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
+        <View className={styles.tabContent}>
+          <Text className={styles.placeholder}>功能开发中，敬请期待</Text>
+        </View>
+      </ScrollView>
+    </View>
   )
 }

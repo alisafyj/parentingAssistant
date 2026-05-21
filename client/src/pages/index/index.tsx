@@ -1,7 +1,7 @@
 /**
  * 首页入口：容器组件，逻辑在 useHomePage，UI 在 components/
  */
-import { Text, View } from '@tarojs/components'
+import { ScrollView, Text, View } from '@tarojs/components'
 import { BabyStatusBar } from '../../components/BabyStatusBar'
 import { HomeContentCards } from './components/HomeContentCards'
 import { HomeGuestView } from './components/HomeGuestView'
@@ -30,29 +30,37 @@ export default function Index() {
 
   return (
     <View className={styles.page}>
-      <BabyStatusBar
-        name={dashboard.baby.name}
-        ageLabel={dashboard.baby.ageLabel}
-        daysSinceBirth={dashboard.baby.daysSinceBirth}
-        gender={dashboard.baby.gender}
-        onClick={page.navigateGrowth}
-      />
+      <View className={styles.headerWrap}>
+        <BabyStatusBar
+          name={dashboard.baby.name}
+          ageLabel={dashboard.baby.ageLabel}
+          daysSinceBirth={dashboard.baby.daysSinceBirth}
+          gender={dashboard.baby.gender}
+          onClick={page.navigateGrowth}
+        />
+      </View>
 
       <View className={styles.sheet}>
-        <WeekNavStrip
-          weekNav={dashboard.weekNav}
-          onWeekClick={(weekNumber, locked) => {
-            void page.handleWeekClick(weekNumber, locked)
-          }}
-        />
+        <View className={styles.sheetHeader}>
+          <WeekNavStrip
+            weekNav={dashboard.weekNav}
+            onWeekClick={(weekNumber, locked) => {
+              void page.handleWeekClick(weekNumber, locked)
+            }}
+          />
+        </View>
 
-        <HomeContentCards
-          dashboard={dashboard}
-          milestoneBurst={page.milestoneBurst}
-          onMilestoneAchieve={() => void page.handleMilestoneAchieve()}
-          onNavigateGame={page.navigateGame}
-          onRefreshQuote={() => void page.handleRefreshQuote()}
-        />
+        <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
+          <View className={styles.tabContent}>
+            <HomeContentCards
+              dashboard={dashboard}
+              milestoneBurst={page.milestoneBurst}
+              onMilestoneAchieve={() => void page.handleMilestoneAchieve()}
+              onNavigateGame={page.navigateGame}
+              onRefreshQuote={() => void page.handleRefreshQuote()}
+            />
+          </View>
+        </ScrollView>
       </View>
     </View>
   )

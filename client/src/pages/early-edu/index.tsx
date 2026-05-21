@@ -44,12 +44,14 @@ export default function EarlyEduPage() {
   return (
     <View className={styles.page}>
       {baby ? (
-        <BabyStatusBar
-          name={baby.name}
-          ageLabel={baby.ageLabel}
-          daysSinceBirth={baby.daysSinceBirth}
-          gender={baby.gender}
-        />
+        <View className={styles.headerWrap}>
+          <BabyStatusBar
+            name={baby.name}
+            ageLabel={baby.ageLabel}
+            daysSinceBirth={baby.daysSinceBirth}
+            gender={baby.gender}
+          />
+        </View>
       ) : (
         <View className={styles.guestHeader} style={{ paddingTop: guestStatusBarPadding }}>
           <Text className={styles.guestHeaderTitle}>早教游戏</Text>
@@ -60,42 +62,44 @@ export default function EarlyEduPage() {
       <View className={styles.sheet}>
         <EarlyEduTabs activeTab={page.activeTab} onTabChange={page.setActiveTab} />
         <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
-          {page.activeTab === 'weekly' ? (
-            <WeeklyPlanTab
-              weeklyPlan={page.weeklyPlan}
-              isGuest={page.isGuest}
-              onRequireLogin={page.requireLogin}
-              onOpenPlan={handleOpenPlan}
-              onJoinPlan={page.joinPlan}
-              onLeavePlan={page.leavePlan}
-              onInteractPlan={page.openFeedback}
-            />
-          ) : null}
-          {page.activeTab === 'library' ? (
-            <GameLibraryTab
-              games={page.libraryGames}
-              selectedAgeKey={page.selectedAgeKey}
-              selectedModule={page.selectedModule}
-              keyword={page.keyword}
-              onAgeChange={page.setSelectedAgeKey}
-              onModuleChange={page.setSelectedModule}
-              onKeywordChange={page.setKeyword}
-              onOpenGame={(gameId) => void page.openDetail(gameId)}
-            />
-          ) : null}
-          {page.activeTab === 'mine' ? (
-            <MyPlanTab
-              items={page.myPlanItems}
-              calendarDays={page.myPlanCalendarDays}
-              isGuest={page.isGuest}
-              onRequireLogin={page.requireLogin}
-              onSelectDate={page.selectMyPlanDate}
-              onGoWeekly={handleGoWeekly}
-              onOpenPlan={handleOpenPlan}
-              onLeavePlan={page.leavePlan}
-              onInteractPlan={page.openFeedback}
-            />
-          ) : null}
+          <View className={styles.tabContent}>
+            {page.activeTab === 'weekly' ? (
+              <WeeklyPlanTab
+                weeklyPlan={page.weeklyPlan}
+                isGuest={page.isGuest}
+                onRequireLogin={page.requireLogin}
+                onOpenPlan={handleOpenPlan}
+                onJoinPlan={page.joinPlan}
+                onLeavePlan={page.leavePlan}
+                onInteractPlan={page.openFeedback}
+              />
+            ) : null}
+            {page.activeTab === 'library' ? (
+              <GameLibraryTab
+                games={page.libraryGames}
+                selectedAgeKey={page.selectedAgeKey}
+                selectedModule={page.selectedModule}
+                keyword={page.keyword}
+                onAgeChange={page.setSelectedAgeKey}
+                onModuleChange={page.setSelectedModule}
+                onKeywordChange={page.setKeyword}
+                onOpenGame={(gameId) => void page.openDetail(gameId)}
+              />
+            ) : null}
+            {page.activeTab === 'mine' ? (
+              <MyPlanTab
+                items={page.myPlanItems}
+                calendarDays={page.myPlanCalendarDays}
+                isGuest={page.isGuest}
+                onRequireLogin={page.requireLogin}
+                onSelectDate={page.selectMyPlanDate}
+                onGoWeekly={handleGoWeekly}
+                onOpenPlan={handleOpenPlan}
+                onLeavePlan={page.leavePlan}
+                onInteractPlan={page.openFeedback}
+              />
+            ) : null}
+          </View>
         </ScrollView>
       </View>
 

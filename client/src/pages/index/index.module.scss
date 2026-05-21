@@ -1,16 +1,44 @@
 .page {
-  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: #fff;
   color: #22242a;
+}
+
+.headerWrap {
+  flex-shrink: 0;
 }
 
 .sheet {
   position: relative;
   z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   margin-top: -10rpx;
-  padding: 22rpx 24rpx calc(30rpx + env(safe-area-inset-bottom));
+  padding: 0 24rpx;
   border-radius: 28rpx 28rpx 0 0;
   background: #fff;
+  overflow: hidden;
+}
+
+.sheetHeader {
+  flex-shrink: 0;
+  padding-top: 22rpx;
+}
+
+.contentScroll {
+  flex: 1;
+  height: 0;
+  min-height: 0;
+}
+
+.tabContent {
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
 }
 
 .weekScroll {
@@ -420,7 +448,7 @@
 
 .loadingBox,
 .guestBox {
-  min-height: 70vh;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
