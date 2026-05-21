@@ -63,6 +63,15 @@ export class EducationController {
     return this.educationService.joinPlan(user.userId, planId);
   }
 
+  /** 取消加入我的计划（joined → planned）。 */
+  @Post('plans/:id/leave')
+  leavePlan(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) planId: string,
+  ) {
+    return this.educationService.leavePlan(user.userId, planId);
+  }
+
   /** 记录「我们玩过啦」。 */
   @Post('plans/:id/interact')
   interactPlan(

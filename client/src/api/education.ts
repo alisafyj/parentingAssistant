@@ -129,6 +129,10 @@ export function joinEducationPlan(planId: string): Promise<PlanItemView> {
   return post<PlanItemView>(`/education/plans/${planId}/join`)
 }
 
+export function leaveEducationPlan(planId: string): Promise<PlanItemView> {
+  return post<PlanItemView>(`/education/plans/${planId}/leave`)
+}
+
 export function interactEducationPlan(
   planId: string,
   data: { emotion?: string; note?: string },

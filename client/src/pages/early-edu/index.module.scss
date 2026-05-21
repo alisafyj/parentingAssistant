@@ -5,7 +5,7 @@
 }
 
 .guestHeader {
-  padding: 92rpx 36rpx 40rpx;
+  padding: 0 36rpx 40rpx;
   background:
     radial-gradient(circle at 86% 30%, rgba(255, 214, 145, 0.85), transparent 20%),
     linear-gradient(135deg, #fff0e9 0%, #fff9f2 100%);
@@ -143,17 +143,33 @@
 }
 
 .progressCard {
-  display: flex;
   margin: 0 4rpx 30rpx;
-  padding: 22rpx;
+  padding: 18rpx 22rpx;
   border-radius: 26rpx;
   background: #fff;
   box-shadow: 0 12rpx 30rpx rgba(31, 35, 45, 0.06);
 }
 
-.progressItem {
+.progressRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.progressRow:last-child {
+  margin-bottom: 0;
+}
+
+.progressIcon {
+  width: 52rpx;
+  font-size: 36rpx;
+  text-align: center;
+}
+
+.progressBody {
   flex: 1;
-  padding: 0 10rpx;
+  min-width: 0;
+  padding: 0 14rpx;
 }
 
 .progressLabel,
@@ -164,9 +180,14 @@
   font-weight: 700;
 }
 
+.progressText {
+  width: 72rpx;
+  text-align: right;
+}
+
 .progressTrack {
   height: 10rpx;
-  margin: 12rpx 0 8rpx;
+  margin-top: 10rpx;
   border-radius: 999rpx;
   background: #edf3f2;
   overflow: hidden;
@@ -514,12 +535,40 @@
 
 .calendarDay {
   flex: 1;
+  padding: 8rpx 4rpx;
+  border-radius: 20rpx;
   text-align: center;
   color: #6f7480;
 }
 
 .calendarDayActive {
-  color: #fff;
+  background: linear-gradient(180deg, #fff0eb 0%, #ffe8e4 100%);
+  color: #ef756d;
+}
+
+.calendarWeekday,
+.calendarDate {
+  display: block;
+}
+
+.calendarWeekday {
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.calendarDayActive .calendarWeekday {
+  color: #ef756d;
+  font-weight: 900;
+}
+
+.calendarDate {
+  width: 68rpx;
+  height: 68rpx;
+  margin: 8rpx auto 0;
+  border-radius: 50%;
+  line-height: 68rpx;
+  font-size: 30rpx;
+  font-weight: 900;
 }
 
 .calendarDayActive .calendarDate {
@@ -527,20 +576,14 @@
   color: #fff;
 }
 
-.calendarLabel,
-.calendarDate,
-.calendarDot {
-  display: block;
-}
-
-.calendarDate {
-  width: 68rpx;
-  height: 68rpx;
-  margin: 10rpx auto 4rpx;
-  border-radius: 50%;
-  line-height: 68rpx;
-  font-size: 30rpx;
-  font-weight: 900;
+.leaveButton {
+  margin-top: 8rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #e8ecea;
+  color: #8b7a72;
+  font-size: 22rpx;
+  font-weight: 700;
 }
 
 .mineList {

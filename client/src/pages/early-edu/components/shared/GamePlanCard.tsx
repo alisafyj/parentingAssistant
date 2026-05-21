@@ -12,6 +12,7 @@ export interface GamePlanCardProps {
   variant?: 'large' | 'small' | 'mine'
   onOpen: (plan: PlanItemView) => void
   onJoin?: (plan: PlanItemView) => void
+  onLeave?: (plan: PlanItemView) => void
   onInteract?: (plan: PlanItemView) => void
 }
 
@@ -20,6 +21,7 @@ export function GamePlanCard({
   variant = 'small',
   onOpen,
   onJoin,
+  onLeave,
   onInteract,
 }: GamePlanCardProps) {
   const statusKey = planStatusClassKey(plan.status)
@@ -65,6 +67,17 @@ export function GamePlanCard({
             }}
           >
             <Text>＋</Text>
+          </View>
+        ) : null}
+        {plan.status === 'joined' && onLeave ? (
+          <View
+            className={styles.leaveButton}
+            onClick={(event) => {
+              event.stopPropagation()
+              void onLeave(plan)
+            }}
+          >
+            <Text>取消</Text>
           </View>
         ) : null}
         {(plan.status === 'joined' || (isLarge && plan.status === 'planned')) &&

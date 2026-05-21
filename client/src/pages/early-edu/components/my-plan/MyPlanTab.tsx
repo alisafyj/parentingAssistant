@@ -3,42 +3,31 @@
  */
 import { Text, View } from '@tarojs/components'
 import type { PlanItemView } from '../../../../api/education'
+import type { WeekCalendarDay } from '../../utils/week-calendar'
 import styles from '../../index.module.scss'
 import { GamePlanCard } from '../shared/GamePlanCard'
 
-const WEEK_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-
 export interface MyPlanTabProps {
   items: PlanItemView[]
+  calendarDays: WeekCalendarDay[]
   isGuest: boolean
   onRequireLogin: () => void
+  onSelectDate: (ymd: string) => void
   onGoWeekly: () => void
   onOpenPlan: (plan: PlanItemView) => void
+  onLeavePlan: (plan: PlanItemView) => void
   onInteractPlan: (plan: PlanItemView) => void
-}
-
-function currentWeekDates(): Array<{ label: string; day: number; active: boolean }> {
-  const today = new Date()
-  const weekday = today.getDay()
-  const diff = weekday === 0 ? -6 : 1 - weekday
-  const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + diff)
-  return WEEK_LABELS.map((label, index) => {
-    const date = new Date(monday)
-    date.setDate(monday.getDate() + index)
-    return {
-      label,
-      day: date.getDate(),
-      active: date.toDateString() === today.toDateString(),
-    }
-  })
 }
 
 export function MyPlanTab({
   items,
+  calendarDays,
   isGuest,
   onRequireLogin,
+  onSelectDate,
   onGoWeekly,
   onOpenPlan,
+  onLeavePlan,
   onInteractPlan,
 }: MyPlanTabProps) {
   if (isGuest) {
@@ -53,24 +42,22 @@ export function MyPlanTab({
     )
   }
 
-  const days = currentWeekDates()
-
   return (
     <View>
       <View className={styles.calendarStrip}>
-        {days.map((day) => (
+        {calendarDays.map((day) => (
           <View
-            key={day.label}
+            key={day.ymd}
             className={`${styles.calendarDay} ${day.active ? styles.calendarDayActive : ''}`}
+            onClick={() => onSelectDate(day.ymd)}
           >
-            <Text className={styles.calendarLabel}>{day.label}</Text>
+            <Text className={styles.calendarWeekday}>{day.weekdayLabel}</Text>
             <Text className={styles.calendarDate}>{day.day}</Text>
-            <Text className={styles.calendarDot}>•</Text>
           </View>
         ))}
       </View>
 
-      <Text className={styles.sectionTitle}>今日游戏清单</Text>
+      <Text className={styles.sectionTitle}>当日游戏清单</Text>
       {items.length ? (
         <View className={styles.mineList}>
           {items.map((item) => (
@@ -79,6 +66,7 @@ export function MyPlanTab({
               plan={item}
               variant='mine'
               onOpen={onOpenPlan}
+              onLeave={onLeavePlan}
               onInteract={onInteractPlan}
             />
           ))}
@@ -86,7 +74,7 @@ export function MyPlanTab({
       ) : (
         <View className={styles.emptyPlan}>
           <Text className={styles.emptyIcon}>⭐</Text>
-          <Text className={styles.emptyTitle}>今天还没有安排</Text>
+          <Text className={styles.emptyTitle}>这一天还没有安排</Text>
           <Text className={styles.emptyText}>去本周计划挑一个小游戏吧</Text>
         </View>
       )}

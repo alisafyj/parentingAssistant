@@ -24,7 +24,11 @@ import { GameStatus } from './enums/game-status.enum';
 import { PlanStatus } from './enums/plan-status.enum';
 import { PlanType } from './enums/plan-type.enum';
 import { ALL_GAME_MODULES, getModuleLabel } from './utils/module-label.util';
-import { canInteractPlan, canJoinPlan } from './utils/plan-status.util';
+import {
+  canInteractPlan,
+  canJoinPlan,
+  canLeavePlan,
+} from './utils/plan-status.util';
 import {
   addDays,
   buildWeekdaySlots,
@@ -228,6 +232,19 @@ export class EducationService {
     }
 
     plan.status = PlanStatus.JOINED;
+    const saved = await this.planRepo.save(plan);
+    await this.invalidateWeeklyCache(plan.babyId, plan.weekNumber ?? 0);
+    await this.invalidateHomeDashboard(plan.babyId);
+    return this.toPlanItem(saved);
+  }
+
+  async leavePlan(userId: string, planId: string): Promise<PlanItemView> {
+    const plan = await this.loadPlanForUser(planId, userId);
+    if (!canLeavePlan(plan.status)) {
+      throw new BusinessException(400, '该计划未加入或不可取消');
+    }
+
+    plan.status = PlanStatus.PLANNED;
     const saved = await this.planRepo.save(plan);
     await this.invalidateWeeklyCache(plan.babyId, plan.weekNumber ?? 0);
     await this.invalidateHomeDashboard(plan.babyId);

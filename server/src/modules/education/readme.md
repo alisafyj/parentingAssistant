@@ -32,6 +32,7 @@ education/
 - `GET /api/education/games/:id`
 - `GET /api/education/my-plan`
 - `POST /api/education/plans/:id/join`
+- `POST /api/education/plans/:id/leave`（取消加入，`joined` → `planned`）
 - `POST /api/education/plans/:id/interact`
 
 ## 测试

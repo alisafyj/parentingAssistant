@@ -2,6 +2,7 @@ import { defineConfig, type UserConfigExport } from '@tarojs/cli'
 
 import devConfig from './dev'
 import { ensureMiniVendorsJs } from './ensure-mini-vendors-js'
+import { ensureWeappCustomNav } from './ensure-weapp-custom-nav'
 import prodConfig from './prod'
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
@@ -58,7 +59,10 @@ export default defineConfig<'vite'>(async (merge) => {
        */
       viteConfig.build.assetsInlineLimit = 0
       viteConfig.plugins ??= []
-      ;(viteConfig.plugins as unknown[]).push(ensureMiniVendorsJs())
+      ;(viteConfig.plugins as unknown[]).push(
+        ensureMiniVendorsJs(),
+        ensureWeappCustomNav(),
+      )
     },
     mini: {
       postcss: {

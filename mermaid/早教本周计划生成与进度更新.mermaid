@@ -11,7 +11,10 @@ flowchart TD
     H --> I
     I --> J[用户点击「加入计划」]
     J --> K["更新 plan.status=joined"]
-    K --> M[刷新 weekly_plan 与首页缓存]
+    K --> K2[用户点击「取消加入」]
+    K2 --> K3["更新 plan.status=planned"]
+    K3 --> M[刷新 weekly_plan 与首页缓存]
+    K --> M
     I --> L[用户点击「我们玩过啦」]
     L --> N["写入 game_logs<br/>plan.status=interacted<br/>completed_at=now"]
     N --> M

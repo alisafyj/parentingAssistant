@@ -2,7 +2,8 @@
  * 早教页入口：三 Tab 容器，具体 UI 拆分到 components。
  */
 import { ScrollView, Text, View } from '@tarojs/components'
-import { useCallback } from 'react'
+import Taro from '@tarojs/taro'
+import { useCallback, useMemo } from 'react'
 import type { PlanItemView } from '../../api/education'
 import { BabyStatusBar } from '../../components/business/baby-status-bar'
 import { EarlyEduTabs } from './components/EarlyEduTabs'
@@ -31,6 +32,14 @@ export default function EarlyEduPage() {
   }, [page])
 
   const baby = page.weeklyPlan?.baby
+  const guestStatusBarPadding = useMemo(() => {
+    try {
+      const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
+      return `${height + 18}px`
+    } catch {
+      return '92rpx'
+    }
+  }, [])
 
   return (
     <View className={styles.page}>
@@ -42,7 +51,7 @@ export default function EarlyEduPage() {
           gender={baby.gender}
         />
       ) : (
-        <View className={styles.guestHeader}>
+        <View className={styles.guestHeader} style={{ paddingTop: guestStatusBarPadding }}>
           <Text className={styles.guestHeaderTitle}>早教游戏</Text>
           <Text className={styles.guestHeaderSub}>科学游戏 · 快乐成长</Text>
         </View>
@@ -58,6 +67,7 @@ export default function EarlyEduPage() {
               onRequireLogin={page.requireLogin}
               onOpenPlan={handleOpenPlan}
               onJoinPlan={page.joinPlan}
+              onLeavePlan={page.leavePlan}
               onInteractPlan={page.openFeedback}
             />
           ) : null}
@@ -76,10 +86,13 @@ export default function EarlyEduPage() {
           {page.activeTab === 'mine' ? (
             <MyPlanTab
               items={page.myPlanItems}
+              calendarDays={page.myPlanCalendarDays}
               isGuest={page.isGuest}
               onRequireLogin={page.requireLogin}
+              onSelectDate={page.selectMyPlanDate}
               onGoWeekly={handleGoWeekly}
               onOpenPlan={handleOpenPlan}
+              onLeavePlan={page.leavePlan}
               onInteractPlan={page.openFeedback}
             />
           ) : null}

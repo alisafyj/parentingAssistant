@@ -3,7 +3,7 @@
  */
 import { Text, View } from '@tarojs/components'
 import type { PlanItemView, WeeklyPlanView } from '../../../../api/education'
-import { WEEKEND_PLACEHOLDER_COUNT } from '../../constants'
+import { MODULE_EMOJI, WEEKEND_PLACEHOLDER_COUNT } from '../../constants'
 import styles from '../../index.module.scss'
 import { GamePlanCard } from '../shared/GamePlanCard'
 
@@ -13,6 +13,7 @@ export interface WeeklyPlanTabProps {
   onRequireLogin: () => void
   onOpenPlan: (plan: PlanItemView) => void
   onJoinPlan: (plan: PlanItemView) => void
+  onLeavePlan: (plan: PlanItemView) => void
   onInteractPlan: (plan: PlanItemView) => void
 }
 
@@ -22,6 +23,7 @@ export function WeeklyPlanTab({
   onRequireLogin,
   onOpenPlan,
   onJoinPlan,
+  onLeavePlan,
   onInteractPlan,
 }: WeeklyPlanTabProps) {
   if (isGuest) {
@@ -65,13 +67,18 @@ export function WeeklyPlanTab({
       </View>
 
       <View className={styles.progressCard}>
-        {weeklyPlan.skillProgress.slice(0, 3).map((item) => {
+        {weeklyPlan.skillProgress.map((item) => {
           const percent = Math.min(100, Math.round((item.done / item.total) * 100))
           return (
-            <View key={item.module} className={styles.progressItem}>
-              <Text className={styles.progressLabel}>{item.label}</Text>
-              <View className={styles.progressTrack}>
-                <View className={styles.progressFill} style={{ width: `${percent}%` }} />
+            <View key={item.module} className={styles.progressRow}>
+              <Text className={styles.progressIcon}>
+                {MODULE_EMOJI[item.module] ?? '⭐'}
+              </Text>
+              <View className={styles.progressBody}>
+                <Text className={styles.progressLabel}>{item.label}</Text>
+                <View className={styles.progressTrack}>
+                  <View className={styles.progressFill} style={{ width: `${percent}%` }} />
+                </View>
               </View>
               <Text className={styles.progressText}>
                 {item.done}/{item.total}
@@ -88,6 +95,7 @@ export function WeeklyPlanTab({
           variant='large'
           onOpen={onOpenPlan}
           onJoin={onJoinPlan}
+          onLeave={onLeavePlan}
           onInteract={onInteractPlan}
         />
       ) : null}
@@ -99,6 +107,7 @@ export function WeeklyPlanTab({
             plan={item}
             onOpen={onOpenPlan}
             onJoin={onJoinPlan}
+            onLeave={onLeavePlan}
             onInteract={onInteractPlan}
           />
         ))}

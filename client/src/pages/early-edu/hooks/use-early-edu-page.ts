@@ -9,6 +9,7 @@ import {
   getWeeklyPlan,
   interactEducationPlan,
   joinEducationPlan,
+  leaveEducationPlan,
   listEducationGames,
   type GameDetailView,
   type GameListItemView,
@@ -19,6 +20,7 @@ import {
 import { useAppContext } from '../../../context/AppContext'
 import type { EarlyEduTabKey } from '../types'
 import { guessAgeRangeKey, resolveAgeRange } from '../utils/age-range'
+import { buildWeekCalendarDays, toYmd } from '../utils/week-calendar'
 
 export interface UseEarlyEduPageResult {
   activeTab: EarlyEduTabKey
@@ -27,6 +29,8 @@ export interface UseEarlyEduPageResult {
   weeklyPlan: WeeklyPlanView | null
   libraryGames: GameListItemView[]
   myPlanItems: PlanItemView[]
+  myPlanSelectedDate: string
+  myPlanCalendarDays: ReturnType<typeof buildWeekCalendarDays>
   selectedAgeKey: string
   selectedModule?: GameModule
   keyword: string
@@ -40,6 +44,8 @@ export interface UseEarlyEduPageResult {
   closeDetail: () => void
   requireLogin: () => void
   joinPlan: (plan: PlanItemView) => Promise<void>
+  leavePlan: (plan: PlanItemView) => Promise<void>
+  selectMyPlanDate: (ymd: string) => void
   openFeedback: (plan: PlanItemView) => void
   closeFeedback: () => void
   submitFeedback: (payload: { emotion?: string; note?: string }) => Promise<void>
@@ -59,8 +65,13 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   const [loading, setLoading] = useState(false)
   const [detail, setDetail] = useState<GameDetailView | null>(null)
   const [feedbackPlan, setFeedbackPlan] = useState<PlanItemView | null>(null)
+  const [myPlanSelectedDate, setMyPlanSelectedDate] = useState(() => toYmd(new Date()))
 
   const babyId = currentBaby?.id
+  const myPlanCalendarDays = useMemo(
+    () => buildWeekCalendarDays(myPlanSelectedDate),
+    [myPlanSelectedDate],
+  )
   const decoratedLibraryGames = useMemo(() => {
     const joinedGameIds = new Set(
       (weeklyPlan?.plans ?? [])
@@ -110,9 +121,9 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
       setMyPlanItems([])
       return
     }
-    const data = await getMyPlan({ babyId })
+    const data = await getMyPlan({ babyId, date: myPlanSelectedDate })
     setMyPlanItems(data.items)
-  }, [babyId, isGuest])
+  }, [babyId, isGuest, myPlanSelectedDate])
 
   const loadAll = useCallback(async () => {
     setLoading(true)
@@ -130,6 +141,12 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   useEffect(() => {
     void loadLibrary()
   }, [loadLibrary])
+
+  useEffect(() => {
+    if (!isGuest) {
+      void loadMyPlan()
+    }
+  }, [isGuest, loadMyPlan])
 
   const openDetail = useCallback(async (gameId: string) => {
     const data = await getEducationGameDetail(gameId)
@@ -154,6 +171,10 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     })
   }, [])
 
+  const selectMyPlanDate = useCallback((ymd: string) => {
+    setMyPlanSelectedDate(ymd)
+  }, [])
+
   const joinPlan = useCallback(
     async (plan: PlanItemView) => {
       if (isGuest) {
@@ -163,6 +184,28 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
       await joinEducationPlan(plan.id)
       await Promise.all([loadWeeklyPlan(), loadMyPlan()])
       void Taro.showToast({ title: '已加入我的计划', icon: 'success' })
+    },
+    [isGuest, loadMyPlan, loadWeeklyPlan, requireLogin],
+  )
+
+  const leavePlan = useCallback(
+    async (plan: PlanItemView) => {
+      if (isGuest) {
+        requireLogin()
+        return
+      }
+      const confirm = await Taro.showModal({
+        title: '取消加入',
+        content: '取消后该游戏将从「我的计划」移除，可稍后在本周计划中重新加入。',
+        confirmText: '取消加入',
+        cancelText: '保留',
+      })
+      if (!confirm.confirm) {
+        return
+      }
+      await leaveEducationPlan(plan.id)
+      await Promise.all([loadWeeklyPlan(), loadMyPlan()])
+      void Taro.showToast({ title: '已取消加入', icon: 'none' })
     },
     [isGuest, loadMyPlan, loadWeeklyPlan, requireLogin],
   )
@@ -202,6 +245,8 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     weeklyPlan,
     libraryGames: decoratedLibraryGames,
     myPlanItems,
+    myPlanSelectedDate,
+    myPlanCalendarDays,
     selectedAgeKey,
     selectedModule,
     keyword,
@@ -215,6 +260,8 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     closeDetail,
     requireLogin,
     joinPlan,
+    leavePlan,
+    selectMyPlanDate,
     openFeedback,
     closeFeedback,
     submitFeedback,

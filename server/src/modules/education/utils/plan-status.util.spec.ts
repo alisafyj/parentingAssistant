@@ -2,6 +2,7 @@ import { PlanStatus } from '../enums/plan-status.enum';
 import {
   canInteractPlan,
   canJoinPlan,
+  canLeavePlan,
   isPlanDone,
 } from './plan-status.util';
 
@@ -20,5 +21,11 @@ describe('plan-status.util', () => {
   it('interacted 是完成态', () => {
     expect(isPlanDone(PlanStatus.INTERACTED)).toBe(true);
     expect(isPlanDone(PlanStatus.SKIPPED)).toBe(false);
+  });
+
+  it('仅 joined 可取消加入', () => {
+    expect(canLeavePlan(PlanStatus.JOINED)).toBe(true);
+    expect(canLeavePlan(PlanStatus.PLANNED)).toBe(false);
+    expect(canLeavePlan(PlanStatus.INTERACTED)).toBe(false);
   });
 });

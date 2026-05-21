@@ -13,6 +13,11 @@ export function canInteractPlan(status: PlanStatus): boolean {
   return status === PlanStatus.PLANNED || status === PlanStatus.JOINED;
 }
 
+/** 已加入且未互动时可取消加入，恢复为 planned。 */
+export function canLeavePlan(status: PlanStatus): boolean {
+  return status === PlanStatus.JOINED;
+}
+
 export function isPlanDone(status: PlanStatus): boolean {
   return status === PlanStatus.INTERACTED;
 }
