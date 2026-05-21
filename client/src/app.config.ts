@@ -9,6 +9,7 @@ export default defineAppConfig({
     'pages/index/index',
     'pages/growth/index',
     'pages/ai-assistant/index',
+    'pages/ai-assistant/history/index',
     'pages/early-edu/index',
     'pages/mine/index',
   ],

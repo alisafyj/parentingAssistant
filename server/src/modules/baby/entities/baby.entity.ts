@@ -18,6 +18,7 @@ import { BabyMilestone } from '../../education/entities/baby-milestone.entity';
 import { GameLog } from '../../education/entities/game-log.entity';
 import { MealPlan } from '../../nutrition/entities/meal-plan.entity';
 import { Invitation } from '../../invitation/entities/invitation.entity';
+import { AiSession } from '../../ai/entities/ai-session.entity';
 import { FeedingType } from '../enums/feeding-type.enum';
 import { Gender } from '../enums/gender.enum';
 
@@ -159,4 +160,8 @@ export class Baby extends BaseEntity {
   /** 该宝宝相关的邀请 */
   @OneToMany(() => Invitation, (invitation) => invitation.baby)
   invitations?: Invitation[];
+
+  /** 该宝宝相关的 AI 问答会话 */
+  @OneToMany(() => AiSession, (session) => session.baby)
+  aiSessions?: AiSession[];
 }

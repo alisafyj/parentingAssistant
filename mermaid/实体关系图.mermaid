@@ -157,6 +157,29 @@ erDiagram
         timestamptz updated_at
     }
 
+    AI_SESSION {
+        uuid id PK
+        uuid user_id FK
+        uuid baby_id FK
+        string title
+        int status
+        timestamptz last_message_at
+        timestamptz context_expired_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    AI_MESSAGE {
+        uuid id PK
+        uuid session_id FK
+        int role
+        text content
+        jsonb structured_content
+        int safety_flag
+        jsonb metadata
+        timestamptz created_at
+    }
+
     USER ||--o{ BABY_MEMBER : "has"
     USER ||--o{ ACCESS_TOKEN_REVOCATION : "revokes"
     BABY ||--o{ BABY_MEMBER : "contains"
@@ -172,3 +195,6 @@ erDiagram
     MILESTONE_EVENT ||--o{ BABY_MILESTONE : "defines"
     USER ||--o{ INVITATION : "sends"
     BABY ||--o{ INVITATION : "receives"
+    USER ||--o{ AI_SESSION : "starts"
+    BABY ||--o{ AI_SESSION : "context"
+    AI_SESSION ||--o{ AI_MESSAGE : "contains"

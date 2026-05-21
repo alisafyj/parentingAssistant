@@ -1,0 +1,24 @@
+/**
+ * AI 助手模块。
+ *
+ * 管理会话历史、安全围栏与 DeepSeek 调用。
+ */
+import { HttpModule } from '@nestjs/axios';
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { BabyModule } from '../baby/baby.module';
+import { AiController } from './ai.controller';
+import { AiPromptService } from './ai-prompt.service';
+import { AiSafetyService } from './ai-safety.service';
+import { AiService } from './ai.service';
+import { AiMessage } from './entities/ai-message.entity';
+import { AiSession } from './entities/ai-session.entity';
+import { DeepSeekProvider } from './providers/deepseek.provider';
+
+@Module({
+  imports: [BabyModule, HttpModule, TypeOrmModule.forFeature([AiSession, AiMessage])],
+  controllers: [AiController],
+  providers: [AiService, AiSafetyService, AiPromptService, DeepSeekProvider],
+  exports: [AiService],
+})
+export class AiModule {}

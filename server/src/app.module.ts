@@ -8,6 +8,7 @@ import { AppService } from './app.service';
 import { CommonModule } from './common/common.module';
 import { typeOrmSslOption } from './config/database-env.util';
 import { AuthModule } from './modules/auth/auth.module';
+import { AiModule } from './modules/ai/ai.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { BabyModule } from './modules/baby/baby.module';
 import { EducationModule } from './modules/education/education.module';
@@ -58,6 +59,7 @@ import { UserModule } from './modules/user/user.module';
     BabyModule,
     GrowthModule,
     EducationModule,
+    AiModule,
     HomeModule,
     AuthModule,
   ],

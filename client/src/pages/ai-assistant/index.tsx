@@ -1,9 +1,17 @@
 /**
- * AI 助手页（占位）：顶栏固定，内容区独立滚动。
+ * AI 助手页：循证育儿问答主入口。
  */
-import { ScrollView, Text, View } from '@tarojs/components'
+import { ScrollView, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useMemo } from 'react'
+import { AiHeader } from './components/AiHeader'
+import { ChatInputBar } from './components/ChatInputBar'
+import { DisclaimerBar } from './components/DisclaimerBar'
+import { EmergencyCard } from './components/EmergencyCard'
+import { MessageList } from './components/MessageList'
+import { PresetQuestionPanel } from './components/PresetQuestionPanel'
+import { WelcomeBubble } from './components/WelcomeBubble'
+import { useAiAssistantPage } from './hooks/use-ai-assistant-page'
 import styles from './index.module.scss'
 
 function getHeaderPaddingTop(): string {
@@ -16,19 +24,56 @@ function getHeaderPaddingTop(): string {
 }
 
 export default function AiAssistantPage() {
+  const page = useAiAssistantPage()
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
 
   return (
     <View className={styles.page}>
       <View className={styles.headerWrap} style={{ paddingTop: headerPaddingTop }}>
-        <Text className={styles.title}>AI 助手</Text>
+        <AiHeader
+          onNewSession={page.startNewSession}
+          onOpenToolbox={page.openToolbox}
+          onOpenHistory={page.openHistory}
+        />
+        <DisclaimerBar />
       </View>
 
       <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
         <View className={styles.tabContent}>
-          <Text className={styles.placeholder}>功能开发中，敬请期待</Text>
+          {page.messages.length === 0 ? <WelcomeBubble babyLabel={page.babyLabel} /> : null}
+          <MessageList
+            messages={page.messages}
+            generating={page.generating}
+            onFollowUpClick={page.sendQuestion}
+          />
+          <PresetQuestionPanel
+            activeCategory={page.activeCategory}
+            expanded={page.presetExpanded}
+            collapsed={page.presetCollapsed}
+            onCategoryChange={page.setActiveCategory}
+            onQuestionClick={page.sendQuestion}
+            onToggleExpanded={page.togglePresetExpanded}
+            onExpandCollapsed={page.expandCollapsedPreset}
+          />
         </View>
       </ScrollView>
+
+      <ChatInputBar
+        value={page.inputValue}
+        disabled={page.generating}
+        isGuest={page.isGuest}
+        onChange={page.setInputValue}
+        onSubmit={() => void page.sendQuestion()}
+        onRequireLogin={page.requireLogin}
+      />
+
+      {page.emergency ? (
+        <EmergencyCard
+          response={page.emergency}
+          onCall={page.callEmergency}
+          onClose={page.closeEmergency}
+        />
+      ) : null}
     </View>
   )
 }

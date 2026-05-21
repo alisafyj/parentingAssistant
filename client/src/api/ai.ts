@@ -1,0 +1,98 @@
+/**
+ * AI 助手 API 封装。
+ */
+import { del, get, post } from '../utils/request'
+
+export enum AiMessageRole {
+  USER = 1,
+  ASSISTANT = 2,
+  SYSTEM = 3,
+}
+
+export enum AiSafetyFlag {
+  NORMAL = 0,
+  EMERGENCY = 1,
+}
+
+export interface FivePartAnswer {
+  disclaimer: string
+  possibleReasons: string[]
+  suggestedActions: string[]
+  avoidActions: string[]
+  dangerSignals: string[]
+  sources: string[]
+  followUps: string[]
+}
+
+export interface EmergencyResponse {
+  flag: 'emergency'
+  message: string
+  phone: string
+  matchedKeywords: string[]
+}
+
+export interface AiMessageView {
+  id: string
+  role: AiMessageRole
+  content: string
+  structuredContent?: FivePartAnswer | EmergencyResponse | null
+  safetyFlag: AiSafetyFlag
+  createdAt: string
+}
+
+export interface AiSessionDetailView {
+  id: string
+  title: string
+  babyId: string
+  messages: AiMessageView[]
+}
+
+export interface AiSessionListItem {
+  id: string
+  title: string
+  summary: string
+  updatedAt: string
+}
+
+export interface AiSessionListView {
+  items: AiSessionListItem[]
+  total: number
+  page: number
+  limit: number
+}
+
+export interface SendAiMessageResult {
+  sessionId: string
+  contextExpired?: boolean
+  userMessage: AiMessageView
+  assistantMessage: AiMessageView
+  emergency?: EmergencyResponse
+}
+
+export function createAiSession(babyId?: string): Promise<AiSessionDetailView> {
+  return post<AiSessionDetailView>('/ai/sessions', { babyId })
+}
+
+export function listAiSessions(params?: {
+  page?: number
+  limit?: number
+}): Promise<AiSessionListView> {
+  return get<AiSessionListView>('/ai/sessions', params)
+}
+
+export function getAiSession(sessionId: string): Promise<AiSessionDetailView> {
+  return get<AiSessionDetailView>(`/ai/sessions/${sessionId}`)
+}
+
+export function deleteAiSession(sessionId: string): Promise<{ success: true }> {
+  return del<{ success: true }>(`/ai/sessions/${sessionId}`)
+}
+
+export function sendAiMessage(
+  sessionId: string,
+  content: string,
+): Promise<SendAiMessageResult> {
+  return post<SendAiMessageResult>(`/ai/sessions/${sessionId}/messages`, {
+    content,
+  })
+}

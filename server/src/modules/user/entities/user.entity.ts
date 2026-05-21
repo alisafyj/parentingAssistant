@@ -6,6 +6,7 @@ import { Invitation } from '../../invitation/entities/invitation.entity';
 import { Plan } from '../../education/entities/plan.entity';
 import { BabyMilestone } from '../../education/entities/baby-milestone.entity';
 import { GameLog } from '../../education/entities/game-log.entity';
+import { AiSession } from '../../ai/entities/ai-session.entity';
 
 /**
  * 用户实体
@@ -128,4 +129,8 @@ export class User extends BaseEntity {
   /** 该用户记录的宝宝里程碑 */
   @OneToMany(() => BabyMilestone, (milestone) => milestone.recorder)
   recordedMilestones?: BabyMilestone[];
+
+  /** 该用户发起的 AI 问答会话 */
+  @OneToMany(() => AiSession, (session) => session.user)
+  aiSessions?: AiSession[];
 }

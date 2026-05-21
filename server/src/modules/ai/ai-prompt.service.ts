@@ -1,0 +1,54 @@
+import { Injectable } from '@nestjs/common';
+import { Baby } from '../baby/entities/baby.entity';
+import { AiMessageRole } from './enums/ai-message-role.enum';
+import { AiMessage } from './entities/ai-message.entity';
+import { DeepSeekChatMessage } from './interfaces/deepseek-message.interface';
+
+const DISCLAIMER = '以下为育儿科普参考，不能替代医生诊断。';
+
+/**
+ * AI Prompt 构造服务。
+ *
+ * 将产品合规约束集中在服务端，保证不同入口发送的问题都遵守同一套回答格式。
+ */
+@Injectable()
+export class AiPromptService {
+  buildMessages(
+    baby: Baby,
+    question: string,
+    history: AiMessage[],
+    contextExpired: boolean,
+  ): DeepSeekChatMessage[] {
+    const systemPrompt = [
+      '你是“小周育儿”的循证育儿科普助手，只服务 0-1 岁宝宝家庭。',
+      '严守健康科普定位，不输出诊断结论，不替代医生。',
+      `每次回答必须以免责声明开头：${DISCLAIMER}`,
+      '输出必须是严格 JSON，不要使用 Markdown 代码块。',
+      'JSON 字段必须包含 disclaimer、possibleReasons、suggestedActions、avoidActions、dangerSignals、sources、followUps。',
+      'possibleReasons、suggestedActions、avoidActions、dangerSignals、sources、followUps 都必须是字符串数组。',
+      '所有涉及用药、疾病处理的建议，必须以“AAP 建议”或“循证医学认为”等归因式表述开头。',
+      '危险信号必须提醒及时就医，但不要替用户做诊断。',
+      'followUps 给出 1-2 个简短追问按钮文本。',
+      `宝宝信息：小名 ${baby.name}；出生日期 ${baby.birthDate ?? '未填写'}；预产期 ${baby.expectedDate ?? '未填写'}。`,
+      contextExpired
+        ? '本次会话上下文已超过 24 小时，回答时不要依赖旧消息。'
+        : '可结合最近对话上下文回答，但不能编造未提供的信息。',
+    ].join('\n');
+
+    return [
+      { role: 'system', content: systemPrompt },
+      ...history.map((message): DeepSeekChatMessage => ({
+        role:
+          message.role === AiMessageRole.USER
+            ? 'user'
+            : message.role === AiMessageRole.ASSISTANT
+              ? 'assistant'
+              : 'system',
+        content: message.content,
+      })),
+      { role: 'user', content: question },
+    ];
+  }
+}
+
+export { DISCLAIMER };
