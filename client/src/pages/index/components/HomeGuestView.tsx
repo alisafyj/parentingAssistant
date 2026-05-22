@@ -51,14 +51,9 @@ export function HomeGuestView() {
           <View className={styles.guestHero}>
             <Image
               className={styles.guestHeroImage}
-              src='/assets/login/welcome-hero-bg.png'
+              src='/assets/guest/home_bg.jpg'
               mode='aspectFill'
             />
-            <View className={styles.guestHeroCopy}>
-              <Text className={styles.guestHeroTitle}>欢迎来到</Text>
-              <Text className={styles.guestHeroBrand}>育儿助手</Text>
-              <Text className={styles.guestHeroSub}>科学育儿 · 陪伴成长</Text>
-            </View>
           </View>
 
           <View className={styles.guestLoginCard}>
@@ -143,7 +138,10 @@ export function HomeGuestView() {
             </View>
           </View>
 
-          <View className={styles.guestFloatingLogin}>
+          <View
+            className={styles.guestFloatingLogin}
+            onClick={() => void Taro.reLaunch({ url: '/pages/welcome/index' })}
+          >
             <Image className={styles.guestFloatingIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
             <Text>登录解锁更多功能 ✨</Text>
             <Text className={styles.guestFloatingClose}>×</Text>

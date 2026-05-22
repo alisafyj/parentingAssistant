@@ -514,7 +514,7 @@
 
 .guestHero {
   position: relative;
-  height: 306rpx;
+  height: 340rpx;
   border-radius: 30rpx;
   overflow: hidden;
   background: #fff4dd;
@@ -817,6 +817,22 @@
   font-size: 24rpx;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 12rpx 28rpx rgba(179, 122, 95, 0.16);
+  animation: guestFloatingBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes guestFloatingBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 12rpx 28rpx rgba(240, 95, 120, 0.18);
+  }
+
+  50% {
+    opacity: 0.82;
+    transform: scale(1.04);
+    box-shadow: 0 18rpx 40rpx rgba(240, 95, 120, 0.38);
+  }
 }
 
 .guestFloatingIcon {

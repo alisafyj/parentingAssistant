@@ -1,46 +1,55 @@
 /**
  * 成长页入口：容器组件，业务逻辑在 useGrowthPage，UI 拆至 components/
  */
-import { Image, ScrollView, Text, View } from '@tarojs/components'
-import { BabyStatusBar } from '../../components/BabyStatusBar'
-import { useAppContext } from '../../context/AppContext'
+import { Image, ScrollView, Text, View } from "@tarojs/components";
+import Taro from "@tarojs/taro";
+import { BabyStatusBar } from "../../components/BabyStatusBar";
+import { useAppContext } from "../../context/AppContext";
 import {
   CUSTOM_TAB_BAR_INDEX,
   useCustomTabBarSelected,
-} from '../../utils/custom-tab-bar'
-import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
-import { FeedingTab } from './components/FeedingTab'
-import { GrowthMetricTab } from './components/GrowthMetricTab'
-import { GrowthRecordModal } from './components/GrowthRecordModal'
-import { SleepTab } from './components/SleepTab'
-import { SleepTimerOverlay } from './components/SleepTimerOverlay'
-import { GROWTH_TAB_LIST } from './constants'
-import { useGrowthPage } from './hooks/use-growth-page'
-import styles from './index.module.scss'
+} from "../../utils/custom-tab-bar";
+import { FONT_SCALE_CLASS_MAP } from "../../utils/font-scale";
+import { FeedingTab } from "./components/FeedingTab";
+import { GrowthMetricTab } from "./components/GrowthMetricTab";
+import { GrowthRecordModal } from "./components/GrowthRecordModal";
+import { SleepTab } from "./components/SleepTab";
+import { SleepTimerOverlay } from "./components/SleepTimerOverlay";
+import { GROWTH_TAB_LIST } from "./constants";
+import { useGrowthPage } from "./hooks/use-growth-page";
+import styles from "./index.module.scss";
 
 export default function GrowthPage() {
-  const page = useGrowthPage()
-  const { fontScale } = useAppContext()
-  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.growth)
+  const page = useGrowthPage();
+  const { fontScale, isGuest } = useAppContext();
+  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.growth);
   const themeClass =
-    styles[`theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`]
+    styles[`theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`];
 
   if (!page.currentDashboard) {
     return (
       <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
         <View className={styles.loadingBox}>
-          <Text>{page.loading ? '正在加载成长数据...' : '成长页准备中...'}</Text>
+          <Text>
+            {page.loading ? "正在加载成长数据..." : "成长页准备中..."}
+          </Text>
         </View>
       </View>
-    )
+    );
   }
 
-  const view = page.currentDashboard
+  const view = page.currentDashboard;
 
   return (
-    <View className={`${styles.page} ${themeClass} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+    <View
+      className={`${styles.page} ${themeClass} ${FONT_SCALE_CLASS_MAP[fontScale]}`}
+    >
       <View className={styles.heroWrap}>
-        <Image className={styles.tabHeroBg} src={page.headerBg} mode='aspectFill' />
+        <Image
+          className={styles.tabHeroBg}
+          src={page.headerBg}
+          mode="aspectFill"
+        />
         <BabyStatusBar
           name={view.baby.name}
           ageLabel={view.baby.ageLabel}
@@ -56,7 +65,7 @@ export default function GrowthPage() {
             <View
               key={tab.key}
               className={`${styles.tabItem} ${
-                page.activeTab === tab.key ? styles.tabItemActive : ''
+                page.activeTab === tab.key ? styles.tabItemActive : ""
               }`}
               onClick={() => page.setActiveTab(tab.key)}
             >
@@ -66,32 +75,72 @@ export default function GrowthPage() {
         </View>
 
         {page.offlineCount > 0 ? (
-          <View className={styles.offlineTip} onClick={() => void page.syncOfflineQueue()}>
+          <View
+            className={styles.offlineTip}
+            onClick={() => void page.syncOfflineQueue()}
+          >
             <Text>{page.offlineCount} 条记录待同步，点击重试</Text>
           </View>
         ) : null}
 
-        <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
-          {page.activeTab === 'feeding' ? (
-            <FeedingTab summary={view.feeding} onRecordFeeding={() => page.openModal('feeding')} />
+        <ScrollView
+          className={styles.contentScroll}
+          scrollY
+          enhanced
+          showScrollbar={false}
+        >
+          {page.activeTab === "feeding" ? (
+            <FeedingTab
+              summary={view.feeding}
+              onRecordFeeding={() => page.openModal("feeding")}
+            />
           ) : null}
-          {page.activeTab === 'sleep' ? (
+          {page.activeTab === "sleep" ? (
             <SleepTab
               summary={view.sleep}
               onStartSleep={page.handleStartSleep}
-              onHistorySleep={() => page.openModal('sleep')}
+              onHistorySleep={() => page.openModal("sleep")}
             />
           ) : null}
-          {page.activeTab === 'growth' ? (
+          {page.activeTab === "growth" ? (
             <GrowthMetricTab
               growth={view.growth}
               activeMetric={page.activeMetric}
               chartData={page.chartData}
               onMetricChange={page.setActiveMetric}
-              onAddRecord={() => page.openModal('growth')}
+              onAddRecord={() => page.openModal("growth")}
             />
           ) : null}
         </ScrollView>
+
+        {isGuest ? (
+          <View className={styles.guestLoginOverlay}>
+            <View className={styles.guestLoginCard}>
+              <View className={styles.guestLoginIllustrationWrap}>
+                <Image
+                  className={styles.guestLoginIllustration}
+                  src="/assets/guest/login_popup_family_illustration.png"
+                  mode="widthFix"
+                />
+              </View>
+              <Text className={styles.guestLoginTitle}>
+                登录后记录宝宝成长数据
+              </Text>
+              <Text className={styles.guestLoginText}>
+                同步喂养、睡眠与生长曲线，获得更贴合宝宝阶段的记录体验
+              </Text>
+              <View
+                className={styles.guestLoginButton}
+                onClick={() =>
+                  void Taro.reLaunch({ url: "/pages/welcome/index" })
+                }
+              >
+                <Text className={styles.eduGuestLoginButtonIcon}>♙</Text>
+                <Text>立即登录</Text>
+              </View>
+            </View>
+          </View>
+        ) : null}
       </View>
 
       {page.modal ? (
@@ -104,8 +153,12 @@ export default function GrowthPage() {
           onFeedingFormChange={(patch) =>
             page.setFeedingForm((prev) => ({ ...prev, ...patch }))
           }
-          onSleepFormChange={(patch) => page.setSleepForm((prev) => ({ ...prev, ...patch }))}
-          onGrowthFormChange={(patch) => page.setGrowthForm((prev) => ({ ...prev, ...patch }))}
+          onSleepFormChange={(patch) =>
+            page.setSleepForm((prev) => ({ ...prev, ...patch }))
+          }
+          onGrowthFormChange={(patch) =>
+            page.setGrowthForm((prev) => ({ ...prev, ...patch }))
+          }
           onSubmitFeeding={page.handleSubmitFeeding}
           onSubmitSleep={page.handleSubmitSleep}
           onSubmitGrowth={page.handleSubmitGrowth}
@@ -121,5 +174,5 @@ export default function GrowthPage() {
         />
       ) : null}
     </View>
-  )
+  );
 }

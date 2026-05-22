@@ -1,9 +1,8 @@
 /**
- * 早教页入口：三 Tab 容器，具体 UI 拆分到 components。
+ * 早教页入口：游客态与登录态分流，登录态三 Tab 容器。
  */
-import { ScrollView, Text, View } from '@tarojs/components'
-import Taro from '@tarojs/taro'
-import { useCallback, useMemo } from 'react'
+import { ScrollView, View } from '@tarojs/components'
+import { useCallback } from 'react'
 import type { PlanItemView } from '../../api/education'
 import { BabyStatusBar } from '../../components/business/baby-status-bar'
 import { useAppContext } from '../../context/AppContext'
@@ -12,6 +11,7 @@ import {
   useCustomTabBarSelected,
 } from '../../utils/custom-tab-bar'
 import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
+import { EarlyEduGuestView } from './components/EarlyEduGuestView'
 import { EarlyEduTabs } from './components/EarlyEduTabs'
 import { GameLibraryTab } from './components/game-library/GameLibraryTab'
 import { MyPlanTab } from './components/my-plan/MyPlanTab'
@@ -21,10 +21,9 @@ import { WeeklyPlanTab } from './components/weekly-plan/WeeklyPlanTab'
 import { useEarlyEduPage } from './hooks/use-early-edu-page'
 import styles from './index.module.scss'
 
-export default function EarlyEduPage() {
+function EarlyEduLoggedInPage() {
   const page = useEarlyEduPage()
   const { fontScale } = useAppContext()
-  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.earlyEdu)
 
   const handleOpenPlan = useCallback(
     (plan: PlanItemView) => {
@@ -40,14 +39,6 @@ export default function EarlyEduPage() {
   }, [page])
 
   const baby = page.weeklyPlan?.baby
-  const guestStatusBarPadding = useMemo(() => {
-    try {
-      const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
-      return `${height + 18}px`
-    } catch {
-      return '92rpx'
-    }
-  }, [])
 
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
@@ -60,12 +51,7 @@ export default function EarlyEduPage() {
             gender={baby.gender}
           />
         </View>
-      ) : (
-        <View className={styles.guestHeader} style={{ paddingTop: guestStatusBarPadding }}>
-          <Text className={styles.guestHeaderTitle}>早教游戏</Text>
-          <Text className={styles.guestHeaderSub}>科学游戏 · 快乐成长</Text>
-        </View>
-      )}
+      ) : null}
 
       <View className={styles.sheet}>
         <EarlyEduTabs activeTab={page.activeTab} onTabChange={page.setActiveTab} />
@@ -74,7 +60,7 @@ export default function EarlyEduPage() {
             {page.activeTab === 'weekly' ? (
               <WeeklyPlanTab
                 weeklyPlan={page.weeklyPlan}
-                isGuest={page.isGuest}
+                isGuest={false}
                 onRequireLogin={page.requireLogin}
                 onOpenPlan={handleOpenPlan}
                 onJoinPlan={page.joinPlan}
@@ -98,7 +84,7 @@ export default function EarlyEduPage() {
               <MyPlanTab
                 items={page.myPlanItems}
                 calendarDays={page.myPlanCalendarDays}
-                isGuest={page.isGuest}
+                isGuest={false}
                 onRequireLogin={page.requireLogin}
                 onSelectDate={page.selectMyPlanDate}
                 onGoWeekly={handleGoWeekly}
@@ -123,4 +109,19 @@ export default function EarlyEduPage() {
       ) : null}
     </View>
   )
+}
+
+export default function EarlyEduPage() {
+  const { isGuest, fontScale } = useAppContext()
+  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.earlyEdu)
+
+  if (isGuest) {
+    return (
+      <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+        <EarlyEduGuestView />
+      </View>
+    )
+  }
+
+  return <EarlyEduLoggedInPage />
 }
