@@ -194,7 +194,7 @@ export class AiService {
       this.messageRepo.create({
         sessionId: session.id,
         role: AiMessageRole.ASSISTANT,
-        content: completion.answer.disclaimer,
+        content: AiService.buildAnswerSummary(completion.answer),
         structuredContent: completion.answer,
         safetyFlag: AiSafetyFlag.NORMAL,
         metadata: { model: completion.model },
@@ -303,7 +303,7 @@ export class AiService {
       this.messageRepo.create({
         sessionId: session.id,
         role: AiMessageRole.ASSISTANT,
-        content: completion.answer.disclaimer,
+        content: AiService.buildAnswerSummary(completion.answer),
         structuredContent: completion.answer,
         safetyFlag: AiSafetyFlag.NORMAL,
         metadata: { model: completion.model },
@@ -367,6 +367,16 @@ export class AiService {
 
   private static buildTitle(content: string): string {
     return content.length > 28 ? `${content.slice(0, 28)}...` : content;
+  }
+
+  private static buildAnswerSummary(answer: {
+    disclaimer: string;
+    sections?: Array<{ items?: string[] }>;
+  }): string {
+    const firstSectionItem = answer.sections
+      ?.flatMap((section) => section.items ?? [])
+      .find((item) => item.trim().length > 0);
+    return firstSectionItem ?? answer.disclaimer;
   }
 
   private static toMessageView(message: AiMessage): AiMessageView {

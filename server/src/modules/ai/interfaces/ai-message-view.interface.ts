@@ -1,13 +1,13 @@
 import { AiMessageRole } from '../enums/ai-message-role.enum';
 import { AiSafetyFlag } from '../enums/ai-safety-flag.enum';
-import { FivePartAnswer } from './five-part-answer.interface';
+import { AiStructuredAnswer } from './five-part-answer.interface';
 
 /** AI 消息前端视图。 */
 export interface AiMessageView {
   id: string;
   role: AiMessageRole;
   content: string;
-  structuredContent?: FivePartAnswer | Record<string, unknown> | null;
+  structuredContent?: AiStructuredAnswer | Record<string, unknown> | null;
   safetyFlag: AiSafetyFlag;
   createdAt: Date;
 }

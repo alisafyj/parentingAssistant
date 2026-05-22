@@ -2,13 +2,13 @@ import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../../../common/entities/base.entity';
 import { AiMessageRole } from '../enums/ai-message-role.enum';
 import { AiSafetyFlag } from '../enums/ai-safety-flag.enum';
-import { FivePartAnswer } from '../interfaces/five-part-answer.interface';
+import { AiStructuredAnswer } from '../interfaces/five-part-answer.interface';
 import { AiSession } from './ai-session.entity';
 
 /**
  * AI 消息实体。
  *
- * content 保存可读摘要，structuredContent 保存五段式结构化回答或紧急响应元数据。
+ * content 保存可读摘要，structuredContent 保存通用结构化回答或紧急响应元数据。
  */
 @Entity({ name: 'ai_messages' })
 @Index('idx_ai_messages_session_created', ['sessionId', 'createdAt'])
@@ -29,14 +29,14 @@ export class AiMessage extends BaseEntity {
   @Column({ type: 'text', comment: '消息内容' })
   content!: string;
 
-  /** 五段式回答、追问按钮、模型元数据等结构化内容 */
+  /** 结构化分段回答、追问按钮、模型元数据等结构化内容 */
   @Column({
     name: 'structured_content',
     type: 'jsonb',
     nullable: true,
     comment: '结构化内容',
   })
-  structuredContent?: FivePartAnswer | Record<string, unknown> | null;
+  structuredContent?: AiStructuredAnswer | Record<string, unknown> | null;
 
   /** 安全标记 */
   @Column({

@@ -5,7 +5,7 @@ import { AiMessageRole } from './enums/ai-message-role.enum';
 describe('AiPromptService', () => {
   const service = new AiPromptService();
 
-  it('构造包含五段式 JSON 约束和宝宝上下文的系统 Prompt', () => {
+  it('构造包含通用 sections JSON 约束和宝宝上下文的系统 Prompt', () => {
     const messages = service.buildMessages(
       {
         id: 'baby-id',
@@ -20,7 +20,9 @@ describe('AiPromptService', () => {
     expect(messages[0].role).toBe('system');
     expect(messages[0].content).toContain(DISCLAIMER);
     expect(messages[0].content).toContain('严格 JSON');
-    expect(messages[0].content).toContain('possibleReasons');
+    expect(messages[0].content).toContain('answerType');
+    expect(messages[0].content).toContain('sections');
+    expect(messages[0].content).toContain('禁止把所有问题都套成“可能原因”');
     expect(messages[0].content).toContain('小名 小周');
     expect(messages.at(-1)).toEqual({
       role: 'user',

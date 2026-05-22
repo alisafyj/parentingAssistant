@@ -4,7 +4,12 @@ import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
 import { buildStreamingDisplayText } from '../utils/ai-stream-display.util';
 import { DeepSeekChatMessage, DeepSeekCompletionResult } from '../interfaces/deepseek-message.interface';
-import { FivePartAnswer } from '../interfaces/five-part-answer.interface';
+import {
+  AiAnswerSection,
+  AiAnswerType,
+  AiStructuredAnswer,
+  FivePartAnswer,
+} from '../interfaces/five-part-answer.interface';
 import { DISCLAIMER } from '../ai-prompt.service';
 
 interface DeepSeekChoice {
@@ -184,25 +189,116 @@ export class DeepSeekProvider {
     }
   }
 
-  static parseAnswer(rawContent: string): FivePartAnswer {
+  static parseAnswer(rawContent: string): AiStructuredAnswer {
     try {
-      const parsed = JSON.parse(rawContent) as Partial<FivePartAnswer>;
+      const parsed = JSON.parse(rawContent) as
+        | Partial<AiStructuredAnswer>
+        | Partial<FivePartAnswer>;
       return DeepSeekProvider.normalizeAnswer(parsed);
     } catch {
       return DeepSeekProvider.fallbackAnswer();
     }
   }
 
-  private static normalizeAnswer(value: Partial<FivePartAnswer>): FivePartAnswer {
+  private static normalizeAnswer(
+    value: Partial<AiStructuredAnswer> | Partial<FivePartAnswer>,
+  ): AiStructuredAnswer {
+    if ('sections' in value && Array.isArray(value.sections)) {
+      const sections = DeepSeekProvider.normalizeSections(value.sections);
+      return {
+        disclaimer: value.disclaimer || DISCLAIMER,
+        answerType: DeepSeekProvider.normalizeAnswerType(value.answerType),
+        sections: sections.length > 0
+          ? sections
+          : DeepSeekProvider.fallbackAnswer().sections,
+        followUps: DeepSeekProvider.asStringArray(value.followUps).slice(0, 2),
+      };
+    }
+
+    return DeepSeekProvider.fromFivePartAnswer(value as Partial<FivePartAnswer>);
+  }
+
+  private static fromFivePartAnswer(
+    value: Partial<FivePartAnswer>,
+  ): AiStructuredAnswer {
+    const sections: AiAnswerSection[] = [
+      {
+        key: 'possibleReasons',
+        title: '可能原因',
+        items: DeepSeekProvider.asStringArray(value.possibleReasons),
+      },
+      {
+        key: 'suggestedActions',
+        title: '建议做',
+        items: DeepSeekProvider.asStringArray(value.suggestedActions),
+      },
+      {
+        key: 'avoidActions',
+        title: '不建议做',
+        items: DeepSeekProvider.asStringArray(value.avoidActions),
+      },
+      {
+        key: 'dangerSignals',
+        title: '危险信号',
+        items: DeepSeekProvider.asStringArray(value.dangerSignals),
+        level: 'warning' as const,
+      },
+      {
+        key: 'sources',
+        title: '权威来源',
+        items: DeepSeekProvider.asStringArray(value.sources),
+      },
+    ].filter((section) => section.items.length > 0);
+
     return {
       disclaimer: value.disclaimer || DISCLAIMER,
-      possibleReasons: DeepSeekProvider.asStringArray(value.possibleReasons),
-      suggestedActions: DeepSeekProvider.asStringArray(value.suggestedActions),
-      avoidActions: DeepSeekProvider.asStringArray(value.avoidActions),
-      dangerSignals: DeepSeekProvider.asStringArray(value.dangerSignals),
-      sources: DeepSeekProvider.asStringArray(value.sources),
+      answerType: 'symptom',
+      sections: sections.length > 0
+        ? sections
+        : DeepSeekProvider.fallbackAnswer().sections,
       followUps: DeepSeekProvider.asStringArray(value.followUps).slice(0, 2),
     };
+  }
+
+  private static normalizeSections(value: unknown): AiAnswerSection[] {
+    if (!Array.isArray(value)) {
+      return [];
+    }
+
+    return value
+      .map((section, index): AiAnswerSection | null => {
+        if (!section || typeof section !== 'object') {
+          return null;
+        }
+
+        const candidate = section as Partial<AiAnswerSection>;
+        const title = typeof candidate.title === 'string'
+          ? candidate.title.trim()
+          : '';
+        const items = DeepSeekProvider.asStringArray(candidate.items);
+        if (!title || items.length === 0) {
+          return null;
+        }
+
+        return {
+          key: typeof candidate.key === 'string' && candidate.key.trim()
+            ? candidate.key.trim()
+            : `section-${index + 1}`,
+          title,
+          items,
+          level: candidate.level === 'warning' ? 'warning' : 'normal',
+        };
+      })
+      .filter((section): section is AiAnswerSection => Boolean(section));
+  }
+
+  private static normalizeAnswerType(value: unknown): AiAnswerType {
+    return value === 'symptom' ||
+      value === 'advice' ||
+      value === 'howto' ||
+      value === 'knowledge'
+      ? value
+      : 'knowledge';
   }
 
   private static asStringArray(value: unknown): string[] {
@@ -212,14 +308,42 @@ export class DeepSeekProvider {
     return value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
   }
 
-  private static fallbackAnswer(): FivePartAnswer {
+  private static fallbackAnswer(): AiStructuredAnswer {
     return {
       disclaimer: DISCLAIMER,
-      possibleReasons: ['这个问题需要结合宝宝月龄、持续时间和伴随表现综合判断。'],
-      suggestedActions: ['循证医学认为，可以先记录症状出现的时间、频次和诱因，便于后续咨询儿科医生。'],
-      avoidActions: ['不要仅凭单一表现自行判断疾病，也不要自行使用药物。'],
-      dangerSignals: ['如出现呼吸困难、精神反应差、持续高热、便血等危险信号，请及时就医。'],
-      sources: ['AAP 育儿科普原则', '世界卫生组织儿童健康科普原则'],
+      answerType: 'knowledge',
+      sections: [
+        {
+          key: 'coreConclusion',
+          title: '核心结论',
+          items: ['这个问题需要结合宝宝月龄、持续时间和伴随表现综合判断。'],
+        },
+        {
+          key: 'suggestedActions',
+          title: '建议做',
+          items: [
+            '循证医学认为，可以先记录相关表现的时间、频次和诱因，便于后续咨询儿科医生。',
+          ],
+        },
+        {
+          key: 'avoidActions',
+          title: '不建议做',
+          items: ['不要仅凭单一表现自行判断疾病，也不要自行使用药物。'],
+        },
+        {
+          key: 'medicalSignals',
+          title: '何时咨询医生',
+          items: [
+            '如出现呼吸困难、精神反应差、持续高热、便血等危险信号，请及时就医。',
+          ],
+          level: 'warning',
+        },
+        {
+          key: 'sources',
+          title: '权威来源',
+          items: ['AAP 育儿科普原则', '世界卫生组织儿童健康科普原则'],
+        },
+      ],
       followUps: ['需要我帮你整理观察记录吗？'],
     };
   }

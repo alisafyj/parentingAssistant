@@ -2,7 +2,7 @@
  * AI 助手主页面 Hook。
  */
 import Taro, { useDidShow } from '@tarojs/taro'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AiMessageRole,
   AiSafetyFlag,
@@ -11,6 +11,7 @@ import {
   sendAiMessageStream,
   type AiMessageView,
   type EmergencyResponse,
+  type SendAiMessageResult,
 } from '../../../api/ai'
 import { useAppContext } from '../../../context/AppContext'
 import type { AiPresetCategoryKey } from '../types'
@@ -50,6 +51,9 @@ function createLocalUserMessage(content: string): AiMessageView {
   }
 }
 
+const TYPEWRITER_INTERVAL_MS = 24
+const TYPEWRITER_STEP = 2
+
 export function useAiAssistantPage(): UseAiAssistantPageResult {
   const { currentBaby, isGuest, refreshCurrentBabyWeekAge } = useAppContext()
   const [sessionId, setSessionId] = useState('')
@@ -61,6 +65,10 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
   const [streamingText, setStreamingText] = useState('')
   const [emergency, setEmergency] = useState<EmergencyResponse | null>(null)
   const [generating, setGenerating] = useState(false)
+  const streamingTargetRef = useRef('')
+  const streamingDisplayedRef = useRef('')
+  const typingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const typingCompleteResolverRef = useRef<(() => void) | null>(null)
 
   const babyLabel = useMemo(() => {
     if (!currentBaby?.weekNumber && currentBaby?.weekNumber !== 0) {
@@ -99,6 +107,75 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     void loadSessionFromRoute()
   }, [loadSessionFromRoute])
 
+  const stopTypewriter = useCallback(() => {
+    if (typingTimerRef.current) {
+      clearInterval(typingTimerRef.current)
+      typingTimerRef.current = null
+    }
+  }, [])
+
+  const resolveTypingComplete = useCallback(() => {
+    typingCompleteResolverRef.current?.()
+    typingCompleteResolverRef.current = null
+  }, [])
+
+  const resetTypewriter = useCallback(() => {
+    stopTypewriter()
+    streamingTargetRef.current = ''
+    streamingDisplayedRef.current = ''
+    setStreamingText('')
+    resolveTypingComplete()
+  }, [resolveTypingComplete, stopTypewriter])
+
+  const startTypewriter = useCallback(() => {
+    if (typingTimerRef.current) {
+      return
+    }
+
+    typingTimerRef.current = setInterval(() => {
+      const targetText = streamingTargetRef.current
+      const displayedText = streamingDisplayedRef.current
+
+      if (displayedText.length >= targetText.length) {
+        stopTypewriter()
+        resolveTypingComplete()
+        return
+      }
+
+      const nextText = targetText.slice(
+        0,
+        Math.min(displayedText.length + TYPEWRITER_STEP, targetText.length),
+      )
+      streamingDisplayedRef.current = nextText
+      setStreamingText(nextText)
+    }, TYPEWRITER_INTERVAL_MS)
+  }, [resolveTypingComplete, stopTypewriter])
+
+  const updateTypewriterTarget = useCallback(
+    (targetText: string) => {
+      if (targetText.length < streamingTargetRef.current.length) {
+        streamingDisplayedRef.current = ''
+        setStreamingText('')
+      }
+      streamingTargetRef.current = targetText
+      startTypewriter()
+    },
+    [startTypewriter],
+  )
+
+  const waitTypewriterComplete = useCallback(() => {
+    if (streamingDisplayedRef.current.length >= streamingTargetRef.current.length) {
+      return Promise.resolve()
+    }
+
+    return new Promise<void>((resolve) => {
+      typingCompleteResolverRef.current = resolve
+      startTypewriter()
+    })
+  }, [startTypewriter])
+
+  useEffect(() => resetTypewriter, [resetTypewriter])
+
   useDidShow(() => {
     if (!isGuest) {
       void refreshCurrentBabyWeekAge()
@@ -122,7 +199,7 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     const detail = await createAiSession(currentBaby?.id)
     setSessionId(detail.id)
     setMessages([])
-    setStreamingText('')
+    resetTypewriter()
     setEmergency(null)
     setPresetCollapsed(false)
     setInputValue('')
@@ -164,9 +241,10 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
       }
 
       setGenerating(true)
-      setStreamingText('')
+      resetTypewriter()
       try {
         const id = await ensureSession()
+        let finalResult: SendAiMessageResult | null = null
         await sendAiMessageStream(id, content, {
           onMeta: (data) => {
             if (data.contextExpired) {
@@ -174,11 +252,11 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
             }
           },
           onDelta: ({ displayText }) => {
-            setStreamingText(displayText)
+            updateTypewriterTarget(displayText)
           },
           onEmergency: (data) => {
             setEmergency(data.emergency)
-            setStreamingText('')
+            resetTypewriter()
             setMessages((prev) => [
               ...prev.filter((item) => item.id !== localMessage.id),
               data.userMessage,
@@ -186,24 +264,36 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
             ])
           },
           onDone: (data) => {
-            setStreamingText('')
-            setMessages((prev) => [
-              ...prev.filter((item) => item.id !== localMessage.id),
-              data.userMessage,
-              data.assistantMessage,
-            ])
+            finalResult = data
           },
           onError: (message) => {
-            setStreamingText('')
+            resetTypewriter()
             void Taro.showToast({ title: message, icon: 'none' })
           },
         })
+        await waitTypewriterComplete()
+        if (finalResult) {
+          setMessages((prev) => [
+            ...prev.filter((item) => item.id !== localMessage.id),
+            finalResult.userMessage,
+            finalResult.assistantMessage,
+          ])
+        }
       } finally {
         setGenerating(false)
-        setStreamingText('')
+        resetTypewriter()
       }
     },
-    [ensureSession, generating, inputValue, isGuest, requireLogin],
+    [
+      ensureSession,
+      generating,
+      inputValue,
+      isGuest,
+      requireLogin,
+      resetTypewriter,
+      updateTypewriterTarget,
+      waitTypewriterComplete,
+    ],
   )
 
   const togglePresetExpanded = useCallback(() => {

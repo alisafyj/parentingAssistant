@@ -73,7 +73,7 @@ export class AiController {
     return this.aiService.deleteSession(user.userId, sessionId);
   }
 
-  /** 发送消息并获取五段式结构化回复。 */
+  /** 发送消息并获取通用结构化回复。 */
   @Post('sessions/:id/messages')
   sendMessage(
     @CurrentUser() user: AuthUser,

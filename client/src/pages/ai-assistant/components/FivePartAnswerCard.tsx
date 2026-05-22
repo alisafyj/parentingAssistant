@@ -1,30 +1,37 @@
 /**
- * 五段式 AI 回答卡片。
+ * 通用结构化 AI 回答卡片。
  */
 import { Text, View } from '@tarojs/components'
-import type { FivePartAnswer } from '../../../api/ai'
+import type { AiAnswerSection, AiStructuredAnswer } from '../../../api/ai'
 import styles from '../index.module.scss'
 
-export interface FivePartAnswerCardProps {
-  answer: FivePartAnswer
+const ANSWER_TYPE_LABEL_MAP: Record<AiStructuredAnswer['answerType'], string> = {
+  symptom: '症状分析',
+  advice: '咨询建议',
+  howto: '操作方法',
+  knowledge: '知识科普',
+}
+
+export interface StructuredAnswerCardProps {
+  answer: AiStructuredAnswer
   onFollowUpClick: (question: string) => void
 }
 
 interface AnswerSectionProps {
-  title: string
-  items: string[]
-  danger?: boolean
+  section: AiAnswerSection
 }
 
-function AnswerSection({ title, items, danger = false }: AnswerSectionProps) {
-  if (items.length === 0) {
+function AnswerSection({ section }: AnswerSectionProps) {
+  if (section.items.length === 0) {
     return null
   }
 
+  const isWarning = section.level === 'warning'
+
   return (
-    <View className={`${styles.answerSection} ${danger ? styles.answerSectionDanger : ''}`}>
-      <Text className={styles.answerSectionTitle}>{title}</Text>
-      {items.map((item) => (
+    <View className={`${styles.answerSection} ${isWarning ? styles.answerSectionDanger : ''}`}>
+      <Text className={styles.answerSectionTitle}>{section.title}</Text>
+      {section.items.map((item) => (
         <Text key={item} className={styles.answerBullet}>
           • {item}
         </Text>
@@ -33,18 +40,21 @@ function AnswerSection({ title, items, danger = false }: AnswerSectionProps) {
   )
 }
 
-export function FivePartAnswerCard({
+export function StructuredAnswerCard({
   answer,
   onFollowUpClick,
-}: FivePartAnswerCardProps) {
+}: StructuredAnswerCardProps) {
   return (
     <View className={styles.answerCard}>
+      <View className={styles.answerMetaRow}>
+        <Text className={styles.answerTypeBadge}>
+          {ANSWER_TYPE_LABEL_MAP[answer.answerType]}
+        </Text>
+      </View>
       <Text className={styles.answerDisclaimer}>{answer.disclaimer}</Text>
-      <AnswerSection title='可能原因' items={answer.possibleReasons} />
-      <AnswerSection title='建议做' items={answer.suggestedActions} />
-      <AnswerSection title='不建议做' items={answer.avoidActions} />
-      <AnswerSection title='危险信号' items={answer.dangerSignals} danger />
-      <AnswerSection title='权威来源' items={answer.sources} />
+      {answer.sections.map((section) => (
+        <AnswerSection key={section.key} section={section} />
+      ))}
       {answer.followUps.length > 0 ? (
         <View className={styles.followUpRow}>
           {answer.followUps.map((question) => (

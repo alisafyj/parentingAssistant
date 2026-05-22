@@ -31,7 +31,7 @@ flowchart TD
     U -- 未命中 --> W{会话是否超过 24 小时无消息}
     W -- 是 --> X[切断旧上下文并提示开启新上下文]
     W -- 否 --> Y[读取该会话最近消息作为上下文]
-    X --> Z[构造五段式 Prompt]
+    X --> Z[构造通用结构化 Prompt]
     Y --> Z
 
     Z --> AA[POST /api/ai/sessions/:id/messages/stream 建立 SSE 流]
@@ -40,12 +40,12 @@ flowchart TD
     AC --> AD[event:delta 推送展示文本]
     AD --> AE[前端逐段渲染流式气泡]
     AB --> AF{流式结束后 JSON 是否完整}
-    AF -- 否 --> AG[后端按兜底模板转为五段式结构]
-    AF -- 是 --> AH[校验五段式字段与追问按钮]
+    AF -- 否 --> AG[后端按兜底模板转为通用 sections 结构]
+    AF -- 是 --> AH[校验 answerType、sections 与追问按钮]
     AG --> AI[保存用户消息与 AI 消息]
     AH --> AI
-    AI --> AJ[event:done 返回结构化五段式回答]
-    AJ --> AK[前端切换为五段式卡片与追问按钮]
+    AI --> AJ[event:done 返回通用结构化回答]
+    AJ --> AK[前端切换为通用分段卡片与追问按钮]
 
     subgraph 安全规则
         S1[前端预检只做体验拦截]

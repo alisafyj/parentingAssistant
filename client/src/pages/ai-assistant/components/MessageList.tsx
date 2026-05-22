@@ -6,9 +6,9 @@ import {
   AiMessageRole,
   AiSafetyFlag,
   type AiMessageView,
-  type FivePartAnswer,
 } from '../../../api/ai'
-import { FivePartAnswerCard } from './FivePartAnswerCard'
+import { StructuredAnswerCard } from './FivePartAnswerCard'
+import { normalizeStructuredAnswer } from '../utils/structured-answer'
 import styles from '../index.module.scss'
 
 export interface MessageListProps {
@@ -16,15 +16,6 @@ export interface MessageListProps {
   generating: boolean
   streamingText: string
   onFollowUpClick: (question: string) => void
-}
-
-function isFivePartAnswer(value: unknown): value is FivePartAnswer {
-  return Boolean(
-    value &&
-      typeof value === 'object' &&
-      'possibleReasons' in value &&
-      'suggestedActions' in value,
-  )
 }
 
 export function MessageList({
@@ -37,18 +28,19 @@ export function MessageList({
     <View className={styles.messageList}>
       {messages.map((message) => {
         const isUser = message.role === AiMessageRole.USER
+        const structuredAnswer = normalizeStructuredAnswer(message.structuredContent)
         if (
           message.role === AiMessageRole.ASSISTANT &&
           message.safetyFlag === AiSafetyFlag.NORMAL &&
-          isFivePartAnswer(message.structuredContent)
+          structuredAnswer
         ) {
           return (
             <View key={message.id} className={styles.aiMessageRow}>
               <View className={styles.robotAvatarSmall}>
                 <Text>🤖</Text>
               </View>
-              <FivePartAnswerCard
-                answer={message.structuredContent}
+              <StructuredAnswerCard
+                answer={structuredAnswer}
                 onFollowUpClick={onFollowUpClick}
               />
             </View>

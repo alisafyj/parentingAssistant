@@ -11,7 +11,7 @@ ai/
 ├── dto/                         # HTTP 入参与响应 DTO
 ├── entities/                    # AISession / AIMessage
 ├── enums/                       # 会话状态、消息角色、安全标记
-├── interfaces/                  # DeepSeek 结构、五段式回答结构
+├── interfaces/                  # DeepSeek 结构、通用结构化回答结构
 ├── providers/                   # DeepSeekProvider 等外部服务封装
 ├── utils/                       # 纯函数与单测
 ├── ai.controller.ts
@@ -26,7 +26,7 @@ ai/
 - 会话管理：`POST /api/ai/sessions` 新建会话；历史列表、详情和删除均需要登录。
 - 消息发送：保存用户消息前先做后端安全围栏检查，未命中才构造 Prompt 并调用 DeepSeek。
 - 安全围栏：育儿期和预产期紧急词都需要覆盖，命中后返回 `flag=emergency` 的结构化响应。
-- 五段式回答：后端返回结构化 JSON，包含可能原因、建议做、不建议做、危险信号、权威来源和追问按钮。
+- 通用结构化回答：后端返回 `answerType + sections + followUps`，根据症状、建议、方法、知识类问题动态生成分段标题。
 - 会话断开：会话 24 小时无新消息后切断上下文，后续提问按新上下文处理。
 
 ## 环境变量
@@ -44,4 +44,4 @@ AI_EMERGENCY_PHONE=120
 cd server && npm test -- --testPathPattern=ai
 ```
 
-覆盖重点：安全词命中、五段式 Prompt/解析、DeepSeek Provider 错误映射、会话 24 小时断开、删除权限。
+覆盖重点：安全词命中、通用 sections Prompt/解析、DeepSeek Provider 错误映射、会话 24 小时断开、删除权限。

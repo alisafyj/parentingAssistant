@@ -1,4 +1,5 @@
-import { parseSseBuffer } from './ai-stream-request'
+import { describe, expect, it } from 'vitest'
+import { parseSseBuffer } from './sse-parser'
 
 describe('parseSseBuffer', () => {
   it('解析完整 SSE 事件', () => {

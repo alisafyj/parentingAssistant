@@ -28,6 +28,22 @@ export interface FivePartAnswer {
   followUps: string[]
 }
 
+export type AiAnswerType = 'symptom' | 'advice' | 'howto' | 'knowledge'
+
+export interface AiAnswerSection {
+  key: string
+  title: string
+  items: string[]
+  level?: 'normal' | 'warning'
+}
+
+export interface AiStructuredAnswer {
+  disclaimer: string
+  answerType: AiAnswerType
+  sections: AiAnswerSection[]
+  followUps: string[]
+}
+
 export interface EmergencyResponse {
   flag: 'emergency'
   message: string
@@ -39,7 +55,7 @@ export interface AiMessageView {
   id: string
   role: AiMessageRole
   content: string
-  structuredContent?: FivePartAnswer | EmergencyResponse | null
+  structuredContent?: AiStructuredAnswer | FivePartAnswer | EmergencyResponse | null
   safetyFlag: AiSafetyFlag
   createdAt: string
 }

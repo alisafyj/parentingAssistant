@@ -65,7 +65,7 @@ describe('AiService', () => {
     );
   });
 
-  it('普通问题调用 DeepSeek 并返回五段式回答', async () => {
+  it('普通问题调用 DeepSeek 并返回通用结构化回答', async () => {
     const sessionRepo = createRepoMock<AiSession>();
     const messageRepo = createRepoMock<AiMessage>();
     const session = {
@@ -81,11 +81,20 @@ describe('AiService', () => {
       complete: jest.fn().mockResolvedValue({
         answer: {
           disclaimer: '以下为育儿科普参考，不能替代医生诊断。',
-          possibleReasons: ['原因'],
-          suggestedActions: ['AAP 建议观察'],
-          avoidActions: ['不要自行用药'],
-          dangerSignals: ['危险信号'],
-          sources: ['AAP'],
+          answerType: 'advice',
+          sections: [
+            {
+              key: 'coreConclusion',
+              title: '核心结论',
+              items: ['通常不需要额外补钙'],
+            },
+            {
+              key: 'medicalSignals',
+              title: '何时咨询医生',
+              items: ['生长曲线异常时咨询医生'],
+              level: 'warning',
+            },
+          ],
           followUps: ['追问'],
         },
         rawContent: '{}',
@@ -115,7 +124,13 @@ describe('AiService', () => {
     expect(deepSeek.complete).toHaveBeenCalledTimes(1);
     expect(result.assistantMessage.structuredContent).toEqual(
       expect.objectContaining({
-        possibleReasons: ['原因'],
+        answerType: 'advice',
+        sections: expect.arrayContaining([
+          expect.objectContaining({
+            title: '核心结论',
+            items: ['通常不需要额外补钙'],
+          }),
+        ]),
         followUps: ['追问'],
       }),
     );
