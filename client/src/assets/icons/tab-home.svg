@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="81" height="81" viewBox="0 0 81 81" fill="none" aria-hidden="true">
   <path
-    stroke="currentColor"
+    stroke="#9a9aa8"
     stroke-width="3.2"
     stroke-linecap="round"
     stroke-linejoin="round"
     d="M22 40 40 22l18 18M24 40v18h32V40"
   />
   <path
-    stroke="currentColor"
+    stroke="#9a9aa8"
     stroke-width="3.2"
     stroke-linecap="round"
     stroke-linejoin="round"

@@ -11,14 +11,14 @@ const TAB_BAR_LIST = [
     route: 'pages/index/index',
     text: '首页',
     iconPath: '/assets/icons/tab-home.svg',
-    selectedIconPath: '/assets/icons/tab-home.svg',
+    selectedIconPath: '/assets/icons/tab-home-active.svg',
   },
   {
     pagePath: '/pages/growth/index',
     route: 'pages/growth/index',
     text: '成长',
     iconPath: '/assets/icons/tab-growth.svg',
-    selectedIconPath: '/assets/icons/tab-growth.svg',
+    selectedIconPath: '/assets/icons/tab-growth-active.svg',
   },
   {
     pagePath: '/pages/ai-assistant/index',
@@ -33,14 +33,14 @@ const TAB_BAR_LIST = [
     route: 'pages/early-edu/index',
     text: '早教',
     iconPath: '/assets/icons/tab-edu.svg',
-    selectedIconPath: '/assets/icons/tab-edu.svg',
+    selectedIconPath: '/assets/icons/tab-edu-active.svg',
   },
   {
     pagePath: '/pages/mine/index',
     route: 'pages/mine/index',
     text: '我的',
     iconPath: '/assets/icons/tab-mine.svg',
-    selectedIconPath: '/assets/icons/tab-mine.svg',
+    selectedIconPath: '/assets/icons/tab-mine-active.svg',
   },
 ]
 

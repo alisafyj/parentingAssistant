@@ -1,6 +1,5 @@
 <!-- 自定义底部 TabBar：AI 助手居中突出 -->
 <view class="tab-bar">
-  <view class="center-dock"></view>
   <block wx:for="{{list}}" wx:key="pagePath" wx:for-index="idx">
     <view
       wx:if="{{item.isCenter}}"
@@ -8,9 +7,11 @@
       data-index="{{idx}}"
       catchtap="switchTab"
     >
-      <view class="center-button {{selected === idx ? 'center-button-active' : ''}}">
-        <image class="center-icon" src="{{item.iconPath}}" mode="aspectFill" />
-      </view>
+      <image
+        class="center-icon {{selected === idx ? 'center-icon-active' : ''}}"
+        src="{{item.iconPath}}"
+        mode="aspectFit"
+      />
       <text class="center-text {{selected === idx ? 'text-active' : ''}}">{{item.text}}</text>
     </view>
 
@@ -20,13 +21,11 @@
       data-index="{{idx}}"
       catchtap="switchTab"
     >
-      <view class="tab-icon-wrap {{selected === idx ? 'tab-icon-wrap-active' : ''}}">
-        <image
-          class="tab-icon"
-          src="{{selected === idx ? item.selectedIconPath : item.iconPath}}"
-          mode="aspectFit"
-        />
-      </view>
+      <image
+        class="tab-icon {{selected === idx ? 'tab-icon-active' : ''}}"
+        src="{{selected === idx ? item.selectedIconPath : item.iconPath}}"
+        mode="aspectFit"
+      />
       <text class="tab-text {{selected === idx ? 'text-active' : ''}}">{{item.text}}</text>
     </view>
   </block>
