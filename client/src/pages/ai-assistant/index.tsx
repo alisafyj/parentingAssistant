@@ -17,7 +17,7 @@ import styles from './index.module.scss'
 function getHeaderPaddingTop(): string {
   try {
     const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
-    return `${height + 18}px`
+    return `${height + 38}px`
   } catch {
     return '92rpx'
   }
