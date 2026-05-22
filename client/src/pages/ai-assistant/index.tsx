@@ -4,6 +4,8 @@
 import { ScrollView, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useMemo } from 'react'
+import { useAppContext } from '../../context/AppContext'
+import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { AiHeader } from './components/AiHeader'
 import { ChatInputBar } from './components/ChatInputBar'
 import { DisclaimerBar } from './components/DisclaimerBar'
@@ -25,10 +27,11 @@ function getHeaderPaddingTop(): string {
 
 export default function AiAssistantPage() {
   const page = useAiAssistantPage()
+  const { fontScale } = useAppContext()
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
 
   return (
-    <View className={styles.page}>
+    <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
       <View className={styles.headerWrap} style={{ paddingTop: headerPaddingTop }}>
         <AiHeader
           onNewSession={page.startNewSession}

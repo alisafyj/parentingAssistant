@@ -12,9 +12,14 @@ import * as AuthApi from '../api/auth'
 import type { WxLoginPayload } from '../api/auth'
 import {
   STORAGE_CURRENT_BABY,
+  STORAGE_FONT_SCALE,
   STORAGE_USER_INFO,
 } from '../constants/storage-keys'
 import type { CurrentBabyState, UserInfo } from '../types/user'
+import {
+  normalizeFontScale,
+  type AppFontScale,
+} from '../utils/font-scale'
 import {
   clearPersistedAuth,
   persistLoginSuccess,
@@ -27,12 +32,14 @@ export interface AppContextValue {
   refreshToken: string
   userInfo: UserInfo | null
   currentBaby: CurrentBabyState | null
+  fontScale: AppFontScale
   isGuest: boolean
   loginWithWeChat: (payload: WxLoginPayload) => Promise<void>
   logout: () => Promise<void>
   enterGuestMode: () => void
   setUserInfo: (u: UserInfo | null) => void
   setCurrentBaby: (b: CurrentBabyState | null) => void
+  setFontScale: (scale: AppFontScale) => void
   refreshCurrentBabyWeekAge: () => Promise<void>
 }
 
@@ -49,6 +56,9 @@ export function AppProvider({ children }: PropsWithChildren) {
   const [userInfo, setUserInfoState] = useState<UserInfo | null>(snap0.userInfo)
   const [currentBaby, setCurrentBabyState] = useState<CurrentBabyState | null>(
     snap0.currentBaby,
+  )
+  const [fontScale, setFontScaleState] = useState<AppFontScale>(() =>
+    normalizeFontScale(Taro.getStorageSync(STORAGE_FONT_SCALE)),
   )
   const [isGuest, setIsGuest] = useState(snap0.isGuest)
 
@@ -86,6 +96,11 @@ export function AppProvider({ children }: PropsWithChildren) {
     } else {
       Taro.removeStorageSync(STORAGE_CURRENT_BABY)
     }
+  }, [])
+
+  const setFontScale = useCallback((scale: AppFontScale) => {
+    setFontScaleState(scale)
+    Taro.setStorageSync(STORAGE_FONT_SCALE, scale)
   }, [])
 
   const loginWithWeChat = useCallback(async (payload: WxLoginPayload) => {
@@ -132,12 +147,14 @@ export function AppProvider({ children }: PropsWithChildren) {
       refreshToken,
       userInfo,
       currentBaby,
+      fontScale,
       isGuest,
       loginWithWeChat,
       logout,
       enterGuestMode,
       setUserInfo,
       setCurrentBaby,
+      setFontScale,
       refreshCurrentBabyWeekAge,
     }),
     [
@@ -145,12 +162,14 @@ export function AppProvider({ children }: PropsWithChildren) {
       refreshToken,
       userInfo,
       currentBaby,
+      fontScale,
       isGuest,
       loginWithWeChat,
       logout,
       enterGuestMode,
       setUserInfo,
       setCurrentBaby,
+      setFontScale,
       refreshCurrentBabyWeekAge,
     ],
   )

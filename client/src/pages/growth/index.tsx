@@ -3,6 +3,8 @@
  */
 import { Image, ScrollView, Text, View } from '@tarojs/components'
 import { BabyStatusBar } from '../../components/BabyStatusBar'
+import { useAppContext } from '../../context/AppContext'
+import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { FeedingTab } from './components/FeedingTab'
 import { GrowthMetricTab } from './components/GrowthMetricTab'
 import { GrowthRecordModal } from './components/GrowthRecordModal'
@@ -14,12 +16,13 @@ import styles from './index.module.scss'
 
 export default function GrowthPage() {
   const page = useGrowthPage()
+  const { fontScale } = useAppContext()
   const themeClass =
     styles[`theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`]
 
   if (!page.currentDashboard) {
     return (
-      <View className={styles.page}>
+      <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
         <View className={styles.loadingBox}>
           <Text>{page.loading ? '正在加载成长数据...' : '成长页准备中...'}</Text>
         </View>
@@ -30,7 +33,7 @@ export default function GrowthPage() {
   const view = page.currentDashboard
 
   return (
-    <View className={`${styles.page} ${themeClass}`}>
+    <View className={`${styles.page} ${themeClass} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
       <View className={styles.heroWrap}>
         <Image className={styles.tabHeroBg} src={page.headerBg} mode='aspectFill' />
         <BabyStatusBar

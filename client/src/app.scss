@@ -1,1 +1,22 @@
 @import './components/business/baby-status-bar/baby-status-bar.scss';
+
+.appFontScaleSmall {
+  --app-font-scale: 0.94;
+}
+
+.appFontScaleMedium {
+  --app-font-scale: 1;
+}
+
+.appFontScaleLarge {
+  --app-font-scale: 1.1;
+}
+
+.appFontScaleSmall text,
+.appFontScaleSmall view,
+.appFontScaleMedium text,
+.appFontScaleMedium view,
+.appFontScaleLarge text,
+.appFontScaleLarge view {
+  font-size-adjust: none;
+}

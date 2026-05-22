@@ -5,6 +5,7 @@ import { BusinessException } from '../../common/exceptions/business.exception';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { RedisService } from '../redis/redis.service';
 import { CreateBabyDto } from './dto/create-baby.dto';
+import { UpdateBabyDto } from './dto/update-baby.dto';
 import { BabyMemberRole } from './enums/baby-member-role.enum';
 import { BabyProfileMode } from './enums/baby-profile-mode.enum';
 import { BabyMember } from './entities/baby-member.entity';
@@ -37,6 +38,11 @@ export interface BabyListItem {
   expectedDate?: string | null;
   avatarUrl?: string | null;
   role?: BabyMemberRole;
+}
+
+export interface BabyProfileView extends BabyListItem {
+  feedingType?: Baby['feedingType'] | null;
+  allergyInfo?: string | null;
 }
 
 @Injectable()
@@ -179,6 +185,59 @@ export class BabyService {
     return babies;
   }
 
+  /**
+   * 编辑宝宝档案。
+   *
+   * P0 仅允许 Owner 修改，避免家人/看护者误改生日导致周龄归属全局变化。
+   */
+  async updateProfile(
+    userId: string,
+    babyId: string,
+    dto: UpdateBabyDto,
+  ): Promise<BabyProfileView> {
+    const baby = await this.babyRepo.findOne({ where: { id: babyId } });
+    if (!baby) {
+      throw new BusinessException(404, '宝宝不存在');
+    }
+
+    const member = await this.memberRepo.findOne({
+      where: { babyId, userId },
+    });
+    const isOwner =
+      baby.createdBy === userId || member?.role === BabyMemberRole.OWNER;
+    if (!isOwner) {
+      throw new BusinessException(403, '仅宝宝档案拥有者可编辑');
+    }
+
+    if (dto.name !== undefined) {
+      baby.name = dto.name;
+    }
+    if (dto.gender !== undefined) {
+      baby.gender = dto.gender;
+    }
+    if (dto.birthDate !== undefined) {
+      baby.birthDate = BabyService.normalizeNullableString(dto.birthDate);
+    }
+    if (dto.expectedDate !== undefined) {
+      baby.expectedDate = BabyService.normalizeNullableString(dto.expectedDate);
+    }
+    if (dto.feedingType !== undefined) {
+      baby.feedingType = dto.feedingType;
+    }
+    if (dto.allergyInfo !== undefined) {
+      baby.allergyInfo = BabyService.normalizeNullableString(dto.allergyInfo);
+    }
+    if (dto.avatarUrl !== undefined) {
+      baby.avatarUrl = BabyService.normalizeNullableString(dto.avatarUrl);
+    }
+
+    BabyService.validateProfileDates(baby.birthDate, baby.expectedDate);
+    const saved = await this.babyRepo.save(baby);
+    await this.invalidateUserBabiesCache(userId);
+
+    return BabyService.toProfileView(saved, BabyMemberRole.OWNER);
+  }
+
   async assertUserCanAccessBaby(babyId: string, userId: string): Promise<Baby> {
     const baby = await this.babyRepo.findOne({ where: { id: babyId } });
     if (!baby) {
@@ -207,6 +266,23 @@ export class BabyService {
 
   private async invalidateUserBabiesCache(userId: string): Promise<void> {
     await this.redis.del(BabyService.userBabiesCacheKey(userId));
+  }
+
+  private static toProfileView(
+    baby: Baby,
+    role?: BabyMemberRole,
+  ): BabyProfileView {
+    return {
+      id: baby.id,
+      name: baby.name,
+      gender: baby.gender,
+      birthDate: baby.birthDate ?? null,
+      expectedDate: baby.expectedDate ?? null,
+      avatarUrl: baby.avatarUrl ?? null,
+      feedingType: baby.feedingType ?? null,
+      allergyInfo: baby.allergyInfo ?? null,
+      role,
+    };
   }
 
   /** 校验模式与日期字段一致性（预产期不得早于服务器「今天」） */
@@ -264,6 +340,35 @@ export class BabyService {
       0,
       0,
     );
+  }
+
+  private static validateProfileDates(
+    birthDate?: string | null,
+    expectedDate?: string | null,
+  ): void {
+    if (birthDate && expectedDate) {
+      throw new BusinessException(400, '出生日期和预产期只能填写一个');
+    }
+
+    if (!birthDate && !expectedDate) {
+      throw new BusinessException(400, '请填写出生日期或预产期');
+    }
+
+    if (expectedDate) {
+      const dueMs = BabyService.parseLocalYmdToStartMs(expectedDate);
+      const todayMs = BabyService.startOfLocalTodayMs();
+      if (dueMs < todayMs) {
+        throw new BusinessException(400, '预产期不得早于今天');
+      }
+    }
+  }
+
+  private static normalizeNullableString(value: string | null): string | null {
+    if (value === null) {
+      return null;
+    }
+    const trimmed = value.trim();
+    return trimmed ? trimmed : null;
   }
 
   private static userBabiesCacheKey(userId: string): string {

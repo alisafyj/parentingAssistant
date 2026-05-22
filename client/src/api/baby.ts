@@ -1,4 +1,4 @@
-import { get, post } from '../utils/request'
+import { get, patch, post } from '../utils/request'
 
 export type BabyProfileMode = 'born' | 'due'
 export type BabyGender = 'male' | 'female' | 'undisclosed'
@@ -33,6 +33,21 @@ export interface BabyListItem {
   role?: string
 }
 
+export interface UpdateBabyPayload {
+  name?: string
+  gender?: BabyGender
+  birthDate?: string | null
+  expectedDate?: string | null
+  feedingType?: BabyFeedingType | null
+  allergyInfo?: string | null
+  avatarUrl?: string | null
+}
+
+export interface BabyProfileView extends BabyListItem {
+  feedingType?: BabyFeedingType | null
+  allergyInfo?: string | null
+}
+
 /** 创建宝宝档案（支持多胞胎同批创建） */
 export function createBabyProfile(
   data: CreateBabyPayload,
@@ -43,4 +58,12 @@ export function createBabyProfile(
 /** 当前用户可访问的宝宝列表 */
 export function listBabies(): Promise<BabyListItem[]> {
   return get<BabyListItem[]>('/baby')
+}
+
+/** 编辑宝宝档案（仅 Owner） */
+export function updateBabyProfile(
+  babyId: string,
+  data: UpdateBabyPayload,
+): Promise<BabyProfileView> {
+  return patch<BabyProfileView>(`/baby/${babyId}`, data)
 }

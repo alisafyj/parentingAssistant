@@ -1,32 +1,313 @@
 /**
- * 我的页（占位）：顶栏固定，内容区独立滚动。
+ * 我的页：控制中心与数据档案馆。
  */
-import { ScrollView, Text, View } from '@tarojs/components'
+import { Image, ScrollView, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { deleteAccountRemote } from '../../api/auth'
+import { listBabies, type BabyListItem } from '../../api/baby'
+import { useAppContext } from '../../context/AppContext'
+import { FONT_SCALE_CLASS_MAP, type AppFontScale } from '../../utils/font-scale'
 import styles from './index.module.scss'
+
+const DEFAULT_AVATAR = '/assets/mine/profile_gender_female.png'
 
 function getHeaderPaddingTop(): string {
   try {
     const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
-    return `${height + 18}px`
+    return `${height + 24}px`
   } catch {
     return '92rpx'
   }
 }
 
+function formatBabyAge(baby?: BabyListItem | null): string {
+  if (!baby) {
+    return '还没有宝宝档案'
+  }
+  if (baby.birthDate) {
+    const days = Math.max(
+      0,
+      Math.floor(
+        (Date.now() - new Date(`${baby.birthDate}T00:00:00`).getTime()) /
+          (24 * 60 * 60 * 1000),
+      ),
+    )
+    const month = Math.floor(days / 30)
+    const week = Math.floor((days % 30) / 7)
+    return `${month}个月第${week + 1}周`
+  }
+  if (baby.expectedDate) {
+    return '预产期宝宝'
+  }
+  return '宝宝档案'
+}
+
+function formatBirthText(baby?: BabyListItem | null): string {
+  if (!baby?.birthDate) {
+    return baby?.expectedDate ? `预产期 ${baby.expectedDate}` : '完善日期后显示'
+  }
+  const days = Math.max(
+    0,
+    Math.floor(
+      (Date.now() - new Date(`${baby.birthDate}T00:00:00`).getTime()) /
+        (24 * 60 * 60 * 1000),
+    ),
+  )
+  return `出生第${days + 1}天`
+}
+
+interface MenuRowProps {
+  icon: string
+  title: string
+  danger?: boolean
+  extra?: string
+  onClick?: () => void
+}
+
+function MenuRow({ icon, title, danger = false, extra, onClick }: MenuRowProps) {
+  return (
+    <View className={styles.menuRow} onClick={onClick}>
+      <Image className={styles.menuIcon} src={icon} mode='aspectFit' />
+      <Text className={`${styles.menuTitle} ${danger ? styles.menuTitleDanger : ''}`}>{title}</Text>
+      {extra ? <Text className={styles.menuExtra}>{extra}</Text> : null}
+      {!danger ? <Text className={styles.chevron}>›</Text> : null}
+    </View>
+  )
+}
+
 export default function MinePage() {
+  const {
+    currentBaby,
+    fontScale,
+    isGuest,
+    logout,
+    setCurrentBaby,
+    setFontScale,
+  } = useAppContext()
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
+  const [babies, setBabies] = useState<BabyListItem[]>([])
+  const activeBaby = useMemo(
+    () => babies.find((baby) => baby.id === currentBaby?.id) ?? babies[0] ?? null,
+    [babies, currentBaby?.id],
+  )
+
+  const loadBabies = useCallback(async () => {
+    if (isGuest) {
+      setBabies([])
+      return
+    }
+    const data = await listBabies()
+    setBabies(data)
+    if (!currentBaby?.id && data[0]) {
+      setCurrentBaby({
+        id: data[0].id,
+        name: data[0].name,
+        gender: data[0].gender,
+      })
+    }
+  }, [currentBaby?.id, isGuest, setCurrentBaby])
+
+  useEffect(() => {
+    void loadBabies()
+  }, [loadBabies])
+
+  const selectBaby = useCallback(
+    (baby: BabyListItem) => {
+      setCurrentBaby({
+        id: baby.id,
+        name: baby.name,
+        gender: baby.gender,
+      })
+    },
+    [setCurrentBaby],
+  )
+
+  const openBabyEdit = useCallback(() => {
+    if (!activeBaby) {
+      void Taro.navigateTo({ url: '/pages/baby/create/index' })
+      return
+    }
+    void Taro.navigateTo({ url: `/pages/mine/baby-edit/index?babyId=${activeBaby.id}` })
+  }, [activeBaby])
+
+  const setFont = useCallback(
+    (scale: AppFontScale) => {
+      setFontScale(scale)
+      void Taro.showToast({ title: '字号已更新', icon: 'none' })
+    },
+    [setFontScale],
+  )
+
+  const handleDeleteAccount = useCallback(async () => {
+    const first = await Taro.showModal({
+      title: '注销账户',
+      content: '注销后将删除账号、宝宝档案、记录和 AI 历史，且不可恢复。',
+      confirmText: '继续注销',
+      confirmColor: '#e45a69',
+    })
+    if (!first.confirm) {
+      return
+    }
+    const second = await Taro.showModal({
+      title: '再次确认',
+      content: '请确认你已经导出需要保留的数据。确认后将立即注销。',
+      confirmText: '确认注销',
+      confirmColor: '#d9354a',
+    })
+    if (!second.confirm) {
+      return
+    }
+    await deleteAccountRemote()
+    await logout()
+    void Taro.reLaunch({ url: '/pages/welcome/index' })
+  }, [logout])
+
+  const placeholder = useCallback((title: string) => {
+    void Taro.showToast({ title: `${title}即将上线`, icon: 'none' })
+  }, [])
+
+  if (isGuest) {
+    return (
+      <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+        <View className={styles.headerWrap} style={{ paddingTop: headerPaddingTop }}>
+          <Text className={styles.title}>我的</Text>
+        </View>
+        <View className={styles.guestPanel}>
+          <Text className={styles.guestTitle}>登录后管理宝宝档案</Text>
+          <Text className={styles.guestText}>同步周龄、导出成长数据，也能安全保留 AI 问答历史。</Text>
+          <View
+            className={styles.loginButton}
+            onClick={() => void Taro.reLaunch({ url: '/pages/welcome/index' })}
+          >
+            <Text>微信一键登录</Text>
+          </View>
+        </View>
+        <View className={styles.card}>
+          <MenuRow
+            icon='/assets/mine/profile_help_blue_q.png'
+            title='帮助与反馈'
+            onClick={() => placeholder('帮助与反馈')}
+          />
+          <MenuRow
+            icon='/assets/mine/profile_disclaimer_green_plus.png'
+            title='免责声明'
+            onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })}
+          />
+        </View>
+      </View>
+    )
+  }
 
   return (
-    <View className={styles.page}>
+    <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
       <View className={styles.headerWrap} style={{ paddingTop: headerPaddingTop }}>
         <Text className={styles.title}>我的</Text>
+        <Image className={styles.topSettingsIcon} src='/assets/mine/profile_settings_top_icon.png' mode='aspectFit' />
       </View>
 
       <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
         <View className={styles.tabContent}>
-          <Text className={styles.placeholder}>功能开发中，敬请期待</Text>
+          <View className={styles.profileCard}>
+            <View className={styles.avatarWrap}>
+              <Image className={styles.avatar} src={activeBaby?.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
+              <Image className={styles.cameraIcon} src='/assets/mine/profile_camera_icon.png' mode='aspectFit' />
+            </View>
+            <View className={styles.profileInfo}>
+              <View className={styles.nameRow}>
+                <Text className={styles.babyName}>{activeBaby?.name ?? '添加宝宝'}</Text>
+                {activeBaby?.gender === 'female' ? (
+                  <Image className={styles.genderIcon} src='/assets/mine/profile_gender_female.png' mode='aspectFit' />
+                ) : null}
+              </View>
+              <View className={styles.ageRow}>
+                <Text>{formatBabyAge(activeBaby)}</Text>
+                <Image className={styles.infoIcon} src='/assets/mine/profile_info_i_icon.png' mode='aspectFit' />
+              </View>
+              <Text className={styles.birthText}>{formatBirthText(activeBaby)}</Text>
+            </View>
+            <View className={styles.editButton} onClick={openBabyEdit}>
+              <Image src='/assets/mine/profile_edit_icon.png' className={styles.editIcon} mode='aspectFit' />
+              <Text>编辑</Text>
+            </View>
+
+            <View className={styles.babySwitcher}>
+              {babies.map((baby) => (
+                <View key={baby.id} className={styles.babyThumbWrap} onClick={() => selectBaby(baby)}>
+                  <Image className={styles.babyThumb} src={baby.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
+                  {baby.id === activeBaby?.id ? <Text className={styles.babyThumbCheck}>✓</Text> : null}
+                </View>
+              ))}
+              <View className={styles.addBaby} onClick={() => void Taro.navigateTo({ url: '/pages/baby/create/index' })}>
+                <Text className={styles.addBabyPlus}>＋</Text>
+                <Text>添加宝宝</Text>
+              </View>
+            </View>
+          </View>
+
+          <View className={styles.reportCard}>
+            <View className={styles.sectionTitleRow}>
+              <Text className={styles.sectionIcon}>▥</Text>
+              <Text className={styles.sectionTitle}>成长数据</Text>
+            </View>
+            <View className={styles.reportBody}>
+              <View className={styles.reportCover}>
+                <Text className={styles.reportCoverTitle}>第10周成长简报</Text>
+                <Text className={styles.reportChart}>▁▃▆▇  ⌁⌁⌁</Text>
+              </View>
+              <View className={styles.reportInfo}>
+                <Text className={styles.reportTitle}>最新周报</Text>
+                <Text className={styles.reportDate}>5月5日 - 5月11日</Text>
+                <Text className={styles.reportDesc}>宝宝在身高、睡眠和认知能力方面均有良好发展趋势。</Text>
+              </View>
+              <View className={styles.reportButton} onClick={() => placeholder('完整周报')}>
+                <Text>查看完整周报 →</Text>
+              </View>
+            </View>
+          </View>
+
+          <View className={styles.twoColumn}>
+            <View className={styles.card}>
+              <MenuRow icon='/assets/mine/profile_settings_blue_gear.png' title='设置' onClick={() => placeholder('设置')} />
+              <MenuRow icon='/assets/mine/profile_reminder_red_bell.png' title='提醒管理' onClick={() => placeholder('提醒管理')} />
+              <View className={styles.fontRow}>
+                <Image className={styles.menuIcon} src='/assets/mine/profile_font_size_blue_A.png' mode='aspectFit' />
+                <Text className={styles.menuTitle}>字体大小</Text>
+                <Text className={styles.fontMark}>A-</Text>
+                <View className={styles.fontTrack}>
+                  {(['small', 'medium', 'large'] as AppFontScale[]).map((scale) => (
+                    <View
+                      key={scale}
+                      className={`${styles.fontDot} ${fontScale === scale ? styles.fontDotActive : ''}`}
+                      onClick={() => setFont(scale)}
+                    />
+                  ))}
+                </View>
+                <Text className={styles.fontMark}>A+</Text>
+              </View>
+              <MenuRow icon='/assets/mine/profile_skin_purple_palette.png' title='皮肤与模式' onClick={() => placeholder('皮肤与模式')} />
+            </View>
+
+            <View className={styles.card}>
+              <View className={styles.cardHeader}>
+                <Image className={styles.menuIcon} src='/assets/mine/profile_data_green_db.png' mode='aspectFit' />
+                <Text className={styles.cardHeaderText}>数据管理</Text>
+              </View>
+              <MenuRow icon='/assets/mine/profile_data_green_db.png' title='补录历史数据' onClick={() => void Taro.switchTab({ url: '/pages/growth/index' })} />
+              <MenuRow icon='/assets/mine/profile_disclaimer_green_plus.png' title='导出成长数据' onClick={() => placeholder('导出成长数据')} />
+              <MenuRow icon='/assets/mine/profile_delete_red_bin.png' title='注销账户' danger onClick={() => void handleDeleteAccount()} />
+            </View>
+          </View>
+
+          <View className={styles.card}>
+            <View className={styles.cardHeader}>
+              <Image className={styles.menuIcon} src='/assets/mine/profile_other_yellow_star.png' mode='aspectFit' />
+              <Text className={styles.cardHeaderText}>其他</Text>
+            </View>
+            <MenuRow icon='/assets/mine/profile_ai_purple_chat.png' title='AI 问答历史' onClick={() => void Taro.navigateTo({ url: '/pages/ai-assistant/history/index' })} />
+            <MenuRow icon='/assets/mine/profile_help_blue_q.png' title='帮助与反馈' onClick={() => placeholder('帮助与反馈')} />
+            <MenuRow icon='/assets/mine/profile_disclaimer_green_plus.png' title='免责声明' onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })} />
+          </View>
         </View>
       </ScrollView>
     </View>

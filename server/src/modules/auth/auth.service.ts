@@ -169,6 +169,26 @@ export class AuthService {
     await this.tokenStore.clearWeChatSessionKey(userId);
   }
 
+  /**
+   * 注销账户：清理认证态并彻底删除用户相关业务数据。
+   */
+  async deleteAccount(
+    userId: string,
+    accessJti: string,
+    accessExp: number,
+  ): Promise<void> {
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (accessExp > nowSec) {
+      await this.tokenStore.revokeAccessToken(
+        accessJti,
+        userId,
+        new Date(accessExp * 1000),
+      );
+    }
+    await this.tokenStore.clearUserAuthState(userId);
+    await this.users.deleteAccount(userId);
+  }
+
   // ---------- 私有：签发 token 对 ----------
 
   private async issueTokens(user: User): Promise<TokenPair> {

@@ -6,6 +6,7 @@ import {
   HttpStatus,
   Param,
   ParseUUIDPipe,
+  Patch,
   Post,
 } from '@nestjs/common';
 import {
@@ -14,6 +15,7 @@ import {
 } from '../../common/decorators/current-user.decorator';
 import { BabyService } from './baby.service';
 import { CreateBabyDto } from './dto/create-baby.dto';
+import { UpdateBabyDto } from './dto/update-baby.dto';
 
 @Controller('baby')
 export class BabyController {
@@ -36,6 +38,19 @@ export class BabyController {
   @HttpCode(HttpStatus.OK)
   async create(@CurrentUser() user: AuthUser, @Body() dto: CreateBabyDto) {
     return this.babyService.createProfiles(user.userId, dto);
+  }
+
+  /**
+   * 编辑宝宝档案（我的-宝宝档案编辑；仅 Owner）
+   * PATCH /api/baby/:id
+   */
+  @Patch(':id')
+  async update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() user: AuthUser,
+    @Body() dto: UpdateBabyDto,
+  ) {
+    return this.babyService.updateProfile(user.userId, id, dto);
   }
 
   /**

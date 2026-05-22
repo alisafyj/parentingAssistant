@@ -12,6 +12,7 @@ export default defineAppConfig({
     'pages/ai-assistant/history/index',
     'pages/early-edu/index',
     'pages/mine/index',
+    'pages/mine/baby-edit/index',
   ],
   window: {
     /** 全站隐藏微信自带顶部导航，由各页自定义顶栏（如 BabyStatusBar） */
@@ -21,39 +22,30 @@ export default defineAppConfig({
     navigationBarTitleText: '小周育儿',
   },
   tabBar: {
+    custom: true,
     color: '#999',
     selectedColor: '#FF6B6B',
     backgroundColor: '#fff',
     list: [
       {
         pagePath: 'pages/index/index',
-        text: '首页',
-        iconPath: 'assets/tabbar/home.png',
-        selectedIconPath: 'assets/tabbar/home-active.png'
+        text: '首页'
       },
       {
         pagePath: 'pages/growth/index',
-        text: '成长',
-        iconPath: 'assets/tabbar/growth.png',
-        selectedIconPath: 'assets/tabbar/growth-active.png'
+        text: '成长'
       },
       {
         pagePath: 'pages/ai-assistant/index',
-        text: 'AI助手',
-        iconPath: 'assets/tabbar/ai.png',
-        selectedIconPath: 'assets/tabbar/ai-active.png'
+        text: 'AI助手'
       },
       {
         pagePath: 'pages/early-edu/index',
-        text: '早教',
-        iconPath: 'assets/tabbar/edu.png',
-        selectedIconPath: 'assets/tabbar/edu-active.png'
+        text: '早教'
       },
       {
         pagePath: 'pages/mine/index',
-        text: '我的',
-        iconPath: 'assets/tabbar/mine.png',
-        selectedIconPath: 'assets/tabbar/mine-active.png'
+        text: '我的'
       }
     ]
   }

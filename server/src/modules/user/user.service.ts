@@ -1,7 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { EncryptionService } from '../../common/crypto/encryption.service';
+import { AccessTokenRevocation } from '../auth/entities/access-token-revocation.entity';
+import { AiSession } from '../ai/entities/ai-session.entity';
+import { BabyMember } from '../baby/entities/baby-member.entity';
+import { Baby } from '../baby/entities/baby.entity';
+import { BabyMilestone } from '../education/entities/baby-milestone.entity';
+import { GameLog } from '../education/entities/game-log.entity';
+import { Plan } from '../education/entities/plan.entity';
+import { Invitation } from '../invitation/entities/invitation.entity';
+import { RedisService } from '../redis/redis.service';
 import { User } from './entities/user.entity';
 
 /**
@@ -24,6 +33,8 @@ export class UserService {
     @InjectRepository(User)
     private readonly userRepo: Repository<User>,
     private readonly encryption: EncryptionService,
+    private readonly dataSource: DataSource,
+    private readonly redis: RedisService,
   ) {}
 
   /** 按主键查询 */
@@ -62,5 +73,43 @@ export class UserService {
     user.lastLoginAt = new Date();
 
     return this.userRepo.save(user);
+  }
+
+  /**
+   * 彻底注销账户。
+   *
+   * 删除顺序先清理所有带 user_id 且 onDelete=RESTRICT 的行为记录，再删除用户创建的宝宝，
+   * 最后删除用户自身，避免留下孤儿数据或触发外键限制。
+   */
+  async deleteAccount(userId: string): Promise<void> {
+    await this.dataSource.transaction(async (manager) => {
+      const ownedBabies = await manager.find(Baby, {
+        where: { createdBy: userId },
+        select: { id: true },
+        withDeleted: true,
+      });
+      const ownedBabyIds = ownedBabies.map((baby) => baby.id);
+
+      await manager.delete(GameLog, { userId });
+      await manager.delete(BabyMilestone, { recordedBy: userId });
+      await manager.delete(Plan, { creatorId: userId });
+      await manager.delete(Invitation, { inviterId: userId });
+      await manager.delete(AiSession, { userId });
+      await manager.delete(AccessTokenRevocation, { userId });
+      await manager.delete(BabyMember, { userId });
+
+      if (ownedBabyIds.length > 0) {
+        await manager
+          .createQueryBuilder()
+          .delete()
+          .from(Baby)
+          .where('id IN (:...ownedBabyIds)', { ownedBabyIds })
+          .execute();
+      }
+
+      await manager.delete(User, { id: userId });
+    });
+
+    await this.redis.del(`user:${userId}:babies:v2`);
   }
 }

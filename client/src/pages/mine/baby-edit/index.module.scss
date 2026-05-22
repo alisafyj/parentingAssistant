@@ -1,0 +1,164 @@
+.page {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 206, 219, 0.45), transparent 30%),
+    linear-gradient(180deg, #fff7f8 0%, #fff 100%);
+  color: #252637;
+}
+
+.header {
+  flex-shrink: 0;
+  position: relative;
+  padding: 0 32rpx 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back,
+.saveText {
+  position: absolute;
+  bottom: 20rpx;
+  color: #e66d82;
+  font-weight: 900;
+}
+
+.back {
+  left: 32rpx;
+  font-size: 58rpx;
+  line-height: 40rpx;
+}
+
+.saveText {
+  right: 32rpx;
+  font-size: calc(28rpx * var(--app-font-scale, 1));
+}
+
+.title {
+  font-size: calc(34rpx * var(--app-font-scale, 1));
+  font-weight: 900;
+  color: #202334;
+}
+
+.contentScroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.formCard {
+  margin: 8rpx 28rpx 28rpx;
+  padding: 34rpx 30rpx;
+  border-radius: 34rpx;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18rpx 42rpx rgba(214, 147, 162, 0.16);
+}
+
+.avatarWrap {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  margin: 4rpx auto 0;
+}
+
+.avatar {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  border: 4rpx solid #f5cdd7;
+  box-shadow: 0 12rpx 26rpx rgba(226, 111, 132, 0.18);
+}
+
+.cameraIcon {
+  position: absolute;
+  right: 0;
+  bottom: 4rpx;
+  width: 46rpx;
+  height: 46rpx;
+}
+
+.avatarTip {
+  display: block;
+  margin: 16rpx 0 26rpx;
+  text-align: center;
+  color: #a0a3ae;
+  font-size: calc(23rpx * var(--app-font-scale, 1));
+}
+
+.field,
+.fieldColumn {
+  min-height: 92rpx;
+  border-top: 1rpx solid #f1edf0;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+}
+
+.fieldColumn {
+  padding: 24rpx 0 6rpx;
+}
+
+.label {
+  width: 180rpx;
+  color: #333545;
+  font-size: calc(27rpx * var(--app-font-scale, 1));
+  font-weight: 800;
+}
+
+.input,
+.valueText,
+.textInput {
+  flex: 1;
+  min-width: 0;
+  color: #626676;
+  font-size: calc(27rpx * var(--app-font-scale, 1));
+  text-align: right;
+}
+
+.textInput {
+  width: 100%;
+  margin-top: 18rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 22rpx;
+  box-sizing: border-box;
+  text-align: left;
+  background: #fbf5f7;
+}
+
+.modeTabs {
+  margin: 22rpx 0;
+  padding: 8rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rpx;
+  border-radius: 24rpx;
+  background: #fbf1f4;
+}
+
+.modeTab {
+  height: 64rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9a7e88;
+  font-size: calc(25rpx * var(--app-font-scale, 1));
+  font-weight: 800;
+}
+
+.modeTabActive {
+  background: #fff;
+  color: #e6637a;
+  box-shadow: 0 8rpx 18rpx rgba(226, 111, 132, 0.14);
+}
+
+.helperText {
+  display: block;
+  padding: 0 34rpx 40rpx;
+  color: #9b9ea9;
+  font-size: 24rpx;
+}

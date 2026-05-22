@@ -294,6 +294,19 @@ export function put<T>(
   })
 }
 
+export function patch<T>(
+  url: string,
+  data?: unknown,
+  extra?: RequestExtra,
+): Promise<T> {
+  return request<T>({
+    url,
+    method: 'PATCH',
+    data,
+    skipAuth: extra?.skipAuth,
+  })
+}
+
 export function del<T>(url: string, extra?: RequestExtra): Promise<T> {
   return request<T>({
     url,

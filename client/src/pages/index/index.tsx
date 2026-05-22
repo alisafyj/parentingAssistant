@@ -6,11 +6,14 @@ import { BabyStatusBar } from '../../components/BabyStatusBar'
 import { HomeContentCards } from './components/HomeContentCards'
 import { HomeGuestView } from './components/HomeGuestView'
 import { WeekNavStrip } from './components/WeekNavStrip'
+import { useAppContext } from '../../context/AppContext'
+import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { useHomePage } from './hooks/use-home-page'
 import styles from './index.module.scss'
 
 export default function Index() {
   const page = useHomePage()
+  const { fontScale } = useAppContext()
 
   if (page.isGuest) {
     return <HomeGuestView />
@@ -18,7 +21,7 @@ export default function Index() {
 
   if (!page.dashboard) {
     return (
-      <View className={styles.page}>
+      <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
         <View className={styles.loadingBox}>
           <Text>{page.loading ? '正在加载首页...' : '首页准备中...'}</Text>
         </View>
@@ -29,7 +32,7 @@ export default function Index() {
   const dashboard = page.dashboard
 
   return (
-    <View className={styles.page}>
+    <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
       <View className={styles.headerWrap}>
         <BabyStatusBar
           name={dashboard.baby.name}

@@ -1,4 +1,4 @@
-import { post, get } from '../utils/request'
+import { del, get, post } from '../utils/request'
 import type { LoginTokensPayload } from '../utils/token-sync'
 
 /** 微信登录入参：仅 code 即可；携带 encryptedData+iv 时可同步绑定手机号 */
@@ -46,6 +46,10 @@ export async function logoutRemote(
   return post<{ success: boolean }>('/auth/logout', {
     refreshToken: refreshTokenValue,
   })
+}
+
+export async function deleteAccountRemote(): Promise<{ success: boolean }> {
+  return del<{ success: boolean }>('/auth/account')
 }
 
 export async function getBabyWeekAge(

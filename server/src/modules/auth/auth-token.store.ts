@@ -101,4 +101,32 @@ export class AuthTokenStore {
   async clearWeChatSessionKey(userId: string): Promise<void> {
     await this.redis.del(this.sessionKey(userId));
   }
+
+  /** 清理某个用户的全部 refresh token 与微信 session。 */
+  async clearUserAuthState(userId: string): Promise<void> {
+    const refreshPattern = `${AuthTokenStore.REFRESH_PREFIX}:${userId}:*`;
+    const keys = await this.scanKeys(refreshPattern);
+    keys.push(this.sessionKey(userId));
+    if (keys.length > 0) {
+      await this.redis.raw().del(...keys);
+    }
+  }
+
+  private async scanKeys(pattern: string): Promise<string[]> {
+    const keys: string[] = [];
+    let cursor = '0';
+    do {
+      const [nextCursor, batch] = (await this.redis.raw().scan(
+        cursor,
+        'MATCH',
+        pattern,
+        'COUNT',
+        100,
+      )) as [string, string[]];
+      cursor = nextCursor;
+      keys.push(...batch);
+    } while (cursor !== '0');
+
+    return keys;
+  }
 }

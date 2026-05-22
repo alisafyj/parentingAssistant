@@ -6,6 +6,8 @@ import Taro from '@tarojs/taro'
 import { useCallback, useMemo } from 'react'
 import type { PlanItemView } from '../../api/education'
 import { BabyStatusBar } from '../../components/business/baby-status-bar'
+import { useAppContext } from '../../context/AppContext'
+import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { EarlyEduTabs } from './components/EarlyEduTabs'
 import { GameLibraryTab } from './components/game-library/GameLibraryTab'
 import { MyPlanTab } from './components/my-plan/MyPlanTab'
@@ -17,6 +19,7 @@ import styles from './index.module.scss'
 
 export default function EarlyEduPage() {
   const page = useEarlyEduPage()
+  const { fontScale } = useAppContext()
 
   const handleOpenPlan = useCallback(
     (plan: PlanItemView) => {
@@ -42,7 +45,7 @@ export default function EarlyEduPage() {
   }, [])
 
   return (
-    <View className={styles.page}>
+    <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
       {baby ? (
         <View className={styles.headerWrap}>
           <BabyStatusBar
