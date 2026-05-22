@@ -377,7 +377,8 @@
 
 .inputWrap {
   flex-shrink: 0;
-  padding: 16rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  /* TabBar 页内容区已在 Tab 上方，无需再叠加 safe-area-inset-bottom */
+  padding: 12rpx 28rpx 8rpx;
   background: linear-gradient(180deg, rgba(246, 245, 255, 0.7), #f0efff);
 }
 
