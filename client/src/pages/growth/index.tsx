@@ -4,6 +4,10 @@
 import { Image, ScrollView, Text, View } from '@tarojs/components'
 import { BabyStatusBar } from '../../components/BabyStatusBar'
 import { useAppContext } from '../../context/AppContext'
+import {
+  CUSTOM_TAB_BAR_INDEX,
+  useCustomTabBarSelected,
+} from '../../utils/custom-tab-bar'
 import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { FeedingTab } from './components/FeedingTab'
 import { GrowthMetricTab } from './components/GrowthMetricTab'
@@ -17,6 +21,7 @@ import styles from './index.module.scss'
 export default function GrowthPage() {
   const page = useGrowthPage()
   const { fontScale } = useAppContext()
+  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.growth)
   const themeClass =
     styles[`theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`]
 

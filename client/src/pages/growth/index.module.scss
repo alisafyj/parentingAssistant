@@ -112,7 +112,7 @@
 
 .tabContent {
   position: relative;
-  padding: 28rpx 28rpx calc(40rpx + env(safe-area-inset-bottom));
+  padding: 28rpx 28rpx calc(40rpx + var(--custom-tab-bar-offset));
   box-sizing: border-box;
 }
 
@@ -795,7 +795,7 @@
 .fab {
   position: fixed;
   right: 32rpx;
-  bottom: calc(126rpx + env(safe-area-inset-bottom));
+  bottom: calc(126rpx + var(--custom-tab-bar-offset));
   z-index: 10;
   width: 90rpx;
   height: 90rpx;

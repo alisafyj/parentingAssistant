@@ -1,27 +1,33 @@
 <!-- 自定义底部 TabBar：AI 助手居中突出 -->
 <view class="tab-bar">
   <view class="center-dock"></view>
-  <block wx:for="{{list}}" wx:key="pagePath">
+  <block wx:for="{{list}}" wx:key="pagePath" wx:for-index="idx">
     <view
       wx:if="{{item.isCenter}}"
       class="center-item"
-      data-index="{{index}}"
-      bindtap="switchTab"
+      data-index="{{idx}}"
+      catchtap="switchTab"
     >
-      <view class="center-button {{selected === index ? 'center-button-active' : ''}}">
-        <image class="center-icon" src="{{selected === index ? item.selectedIconPath : item.iconPath}}" mode="aspectFit" />
+      <view class="center-button {{selected === idx ? 'center-button-active' : ''}}">
+        <image class="center-icon" src="{{item.iconPath}}" mode="aspectFill" />
       </view>
-      <text class="center-text {{selected === index ? 'text-active' : ''}}">{{item.text}}</text>
+      <text class="center-text {{selected === idx ? 'text-active' : ''}}">{{item.text}}</text>
     </view>
 
     <view
       wx:else
       class="tab-item"
-      data-index="{{index}}"
-      bindtap="switchTab"
+      data-index="{{idx}}"
+      catchtap="switchTab"
     >
-      <image class="tab-icon {{selected === index ? 'icon-active' : ''}}" src="{{selected === index ? item.selectedIconPath : item.iconPath}}" mode="aspectFit" />
-      <text class="tab-text {{selected === index ? 'text-active' : ''}}">{{item.text}}</text>
+      <view class="tab-icon-wrap {{selected === idx ? 'tab-icon-wrap-active' : ''}}">
+        <image
+          class="tab-icon"
+          src="{{selected === idx ? item.selectedIconPath : item.iconPath}}"
+          mode="aspectFit"
+        />
+      </view>
+      <text class="tab-text {{selected === idx ? 'text-active' : ''}}">{{item.text}}</text>
     </view>
   </block>
 </view>

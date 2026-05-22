@@ -26,14 +26,6 @@
   letter-spacing: 2rpx;
 }
 
-.topSettingsIcon {
-  position: absolute;
-  right: 34rpx;
-  bottom: 24rpx;
-  width: 42rpx;
-  height: 42rpx;
-}
-
 .contentScroll {
   flex: 1;
   height: 0;
@@ -41,7 +33,7 @@
 }
 
 .tabContent {
-  padding: 0 28rpx calc(28rpx + env(safe-area-inset-bottom));
+  padding: 0 28rpx calc(28rpx + var(--custom-tab-bar-offset));
   box-sizing: border-box;
 }
 
@@ -350,35 +342,44 @@
   min-height: 54rpx;
 }
 
-.fontMark {
-  color: #6f7381;
-  font-size: 22rpx;
+.fontRow {
+  flex-wrap: nowrap;
+  gap: 8rpx;
 }
 
-.fontTrack {
-  position: relative;
+.fontTitle {
+  flex-shrink: 0;
+  color: #2f3141;
+  font-size: calc(24rpx * var(--app-font-scale, 1));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fontChoices {
   flex: 1;
-  height: 4rpx;
-  margin: 0 10rpx;
-  border-radius: 999rpx;
-  background: #dbe2f5;
+  min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 10rpx;
+  white-space: nowrap;
 }
 
-.fontDot {
-  width: 18rpx;
-  height: 18rpx;
-  border-radius: 50%;
-  background: #b8c7ed;
+.fontChoice {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  color: #8b90a0;
+  font-size: 22rpx;
+  font-weight: 700;
+  border-radius: 12rpx;
 }
 
-.fontDotActive {
-  width: 24rpx;
-  height: 24rpx;
-  background: #6d9bec;
-  box-shadow: 0 0 0 8rpx rgba(109, 155, 236, 0.16);
+.fontChoiceActive {
+  color: #6d9bec;
+  font-weight: 900;
+  background: rgba(109, 155, 236, 0.12);
 }
 
 .guestPanel {

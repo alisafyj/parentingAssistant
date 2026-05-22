@@ -1,8 +1,10 @@
 /**
  * 微信原生 custom-tab-bar。
  *
- * 使用原生组件是为了保证微信开发者工具能识别中间上凸的 AI 助手 Tab。
+ * 使用 flex 布局保证点击区域稳定；Tab 页通过 getTabBar().setData 同步选中态。
  */
+const AI_ICON = '/assets/ai_assistant_guest_mode_illustration.png'
+
 const TAB_BAR_LIST = [
   {
     pagePath: '/pages/index/index',
@@ -22,8 +24,8 @@ const TAB_BAR_LIST = [
     pagePath: '/pages/ai-assistant/index',
     route: 'pages/ai-assistant/index',
     text: 'AI助手',
-    iconPath: '/assets/icons/tab-ai.svg',
-    selectedIconPath: '/assets/icons/tab-ai.svg',
+    iconPath: AI_ICON,
+    selectedIconPath: AI_ICON,
     isCenter: true,
   },
   {
@@ -74,11 +76,19 @@ Component({
     switchTab(event) {
       const index = Number(event.currentTarget.dataset.index)
       const item = TAB_BAR_LIST[index]
-      if (!item || this.data.selected === index) {
+      if (!item) {
         return
       }
+      if (this.data.selected === index) {
+        return
+      }
+
+      this.setData({ selected: index })
       wx.switchTab({
         url: item.pagePath,
+        fail: () => {
+          this.syncSelected()
+        },
       })
     },
   },

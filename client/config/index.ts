@@ -55,6 +55,14 @@ export default defineConfig<'vite'>(async (merge) => {
           from: 'src/assets/icons/',
           to: 'assets/icons/',
         },
+        {
+          from: 'src/assets/earlyEdu/',
+          to: 'assets/earlyEdu/',
+        },
+        {
+          from: 'src/assets/ai_assistant_guest_mode_illustration.png',
+          to: 'assets/ai_assistant_guest_mode_illustration.png',
+        },
         /** 微信原生 custom-tab-bar 四件套，Taro 不会自动编译未在 pages 中声明的目录 */
         {
           from: 'src/custom-tab-bar/',

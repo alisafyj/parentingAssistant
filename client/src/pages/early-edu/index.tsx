@@ -7,6 +7,10 @@ import { useCallback, useMemo } from 'react'
 import type { PlanItemView } from '../../api/education'
 import { BabyStatusBar } from '../../components/business/baby-status-bar'
 import { useAppContext } from '../../context/AppContext'
+import {
+  CUSTOM_TAB_BAR_INDEX,
+  useCustomTabBarSelected,
+} from '../../utils/custom-tab-bar'
 import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { EarlyEduTabs } from './components/EarlyEduTabs'
 import { GameLibraryTab } from './components/game-library/GameLibraryTab'
@@ -20,6 +24,7 @@ import styles from './index.module.scss'
 export default function EarlyEduPage() {
   const page = useEarlyEduPage()
   const { fontScale } = useAppContext()
+  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.earlyEdu)
 
   const handleOpenPlan = useCallback(
     (plan: PlanItemView) => {

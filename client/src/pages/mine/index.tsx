@@ -7,6 +7,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { deleteAccountRemote } from '../../api/auth'
 import { listBabies, type BabyListItem } from '../../api/baby'
 import { useAppContext } from '../../context/AppContext'
+import {
+  CUSTOM_TAB_BAR_INDEX,
+  useCustomTabBarSelected,
+} from '../../utils/custom-tab-bar'
 import { FONT_SCALE_CLASS_MAP, type AppFontScale } from '../../utils/font-scale'
 import styles from './index.module.scss'
 
@@ -85,6 +89,7 @@ export default function MinePage() {
     setCurrentBaby,
     setFontScale,
   } = useAppContext()
+  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.mine)
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
   const [babies, setBabies] = useState<BabyListItem[]>([])
   const activeBaby = useMemo(
@@ -190,7 +195,7 @@ export default function MinePage() {
             onClick={() => placeholder('帮助与反馈')}
           />
           <MenuRow
-            icon='/assets/mine/profile_disclaimer_green_plus.png'
+            icon='/assets/mine/profile_disclaimer_icon_final.png'
             title='免责声明'
             onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })}
           />
@@ -203,7 +208,6 @@ export default function MinePage() {
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
       <View className={styles.headerWrap} style={{ paddingTop: headerPaddingTop }}>
         <Text className={styles.title}>我的</Text>
-        <Image className={styles.topSettingsIcon} src='/assets/mine/profile_settings_top_icon.png' mode='aspectFit' />
       </View>
 
       <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
@@ -272,18 +276,24 @@ export default function MinePage() {
               <MenuRow icon='/assets/mine/profile_reminder_red_bell.png' title='提醒管理' onClick={() => placeholder('提醒管理')} />
               <View className={styles.fontRow}>
                 <Image className={styles.menuIcon} src='/assets/mine/profile_font_size_blue_A.png' mode='aspectFit' />
-                <Text className={styles.menuTitle}>字体大小</Text>
-                <Text className={styles.fontMark}>A-</Text>
-                <View className={styles.fontTrack}>
-                  {(['small', 'medium', 'large'] as AppFontScale[]).map((scale) => (
-                    <View
-                      key={scale}
-                      className={`${styles.fontDot} ${fontScale === scale ? styles.fontDotActive : ''}`}
-                      onClick={() => setFont(scale)}
-                    />
+                <Text className={styles.fontTitle}>字体大小</Text>
+                <View className={styles.fontChoices}>
+                  {(
+                    [
+                      { scale: 'small' as AppFontScale, label: 'A-' },
+                      { scale: 'medium' as AppFontScale, label: 'A' },
+                      { scale: 'large' as AppFontScale, label: 'A+' },
+                    ] as const
+                  ).map((item) => (
+                    <Text
+                      key={item.scale}
+                      className={`${styles.fontChoice} ${fontScale === item.scale ? styles.fontChoiceActive : ''}`}
+                      onClick={() => setFont(item.scale)}
+                    >
+                      {item.label}
+                    </Text>
                   ))}
                 </View>
-                <Text className={styles.fontMark}>A+</Text>
               </View>
               <MenuRow icon='/assets/mine/profile_skin_purple_palette.png' title='皮肤与模式' onClick={() => placeholder('皮肤与模式')} />
             </View>
@@ -294,7 +304,7 @@ export default function MinePage() {
                 <Text className={styles.cardHeaderText}>数据管理</Text>
               </View>
               <MenuRow icon='/assets/mine/profile_data_green_db.png' title='补录历史数据' onClick={() => void Taro.switchTab({ url: '/pages/growth/index' })} />
-              <MenuRow icon='/assets/mine/profile_disclaimer_green_plus.png' title='导出成长数据' onClick={() => placeholder('导出成长数据')} />
+              <MenuRow icon='/assets/mine/profile_export_data_icon.png' title='导出成长数据' onClick={() => placeholder('导出成长数据')} />
               <MenuRow icon='/assets/mine/profile_delete_red_bin.png' title='注销账户' danger onClick={() => void handleDeleteAccount()} />
             </View>
           </View>
@@ -306,7 +316,7 @@ export default function MinePage() {
             </View>
             <MenuRow icon='/assets/mine/profile_ai_purple_chat.png' title='AI 问答历史' onClick={() => void Taro.navigateTo({ url: '/pages/ai-assistant/history/index' })} />
             <MenuRow icon='/assets/mine/profile_help_blue_q.png' title='帮助与反馈' onClick={() => placeholder('帮助与反馈')} />
-            <MenuRow icon='/assets/mine/profile_disclaimer_green_plus.png' title='免责声明' onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })} />
+            <MenuRow icon='/assets/mine/profile_disclaimer_icon_final.png' title='免责声明' onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })} />
           </View>
         </View>
       </ScrollView>

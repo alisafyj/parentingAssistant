@@ -87,7 +87,7 @@
 }
 
 .tabContent {
-  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  padding-bottom: calc(24rpx + var(--custom-tab-bar-offset));
   box-sizing: border-box;
 }
 

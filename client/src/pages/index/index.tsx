@@ -7,6 +7,10 @@ import { HomeContentCards } from './components/HomeContentCards'
 import { HomeGuestView } from './components/HomeGuestView'
 import { WeekNavStrip } from './components/WeekNavStrip'
 import { useAppContext } from '../../context/AppContext'
+import {
+  CUSTOM_TAB_BAR_INDEX,
+  useCustomTabBarSelected,
+} from '../../utils/custom-tab-bar'
 import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { useHomePage } from './hooks/use-home-page'
 import styles from './index.module.scss'
@@ -14,6 +18,7 @@ import styles from './index.module.scss'
 export default function Index() {
   const page = useHomePage()
   const { fontScale } = useAppContext()
+  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.home)
 
   if (page.isGuest) {
     return <HomeGuestView />

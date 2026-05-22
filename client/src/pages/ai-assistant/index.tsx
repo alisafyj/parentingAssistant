@@ -5,6 +5,10 @@ import { ScrollView, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useMemo } from 'react'
 import { useAppContext } from '../../context/AppContext'
+import {
+  CUSTOM_TAB_BAR_INDEX,
+  useCustomTabBarSelected,
+} from '../../utils/custom-tab-bar'
 import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { AiHeader } from './components/AiHeader'
 import { ChatInputBar } from './components/ChatInputBar'
@@ -28,6 +32,7 @@ function getHeaderPaddingTop(): string {
 export default function AiAssistantPage() {
   const page = useAiAssistantPage()
   const { fontScale } = useAppContext()
+  useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.ai)
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
 
   return (
