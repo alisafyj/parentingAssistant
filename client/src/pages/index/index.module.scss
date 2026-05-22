@@ -446,8 +446,7 @@
   color: #b0a9a8;
 }
 
-.loadingBox,
-.guestBox {
+.loadingBox {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -458,27 +457,374 @@
   font-size: 28rpx;
 }
 
-.guestTitle {
-  font-size: 34rpx;
-  color: #25272e;
-  font-weight: 800;
+.guestPage {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #2a1d1f;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 229, 181, 0.42), transparent 28%),
+    radial-gradient(circle at 88% 8%, rgba(255, 210, 218, 0.34), transparent 30%),
+    linear-gradient(180deg, #fffaf0 0%, #fff7ef 48%, #fffdf8 100%);
 }
 
-.guestText {
-  margin-top: 18rpx;
-  color: #7b7f89;
-  font-size: 26rpx;
-  line-height: 1.5;
-}
-
-.guestButton {
-  margin-top: 34rpx;
-  height: 72rpx;
-  padding: 0 44rpx;
-  border-radius: 36rpx;
-  background: #ff5f77;
-  color: #fff;
+.guestHeader {
+  flex-shrink: 0;
+  padding: 56rpx 34rpx 18rpx;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+}
+
+.guestHeaderTitle {
+  color: #2d1818;
+  font-size: 40rpx;
+  font-weight: 900;
+  letter-spacing: 1rpx;
+}
+
+.guestStatusPill {
+  height: 46rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: #655d61;
+  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 8rpx 22rpx rgba(145, 111, 92, 0.1);
+}
+
+.guestStatusIcon {
+  color: #8f7780;
+  font-size: 25rpx;
+}
+
+.guestScroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.guestContent {
+  padding: 0 26rpx calc(34rpx + var(--custom-tab-bar-offset));
+  box-sizing: border-box;
+}
+
+.guestHero {
+  position: relative;
+  height: 306rpx;
+  border-radius: 30rpx;
+  overflow: hidden;
+  background: #fff4dd;
+  box-shadow: 0 18rpx 44rpx rgba(185, 129, 84, 0.14);
+}
+
+.guestHeroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.guestHeroCopy {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  height: 100%;
+  padding-left: 92rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.guestHeroTitle,
+.guestHeroBrand {
+  display: block;
+  color: #782923;
+  font-size: 52rpx;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: 4rpx;
+  text-shadow: 0 3rpx 0 rgba(255, 255, 255, 0.58);
+}
+
+.guestHeroBrand {
+  color: #f05f72;
+}
+
+.guestHeroSub {
+  margin-top: 18rpx;
+  color: #786463;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.guestLoginCard,
+.guestSampleCard {
+  margin-top: 22rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 14rpx 34rpx rgba(190, 146, 114, 0.12),
+    inset 0 0 0 1rpx rgba(255, 255, 255, 0.76);
+}
+
+.guestLoginCard {
+  min-height: 116rpx;
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.guestLoginIconWrap {
+  width: 78rpx;
+  height: 78rpx;
+  margin-right: 22rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f05f72;
+  background: #fff0ef;
+}
+
+.guestLoginIcon {
+  font-size: 36rpx;
+}
+
+.guestLoginTextWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.guestLoginText {
+  display: block;
+  color: #5d4f50;
+  font-size: 27rpx;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.guestLoginButton {
+  width: 178rpx;
+  height: 78rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ff8794 0%, #f25570 100%);
+  box-shadow: 0 12rpx 24rpx rgba(242, 85, 112, 0.24);
+}
+
+.guestSampleCard {
+  padding: 22rpx 20rpx 18rpx;
+}
+
+.guestSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.guestSectionTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.guestSectionIcon {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.guestSectionTitle {
+  color: #342528;
+  font-size: 29rpx;
+  font-weight: 900;
+}
+
+.guestSampleBadge {
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  color: #af8abd;
+  font-size: 21rpx;
+  background: #fbf0ff;
+}
+
+.guestFeatureRow {
+  display: flex;
+  align-items: center;
+}
+
+.guestBabyCover {
+  position: relative;
+  width: 220rpx;
+  height: 150rpx;
+  flex-shrink: 0;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #f6eef2;
+}
+
+.guestBabyImage {
+  width: 100%;
+  height: 100%;
+  filter: blur(1.8px);
+  opacity: 0.76;
+}
+
+.guestLockBubble {
+  position: absolute;
+  right: 34rpx;
+  top: 42rpx;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #71666c;
+  font-size: 30rpx;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8rpx 20rpx rgba(97, 80, 84, 0.12);
+}
+
+.guestFeatureText {
+  flex: 1;
+  min-width: 0;
+  margin-left: 28rpx;
+}
+
+.guestFeatureAge {
+  display: inline-flex;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  color: #caa2dd;
+  font-size: 22rpx;
   font-weight: 800;
+  background: #faf0ff;
+}
+
+.guestFeatureTitle {
+  display: block;
+  margin-top: 16rpx;
+  color: #5f5160;
+  font-size: 27rpx;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.guestFeatureDesc {
+  display: block;
+  margin-top: 8rpx;
+  color: #9e98a3;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.guestLockedTip {
+  height: 52rpx;
+  margin-top: 20rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9a70a9;
+  font-size: 23rpx;
+  background: #fbf1ff;
+}
+
+.guestFaqRow {
+  min-height: 96rpx;
+  display: flex;
+  align-items: center;
+  border-top: 1rpx solid rgba(232, 220, 214, 0.72);
+}
+
+.guestFaqIconWrap {
+  width: 70rpx;
+  height: 70rpx;
+  flex-shrink: 0;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf4ff;
+}
+
+.guestFaqIcon {
+  width: 46rpx;
+  height: 46rpx;
+}
+
+.guestFaqText {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.guestFaqTitle {
+  display: block;
+  color: #403238;
+  font-size: 26rpx;
+  font-weight: 900;
+}
+
+.guestFaqDesc {
+  display: block;
+  margin-top: 6rpx;
+  color: #8e8891;
+  font-size: 23rpx;
+}
+
+.guestFaqLock {
+  width: 54rpx;
+  text-align: right;
+  color: #8c8589;
+  font-size: 28rpx;
+}
+
+.guestMoreRow {
+  height: 58rpx;
+  margin-top: 6rpx;
+  padding: 0 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #8d78ad;
+  font-size: 23rpx;
+  border-top: 1rpx solid rgba(232, 220, 214, 0.72);
+}
+
+.guestFloatingLogin {
+  width: 300rpx;
+  height: 58rpx;
+  margin: -4rpx auto 8rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  color: #705555;
+  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12rpx 28rpx rgba(179, 122, 95, 0.16);
+}
+
+.guestFloatingIcon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.guestFloatingClose {
+  color: #bcaaaa;
+  font-size: 24rpx;
 }

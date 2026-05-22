@@ -41,6 +41,11 @@ export default defineConfig<'vite'>(async (merge) => {
           from: 'src/assets/home/',
           to: 'assets/home/',
         },
+        /** 游客态示例内容封面 */
+        {
+          from: 'src/assets/guest/',
+          to: 'assets/guest/',
+        },
         /** 成长模块顶部背景与记录图标 */
         {
           from: 'src/assets/growth/',
