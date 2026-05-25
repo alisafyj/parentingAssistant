@@ -11,9 +11,14 @@ import { EmptyLine, RecordSection, StatItem, TimelineRow } from './growth-presen
 export interface FeedingTabProps {
   summary: GrowthDashboard['feeding']
   onRecordFeeding: () => void
+  onOpenSolidFood: () => void
 }
 
-export function FeedingTab({ summary, onRecordFeeding }: FeedingTabProps) {
+export function FeedingTab({
+  summary,
+  onRecordFeeding,
+  onOpenSolidFood,
+}: FeedingTabProps) {
   return (
     <View className={styles.tabContent}>
       <View className={styles.primaryAction} onClick={onRecordFeeding}>
@@ -68,13 +73,13 @@ export function FeedingTab({ summary, onRecordFeeding }: FeedingTabProps) {
         ) : null}
       </View>
 
-      <View className={styles.entryCard}>
+      <View className={styles.entryCard} onClick={onOpenSolidFood}>
         <View className={styles.entryIconClip}>
           <Image className={styles.iconCircleImg} src={GROWTH_ASSETS.solid} mode='aspectFill' />
         </View>
         <View className={styles.entryText}>
-          <Text className={styles.entryTitle}>开始尝试辅食？点击定制辅食计划</Text>
-          <Text className={styles.entrySub}>第一版先展示入口，后续接入排敏计划</Text>
+          <Text className={styles.entryTitle}>本周辅食计划</Text>
+          <Text className={styles.entrySub}>按月龄生成排敏计划，已吃后同步到喂养记录</Text>
         </View>
         <Text className={styles.entryArrow}>›</Text>
       </View>

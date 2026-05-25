@@ -8,6 +8,7 @@ export default defineAppConfig({
     'pages/baby/create/index',
     'pages/index/index',
     'pages/growth/index',
+    'pages/growth/solid-food/index',
     'pages/ai-assistant/index',
     'pages/ai-assistant/history/index',
     'pages/early-edu/index',

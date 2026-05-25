@@ -1,0 +1,647 @@
+/**
+ * 辅食搭建器业务服务。
+ *
+ * 覆盖：本周辅食排敏计划、食物库、已吃打卡、已尝试食物。
+ */
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Between, In, Repository, DataSource } from 'typeorm';
+import { BusinessException } from '../../common/exceptions/business.exception';
+import { computeWeekAge } from '../../common/utils/week-age.util';
+import { Baby } from '../baby/entities/baby.entity';
+import { BabyService } from '../baby/baby.service';
+import { FeedingRecord } from '../feeding/entities/feeding-record.entity';
+import { FeedingRecordType } from '../feeding/enums/feeding-record-type.enum';
+import { RedisService } from '../redis/redis.service';
+import { monthAge } from '../growth/utils/growth-date.util';
+import {
+  addDays,
+  secondsUntilWeekEnd,
+  startOfWeekMonday,
+  toYmd,
+} from '../education/utils/weekly-plan-schedule.util';
+import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
+import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
+import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
+import { SolidFoodWeeklyPlanQueryDto } from './dto/solid-food-weekly-plan-query.dto';
+import { FoodItem } from './entities/food-item.entity';
+import { MealPlan } from './entities/meal-plan.entity';
+import { AllergenLevel } from './enums/allergen-level.enum';
+import { FoodCategory } from './enums/food-category.enum';
+import { FoodItemStatus } from './enums/food-item-status.enum';
+import { FoodStage } from './enums/food-stage.enum';
+import { MealPlanSource } from './enums/meal-plan-source.enum';
+import { MealPlanStatus } from './enums/meal-plan-status.enum';
+import { MealType } from './enums/meal-type.enum';
+import { SolidFoodReaction } from './enums/solid-food-reaction.enum';
+
+export interface FoodItemView {
+  id: string;
+  name: string;
+  category: FoodCategory;
+  categoryLabel: string;
+  minAgeMonth: number;
+  maxAgeMonth: number | null;
+  stage: FoodStage;
+  stageLabel: string;
+  allergenLevel: AllergenLevel;
+  allergenLabel: string;
+  imageUrl: string | null;
+  introTip: string | null;
+  triedCount: number;
+  lastReaction: SolidFoodReaction | null;
+}
+
+export interface MealPlanItemView {
+  id: string;
+  planDate: string;
+  weekdayLabel: string;
+  mealType: MealType;
+  mealTypeLabel: string;
+  foodName: string;
+  foodItemId: string | null;
+  category: FoodCategory | null;
+  categoryLabel: string;
+  stageLabel: string | null;
+  introTip: string | null;
+  ingredients: Array<Record<string, unknown>>;
+  amount: number | null;
+  status: MealPlanStatus;
+  source: MealPlanSource;
+  isNewFood: boolean;
+  reaction: SolidFoodReaction | null;
+  reactionNote: string | null;
+  eatenAt: string | null;
+  feedingRecordId: string | null;
+  note: string | null;
+}
+
+export interface SolidFoodWeeklyPlanView {
+  baby: {
+    id: string;
+    name: string;
+    gender: Baby['gender'];
+    ageMonth: number;
+    weekNumber: number;
+    dayInWeek: number;
+    daysSinceBirth: number;
+    ageLabel: string;
+  };
+  week: {
+    startDate: string;
+    endDate: string;
+    title: string;
+    description: string;
+  };
+  days: Array<{
+    date: string;
+    weekdayLabel: string;
+    dayOfMonth: number;
+    isToday: boolean;
+    hasNewFood: boolean;
+    hasEaten: boolean;
+  }>;
+  progress: {
+    plannedCount: number;
+    eatenCount: number;
+    newFoodCount: number;
+    triedFoodCount: number;
+  };
+  tips: string[];
+  todayPlan: MealPlanItemView | null;
+  plans: MealPlanItemView[];
+}
+
+const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+const ABNORMAL_REACTIONS = [
+  SolidFoodReaction.RASH,
+  SolidFoodReaction.VOMIT,
+  SolidFoodReaction.DIARRHEA,
+  SolidFoodReaction.OTHER,
+];
+
+@Injectable()
+export class NutritionService {
+  constructor(
+    private readonly dataSource: DataSource,
+    private readonly babyService: BabyService,
+    private readonly redis: RedisService,
+    @InjectRepository(FoodItem)
+    private readonly foodItemRepo: Repository<FoodItem>,
+    @InjectRepository(MealPlan)
+    private readonly mealPlanRepo: Repository<MealPlan>,
+  ) {}
+
+  async getWeeklyPlan(
+    userId: string,
+    query: SolidFoodWeeklyPlanQueryDto,
+  ): Promise<SolidFoodWeeklyPlanView> {
+    const baby = await this.resolveBaby(userId, query.babyId);
+    const ageMonth = this.assertSolidFoodReady(baby);
+    const weekStart = startOfWeekMonday();
+    const weekEnd = addDays(weekStart, 6);
+    const cacheKey = NutritionService.weeklyPlanCacheKey(
+      baby.id,
+      toYmd(weekStart),
+    );
+    const cached = await this.redis.get(cacheKey);
+    if (cached) {
+      try {
+        return JSON.parse(cached) as SolidFoodWeeklyPlanView;
+      } catch {
+        await this.redis.del(cacheKey);
+      }
+    }
+
+    await this.ensureWeeklyPlans(baby, userId, ageMonth, weekStart);
+    const view = await this.buildWeeklyPlanView(baby, ageMonth, weekStart, weekEnd);
+    await this.redis.setex(cacheKey, secondsUntilWeekEnd(), JSON.stringify(view));
+    return view;
+  }
+
+  async generateWeeklyPlan(
+    userId: string,
+    dto: GenerateSolidFoodPlanDto,
+  ): Promise<SolidFoodWeeklyPlanView> {
+    const baby = await this.resolveBaby(userId, dto.babyId);
+    const ageMonth = this.assertSolidFoodReady(baby);
+    const weekStart = startOfWeekMonday();
+    const weekEnd = addDays(weekStart, 6);
+
+    await this.mealPlanRepo.delete({
+      babyId: baby.id,
+      planDate: Between(toYmd(weekStart), toYmd(weekEnd)),
+      status: MealPlanStatus.PLANNED,
+      source: MealPlanSource.GENERATED,
+    });
+    await this.ensureWeeklyPlans(baby, userId, ageMonth, weekStart);
+    await this.invalidateWeeklyCache(baby.id, weekStart);
+    return this.buildWeeklyPlanView(baby, ageMonth, weekStart, weekEnd);
+  }
+
+  async listFoods(
+    userId: string,
+    query: FoodItemListQueryDto,
+  ): Promise<{ list: FoodItemView[]; total: number; page: number }> {
+    const page = query.page ?? 1;
+    const pageSize = query.pageSize ?? 30;
+    let ageMonth = query.ageMonth;
+    if (query.babyId) {
+      const baby = await this.resolveBaby(userId, query.babyId);
+      ageMonth = baby.birthDate ? monthAge(baby.birthDate) : ageMonth;
+    }
+
+    const qb = this.foodItemRepo
+      .createQueryBuilder('food')
+      .where('food.status = :status', { status: FoodItemStatus.PUBLISHED });
+
+    if (ageMonth !== undefined) {
+      qb.andWhere('food.min_age_month <= :ageMonth', { ageMonth }).andWhere(
+        '(food.max_age_month IS NULL OR food.max_age_month >= :ageMonth)',
+        { ageMonth },
+      );
+    }
+    if (query.category) {
+      qb.andWhere('food.category = :category', { category: query.category });
+    }
+    if (query.keyword?.trim()) {
+      qb.andWhere('food.name ILIKE :keyword', {
+        keyword: `%${query.keyword.trim()}%`,
+      });
+    }
+
+    const [foods, total] = await qb
+      .orderBy('food.sort_order', 'ASC')
+      .addOrderBy('food.created_at', 'ASC')
+      .skip((page - 1) * pageSize)
+      .take(pageSize)
+      .getManyAndCount();
+    const stats = query.babyId
+      ? await this.buildFoodStats(query.babyId)
+      : new Map<string, { triedCount: number; lastReaction: SolidFoodReaction | null }>();
+
+    return {
+      list: foods.map((food) => this.toFoodItemView(food, stats.get(food.name))),
+      total,
+      page,
+    };
+  }
+
+  async getTriedFoods(
+    userId: string,
+    query: SolidFoodWeeklyPlanQueryDto,
+  ): Promise<{ list: FoodItemView[]; total: number }> {
+    const baby = await this.resolveBaby(userId, query.babyId);
+    const stats = await this.buildFoodStats(baby.id);
+    const names = [...stats.keys()];
+    if (names.length === 0) {
+      return { list: [], total: 0 };
+    }
+    const foods = await this.foodItemRepo.find({
+      where: { name: In(names) },
+      order: { sortOrder: 'ASC', createdAt: 'ASC' },
+    });
+    return {
+      list: foods.map((food) => this.toFoodItemView(food, stats.get(food.name))),
+      total: foods.length,
+    };
+  }
+
+  async eatPlan(
+    userId: string,
+    planId: string,
+    dto: EatMealPlanDto,
+  ): Promise<{ plan: MealPlanItemView; feedingRecordId: string; showMedicalTip: boolean }> {
+    const plan = await this.mealPlanRepo.findOne({
+      where: { id: planId },
+      relations: ['foodItem'],
+    });
+    if (!plan) {
+      throw new BusinessException(404, '辅食计划不存在');
+    }
+    await this.babyService.assertUserCanAccessBaby(plan.babyId, userId);
+
+    const reaction = dto.reaction ?? SolidFoodReaction.NONE;
+    const eatenAt = dto.eatenAt ? new Date(dto.eatenAt) : new Date();
+    const grams = dto.grams ?? plan.amount ?? undefined;
+    const saved = await this.dataSource.transaction(async (manager) => {
+      let record = plan.feedingRecordId
+        ? await manager.findOne(FeedingRecord, {
+            where: { id: plan.feedingRecordId },
+          })
+        : null;
+
+      const foodDetail = {
+        mealPlanId: plan.id,
+        foodItemId: plan.foodItemId ?? null,
+        foodName: plan.foodName,
+        grams: grams ?? null,
+        spoons: dto.spoons ?? null,
+        reaction,
+      };
+      if (record) {
+        record.startTime = eatenAt;
+        record.foodDetail = foodDetail;
+        record.note = dto.note?.trim() || plan.note || null;
+      } else {
+        record = manager.create(FeedingRecord, {
+          babyId: plan.babyId,
+          type: FeedingRecordType.SOLID,
+          startTime: eatenAt,
+          endTime: null,
+          amount: null,
+          foodDetail,
+          note: dto.note?.trim() || plan.note || null,
+        });
+      }
+      const feedingRecord = await manager.save(FeedingRecord, record);
+
+      plan.status = MealPlanStatus.EATEN;
+      plan.reaction = reaction;
+      plan.reactionNote = dto.reactionNote?.trim() || null;
+      plan.eatenAt = eatenAt;
+      plan.feedingRecordId = feedingRecord.id;
+      plan.amount = grams ?? plan.amount ?? null;
+      if (dto.note !== undefined) {
+        plan.note = dto.note.trim() || null;
+      }
+      const mealPlan = await manager.save(MealPlan, plan);
+      return { mealPlan, feedingRecord };
+    });
+
+    await Promise.all([
+      this.invalidateWeeklyCache(plan.babyId, startOfWeekMonday(eatenAt)),
+      this.invalidateFeedingSummary(plan.babyId, eatenAt),
+      this.invalidateHomeDashboard(plan.babyId),
+    ]);
+
+    return {
+      plan: this.toMealPlanItem(saved.mealPlan),
+      feedingRecordId: saved.feedingRecord.id,
+      showMedicalTip: ABNORMAL_REACTIONS.includes(reaction),
+    };
+  }
+
+  private async resolveBaby(userId: string, babyId?: string): Promise<Baby> {
+    return babyId
+      ? this.babyService.assertUserCanAccessBaby(babyId, userId)
+      : this.babyService.getDefaultBabyForUser(userId);
+  }
+
+  private assertSolidFoodReady(baby: Baby): number {
+    if (!baby.birthDate) {
+      throw new BusinessException(400, '预产期模式暂不支持辅食计划');
+    }
+    const ageMonth = monthAge(baby.birthDate);
+    if (ageMonth < 4) {
+      throw new BusinessException(400, '宝宝满 4 个月后再开启辅食计划更合适');
+    }
+    return ageMonth;
+  }
+
+  private async ensureWeeklyPlans(
+    baby: Baby,
+    userId: string,
+    ageMonth: number,
+    weekStart: Date,
+  ): Promise<void> {
+    const weekStartYmd = toYmd(weekStart);
+    const weekEndYmd = toYmd(addDays(weekStart, 6));
+    const existing = await this.mealPlanRepo.find({
+      where: {
+        babyId: baby.id,
+        planDate: Between(weekStartYmd, weekEndYmd),
+      },
+    });
+    if (existing.length >= 7) {
+      return;
+    }
+
+    const foods = await this.pickFoodItemsForPlan(baby.id, ageMonth);
+    if (foods.length === 0) {
+      throw new BusinessException(404, '当前月龄暂无可推荐的辅食食材');
+    }
+
+    const existingDates = new Set(existing.map((item) => item.planDate));
+    const triedStats = await this.buildFoodStats(baby.id);
+    const usedThisWeek = new Set<string>();
+    const plans: MealPlan[] = [];
+
+    for (let index = 0; index < 7; index += 1) {
+      const date = toYmd(addDays(weekStart, index));
+      if (existingDates.has(date)) {
+        continue;
+      }
+      const food = foods[Math.floor(index / 2) % foods.length];
+      const isNewFood = !triedStats.has(food.name) && !usedThisWeek.has(food.name);
+      usedThisWeek.add(food.name);
+      plans.push(
+        this.mealPlanRepo.create({
+          babyId: baby.id,
+          createdBy: userId,
+          foodItemId: food.id,
+          planDate: date,
+          mealType: MealType.MORNING_SNACK,
+          foodName: food.name,
+          ingredients: [{ name: food.name, grams: this.defaultAmount(ageMonth) }],
+          amount: this.defaultAmount(ageMonth),
+          status: MealPlanStatus.PLANNED,
+          source: MealPlanSource.GENERATED,
+          isNewFood,
+          note: isNewFood ? '新食物排敏日，请少量尝试并观察反应。' : '熟悉食材复习日。',
+        }),
+      );
+    }
+
+    if (plans.length > 0) {
+      await this.mealPlanRepo.save(plans);
+    }
+  }
+
+  private async pickFoodItemsForPlan(
+    babyId: string,
+    ageMonth: number,
+  ): Promise<FoodItem[]> {
+    const abnormalPlans = await this.mealPlanRepo.find({
+      where: {
+        babyId,
+        reaction: In(ABNORMAL_REACTIONS),
+      },
+    });
+    const blockedNames = new Set(abnormalPlans.map((plan) => plan.foodName));
+    return this.foodItemRepo
+      .createQueryBuilder('food')
+      .where('food.status = :status', { status: FoodItemStatus.PUBLISHED })
+      .andWhere('food.min_age_month <= :ageMonth', { ageMonth })
+      .andWhere('(food.max_age_month IS NULL OR food.max_age_month >= :ageMonth)', {
+        ageMonth,
+      })
+      .andWhere('food.allergen_level != :high', { high: AllergenLevel.HIGH })
+      .orderBy('food.sort_order', 'ASC')
+      .getMany()
+      .then((items) => items.filter((item) => !blockedNames.has(item.name)));
+  }
+
+  private async buildWeeklyPlanView(
+    baby: Baby,
+    ageMonth: number,
+    weekStart: Date,
+    weekEnd: Date,
+  ): Promise<SolidFoodWeeklyPlanView> {
+    const plans = await this.mealPlanRepo.find({
+      where: {
+        babyId: baby.id,
+        planDate: Between(toYmd(weekStart), toYmd(weekEnd)),
+      },
+      relations: ['foodItem'],
+      order: { planDate: 'ASC', createdAt: 'ASC' },
+    });
+    const items = plans.map((plan) => this.toMealPlanItem(plan));
+    const todayYmd = toYmd(new Date());
+    const days = Array.from({ length: 7 }, (_, index) => {
+      const date = addDays(weekStart, index);
+      const ymd = toYmd(date);
+      const dayPlans = items.filter((plan) => plan.planDate === ymd);
+      return {
+        date: ymd,
+        weekdayLabel: WEEKDAY_LABELS[date.getDay()],
+        dayOfMonth: date.getDate(),
+        isToday: ymd === todayYmd,
+        hasNewFood: dayPlans.some((plan) => plan.isNewFood),
+        hasEaten: dayPlans.some((plan) => plan.status === MealPlanStatus.EATEN),
+      };
+    });
+    const weekAge = computeWeekAge(baby.birthDate!);
+    const triedStats = await this.buildFoodStats(baby.id);
+    return {
+      baby: {
+        id: baby.id,
+        name: baby.name,
+        gender: baby.gender,
+        ageMonth,
+        weekNumber: weekAge.weekNumber,
+        dayInWeek: weekAge.dayInWeek,
+        daysSinceBirth: weekAge.daysSinceBirth,
+        ageLabel: NutritionService.buildAgeLabel(ageMonth, weekAge.daysSinceBirth),
+      },
+      week: {
+        startDate: toYmd(weekStart),
+        endDate: toYmd(weekEnd),
+        title: '本周辅食计划',
+        description: '按月龄推荐单一食材排敏，记录每次宝宝反应。',
+      },
+      days,
+      progress: {
+        plannedCount: items.length,
+        eatenCount: items.filter((item) => item.status === MealPlanStatus.EATEN)
+          .length,
+        newFoodCount: items.filter((item) => item.isNewFood).length,
+        triedFoodCount: triedStats.size,
+      },
+      tips: [
+        '新食物建议连续观察 2-3 天，每次只新增一种。',
+        '如出现皮疹、反复呕吐、腹泻等异常，请停止该食物并咨询医生。',
+      ],
+      todayPlan: items.find((item) => item.planDate === todayYmd) ?? items[0] ?? null,
+      plans: items,
+    };
+  }
+
+  private async buildFoodStats(
+    babyId: string,
+  ): Promise<Map<string, { triedCount: number; lastReaction: SolidFoodReaction | null }>> {
+    const eatenPlans = await this.mealPlanRepo.find({
+      where: { babyId, status: MealPlanStatus.EATEN },
+      order: { eatenAt: 'DESC', createdAt: 'DESC' },
+    });
+    const stats = new Map<
+      string,
+      { triedCount: number; lastReaction: SolidFoodReaction | null }
+    >();
+    eatenPlans.forEach((plan) => {
+      const current = stats.get(plan.foodName);
+      if (!current) {
+        stats.set(plan.foodName, {
+          triedCount: 1,
+          lastReaction: plan.reaction ?? null,
+        });
+        return;
+      }
+      current.triedCount += 1;
+    });
+    return stats;
+  }
+
+  private toMealPlanItem(plan: MealPlan): MealPlanItemView {
+    const date = NutritionService.parseYmd(plan.planDate);
+    return {
+      id: plan.id,
+      planDate: plan.planDate,
+      weekdayLabel: WEEKDAY_LABELS[date.getDay()],
+      mealType: plan.mealType,
+      mealTypeLabel: NutritionService.mealTypeLabel(plan.mealType),
+      foodName: plan.foodName,
+      foodItemId: plan.foodItemId ?? null,
+      category: plan.foodItem?.category ?? null,
+      categoryLabel: plan.foodItem
+        ? NutritionService.categoryLabel(plan.foodItem.category)
+        : '辅食',
+      stageLabel: plan.foodItem
+        ? NutritionService.stageLabel(plan.foodItem.stage)
+        : null,
+      introTip: plan.foodItem?.introTip ?? null,
+      ingredients: plan.ingredients ?? [],
+      amount: plan.amount ?? null,
+      status: plan.status,
+      source: plan.source,
+      isNewFood: plan.isNewFood,
+      reaction: plan.reaction ?? null,
+      reactionNote: plan.reactionNote ?? null,
+      eatenAt: plan.eatenAt?.toISOString() ?? null,
+      feedingRecordId: plan.feedingRecordId ?? null,
+      note: plan.note ?? null,
+    };
+  }
+
+  private toFoodItemView(
+    food: FoodItem,
+    stat?: { triedCount: number; lastReaction: SolidFoodReaction | null },
+  ): FoodItemView {
+    return {
+      id: food.id,
+      name: food.name,
+      category: food.category,
+      categoryLabel: NutritionService.categoryLabel(food.category),
+      minAgeMonth: food.minAgeMonth,
+      maxAgeMonth: food.maxAgeMonth ?? null,
+      stage: food.stage,
+      stageLabel: NutritionService.stageLabel(food.stage),
+      allergenLevel: food.allergenLevel,
+      allergenLabel: NutritionService.allergenLabel(food.allergenLevel),
+      imageUrl: food.imageUrl ?? null,
+      introTip: food.introTip ?? null,
+      triedCount: stat?.triedCount ?? 0,
+      lastReaction: stat?.lastReaction ?? null,
+    };
+  }
+
+  private async invalidateWeeklyCache(babyId: string, weekStart: Date): Promise<void> {
+    await this.redis.del(NutritionService.weeklyPlanCacheKey(babyId, toYmd(weekStart)));
+  }
+
+  private async invalidateFeedingSummary(babyId: string, date: Date): Promise<void> {
+    await this.redis.del(`baby:${babyId}:feed_summary:${toYmd(date)}`);
+  }
+
+  private async invalidateHomeDashboard(babyId: string): Promise<void> {
+    const keys = await this.redis.raw().keys(`baby:${babyId}:home_dashboard:*`);
+    if (keys.length > 0) {
+      await this.redis.raw().del(...keys);
+    }
+  }
+
+  private defaultAmount(ageMonth: number): number {
+    if (ageMonth <= 6) {
+      return 15;
+    }
+    if (ageMonth <= 8) {
+      return 25;
+    }
+    return 35;
+  }
+
+  private static parseYmd(ymd: string): Date {
+    const [year, month, day] = ymd.split('-').map(Number);
+    return new Date(year, month - 1, day);
+  }
+
+  private static buildAgeLabel(ageMonth: number, daysSinceBirth: number): string {
+    const weekInMonth = Math.floor((Math.max(0, daysSinceBirth) % 30) / 7) + 1;
+    return `${ageMonth}个月第${weekInMonth}周`;
+  }
+
+  private static mealTypeLabel(type: MealType): string {
+    const labels: Record<MealType, string> = {
+      [MealType.BREAKFAST]: '早餐',
+      [MealType.MORNING_SNACK]: '上午加餐',
+      [MealType.LUNCH]: '午餐',
+      [MealType.AFTERNOON_SNACK]: '下午加餐',
+      [MealType.DINNER]: '晚餐',
+      [MealType.OTHER]: '其他',
+    };
+    return labels[type];
+  }
+
+  private static categoryLabel(category: FoodCategory): string {
+    const labels: Record<FoodCategory, string> = {
+      [FoodCategory.GRAIN]: '谷物主食',
+      [FoodCategory.VEGETABLE]: '蔬菜',
+      [FoodCategory.FRUIT]: '水果',
+      [FoodCategory.PROTEIN]: '蛋白质',
+      [FoodCategory.DAIRY]: '乳制品',
+    };
+    return labels[category];
+  }
+
+  private static stageLabel(stage: FoodStage): string {
+    const labels: Record<FoodStage, string> = {
+      [FoodStage.PUREE]: '细腻泥糊',
+      [FoodStage.SOFT_LUMPY]: '软烂小颗粒',
+      [FoodStage.FINGER_FOOD]: '手指食物',
+    };
+    return labels[stage];
+  }
+
+  private static allergenLabel(level: AllergenLevel): string {
+    const labels: Record<AllergenLevel, string> = {
+      [AllergenLevel.LOW]: '低敏',
+      [AllergenLevel.MEDIUM]: '需观察',
+      [AllergenLevel.HIGH]: '高风险',
+    };
+    return labels[level];
+  }
+
+  private static weeklyPlanCacheKey(babyId: string, weekStartYmd: string): string {
+    return `baby:${babyId}:solid_food_weekly_plan:${weekStartYmd}`;
+  }
+}

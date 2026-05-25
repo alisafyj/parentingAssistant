@@ -114,13 +114,39 @@ erDiagram
     MEAL_PLAN {
         uuid id PK
         uuid baby_id FK
+        uuid food_item_id FK
+        uuid feeding_record_id FK
+        uuid created_by FK
         date plan_date
         int meal_type
         string food_name
         jsonb ingredients
         int amount
+        int status
+        int source
+        boolean is_new_food
+        int reaction
+        text reaction_note
+        timestamptz eaten_at
         text note
         timestamptz created_at
+        timestamptz updated_at
+    }
+
+    FOOD_ITEM {
+        uuid id PK
+        string name
+        int category
+        int min_age_month
+        int max_age_month
+        int stage
+        int allergen_level
+        string image_url
+        text intro_tip
+        int status
+        int sort_order
+        timestamptz created_at
+        timestamptz updated_at
     }
 
     INVITATION {
@@ -190,8 +216,11 @@ erDiagram
     BABY ||--o{ MEAL_PLAN : "owns"
     BABY ||--o{ BABY_MILESTONE : "achieves"
     USER ||--o{ PLAN : "creates"
+    USER ||--o{ MEAL_PLAN : "creates"
     USER ||--o{ BABY_MILESTONE : "records"
     GAME ||--o{ PLAN : "references"
+    FOOD_ITEM ||--o{ MEAL_PLAN : "recommends"
+    FEEDING_RECORD ||--o| MEAL_PLAN : "created_from"
     MILESTONE_EVENT ||--o{ BABY_MILESTONE : "defines"
     USER ||--o{ INVITATION : "sends"
     BABY ||--o{ INVITATION : "receives"

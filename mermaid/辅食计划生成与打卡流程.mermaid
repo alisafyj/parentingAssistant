@@ -1,0 +1,34 @@
+flowchart TD
+    A[用户进入成长TAB/喂养] --> B{是否游客/未登录?}
+    B -- 是 --> B1[展示辅食计划示例页]
+    B1 --> B2[点击标记已吃/保存/生成计划]
+    B2 --> B3[弹出登录引导并跳转欢迎页]
+
+    B -- 否 --> C[根据宝宝生日计算月龄]
+    C --> D{是否预产期或未满4个月?}
+    D -- 是 --> D1[隐藏主动辅食计划入口或展示弱科普提示]
+    D -- 否 --> E[展示辅食搭建器入口]
+    E --> F["GET /api/nutrition/solid-food/weekly-plan<br/>babyId"]
+
+    F --> G{本周 meal_plans 是否已存在?}
+    G -- 是 --> J[返回本周计划+排敏进度+规则建议]
+    G -- 否 --> H["查询 food_items + 已尝试/异常记录<br/>按月龄与反应过滤"]
+    H --> I["生成7天排敏计划<br/>同一新食物连续2-3天观察<br/>不足则复习安全食物"]
+    I --> I2["写入 meal_plans<br/>status=planned, source=generated"]
+    I2 --> J
+
+    J --> K[前端按设计图展示本周辅食计划]
+    K --> L[用户点击「标记已吃」]
+    L --> M[选择宝宝反应/填写份量与备注]
+    M --> N["POST /api/nutrition/solid-food/plans/:id/eat"]
+    N --> O["事务开始<br/>校验宝宝权限 + plan归属"]
+    O --> P["更新 meal_plan<br/>status=eaten, reaction, eaten_at"]
+    P --> Q["创建 feeding_records<br/>type=solid, food_detail含mealPlanId/reaction"]
+    Q --> R["回写 meal_plan.feeding_record_id"]
+    R --> S["清理缓存<br/>baby:{bid}:feed_summary:*<br/>baby:{bid}:home_dashboard:*"]
+    S --> T[返回 plan + feedingRecord]
+    T --> U[前端刷新本周计划与成长dashboard]
+
+    M --> V{反应是否异常?}
+    V -- 是 --> W[展示就医/咨询医生提示并后续计划避开同名食物]
+    V -- 否 --> X[更新排敏进度]

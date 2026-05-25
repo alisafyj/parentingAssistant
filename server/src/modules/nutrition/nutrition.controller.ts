@@ -1,0 +1,69 @@
+/**
+ * 辅食搭建器 HTTP 接口。
+ */
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Query,
+} from '@nestjs/common';
+import {
+  AuthUser,
+  CurrentUser,
+} from '../../common/decorators/current-user.decorator';
+import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
+import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
+import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
+import { SolidFoodWeeklyPlanQueryDto } from './dto/solid-food-weekly-plan-query.dto';
+import { NutritionService } from './nutrition.service';
+
+@Controller('nutrition')
+export class NutritionController {
+  constructor(private readonly nutritionService: NutritionService) {}
+
+  /** 本周辅食计划：进入辅食搭建器首屏时调用。 */
+  @Get('solid-food/weekly-plan')
+  getWeeklyPlan(
+    @CurrentUser() user: AuthUser,
+    @Query() query: SolidFoodWeeklyPlanQueryDto,
+  ) {
+    return this.nutritionService.getWeeklyPlan(user.userId, query);
+  }
+
+  /** 重新生成本周计划，仅替换未打卡的系统生成计划。 */
+  @Post('solid-food/weekly-plan/generate')
+  generateWeeklyPlan(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: GenerateSolidFoodPlanDto,
+  ) {
+    return this.nutritionService.generateWeeklyPlan(user.userId, dto);
+  }
+
+  /** 食物库：按宝宝月龄、分类或关键字筛选。 */
+  @Get('solid-food/foods')
+  listFoods(@CurrentUser() user: AuthUser, @Query() query: FoodItemListQueryDto) {
+    return this.nutritionService.listFoods(user.userId, query);
+  }
+
+  /** 已尝试食物列表。 */
+  @Get('solid-food/tried-foods')
+  getTriedFoods(
+    @CurrentUser() user: AuthUser,
+    @Query() query: SolidFoodWeeklyPlanQueryDto,
+  ) {
+    return this.nutritionService.getTriedFoods(user.userId, query);
+  }
+
+  /** 标记计划已吃，并同步写入 feeding_records。 */
+  @Post('solid-food/plans/:id/eat')
+  eatPlan(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) planId: string,
+    @Body() dto: EatMealPlanDto,
+  ) {
+    return this.nutritionService.eatPlan(user.userId, planId, dto);
+  }
+}

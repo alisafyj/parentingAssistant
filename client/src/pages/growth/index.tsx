@@ -3,6 +3,7 @@
  */
 import { Image, ScrollView, Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
+import { useCallback } from "react";
 import { BabyStatusBar } from "../../components/BabyStatusBar";
 import { useAppContext } from "../../context/AppContext";
 import {
@@ -23,6 +24,22 @@ export default function GrowthPage() {
   const page = useGrowthPage();
   const { fontScale, isGuest } = useAppContext();
   useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.growth);
+  const handleOpenSolidFood = useCallback(() => {
+    if (isGuest) {
+      void Taro.showModal({
+        title: '登录后查看辅食计划',
+        content: '登录后可生成宝宝专属排敏计划，并同步记录已吃辅食。',
+        confirmText: '去登录',
+        success: (res) => {
+          if (res.confirm) {
+            void Taro.reLaunch({ url: '/pages/welcome/index' });
+          }
+        },
+      });
+      return;
+    }
+    void Taro.navigateTo({ url: '/pages/growth/solid-food/index' });
+  }, [isGuest]);
   const themeClass =
     styles[`theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`];
 
@@ -48,7 +65,7 @@ export default function GrowthPage() {
         <Image
           className={styles.tabHeroBg}
           src={page.headerBg}
-          mode="aspectFill"
+          mode='aspectFill'
         />
         <BabyStatusBar
           name={view.baby.name}
@@ -93,6 +110,7 @@ export default function GrowthPage() {
             <FeedingTab
               summary={view.feeding}
               onRecordFeeding={() => page.openModal("feeding")}
+              onOpenSolidFood={handleOpenSolidFood}
             />
           ) : null}
           {page.activeTab === "sleep" ? (
@@ -119,8 +137,8 @@ export default function GrowthPage() {
               <View className={styles.guestLoginIllustrationWrap}>
                 <Image
                   className={styles.guestLoginIllustration}
-                  src="/assets/guest/login_popup_family_illustration.png"
-                  mode="widthFix"
+                  src='/assets/guest/login_popup_family_illustration.png'
+                  mode='widthFix'
                 />
               </View>
               <Text className={styles.guestLoginTitle}>

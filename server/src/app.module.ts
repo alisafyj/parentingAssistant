@@ -14,6 +14,7 @@ import { BabyModule } from './modules/baby/baby.module';
 import { EducationModule } from './modules/education/education.module';
 import { GrowthModule } from './modules/growth/growth.module';
 import { HomeModule } from './modules/home/home.module';
+import { NutritionModule } from './modules/nutrition/nutrition.module';
 import { RedisModule } from './modules/redis/redis.module';
 import { UserModule } from './modules/user/user.module';
 
@@ -58,6 +59,7 @@ import { UserModule } from './modules/user/user.module';
     UserModule,
     BabyModule,
     GrowthModule,
+    NutritionModule,
     EducationModule,
     AiModule,
     HomeModule,

@@ -6,9 +6,16 @@ import {
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 import { Baby } from '../../baby/entities/baby.entity';
+import { FeedingRecord } from '../../feeding/entities/feeding-record.entity';
+import { User } from '../../user/entities/user.entity';
 import { MealType } from '../enums/meal-type.enum';
+import { MealPlanSource } from '../enums/meal-plan-source.enum';
+import { MealPlanStatus } from '../enums/meal-plan-status.enum';
+import { SolidFoodReaction } from '../enums/solid-food-reaction.enum';
+import { FoodItem } from './food-item.entity';
 
 /**
  * 辅食/餐次计划
@@ -22,6 +29,8 @@ import { MealType } from '../enums/meal-type.enum';
  */
 @Entity({ name: 'meal_plans' })
 @Index('idx_meal_plans_baby_date', ['babyId', 'planDate'])
+@Index('idx_meal_plans_baby_status', ['babyId', 'status'])
+@Index('idx_meal_plans_food_item', ['foodItemId'])
 export class MealPlan {
   /** 主键 UUID */
   @PrimaryGeneratedColumn('uuid', { comment: '主键 UUID' })
@@ -30,6 +39,33 @@ export class MealPlan {
   /** 所属宝宝 ID */
   @Column({ name: 'baby_id', type: 'uuid', comment: '宝宝 baby.id' })
   babyId!: string;
+
+  /** 推荐来源食物库 ID，手动录入可为空 */
+  @Column({
+    name: 'food_item_id',
+    type: 'uuid',
+    nullable: true,
+    comment: '食物库 food_items.id',
+  })
+  foodItemId?: string | null;
+
+  /** 打卡后生成的喂养记录 ID */
+  @Column({
+    name: 'feeding_record_id',
+    type: 'uuid',
+    nullable: true,
+    comment: '关联 feeding_records.id',
+  })
+  feedingRecordId?: string | null;
+
+  /** 创建者用户 ID，兼容历史数据允许为空 */
+  @Column({
+    name: 'created_by',
+    type: 'uuid',
+    nullable: true,
+    comment: '创建者 user.id',
+  })
+  createdBy?: string | null;
 
   /** 计划日期 */
   @Column({
@@ -76,6 +112,60 @@ export class MealPlan {
   })
   amount?: number | null;
 
+  /** 计划状态 */
+  @Column({
+    type: 'enum',
+    enum: MealPlanStatus,
+    default: MealPlanStatus.PLANNED,
+    comment: '计划状态',
+  })
+  status!: MealPlanStatus;
+
+  /** 计划来源 */
+  @Column({
+    type: 'enum',
+    enum: MealPlanSource,
+    default: MealPlanSource.GENERATED,
+    comment: '计划来源',
+  })
+  source!: MealPlanSource;
+
+  /** 是否为本次排敏周期的新食物首日 */
+  @Column({
+    name: 'is_new_food',
+    type: 'boolean',
+    default: false,
+    comment: '是否新食物首日',
+  })
+  isNewFood!: boolean;
+
+  /** 家长记录的宝宝反应 */
+  @Column({
+    type: 'enum',
+    enum: SolidFoodReaction,
+    nullable: true,
+    comment: '宝宝反应',
+  })
+  reaction?: SolidFoodReaction | null;
+
+  /** 反应备注 */
+  @Column({
+    name: 'reaction_note',
+    type: 'text',
+    nullable: true,
+    comment: '反应备注',
+  })
+  reactionNote?: string | null;
+
+  /** 实际进食时间 */
+  @Column({
+    name: 'eaten_at',
+    type: 'timestamptz',
+    nullable: true,
+    comment: '实际进食时间',
+  })
+  eatenAt?: Date | null;
+
   /** 备注 */
   @Column({ type: 'text', nullable: true, comment: '备注' })
   note?: string | null;
@@ -88,8 +178,37 @@ export class MealPlan {
   })
   createdAt!: Date;
 
+  /** 更新时间 */
+  @UpdateDateColumn({
+    name: 'updated_at',
+    type: 'timestamptz',
+    comment: '更新时间',
+  })
+  updatedAt!: Date;
+
   /** 所属宝宝 */
   @ManyToOne(() => Baby, (baby) => baby.mealPlans, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'baby_id' })
   baby?: Baby;
+
+  /** 引用食物库 */
+  @ManyToOne(() => FoodItem, (foodItem) => foodItem.mealPlans, {
+    onDelete: 'SET NULL',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'food_item_id' })
+  foodItem?: FoodItem | null;
+
+  /** 打卡生成的喂养记录 */
+  @ManyToOne(() => FeedingRecord, {
+    onDelete: 'SET NULL',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'feeding_record_id' })
+  feedingRecord?: FeedingRecord | null;
+
+  /** 创建者 */
+  @ManyToOne(() => User, { onDelete: 'SET NULL', nullable: true })
+  @JoinColumn({ name: 'created_by' })
+  creator?: User | null;
 }
