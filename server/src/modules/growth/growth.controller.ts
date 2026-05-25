@@ -11,15 +11,21 @@ import {
   AuthUser,
   CurrentUser,
 } from '../../common/decorators/current-user.decorator';
+import { AchieveMilestoneDto } from './dto/achieve-milestone.dto';
 import { CreateFeedingRecordDto } from './dto/create-feeding-record.dto';
 import { CreateGrowthRecordDto } from './dto/create-growth-record.dto';
 import { CreateSleepRecordDto } from './dto/create-sleep-record.dto';
 import { GrowthDashboardQueryDto } from './dto/growth-dashboard-query.dto';
+import { MilestoneTreeQueryDto } from './dto/milestone-tree-query.dto';
 import { GrowthService } from './growth.service';
+import { MilestoneService } from './milestone.service';
 
 @Controller('growth')
 export class GrowthController {
-  constructor(private readonly growthService: GrowthService) {}
+  constructor(
+    private readonly growthService: GrowthService,
+    private readonly milestoneService: MilestoneService,
+  ) {}
 
   /**
    * 成长管理首屏聚合数据
@@ -70,5 +76,37 @@ export class GrowthController {
     @Body() dto: CreateGrowthRecordDto,
   ) {
     return this.growthService.createGrowthRecord(user.userId, babyId, dto);
+  }
+
+  /**
+   * 获取宝宝里程碑技能树
+   * GET /api/growth/baby/:babyId/milestones/tree
+   */
+  @Get('baby/:babyId/milestones/tree')
+  async milestoneTree(
+    @CurrentUser() user: AuthUser,
+    @Param('babyId', ParseUUIDPipe) babyId: string,
+    @Query() query: MilestoneTreeQueryDto,
+  ) {
+    return this.milestoneService.getTree(user.userId, babyId, query);
+  }
+
+  /**
+   * 点亮里程碑节点
+   * POST /api/growth/baby/:babyId/milestones/:milestoneId/achieve
+   */
+  @Post('baby/:babyId/milestones/:milestoneId/achieve')
+  async achieveMilestone(
+    @CurrentUser() user: AuthUser,
+    @Param('babyId', ParseUUIDPipe) babyId: string,
+    @Param('milestoneId') milestoneId: string,
+    @Body() dto: AchieveMilestoneDto,
+  ) {
+    return this.milestoneService.achieveMilestone(
+      user.userId,
+      babyId,
+      milestoneId,
+      dto,
+    );
   }
 }

@@ -1,0 +1,39 @@
+flowchart TD
+    A[用户进入成长页生长Tab] --> B[点击里程碑技能树入口]
+    B --> C{是否登录?}
+    C -- 否 --> C1[展示游客示例技能树]
+    C1 --> C2[点击记录/点亮动作]
+    C2 --> C3[弹出登录引导<br/>保存宝宝里程碑并同步首页]
+
+    C -- 是 --> D["GET /api/growth/baby/:babyId/milestones/tree"]
+    D --> E{宝宝是否已出生?}
+    E -- 否 --> E1[展示预产期空态<br/>出生后开始记录新本领]
+    E -- 是 --> F{Redis技能树缓存?}
+    F -- 是 --> G[返回五大能力树与达成状态]
+    F -- 否 --> H[读取 milestone_events 定义库<br/>按能力类型和周龄范围排序]
+    H --> I[读取 baby_milestones 达成记录]
+    I --> J[合并节点状态<br/>achieved / recommended / locked]
+    J --> K["写入Redis<br/>baby:{bid}:milestone_tree:{week}<br/>TTL 10分钟"]
+    K --> G
+
+    G --> L[前端渲染五色成长树]
+    L --> M[点击节点]
+    M --> N{节点状态}
+    N -- 已达成 --> N1[展示达成详情<br/>日期/备注]
+    N -- 未来锁定 --> N2[提示接近月龄后再观察]
+    N -- 可点亮 --> O[弹出“做到了吗?”确认卡]
+    O --> P[填写达成日期与备注]
+    P --> Q["POST /api/growth/baby/:babyId/milestones/:milestoneId/achieve"]
+    Q --> R[校验宝宝访问权限]
+    R --> S[校验里程碑定义存在]
+    S --> T{是否已记录?}
+    T -- 是 --> U[返回已有达成状态]
+    T -- 否 --> V[写入 baby_milestones<br/>唯一约束 baby_id + milestone_event_id]
+    V --> W[清理缓存<br/>milestone_tree:*<br/>home_dashboard:*]
+    U --> X[前端点亮节点并播放动效]
+    W --> X
+
+    Y[首页里程碑卡片] --> Z["POST /api/home/baby/:babyId/milestones/:milestoneId/achieve"]
+    Z --> Q
+    X --> AA[首页下次刷新读取同一达成状态]
+    AA --> AB[首页显示已记录<br/>技能树保持点亮]

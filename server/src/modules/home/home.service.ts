@@ -6,14 +6,12 @@ import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
 import { FeedingRecord } from '../feeding/entities/feeding-record.entity';
+import { MilestoneService } from '../growth/milestone.service';
 import { RedisService } from '../redis/redis.service';
 import { SleepRecord } from '../sleep/entities/sleep-record.entity';
-import { BabyMilestone } from '../education/entities/baby-milestone.entity';
 import { Game } from '../education/entities/game.entity';
-import { MilestoneEvent } from '../education/entities/milestone-event.entity';
 import { Plan } from '../education/entities/plan.entity';
 import { GameStatus } from '../education/enums/game-status.enum';
-import { GameModule } from '../education/enums/game-module.enum';
 import { PlanStatus } from '../education/enums/plan-status.enum';
 import { PlanType } from '../education/enums/plan-type.enum';
 import { AchieveMilestoneDto } from './dto/achieve-milestone.dto';
@@ -23,7 +21,6 @@ import {
   pickQuote,
   pickStaticFaq,
   pickStaticGame,
-  pickStaticMilestone,
 } from './home.static-content';
 
 export interface WeekNavItem {
@@ -79,15 +76,11 @@ export interface HomeDashboardView {
 @Injectable()
 export class HomeService {
   private static readonly DASHBOARD_CACHE_TTL_SECONDS = 120;
-  private static readonly STATIC_MILESTONE_ID_PREFIX = 'static-week-';
 
   constructor(
     private readonly babyService: BabyService,
     private readonly redis: RedisService,
-    @InjectRepository(MilestoneEvent)
-    private readonly milestoneRepo: Repository<MilestoneEvent>,
-    @InjectRepository(BabyMilestone)
-    private readonly babyMilestoneRepo: Repository<BabyMilestone>,
+    private readonly milestoneService: MilestoneService,
     @InjectRepository(Game)
     private readonly gameRepo: Repository<Game>,
     @InjectRepository(Plan)
@@ -193,63 +186,19 @@ export class HomeService {
       throw new BusinessException(400, '预产期模式暂不支持里程碑打卡');
     }
 
-    const milestone = milestoneId.startsWith(
-      HomeService.STATIC_MILESTONE_ID_PREFIX,
-    )
-      ? await this.ensureStaticMilestoneEvent(milestoneId)
-      : await this.milestoneRepo.findOne({ where: { id: milestoneId } });
-
-    if (!milestone) {
-      throw new BusinessException(404, '里程碑不存在');
-    }
-
-    const existed = await this.babyMilestoneRepo.findOne({
-      where: { babyId, milestoneEventId: milestone.id },
-    });
-    const today = HomeService.toYmd(HomeService.startOfLocalDay(new Date()));
-    if (!existed) {
-      const weekAge = computeWeekAge(baby.birthDate);
-      await this.babyMilestoneRepo.save(
-        this.babyMilestoneRepo.create({
-          babyId,
-          milestoneEventId: milestone.id,
-          recordedBy: userId,
-          weekNumber: weekAge.weekNumber,
-          achievedDate: today,
-          note: dto.note ?? null,
-        }),
-      );
-    }
-
-    await this.invalidateBabyDashboardCache(babyId);
-
-    return { achieved: true, achievedDate: today };
+    return this.milestoneService.achieveMilestone(
+      userId,
+      babyId,
+      milestoneId,
+      dto,
+    );
   }
 
   private async buildMilestoneCard(
     babyId: string,
     weekNumber: number,
   ): Promise<HomeDashboardView['milestoneCard']> {
-    const milestone = await this.milestoneRepo.findOne({
-      where: { ageWeek: weekNumber },
-      order: { importance: 'DESC', createdAt: 'ASC' },
-    });
-    const fallback = pickStaticMilestone(weekNumber);
-    const id =
-      milestone?.id ?? `${HomeService.STATIC_MILESTONE_ID_PREFIX}${weekNumber}`;
-    const achieved = milestone
-      ? await this.babyMilestoneRepo.exist({
-          where: { babyId, milestoneEventId: milestone.id },
-        })
-      : false;
-
-    return {
-      id,
-      title: fallback.title,
-      content: milestone?.content ?? fallback.content,
-      achieved,
-      encouragement: fallback.encouragement,
-    };
+    return this.milestoneService.buildHomeMilestoneCard(babyId, weekNumber);
   }
 
   private async buildGameCard(
@@ -411,40 +360,6 @@ export class HomeService {
       select: ['durationMin'],
     });
     return records.reduce((sum, item) => sum + (item.durationMin ?? 0), 0);
-  }
-
-  private async ensureStaticMilestoneEvent(
-    staticId: string,
-  ): Promise<MilestoneEvent> {
-    const weekNumber = Number(
-      staticId.replace(HomeService.STATIC_MILESTONE_ID_PREFIX, ''),
-    );
-    if (!Number.isInteger(weekNumber) || weekNumber < 0) {
-      throw new BusinessException(400, '里程碑 ID 无效');
-    }
-    const content = pickStaticMilestone(weekNumber);
-    const existed = await this.milestoneRepo.findOne({
-      where: { ageWeek: weekNumber, content: content.content },
-    });
-    if (existed) {
-      return existed;
-    }
-    return this.milestoneRepo.save(
-      this.milestoneRepo.create({
-        ageWeek: weekNumber,
-        ageMonth: null,
-        module: GameModule.SOCIAL_EMOTIONAL,
-        content: content.content,
-        importance: 4,
-      }),
-    );
-  }
-
-  private async invalidateBabyDashboardCache(babyId: string): Promise<void> {
-    const keys = await this.redis.raw().keys(`baby:${babyId}:home_dashboard:*`);
-    if (keys.length > 0) {
-      await this.redis.raw().del(...keys);
-    }
   }
 
   private static buildWeekNav(

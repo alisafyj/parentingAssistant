@@ -347,7 +347,7 @@
 | ID | 任务 | 优先级 | 状态 | 备注 |
 |----|------|--------|------|------|
 | NEXT-09 | 成长模块：辅食搭建器 | P1 | 首版已完成 | PRD 5.2.3：满 4 个月引导、满 6 个月重点提示；本周排敏计划、食物库、已吃打卡、反应记录；打卡后自动生成辅食喂养记录；需求稿见 `docs/solid-food-builder-requirements.md`，冒烟清单见 `docs/solid-food-builder-smoke-test.md` |
-| NEXT-10 | 成长模块：里程碑技能树 | P1 | 待办 | PRD 5.4.3～5.4.4：里程碑定义库、宝宝达成记录、五大能力树、节点点亮、首页里程碑联动 |
+| NEXT-10 | 成长模块：里程碑技能树 | P1 | 设计已完成 | PRD 5.4.3～5.4.4：里程碑定义库、宝宝达成记录、五大能力树、节点点亮、首页里程碑联动；需求稿见 `docs/milestone-skill-tree-requirements.md`，流程图见 `mermaid/里程碑技能树点亮与首页联动流程.mermaid` |
 | NEXT-11 | 提醒管理落地 | P1 | 待办 | PRD 8：疫苗、儿保、每日总结订阅消息；拒绝授权回滚与设置引导 |
 | NEXT-12 | 周报/月报/年度报告 | P1 | 待办 | 我的页已有入口占位；需生成报告详情、长图保存/分享，满 1 岁生成《宝宝第一年成长报告》 |
 | NEXT-13 | 数据导出能力 | P1 | 待办 | 支持近 7 天、近 30 天、自定义范围；包含成长、喂养、睡眠、里程碑、早教互动摘要；导出失败需可重试 |
@@ -369,6 +369,21 @@
 | P1A-05 | 本周辅食计划页面 | 已完成 | `client/src/pages/growth/solid-food`：周历、今日计划卡、反应选择、信息卡、食物库抽屉、游客示例 |
 | P1A-06 | 成长页入口联动 | 已完成 | 成长页喂养 Tab「本周辅食计划」入口跳转；游客态登录引导 |
 | P1A-07 | 文档与验证 | 已完成 | `server/src/modules/nutrition/readme.md`、`client/src/pages/growth/solid-food/readme.md`、`docs/solid-food-builder-smoke-test.md`；server/client 构建通过 |
+
+### 20.2.0b P1-B 里程碑技能树开发 Todo
+
+| ID | 任务 | 状态 | 交付物 |
+|----|------|------|--------|
+| P1B-01 | 需求与流程设计 | 已完成 | `docs/milestone-skill-tree-requirements.md`；`mermaid/里程碑技能树点亮与首页联动流程.mermaid`；更新 `diagram-catalog.md` |
+| P1B-02 | ER 与实体字段升级 | 已完成 | `MILESTONE_EVENT` 已从简版 `age_week/content` 升级为 `milestoneCode/title/description/abilityType/suggestedStartWeek/suggestedEndWeek/icon/sortOrder/sourceNote`；保持 `BABY_MILESTONE` 作为个人达成记录 |
+| P1B-03 | 里程碑定义种子 | 已完成 | 覆盖 0-12 月，五大能力共 35 个节点；首页优先取高重要度节点 |
+| P1B-04 | Growth 里程碑接口 | 已完成 | `GET /api/growth/baby/:babyId/milestones/tree`；`POST /api/growth/baby/:babyId/milestones/:milestoneId/achieve`；缓存与首页缓存清理 |
+| P1B-05 | 首页里程碑服务复用 | 已完成 | 首页 `已发生` 与技能树点亮复用 `MilestoneService`，避免双写或状态不一致 |
+| P1B-06 | 小程序 API 与类型 | 已完成 | 并入 `client/src/api/growth.ts`，定义 tree/ability/node/status 类型 |
+| P1B-07 | 技能树页面骨架 | 已完成 | `client/src/pages/growth/milestones`：顶部、成就胶囊、五色树、节点状态、技能总览入口 |
+| P1B-08 | 节点记录交互 | 已完成 | 「做到了吗？」确认卡；日期与备注；成功点亮；未来节点锁定提示 |
+| P1B-09 | 游客/预产期/1岁+ 边界 | 已完成 | 游客示例树与登录引导；预产期空态；1 岁+ 复用定义库扩展 |
+| P1B-10 | 文档与验证 | 已完成 | `client/src/pages/growth/milestones/readme.md`、`server/src/modules/growth/readme.md`、`docs/milestone-skill-tree-smoke-test.md`；client/server 构建通过 |
 
 ### 20.2.1 P1 推荐开发顺序
 
@@ -420,3 +435,5 @@
 | 2026-05-25 | 新增 P1-A 辅食搭建器需求确认稿 `docs/solid-food-builder-requirements.md`，记录范围、流程、数据/API 草案、验收标准与待确认问题 |
 | 2026-05-25 | 补充用户提供的「本周辅食计划」设计图要求：P1-A 首屏需尽量一比一还原周历、今日计划卡、反应选择、信息卡与食物库浮动按钮 |
 | 2026-05-25 | 完成 P1-A 辅食搭建器首版开发：Mermaid/ER、Nutrition 后端模块、小程序 API、辅食计划页、成长页入口、README 与冒烟清单 |
+| 2026-05-25 | 完成 P1-B 里程碑技能树设计：新增需求稿、点亮与首页联动流程图、ER 目标字段与开发 Todo |
+| 2026-05-25 | 完成 P1-B 里程碑技能树首版开发：实体字段升级、35 条定义种子、Growth 接口、首页服务复用、小程序技能树页面与冒烟清单 |

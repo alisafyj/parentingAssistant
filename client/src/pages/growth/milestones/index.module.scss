@@ -1,0 +1,608 @@
+/**
+ * 里程碑技能树页面样式。
+ */
+.page {
+  min-height: 100vh;
+  padding: calc(148rpx + env(safe-area-inset-top)) 22rpx 34rpx;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 14% 16%, rgba(255, 226, 141, 0.5), transparent 190rpx),
+    radial-gradient(circle at 88% 12%, rgba(122, 189, 118, 0.28), transparent 210rpx),
+    radial-gradient(circle at 50% 84%, rgba(99, 156, 84, 0.28), transparent 260rpx),
+    linear-gradient(180deg, #fff7e8 0%, #fdf4e5 44%, #eaf6d8 100%);
+  color: #352d25;
+}
+
+.navBar {
+  height: 82rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backButton {
+  position: absolute;
+  left: 0;
+  top: 8rpx;
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8rpx 22rpx rgba(122, 93, 51, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 58rpx;
+  line-height: 1;
+}
+
+.navTitle {
+  font-size: 36rpx;
+  font-weight: 900;
+  letter-spacing: 2rpx;
+}
+
+.overviewButton {
+  position: absolute;
+  right: 0;
+  top: 16rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.82);
+  color: #9a7651;
+  font-size: 22rpx;
+  font-weight: 800;
+  box-shadow: 0 8rpx 20rpx rgba(122, 93, 51, 0.1);
+}
+
+.heroPill {
+  width: fit-content;
+  max-width: 520rpx;
+  margin: 4rpx auto 14rpx;
+  padding: 14rpx 28rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10rpx 28rpx rgba(122, 93, 51, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  color: #6d5948;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.babyFace {
+  font-size: 34rpx;
+}
+
+.heroNumber {
+  color: #d26c3d;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.treeScroll {
+  height: calc(100vh - 178rpx - env(safe-area-inset-top));
+}
+
+.summaryCard {
+  margin: 8rpx 4rpx 14rpx;
+  padding: 22rpx 24rpx 20rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.78);
+  border-radius: 32rpx;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 252, 241, 0.78)),
+    radial-gradient(circle at 86% 12%, rgba(255, 193, 98, 0.22), transparent 120rpx);
+  box-shadow: 0 16rpx 38rpx rgba(112, 86, 45, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summaryTitle {
+  display: block;
+  color: #352d25;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.summarySub {
+  display: block;
+  margin-top: 8rpx;
+  color: #907b66;
+  font-size: 23rpx;
+}
+
+.progressRing {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 52%, transparent 53%),
+    conic-gradient(#f6a35c 0 62%, #efe4ce 62% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d26c3d;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.treeLegend {
+  margin: 0 4rpx 12rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 10rpx 24rpx rgba(112, 86, 45, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18rpx;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: #7a6652;
+  font-size: 21rpx;
+  font-weight: 800;
+}
+
+.legendDot {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18rpx;
+  line-height: 1;
+}
+
+.legendDotAchieved {
+  background: #f7a64f;
+}
+
+.legendDotRecommended {
+  background: #ff6b62;
+  box-shadow: 0 0 16rpx rgba(255, 107, 98, 0.42);
+}
+
+.legendDotLocked {
+  background: #bdb5aa;
+  font-size: 15rpx;
+}
+
+.treeCanvas {
+  position: relative;
+  width: 660rpx;
+  height: 980rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 44rpx;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(128, 189, 93, 0.18), transparent 330rpx),
+    radial-gradient(circle at 22% 58%, rgba(255, 215, 142, 0.2), transparent 180rpx),
+    radial-gradient(circle at 84% 54%, rgba(181, 222, 151, 0.24), transparent 180rpx),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(239, 249, 219, 0.34));
+  box-shadow:
+    inset 0 0 0 2rpx rgba(255, 255, 255, 0.5),
+    0 18rpx 44rpx rgba(91, 117, 67, 0.12);
+  overflow: hidden;
+}
+
+.canopyGlow {
+  position: absolute;
+  left: 52rpx;
+  top: 22rpx;
+  width: 556rpx;
+  height: 650rpx;
+  border-radius: 48% 52% 46% 54%;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(143, 208, 112, 0.32), transparent 140rpx),
+    radial-gradient(circle at 78% 28%, rgba(255, 188, 109, 0.18), transparent 150rpx),
+    radial-gradient(circle at 50% 70%, rgba(125, 188, 99, 0.2), transparent 190rpx);
+  filter: blur(2rpx);
+}
+
+.trunk,
+.trunkGlow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 92rpx;
+  border-radius: 999rpx 999rpx 42rpx 42rpx;
+}
+
+.trunk {
+  width: 108rpx;
+  height: 720rpx;
+  background:
+    linear-gradient(90deg, rgba(118, 68, 38, 0.3), transparent 42%, rgba(255, 221, 164, 0.24)),
+    linear-gradient(180deg, #d9a277 0%, #b87858 56%, #80513b 100%);
+  box-shadow: 0 18rpx 44rpx rgba(92, 60, 36, 0.22);
+}
+
+.trunkGlow {
+  width: 192rpx;
+  height: 760rpx;
+  background: linear-gradient(180deg, rgba(255, 213, 154, 0.26), transparent);
+  filter: blur(12rpx);
+}
+
+.treeBase {
+  position: absolute;
+  left: 50%;
+  bottom: 48rpx;
+  min-width: 220rpx;
+  padding: 14rpx 24rpx;
+  border-radius: 999rpx;
+  transform: translateX(-50%);
+  background: rgba(116, 86, 52, 0.78);
+  color: #fff9ef;
+  box-shadow: 0 12rpx 28rpx rgba(92, 60, 36, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 900;
+  box-sizing: border-box;
+  z-index: 3;
+}
+
+.treeBranch {
+  position: absolute;
+  width: 280rpx;
+  height: 610rpx;
+  z-index: 4;
+}
+
+.branchRail {
+  position: absolute;
+  height: 12rpx;
+  border-radius: 999rpx;
+  opacity: 0.62;
+  transform-origin: center;
+  box-shadow: 0 4rpx 12rpx rgba(76, 105, 54, 0.14);
+}
+
+.branchLabel {
+  position: absolute;
+  min-width: 138rpx;
+  padding: 10rpx 16rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.76);
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10rpx 24rpx rgba(98, 112, 65, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  font-weight: 900;
+  z-index: 5;
+}
+
+.branchLabelLeft {
+  text-align: left;
+}
+
+.branchLabelRight {
+  text-align: right;
+}
+
+.branchLeaf {
+  font-size: 20rpx;
+}
+
+.branchCount {
+  color: #9c8974;
+  font-size: 18rpx;
+  font-weight: 800;
+}
+
+.skillFruit {
+  position: absolute;
+  width: 92rpx;
+  min-height: 118rpx;
+  padding-top: 4rpx;
+  border: 3rpx solid;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12rpx 26rpx rgba(74, 88, 52, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 6;
+  box-sizing: border-box;
+}
+
+.skillFruitGlow {
+  position: absolute;
+  left: 50%;
+  top: 14rpx;
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  opacity: 0.22;
+  filter: blur(8rpx);
+}
+
+.skillFruitCore {
+  position: relative;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 900;
+  box-shadow: 0 8rpx 18rpx rgba(92, 60, 36, 0.16);
+  z-index: 2;
+}
+
+.skillFruitTitle {
+  width: 84rpx;
+  margin-top: 7rpx;
+  color: #342c24;
+  font-size: 20rpx;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skillFruitMeta {
+  margin-top: 4rpx;
+  color: #9a8264;
+  font-size: 17rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.skillFruitAchieved {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 14rpx 30rpx rgba(94, 74, 48, 0.14),
+    0 0 26rpx rgba(255, 176, 73, 0.46);
+}
+
+.skillFruitAchieved .skillFruitCore {
+  background: linear-gradient(135deg, #ffc25f, #ff805f) !important;
+}
+
+.skillFruitRecommended {
+  transform: scale(1.07);
+  box-shadow:
+    0 14rpx 30rpx rgba(94, 74, 48, 0.14),
+    0 0 0 8rpx rgba(255, 107, 98, 0.12),
+    0 0 28rpx rgba(255, 107, 98, 0.28);
+}
+
+.skillFruitRecommended::after {
+  position: absolute;
+  right: -8rpx;
+  top: -8rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #ff6b62;
+  box-shadow: 0 0 20rpx rgba(255, 107, 98, 0.48);
+  content: '';
+}
+
+.skillFruitLocked {
+  filter: grayscale(1);
+  opacity: 0.46;
+  box-shadow: none;
+}
+
+.bottomHint {
+  width: 560rpx;
+  margin: 0 auto 20rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(116, 86, 52, 0.52);
+  color: #fff;
+  font-size: 23rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.disclaimer {
+  display: block;
+  padding: 0 24rpx 28rpx;
+  color: #99846d;
+  font-size: 22rpx;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.prenatalCard {
+  margin: 120rpx 24rpx 0;
+  padding: 44rpx 34rpx;
+  border-radius: 34rpx;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 16rpx 42rpx rgba(112, 86, 45, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.prenatalIcon {
+  font-size: 72rpx;
+}
+
+.prenatalTitle {
+  margin-top: 18rpx;
+  color: #3a3028;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.prenatalText {
+  margin-top: 14rpx;
+  color: #8d7864;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.sheetMask,
+.loadingLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(44, 36, 28, 0.36);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.recordSheet {
+  position: relative;
+  width: 560rpx;
+  margin-bottom: calc(42rpx + env(safe-area-inset-bottom));
+  padding: 34rpx 30rpx 30rpx;
+  border-radius: 32rpx;
+  background: #fffaf2;
+  box-shadow: 0 18rpx 56rpx rgba(78, 54, 32, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.overviewSheet {
+  position: relative;
+  width: 660rpx;
+  max-height: 72vh;
+  margin-bottom: calc(34rpx + env(safe-area-inset-bottom));
+  padding: 34rpx 30rpx 30rpx;
+  border-radius: 32rpx;
+  background: #fffaf2;
+  box-shadow: 0 18rpx 56rpx rgba(78, 54, 32, 0.28);
+  box-sizing: border-box;
+}
+
+.overviewList {
+  max-height: 52vh;
+  margin-top: 20rpx;
+}
+
+.overviewAbility {
+  margin-bottom: 22rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: #fff;
+}
+
+.overviewAbilityHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 27rpx;
+  font-weight: 900;
+}
+
+.overviewNodes {
+  margin-top: 14rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.overviewNodeChip {
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #f5efe5;
+  color: #8d7864;
+  font-size: 22rpx;
+  line-height: 1.2;
+}
+
+.overviewNodeDone {
+  background: #eef8ea;
+  color: #639b55;
+  font-weight: 800;
+}
+
+.sheetClose {
+  position: absolute;
+  right: 22rpx;
+  top: 16rpx;
+  color: #9c8a76;
+  font-size: 34rpx;
+}
+
+.sheetTitle {
+  color: #332b24;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.sheetSkill {
+  margin-top: 8rpx;
+  color: #e06f5b;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.sheetDesc {
+  margin-top: 12rpx;
+  color: #7f6d5b;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.formRow,
+.formRowLarge {
+  margin-top: 22rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  color: #6d5948;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.formRowLarge {
+  align-items: flex-start;
+}
+
+.formInput {
+  flex: 1;
+  color: #352d25;
+  font-size: 25rpx;
+}
+
+.sheetButton {
+  height: 74rpx;
+  margin-top: 28rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #ff8878 0%, #ff695f 100%);
+  color: #fff;
+  box-shadow: 0 12rpx 28rpx rgba(255, 105, 95, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.loadingLayer {
+  align-items: center;
+  color: #fff;
+  font-size: 28rpx;
+}

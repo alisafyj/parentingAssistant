@@ -40,6 +40,9 @@ export default function GrowthPage() {
     }
     void Taro.navigateTo({ url: '/pages/growth/solid-food/index' });
   }, [isGuest]);
+  const handleOpenMilestones = useCallback(() => {
+    void Taro.navigateTo({ url: '/pages/growth/milestones/index' });
+  }, []);
   const themeClass =
     styles[`theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`];
 
@@ -127,6 +130,7 @@ export default function GrowthPage() {
               chartData={page.chartData}
               onMetricChange={page.setActiveMetric}
               onAddRecord={() => page.openModal("growth")}
+              onOpenMilestones={handleOpenMilestones}
             />
           ) : null}
         </ScrollView>

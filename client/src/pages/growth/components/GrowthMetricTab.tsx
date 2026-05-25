@@ -14,6 +14,7 @@ export interface GrowthMetricTabProps {
   chartData: GrowthChartViewData
   onMetricChange: (metric: GrowthMetric) => void
   onAddRecord: () => void
+  onOpenMilestones: () => void
 }
 
 export function GrowthMetricTab({
@@ -22,6 +23,7 @@ export function GrowthMetricTab({
   chartData,
   onMetricChange,
   onAddRecord,
+  onOpenMilestones,
 }: GrowthMetricTabProps) {
   const latest = growth.latest
   const metric = GROWTH_METRIC_OPTIONS.find((item) => item.key === activeMetric)!
@@ -135,7 +137,7 @@ export function GrowthMetricTab({
         </View>
       </View>
 
-      <View className={styles.entryCard}>
+      <View className={styles.entryCard} onClick={onOpenMilestones}>
         <Image
           className={styles.entryIconMilestone}
           src={GROWTH_ASSETS.milestoneTree}

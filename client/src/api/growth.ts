@@ -10,6 +10,13 @@ export type FeedingRecordType =
   | 'water'
 export type SleepQuality = 'good' | 'average' | 'poor'
 export type GrowthMetric = 'weightKg' | 'heightCm' | 'headCircumCm'
+export type MilestoneAbilityType =
+  | 'gross_motor'
+  | 'fine_motor'
+  | 'language'
+  | 'cognitive'
+  | 'social_emotional'
+export type MilestoneNodeStatus = 'achieved' | 'recommended' | 'locked' | 'open'
 
 export interface FeedingRecordView {
   id: string
@@ -94,6 +101,50 @@ export interface GrowthDashboard {
   }
 }
 
+export interface MilestoneNodeView {
+  id: string
+  milestoneCode: string
+  title: string
+  description: string
+  abilityType: MilestoneAbilityType
+  suggestedStartWeek: number
+  suggestedEndWeek: number
+  ageMonthLabel: string
+  icon: string
+  importance: number
+  sortOrder: number
+  sourceNote: string | null
+  status: MilestoneNodeStatus
+  locked: boolean
+  achievedDate: string | null
+  note: string | null
+}
+
+export interface MilestoneAbilityView {
+  type: MilestoneAbilityType
+  label: string
+  themeColor: string
+  achievedCount: number
+  totalCount: number
+  nodes: MilestoneNodeView[]
+}
+
+export interface MilestoneTreeView {
+  mode: 'normal' | 'prenatal'
+  baby: {
+    id: string
+    name: string
+    weekNumber: number
+    ageLabel: string
+  }
+  summary: {
+    achievedCount: number
+    totalCount: number
+    currentWeekRecommendedCount: number
+  }
+  abilities: MilestoneAbilityView[]
+}
+
 export interface CreateFeedingRecordPayload {
   type: FeedingRecordType
   startTime: string
@@ -116,6 +167,16 @@ export interface CreateGrowthRecordPayload {
   heightCm?: number
   headCircumCm?: number
   note?: string
+}
+
+export interface AchieveMilestonePayload {
+  achievedDate?: string
+  note?: string
+}
+
+export interface AchieveMilestoneResult {
+  achieved: true
+  achievedDate: string
 }
 
 export function getGrowthDashboard(
@@ -143,4 +204,26 @@ export function createGrowthRecord(
   data: CreateGrowthRecordPayload,
 ): Promise<GrowthRecordView> {
   return post<GrowthRecordView>(`/growth/baby/${babyId}/growth-records`, data)
+}
+
+export function getMilestoneTree(
+  babyId: string,
+  params?: { abilityType?: MilestoneAbilityType; includeFuture?: boolean },
+): Promise<MilestoneTreeView> {
+  return get<MilestoneTreeView>(`/growth/baby/${babyId}/milestones/tree`, {
+    ...params,
+    includeFuture:
+      params?.includeFuture === undefined ? undefined : String(params.includeFuture),
+  })
+}
+
+export function achieveGrowthMilestone(
+  babyId: string,
+  milestoneId: string,
+  data: AchieveMilestonePayload,
+): Promise<AchieveMilestoneResult> {
+  return post<AchieveMilestoneResult>(
+    `/growth/baby/${babyId}/milestones/${milestoneId}/achieve`,
+    data,
+  )
 }

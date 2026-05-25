@@ -162,11 +162,18 @@ erDiagram
 
     MILESTONE_EVENT {
         uuid id PK
-        int age_week
-        int age_month
-        int module
-        text content
+        string milestone_code UK
+        string title
+        text description
+        int ability_type
+        int suggested_start_week
+        int suggested_end_week
+        string age_month_label
+        string icon
         int importance
+        int sort_order
+        text source_note
+        int status
         timestamptz created_at
         timestamptz updated_at
     }
