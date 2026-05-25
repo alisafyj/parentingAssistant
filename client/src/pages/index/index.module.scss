@@ -1016,8 +1016,12 @@
   display: flex;
   align-items: center;
   gap: 14rpx;
-  margin: 0 -26rpx 20rpx -34rpx;
+  margin: 0 -26rpx 0 -34rpx;
   padding: 18rpx 26rpx 18rpx 34rpx;
+}
+
+.briefingCardMain {
+  padding-top: 28rpx;
 }
 
 .briefingHeadStripMilestone {
@@ -1030,7 +1034,7 @@
 
 .briefingTitleDivider {
   height: 1rpx;
-  margin: 4rpx 0 18rpx;
+  margin: 12rpx 0 20rpx;
   border-radius: 999rpx;
 }
 

@@ -14,6 +14,12 @@ const CARD_RADIUS = 14
 const CONTENT_X = PAD + 16
 const INNER_W = CARD_W - 32
 const HEADER_STRIP_H = 44
+/** 顶栏色带与标题区之间的留白（px） */
+const SECTION_GAP_AFTER_HEADER = 35
+/** 标题与分隔线、正文之间的留白 */
+const SECTION_DIVIDER_GAP = 40
+const SECTION_BODY_GAP = 0
+const CARD_PAD_BOTTOM = 14
 
 /** 行首不应单独出现的标点 */
 const ORPHAN_PUNCT = /^[，。、；：？！）】》」'"…,.!?;:)\]}>]+/
@@ -65,6 +71,16 @@ function splitWrappedLines(
   return lines
 }
 
+function textAscent(ctx: CanvasRenderingContext2D): number {
+  const metrics = ctx.measureText('国')
+  if (metrics.actualBoundingBoxAscent > 0) {
+    return metrics.actualBoundingBoxAscent
+  }
+  const sizeMatch = ctx.font.match(/(\d+)px/)
+  const fontSize = sizeMatch ? Number(sizeMatch[1]) : 15
+  return fontSize * 0.86
+}
+
 function drawLines(
   ctx: CanvasRenderingContext2D,
   lines: string[],
@@ -72,12 +88,15 @@ function drawLines(
   y: number,
   lineHeight: number,
 ): number {
-  let cursorY = y
+  if (lines.length === 0) {
+    return y
+  }
+  let baselineY = y + textAscent(ctx)
   lines.forEach((line) => {
-    ctx.fillText(line, x, cursorY)
-    cursorY += lineHeight
+    ctx.fillText(line, x, baselineY)
+    baselineY += lineHeight
   })
-  return cursorY
+  return y + lines.length * lineHeight
 }
 
 function countLinesHeight(lineCount: number, lineHeight: number, gap = 0): number {
@@ -236,16 +255,16 @@ function layoutSectionCard(
 
   const TITLE_LH = 22
   const BODY_LH = 22
-  let cardHeight = 14 + HEADER_STRIP_H + 14
+  let cardHeight = HEADER_STRIP_H + SECTION_GAP_AFTER_HEADER
   cardHeight += countLinesHeight(titleLines.length, TITLE_LH, 0)
-  cardHeight += titleLines.length > 0 ? 18 : 0
+  cardHeight += titleLines.length > 0 ? SECTION_DIVIDER_GAP : 0
   bodyLineGroups.forEach((lines) => {
-    cardHeight += countLinesHeight(lines.length, BODY_LH, 6)
+    cardHeight += countLinesHeight(lines.length, BODY_LH, SECTION_BODY_GAP)
   })
   if (spec.tag) {
     cardHeight += 30
   }
-  cardHeight += 14
+  cardHeight += CARD_PAD_BOTTOM
 
   return {
     titleLines,
@@ -429,14 +448,14 @@ function drawSectionCard(
   ctx.font = 'bold 12px sans-serif'
   ctx.fillText(spec.label, CONTENT_X + 40, headerY + 20)
 
-  let cursorY = y + HEADER_STRIP_H + 14
+  let cursorY = y + HEADER_STRIP_H + SECTION_GAP_AFTER_HEADER
 
   if (layout.titleLines.length > 0) {
     ctx.fillStyle = COLORS.title
     ctx.font = 'bold 15px sans-serif'
     cursorY = drawLines(ctx, layout.titleLines, CONTENT_X, cursorY, 22)
-    drawSectionDivider(ctx, cursorY + 6, spec.accent)
-    cursorY += 18
+    drawSectionDivider(ctx, cursorY + 10, spec.accent)
+    cursorY += SECTION_DIVIDER_GAP
   }
 
   ctx.fillStyle = COLORS.body
@@ -446,7 +465,7 @@ function drawSectionCard(
       return
     }
     cursorY = drawLines(ctx, lines, CONTENT_X, cursorY, 22)
-    cursorY += 6
+    cursorY += SECTION_BODY_GAP
   })
 
   if (spec.tag) {

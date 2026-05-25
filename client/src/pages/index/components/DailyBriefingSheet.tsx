@@ -99,14 +99,16 @@ export function DailyBriefingSheet({ dashboard, onClose }: DailyBriefingSheetPro
                   <Text className={styles.briefingCardLabel}>发育里程碑</Text>
                 </View>
               </View>
-              <Text className={styles.briefingCardTitle}>{dashboard.milestoneCard.title}</Text>
-              <View className={`${styles.briefingTitleDivider} ${styles.briefingTitleDividerMilestone}`} />
-              <Text className={styles.briefingCardText}>{dashboard.milestoneCard.content}</Text>
-              {dashboard.milestoneCard.achieved ? (
-                <View className={styles.briefingTagDone}>
-                  <Text>本周已记录 ✓</Text>
-                </View>
-              ) : null}
+              <View className={styles.briefingCardMain}>
+                <Text className={styles.briefingCardTitle}>{dashboard.milestoneCard.title}</Text>
+                <View className={`${styles.briefingTitleDivider} ${styles.briefingTitleDividerMilestone}`} />
+                <Text className={styles.briefingCardText}>{dashboard.milestoneCard.content}</Text>
+                {dashboard.milestoneCard.achieved ? (
+                  <View className={styles.briefingTagDone}>
+                    <Text>本周已记录 ✓</Text>
+                  </View>
+                ) : null}
+              </View>
             </View>
 
             <View className={`${styles.briefingCard} ${styles.briefingCardGame}`}>
@@ -119,9 +121,11 @@ export function DailyBriefingSheet({ dashboard, onClose }: DailyBriefingSheetPro
                   <Text className={styles.briefingCardLabel}>亲子游戏</Text>
                 </View>
               </View>
-              <Text className={styles.briefingCardTitle}>本周的亲子时光</Text>
-              <View className={`${styles.briefingTitleDivider} ${styles.briefingTitleDividerGame}`} />
-              <Text className={styles.briefingCardText}>{dashboard.gameCard.description}</Text>
+              <View className={styles.briefingCardMain}>
+                <Text className={styles.briefingCardTitle}>本周的亲子时光</Text>
+                <View className={`${styles.briefingTitleDivider} ${styles.briefingTitleDividerGame}`} />
+                <Text className={styles.briefingCardText}>{dashboard.gameCard.description}</Text>
+              </View>
             </View>
 
             {dashboard.todayActions.length > 0 ? (
