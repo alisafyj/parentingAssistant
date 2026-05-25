@@ -1,0 +1,19 @@
+flowchart TD
+    A[用户进入 我的 - 导出成长数据] --> B{是否已登录}
+    B -- 否 --> C[登录引导]
+    B -- 是 --> D[选择范围 7天/30天/自定义]
+    D --> E[选择格式 JSON 或 CSV]
+    E --> F[POST /api/export/baby/:id/jobs]
+    F --> G[校验宝宝访问权限]
+    G --> H[创建 export_jobs pending]
+    H --> I[Bull export 队列处理]
+    I --> J[聚合宝宝数据摘要]
+    J --> K[写入 storage/exports 文件]
+    K --> L[更新 job completed + filePath]
+    L --> M[前端轮询 GET /api/export/jobs/:id]
+    M --> N[GET /api/export/jobs/:id/download]
+    N --> O[小程序 Taro.downloadFile 保存]
+
+    P[任务失败] --> Q[status=failed + errorMessage]
+    Q --> R[前端展示重试按钮]
+    R --> F

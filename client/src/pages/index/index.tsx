@@ -4,6 +4,7 @@
 import { ScrollView, Text, View } from '@tarojs/components'
 import { BabyStatusBar } from '../../components/BabyStatusBar'
 import { HomeContentCards } from './components/HomeContentCards'
+import { DailyBriefingSheet } from './components/DailyBriefingSheet'
 import { HomeGuestView } from './components/HomeGuestView'
 import { WeekNavStrip } from './components/WeekNavStrip'
 import { useAppContext } from '../../context/AppContext'
@@ -66,10 +67,15 @@ export default function Index() {
               onMilestoneAchieve={() => void page.handleMilestoneAchieve()}
               onNavigateGame={page.navigateGame}
               onRefreshQuote={() => void page.handleRefreshQuote()}
+              onOpenBriefing={page.handleOpenBriefing}
             />
           </View>
         </ScrollView>
       </View>
+
+      {page.briefingVisible ? (
+        <DailyBriefingSheet dashboard={dashboard} onClose={page.handleCloseBriefing} />
+      ) : null}
     </View>
   )
 }

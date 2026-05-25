@@ -8,6 +8,9 @@ import { AppService } from './app.service';
 import { CommonModule } from './common/common.module';
 import { typeOrmSslOption } from './config/database-env.util';
 import { AuthModule } from './modules/auth/auth.module';
+import { ExportModule } from './modules/export/export.module';
+import { ReminderModule } from './modules/reminder/reminder.module';
+import { ReportModule } from './modules/report/report.module';
 import { AiModule } from './modules/ai/ai.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { BabyModule } from './modules/baby/baby.module';
@@ -64,6 +67,9 @@ import { UserModule } from './modules/user/user.module';
     AiModule,
     HomeModule,
     AuthModule,
+    ReminderModule,
+    ReportModule,
+    ExportModule,
   ],
   controllers: [AppController],
   providers: [

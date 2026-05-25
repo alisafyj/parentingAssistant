@@ -15,6 +15,9 @@ export default defineAppConfig({
     'pages/early-edu/index',
     'pages/mine/index',
     'pages/mine/baby-edit/index',
+    'pages/mine/reminders/index',
+    'pages/mine/reports/detail/index',
+    'pages/mine/export/index',
   ],
   window: {
     /** 全站隐藏微信自带顶部导航，由各页自定义顶栏（如 BabyStatusBar） */

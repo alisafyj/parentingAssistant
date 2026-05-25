@@ -23,6 +23,9 @@ export interface UseHomePageResult {
   handleRefreshQuote: () => Promise<void>
   navigateGrowth: () => void
   navigateGame: () => void
+  briefingVisible: boolean
+  handleOpenBriefing: () => void
+  handleCloseBriefing: () => void
 }
 
 export function useHomePage(): UseHomePageResult {
@@ -31,6 +34,7 @@ export function useHomePage(): UseHomePageResult {
   const [selectedWeek, setSelectedWeek] = useState<number | undefined>()
   const [loading, setLoading] = useState(false)
   const [milestoneBurst, setMilestoneBurst] = useState(false)
+  const [briefingVisible, setBriefingVisible] = useState(false)
 
   const loadDashboard = useCallback(
     async (weekNumber?: number, silent = false) => {
@@ -128,6 +132,14 @@ export function useHomePage(): UseHomePageResult {
     void Taro.switchTab({ url: '/pages/early-edu/index' })
   }
 
+  function handleOpenBriefing(): void {
+    setBriefingVisible(true)
+  }
+
+  function handleCloseBriefing(): void {
+    setBriefingVisible(false)
+  }
+
   return {
     isGuest,
     loading,
@@ -139,5 +151,8 @@ export function useHomePage(): UseHomePageResult {
     handleRefreshQuote,
     navigateGrowth,
     navigateGame,
+    briefingVisible,
+    handleOpenBriefing,
+    handleCloseBriefing,
   }
 }

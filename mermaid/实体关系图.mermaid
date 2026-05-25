@@ -213,6 +213,69 @@ erDiagram
         timestamptz created_at
     }
 
+    REMINDER_PREFERENCE {
+        uuid id PK
+        uuid user_id FK
+        uuid baby_id FK
+        boolean vaccine_enabled
+        boolean checkup_enabled
+        boolean daily_summary_enabled
+        int advance_days
+        jsonb subscription_state
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    REMINDER_PUSH_LOG {
+        uuid id PK
+        uuid user_id FK
+        uuid baby_id FK
+        int reminder_type
+        int status
+        jsonb payload
+        timestamptz scheduled_at
+        timestamptz sent_at
+        timestamptz created_at
+    }
+
+    REPORT_RECORD {
+        uuid id PK
+        uuid baby_id FK
+        int report_type
+        int week_number
+        date period_start
+        date period_end
+        string title
+        text summary
+        jsonb snapshot
+        int status
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    EXPORT_JOB {
+        uuid id PK
+        uuid baby_id FK
+        uuid user_id FK
+        int range_type
+        date start_date
+        date end_date
+        int file_format
+        int status
+        string file_path
+        string file_name
+        text error_message
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    USER ||--o{ REMINDER_PREFERENCE : "configures"
+    BABY ||--o{ REMINDER_PREFERENCE : "scoped_to"
+    USER ||--o{ REMINDER_PUSH_LOG : "receives"
+    BABY ||--o{ REMINDER_PUSH_LOG : "about"
+    BABY ||--o{ REPORT_RECORD : "has"
+    BABY ||--o{ EXPORT_JOB : "exports"
+    USER ||--o{ EXPORT_JOB : "requests"
     USER ||--o{ BABY_MEMBER : "has"
     USER ||--o{ ACCESS_TOKEN_REVOCATION : "revokes"
     BABY ||--o{ BABY_MEMBER : "contains"

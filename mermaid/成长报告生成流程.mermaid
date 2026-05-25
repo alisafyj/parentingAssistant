@@ -1,0 +1,21 @@
+flowchart TD
+    A[Bull Cron 每周一 06:00] --> B[report-weekly 队列 generate-all]
+    B --> C[查询所有已出生宝宝]
+    C --> D[计算上一自然周 Mon-Sun]
+    D --> E{该宝宝该周报告是否已存在}
+    E -- 是 --> F[跳过]
+    E -- 否 --> G[聚合喂养/睡眠/生长/里程碑/早教]
+    G --> H[生成摘要 highlights]
+    H --> I[写入 report_records snapshot]
+    I --> J[清除宝宝报告缓存]
+
+    K[用户打开 我的 - 最新周报] --> L[GET /api/report/baby/:id/weekly/latest]
+    L --> M{是否存在报告}
+    M -- 否 --> N[展示空态引导记录]
+    M -- 是 --> O[展示封面摘要]
+    O --> P[点击查看完整周报]
+    P --> Q[GET /api/report/baby/:id/weekly/:reportId]
+    Q --> R[报告详情页渲染 snapshot]
+
+    S[宝宝满 1 岁当日] --> T[触发 annual 报告生成任务]
+    T --> G

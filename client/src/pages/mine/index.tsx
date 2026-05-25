@@ -6,6 +6,7 @@ import Taro from '@tarojs/taro'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { deleteAccountRemote } from '../../api/auth'
 import { listBabies, type BabyListItem } from '../../api/baby'
+import { formatReportPeriod, getLatestWeeklyReport, type ReportSummaryView } from '../../api/report'
 import { useAppContext } from '../../context/AppContext'
 import {
   CUSTOM_TAB_BAR_INDEX,
@@ -92,6 +93,7 @@ export default function MinePage() {
   useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.mine)
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
   const [babies, setBabies] = useState<BabyListItem[]>([])
+  const [latestReport, setLatestReport] = useState<ReportSummaryView | null>(null)
   const activeBaby = useMemo(
     () => babies.find((baby) => baby.id === currentBaby?.id) ?? babies[0] ?? null,
     [babies, currentBaby?.id],
@@ -116,6 +118,32 @@ export default function MinePage() {
   useEffect(() => {
     void loadBabies()
   }, [loadBabies])
+
+  useEffect(() => {
+    async function loadReport() {
+      if (!activeBaby?.id || isGuest) {
+        setLatestReport(null)
+        return
+      }
+      try {
+        const report = await getLatestWeeklyReport(activeBaby.id)
+        setLatestReport(report)
+      } catch {
+        setLatestReport(null)
+      }
+    }
+    void loadReport()
+  }, [activeBaby?.id, isGuest])
+
+  const openReportDetail = useCallback(() => {
+    if (!activeBaby?.id || !latestReport?.id) {
+      void Taro.showToast({ title: '暂无周报，每周一自动生成', icon: 'none' })
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/mine/reports/detail/index?babyId=${activeBaby.id}&reportId=${latestReport.id}`,
+    })
+  }, [activeBaby?.id, latestReport?.id])
 
   const selectBaby = useCallback(
     (baby: BabyListItem) => {
@@ -256,15 +284,24 @@ export default function MinePage() {
             </View>
             <View className={styles.reportBody}>
               <View className={styles.reportCover}>
-                <Text className={styles.reportCoverTitle}>第10周成长简报</Text>
+                <Text className={styles.reportCoverTitle}>
+                  {latestReport?.title ?? '成长简报'}
+                </Text>
                 <Text className={styles.reportChart}>▁▃▆▇  ⌁⌁⌁</Text>
               </View>
               <View className={styles.reportInfo}>
                 <Text className={styles.reportTitle}>最新周报</Text>
-                <Text className={styles.reportDate}>5月5日 - 5月11日</Text>
-                <Text className={styles.reportDesc}>宝宝在身高、睡眠和认知能力方面均有良好发展趋势。</Text>
+                <Text className={styles.reportDate}>
+                  {latestReport
+                    ? formatReportPeriod(latestReport.periodStart, latestReport.periodEnd)
+                    : '每周一更新'}
+                </Text>
+                <Text className={styles.reportDesc}>
+                  {latestReport?.summary ??
+                    '系统会在每周一为已出生宝宝自动生成上一周成长简报。'}
+                </Text>
               </View>
-              <View className={styles.reportButton} onClick={() => placeholder('完整周报')}>
+              <View className={styles.reportButton} onClick={openReportDetail}>
                 <Text>查看完整周报 →</Text>
               </View>
             </View>
@@ -273,7 +310,7 @@ export default function MinePage() {
           <View className={styles.twoColumn}>
             <View className={styles.card}>
               <MenuRow icon='/assets/mine/profile_settings_blue_gear.png' title='设置' onClick={() => placeholder('设置')} />
-              <MenuRow icon='/assets/mine/profile_reminder_red_bell.png' title='提醒管理' onClick={() => placeholder('提醒管理')} />
+              <MenuRow icon='/assets/mine/profile_reminder_red_bell.png' title='提醒管理' onClick={() => void Taro.navigateTo({ url: '/pages/mine/reminders/index' })} />
               <View className={styles.fontRow}>
                 <Image className={styles.menuIcon} src='/assets/mine/profile_font_size_blue_A.png' mode='aspectFit' />
                 <Text className={styles.fontTitle}>字体大小</Text>
@@ -304,7 +341,7 @@ export default function MinePage() {
                 <Text className={styles.cardHeaderText}>数据管理</Text>
               </View>
               <MenuRow icon='/assets/mine/profile_data_green_db.png' title='补录历史数据' onClick={() => void Taro.switchTab({ url: '/pages/growth/index' })} />
-              <MenuRow icon='/assets/mine/profile_export_data_icon.png' title='导出成长数据' onClick={() => placeholder('导出成长数据')} />
+              <MenuRow icon='/assets/mine/profile_export_data_icon.png' title='导出成长数据' onClick={() => void Taro.navigateTo({ url: '/pages/mine/export/index' })} />
               <MenuRow icon='/assets/mine/profile_delete_red_bin.png' title='注销账户' danger onClick={() => void handleDeleteAccount()} />
             </View>
           </View>

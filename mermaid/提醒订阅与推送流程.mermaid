@@ -1,0 +1,25 @@
+flowchart TD
+    A[用户进入 我的 - 提醒管理] --> B{是否已登录}
+    B -- 否 --> C[游客态拦截登录引导]
+    B -- 是 --> D[GET /api/reminder/preferences?babyId=]
+    D --> E[展示疫苗/儿保/每日总结开关与提前时间]
+    E --> F{用户开启某类提醒}
+    F -- 关闭 --> G[PATCH 保存偏好并关闭]
+    F -- 开启 --> H[前端 requestSubscribeMessage]
+    H --> I{用户授权结果}
+    I -- 拒绝/取消 --> J[回滚该开关并提示可在设置中重新开启]
+    I -- 接受 --> K[PATCH 保存偏好与订阅状态]
+    K --> L[后端记录 ReminderPushLog 占位]
+    L --> M[返回最新偏好]
+
+    N[Bull 定时任务 每日早 8 点] --> O[扫描已开启提醒的用户]
+    O --> P{模板 ID 是否配置}
+    P -- 否 --> Q[仅写推送日志 mock 不实际发送]
+    P -- 是 --> R[调用微信订阅消息 API]
+    R --> S[更新 ReminderPushLog 状态]
+
+    subgraph 合规
+        S1[用户主动订阅后方可推送]
+        S2[拒绝授权必须回滚开关]
+        S3[模板 ID 走环境变量配置]
+    end

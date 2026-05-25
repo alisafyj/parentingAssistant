@@ -13,6 +13,7 @@ export interface HomeContentCardsProps {
   onMilestoneAchieve: () => void
   onNavigateGame: () => void
   onRefreshQuote: () => void
+  onOpenBriefing: () => void
 }
 
 export function HomeContentCards({
@@ -21,6 +22,7 @@ export function HomeContentCards({
   onMilestoneAchieve,
   onNavigateGame,
   onRefreshQuote,
+  onOpenBriefing,
 }: HomeContentCardsProps) {
   return (
     <>
@@ -93,7 +95,7 @@ export function HomeContentCards({
         ))}
       </View>
 
-      <View className={styles.reportButton}>
+      <View className={styles.reportButton} onClick={onOpenBriefing}>
         <Image className={styles.reportIcon} src={HOME_ASSETS.share} mode='aspectFit' />
         <Text>生成今日育儿简报</Text>
       </View>
