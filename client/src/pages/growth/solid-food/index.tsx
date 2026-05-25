@@ -195,7 +195,6 @@ export default function SolidFoodPage() {
           >
             <Text className={styles.weekday}>{day.weekdayLabel}</Text>
             <Text className={styles.dayNumber}>{day.dayOfMonth}</Text>
-            <Text className={styles.monthDay}>{toMonthDay(day.date)}</Text>
             {day.hasNewFood ? <View className={styles.newDot} /> : null}
           </View>
         ))}
