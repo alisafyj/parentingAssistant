@@ -342,27 +342,44 @@
 
 .libraryButton {
   position: fixed;
-  right: 30rpx;
-  bottom: calc(38rpx + env(safe-area-inset-bottom));
+  right: 28rpx;
+  bottom: calc(34rpx + env(safe-area-inset-bottom));
   z-index: 5;
-  width: 150rpx;
-  height: 150rpx;
+  width: 168rpx;
+  height: 168rpx;
   border-radius: 50%;
   background: linear-gradient(180deg, #ffd850 0%, #ffb72c 100%);
   color: #fff;
-  box-shadow: 0 14rpx 32rpx rgba(210, 142, 20, 0.28);
+  box-shadow:
+    0 16rpx 36rpx rgba(210, 142, 20, 0.32),
+    inset 0 -4rpx 0 rgba(255, 255, 255, 0.18);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 6rpx;
   text-align: center;
-  font-size: 24rpx;
-  font-weight: 900;
 }
 
 .libraryIcon {
-  font-size: 46rpx;
-  line-height: 1;
+  font-size: 68rpx;
+  line-height: 0.9;
+  font-weight: 900;
+  text-shadow: 0 2rpx 6rpx rgba(166, 102, 12, 0.18);
+}
+
+.libraryTextWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rpx;
+}
+
+.libraryLine {
+  font-size: 20rpx;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 1rpx;
 }
 
 .drawerMask,
@@ -377,69 +394,224 @@
 
 .drawer {
   width: 100%;
-  max-height: 72vh;
-  padding: 28rpx 28rpx calc(28rpx + env(safe-area-inset-bottom));
-  border-radius: 32rpx 32rpx 0 0;
-  background: #fffdf8;
+  max-height: 78vh;
+  padding: 12rpx 28rpx calc(28rpx + env(safe-area-inset-bottom));
+  border-radius: 36rpx 36rpx 0 0;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff9ef 100%);
   box-sizing: border-box;
+}
+
+.drawerHandle {
+  width: 72rpx;
+  height: 8rpx;
+  margin: 0 auto 18rpx;
+  border-radius: 999rpx;
+  background: rgba(154, 130, 100, 0.22);
 }
 
 .drawerHeader {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  color: #332c24;
-  font-size: 34rpx;
-  font-weight: 900;
-}
-
-.searchRow {
-  height: 72rpx;
-  margin: 22rpx 0;
-  padding: 0 20rpx;
-  border-radius: 18rpx;
-  background: #fff4dc;
-  display: flex;
-  align-items: center;
-  gap: 18rpx;
-}
-
-.searchRow input {
-  flex: 1;
-  font-size: 26rpx;
-}
-
-.searchRow text {
-  color: #d4842a;
-  font-weight: 900;
-}
-
-.sectionTitle {
-  display: block;
-  margin: 16rpx 0 12rpx;
-  color: #9a8264;
-  font-size: 24rpx;
-  font-weight: 800;
-}
-
-.foodList {
-  max-height: 48vh;
-}
-
-.foodItem {
-  min-height: 76rpx;
-  padding: 16rpx 0;
-  border-bottom: 1rpx solid #f3eadb;
-  display: flex;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 20rpx;
-  color: #40362c;
+}
+
+.drawerTitle {
+  display: block;
+  color: #332c24;
+  font-size: 36rpx;
+  font-weight: 900;
+}
+
+.drawerSub {
+  display: block;
+  margin-top: 8rpx;
+  color: #9a8264;
+  font-size: 23rpx;
+  line-height: 1.4;
+}
+
+.drawerClose {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6rpx 18rpx rgba(120, 90, 40, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8d7864;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.searchBox {
+  height: 84rpx;
+  margin: 24rpx 0 18rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  border: 2rpx solid #f2e4c8;
+  box-shadow: 0 10rpx 24rpx rgba(146, 108, 44, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  box-sizing: border-box;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: #d4842a;
+  font-size: 38rpx;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.searchInput {
+  flex: 1;
+  height: 84rpx;
+  color: #3d342c;
   font-size: 28rpx;
 }
 
-.foodItem text:last-child {
+.searchPlaceholder {
+  color: #b7a995;
+  font-size: 28rpx;
+}
+
+.foodList {
+  max-height: 56vh;
+}
+
+.sectionBlock {
+  margin-bottom: 24rpx;
+}
+
+.sectionHead {
+  margin-bottom: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  color: #6f5f4f;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.sectionCount {
+  color: #b39a7d;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.foodCard {
+  margin-bottom: 16rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2rpx solid #f4ebdc;
+  box-shadow: 0 8rpx 22rpx rgba(120, 90, 40, 0.06);
+  display: flex;
+  align-items: flex-start;
+  gap: 18rpx;
+  box-sizing: border-box;
+}
+
+.foodAvatar {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38rpx;
+  flex-shrink: 0;
+}
+
+.foodCardBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.foodCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.foodCardName {
+  flex: 1;
+  min-width: 0;
+  color: #342b23;
+  font-size: 30rpx;
+  line-height: 1.35;
+  font-weight: 900;
+}
+
+.triedBadge,
+.newTryBadge {
+  flex-shrink: 0;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 800;
+}
+
+.triedBadge {
+  background: #eef8ea;
+  color: #5f9a4d;
+}
+
+.newTryBadge {
+  background: #fff3dd;
+  color: #d4842a;
+}
+
+.tagRow {
+  margin-top: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.tagChip {
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  background: #f7f2ea;
+  color: #877564;
+  font-size: 22rpx;
+  line-height: 1.2;
+}
+
+.tagChipWarn {
+  background: #fff0ea;
+  color: #d56b4a;
+}
+
+.foodCardTip {
+  display: block;
+  margin-top: 12rpx;
   color: #95846f;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.emptyHint {
+  min-height: 96rpx;
+  padding: 24rpx 20rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2rpx dashed #eadfce;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a79582;
   font-size: 24rpx;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .loadingLayer {

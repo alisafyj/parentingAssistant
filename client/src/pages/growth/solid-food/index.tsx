@@ -218,7 +218,10 @@ export default function SolidFoodPage() {
 
       <View className={styles.libraryButton} onClick={() => void handleOpenLibrary()}>
         <Text className={styles.libraryIcon}>⌕</Text>
-        <Text>查看食物库/搜索</Text>
+        <View className={styles.libraryTextWrap}>
+          <Text className={styles.libraryLine}>查看食物库</Text>
+          <Text className={styles.libraryLine}>搜索</Text>
+        </View>
       </View>
 
       {libraryOpen ? (
