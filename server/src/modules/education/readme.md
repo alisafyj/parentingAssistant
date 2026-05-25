@@ -9,13 +9,15 @@
 ```text
 education/
 ├── config/week-theme.config.ts      # 周龄主题映射
-├── data/games.seed.ts               # P0 游戏库种子
+├── data/games.seed.ts               # P0 游戏库种子（表空时）
 ├── dto/                             # HTTP 入参
 ├── entities/                        # Game / Plan / GameLog 等实体
 ├── utils/                           # 纯函数与单测
 ├── education.controller.ts
 ├── education.service.ts
 └── education-games.seed.ts
+
+内容扩容（Phase1+）见 `src/content/readme.md` 与 `server/content/`。
 ```
 
 ## 状态机
@@ -29,7 +31,11 @@ education/
 
 - `GET /api/education/weekly-plan`
 - `GET /api/education/games`
-- `GET /api/education/games/:id`
+- `GET /api/education/games/:id`（含 `videoUrl`、`galleryImages`、`sourceName`）
+
+## 推荐策略
+
+- 本周计划按模块取候选游戏，按 `sortOrder` 排序后以 `weekNumber % 候选数` 轮换，避免每周固定同一条。
 - `GET /api/education/my-plan`
 - `POST /api/education/plans/:id/join`
 - `POST /api/education/plans/:id/leave`（取消加入，`joined` → `planned`）

@@ -7,6 +7,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
+import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
@@ -107,6 +108,10 @@ export interface GameDetailView extends GameListItemView {
   tips: string | null;
   safetyTips: string[] | null;
   source: string | null;
+  sourceName: string | null;
+  sourceUrl: string | null;
+  videoUrl: string | null;
+  galleryImages: string[] | null;
 }
 
 const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -167,8 +172,9 @@ export class EducationService {
 
     const qb = this.gameRepo
       .createQueryBuilder('game')
-      .where('game.status = :status', { status: GameStatus.PUBLISHED })
-      .andWhere('game.min_age_month <= :maxMonth', { maxMonth })
+      .where('game.status = :status', { status: GameStatus.PUBLISHED });
+    EducationService.applyApprovedContentFilter(qb);
+    qb.andWhere('game.min_age_month <= :maxMonth', { maxMonth })
       .andWhere('game.max_age_month >= :minMonth', { minMonth });
 
     if (query.module) {
@@ -181,7 +187,8 @@ export class EducationService {
     }
 
     const [games, total] = await qb
-      .orderBy('game.created_at', 'ASC')
+      .orderBy('game.sort_order', 'ASC')
+      .addOrderBy('game.created_at', 'ASC')
       .skip((page - 1) * pageSize)
       .take(pageSize)
       .getManyAndCount();
@@ -196,6 +203,12 @@ export class EducationService {
   async getGameDetail(gameId: string): Promise<GameDetailView> {
     const game = await this.gameRepo.findOne({ where: { id: gameId } });
     if (!game || game.status !== GameStatus.PUBLISHED) {
+      throw new BusinessException(404, '游戏不存在或已下架');
+    }
+    if (
+      game.reviewStatus &&
+      game.reviewStatus !== ContentReviewStatus.APPROVED
+    ) {
       throw new BusinessException(404, '游戏不存在或已下架');
     }
     return this.toGameDetail(game, false);
@@ -355,8 +368,19 @@ export class EducationService {
       .andWhere('(game.max_age_week IS NULL OR game.max_age_week >= :week)', {
         week: weekNumber,
       })
-      .orderBy('game.created_at', 'ASC')
-      .getOne();
+      .andWhere(
+        '(game.review_status IS NULL OR game.review_status = :approved)',
+        { approved: ContentReviewStatus.APPROVED },
+      )
+      .orderBy('game.sort_order', 'ASC')
+      .addOrderBy('game.created_at', 'ASC')
+      .getMany()
+      .then((games) => {
+        if (games.length === 0) {
+          return null;
+        }
+        return games[weekNumber % games.length] ?? games[0];
+      });
   }
 
   private async buildWeeklyPlanView(
@@ -481,8 +505,21 @@ export class EducationService {
       steps: game.steps ?? null,
       tips: game.tips ?? null,
       safetyTips: game.safetyTips ?? null,
-      source: game.source ?? null,
+      source: game.source ?? game.sourceName ?? null,
+      sourceName: game.sourceName ?? null,
+      sourceUrl: game.sourceUrl ?? null,
+      videoUrl: game.videoUrl ?? null,
+      galleryImages: game.galleryImages ?? null,
     };
+  }
+
+  private static applyApprovedContentFilter(
+    qb: ReturnType<Repository<Game>['createQueryBuilder']>,
+  ): void {
+    qb.andWhere(
+      '(game.review_status IS NULL OR game.review_status = :approved)',
+      { approved: ContentReviewStatus.APPROVED },
+    );
   }
 
   private async invalidateWeeklyCache(

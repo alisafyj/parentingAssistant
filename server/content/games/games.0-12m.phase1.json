@@ -1,0 +1,1965 @@
+{
+  "version": "1",
+  "contentVersion": "game-phase1",
+  "items": [
+    {
+      "code": "gross_tummy_tracking_w004_w024",
+      "module": "gross_motor",
+      "title": "趴卧追视",
+      "description": "让宝宝短时间趴卧，用高对比玩具缓慢引导视线移动。",
+      "purpose": "帮助练习抬头与视觉追踪。",
+      "minAgeWeek": 4,
+      "maxAgeWeek": 24,
+      "minAgeMonth": 1,
+      "maxAgeMonth": 6,
+      "durationMin": 5,
+      "materials": "软垫、摇铃",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "让宝宝短时间趴卧，用高对比玩具缓慢引导视线移动。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 10
+    },
+    {
+      "code": "gross_side_roll_prep_w012_w032",
+      "module": "gross_motor",
+      "title": "侧卧翻身预备",
+      "description": "辅助宝宝侧卧，轻推完成翻身体验。",
+      "purpose": "增强躯干力量，为翻身做准备。",
+      "minAgeWeek": 12,
+      "maxAgeWeek": 32,
+      "minAgeMonth": 3,
+      "maxAgeMonth": 8,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "辅助宝宝侧卧，轻推完成翻身体验。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 20
+    },
+    {
+      "code": "gross_supported_sit_w016_w036",
+      "module": "gross_motor",
+      "title": "扶坐稳头",
+      "description": "家长从背后环抱，让宝宝在支撑下短暂坐起。",
+      "purpose": "练习头颈与躯干控制。",
+      "minAgeWeek": 16,
+      "maxAgeWeek": 36,
+      "minAgeMonth": 4,
+      "maxAgeMonth": 9,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "家长从背后环抱，让宝宝在支撑下短暂坐起。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 30
+    },
+    {
+      "code": "gross_reaching_play_w020_w040",
+      "module": "gross_motor",
+      "title": "伸手够物",
+      "description": "把玩具放在宝宝前方略远处，鼓励伸手够取。",
+      "purpose": "促进上肢伸展与手眼协调。",
+      "minAgeWeek": 20,
+      "maxAgeWeek": 40,
+      "minAgeMonth": 5,
+      "maxAgeMonth": 10,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "把玩具放在宝宝前方略远处，鼓励伸手够取。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 40
+    },
+    {
+      "code": "gross_crawl_tunnel_w028_w048",
+      "module": "gross_motor",
+      "title": "爬行通道",
+      "description": "用枕头搭出低矮通道，引导宝宝爬过。",
+      "purpose": "鼓励爬行与空间探索。",
+      "minAgeWeek": 28,
+      "maxAgeWeek": 48,
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "用枕头搭出低矮通道，引导宝宝爬过。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 50
+    },
+    {
+      "code": "gross_pull_stand_w032_w052",
+      "module": "gross_motor",
+      "title": "扶站体验",
+      "description": "在稳固家具旁让宝宝扶站片刻。",
+      "purpose": "感受站立与下肢承重。",
+      "minAgeWeek": 32,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "在稳固家具旁让宝宝扶站片刻。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "确保家具稳固且周围有软垫。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 60
+    },
+    {
+      "code": "gross_ball_roll_w024_w052",
+      "module": "gross_motor",
+      "title": "滚球追逐",
+      "description": "缓慢滚软球，鼓励宝宝爬或伸手追。",
+      "purpose": "结合大运动与追视。",
+      "minAgeWeek": 24,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "materials": "软球",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "缓慢滚软球，鼓励宝宝爬或伸手追。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 70
+    },
+    {
+      "code": "gross_leg_bicycle_w008_w028",
+      "module": "gross_motor",
+      "title": "蹬腿游戏",
+      "description": "宝宝仰躺，轻轻交替屈伸双腿。",
+      "purpose": "放松与下肢活动。",
+      "minAgeWeek": 8,
+      "maxAgeWeek": 28,
+      "minAgeMonth": 2,
+      "maxAgeMonth": 7,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "宝宝仰躺，轻轻交替屈伸双腿。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 80
+    },
+    {
+      "code": "gross_tummy_reach_w016_w036",
+      "module": "gross_motor",
+      "title": "趴卧伸手",
+      "description": "趴卧时将玩具放在稍前方，鼓励伸手。",
+      "purpose": "强化趴卧时的上肢力量。",
+      "minAgeWeek": 16,
+      "maxAgeWeek": 36,
+      "minAgeMonth": 4,
+      "maxAgeMonth": 9,
+      "durationMin": 6,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "趴卧时将玩具放在稍前方，鼓励伸手。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 90
+    },
+    {
+      "code": "gross_cruise_walk_w040_w052",
+      "module": "gross_motor",
+      "title": "扶走探索",
+      "description": "沿沙发边沿扶走几步。",
+      "purpose": "为独立行走做准备。",
+      "minAgeWeek": 40,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "沿沙发边沿扶走几步。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "大运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 100
+    },
+    {
+      "code": "fine_rattle_grasp_w008_w036",
+      "module": "fine_motor",
+      "title": "抓握小铃铛",
+      "description": "提供轻质摇铃，鼓励抓握摇晃。",
+      "purpose": "促进手部抓握与听觉反馈。",
+      "minAgeWeek": 8,
+      "maxAgeWeek": 36,
+      "minAgeMonth": 2,
+      "maxAgeMonth": 9,
+      "durationMin": 8,
+      "materials": "轻质摇铃",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "提供轻质摇铃，鼓励抓握摇晃。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 110
+    },
+    {
+      "code": "fine_finger_food_pinch_w024_w052",
+      "module": "fine_motor",
+      "title": "指捏软食块",
+      "description": "提供合适大小的软食块，鼓励捏取。",
+      "purpose": "锻炼拇食指对捏。",
+      "minAgeWeek": 24,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "durationMin": 12,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "提供合适大小的软食块，鼓励捏取。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 120
+    },
+    {
+      "code": "fine_cloth_pull_w020_w044",
+      "module": "fine_motor",
+      "title": "抽纸巾游戏",
+      "description": "在监督下让宝宝抽软纸巾。",
+      "purpose": "练习抓拉动作。",
+      "minAgeWeek": 20,
+      "maxAgeWeek": 44,
+      "minAgeMonth": 5,
+      "maxAgeMonth": 11,
+      "durationMin": 6,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "在监督下让宝宝抽软纸巾。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 130
+    },
+    {
+      "code": "fine_stack_cups_w028_w052",
+      "module": "fine_motor",
+      "title": "叠杯游戏",
+      "description": "示范把软杯叠起再推倒。",
+      "purpose": "手眼协调与因果理解。",
+      "minAgeWeek": 28,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "materials": "软质叠杯",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "示范把软杯叠起再推倒。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 140
+    },
+    {
+      "code": "fine_transfer_bowl_w032_w052",
+      "module": "fine_motor",
+      "title": "容器转移",
+      "description": "把小块物品从一碗转移到另一碗。",
+      "purpose": "练习松手与精准投放。",
+      "minAgeWeek": 32,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "把小块物品从一碗转移到另一碗。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 150
+    },
+    {
+      "code": "fine_stick_post_w036_w052",
+      "module": "fine_motor",
+      "title": "插棒入孔",
+      "description": "用粗棒插入大孔容器。",
+      "purpose": "对位与精细控制。",
+      "minAgeWeek": 36,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "用粗棒插入大孔容器。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 160
+    },
+    {
+      "code": "fine_page_turn_w024_w052",
+      "module": "fine_motor",
+      "title": "翻硬板书",
+      "description": "一起翻厚纸板书页。",
+      "purpose": "手指灵活与阅读兴趣。",
+      "minAgeWeek": 24,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "materials": "硬板书",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "一起翻厚纸板书页。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 170
+    },
+    {
+      "code": "fine_shake_bottle_w016_w040",
+      "module": "fine_motor",
+      "title": "摇响瓶",
+      "description": "在密封瓶内放少量颗粒，一起摇晃。",
+      "purpose": "握持与摇晃动作。",
+      "minAgeWeek": 16,
+      "maxAgeWeek": 40,
+      "minAgeMonth": 4,
+      "maxAgeMonth": 10,
+      "durationMin": 6,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "在密封瓶内放少量颗粒，一起摇晃。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 180
+    },
+    {
+      "code": "fine_peel_sticker_w040_w052",
+      "module": "fine_motor",
+      "title": "撕贴游戏",
+      "description": "在大贴纸边缘辅助撕下再粘贴。",
+      "purpose": "拇食指配合。",
+      "minAgeWeek": 40,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "在大贴纸边缘辅助撕下再粘贴。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 190
+    },
+    {
+      "code": "fine_spoon_scoop_w036_w052",
+      "module": "fine_motor",
+      "title": "勺子舀取",
+      "description": "用软勺舀大颗粒食物。",
+      "purpose": "自助进食前的手部练习。",
+      "minAgeWeek": 36,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "用软勺舀大颗粒食物。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "精细运动"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 200
+    },
+    {
+      "code": "lang_vowel_echo_w004_w052",
+      "module": "language",
+      "title": "元音回应",
+      "description": "缓慢发出「啊、哦」，等待宝宝回应。",
+      "purpose": "建立轮流发声。",
+      "minAgeWeek": 4,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 1,
+      "maxAgeMonth": 12,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "缓慢发出「啊、哦」，等待宝宝回应。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 210
+    },
+    {
+      "code": "lang_nursery_clap_w008_w052",
+      "module": "language",
+      "title": "儿歌节奏拍",
+      "description": "边唱儿歌边轻拍手心或脚丫。",
+      "purpose": "节奏感与语言韵律。",
+      "minAgeWeek": 8,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 2,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "边唱儿歌边轻拍手心或脚丫。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 220
+    },
+    {
+      "code": "lang_name_call_w012_w052",
+      "module": "language",
+      "title": "叫名回应",
+      "description": "在侧方轻声叫宝宝名字，观察转头。",
+      "purpose": "名字识别与听觉注意。",
+      "minAgeWeek": 12,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 3,
+      "maxAgeMonth": 12,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "在侧方轻声叫宝宝名字，观察转头。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 230
+    },
+    {
+      "code": "lang_picture_name_w020_w052",
+      "module": "language",
+      "title": "指图命名",
+      "description": "指认绘本中的常见物品并缓慢命名。",
+      "purpose": "词汇输入。",
+      "minAgeWeek": 20,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 5,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "materials": "硬板书",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "指认绘本中的常见物品并缓慢命名。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 240
+    },
+    {
+      "code": "lang_babble_copy_w016_w052",
+      "module": "language",
+      "title": "模仿咿呀",
+      "description": "重复宝宝发出的音节，夸张口型。",
+      "purpose": "鼓励发声尝试。",
+      "minAgeWeek": 16,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 4,
+      "maxAgeMonth": 12,
+      "durationMin": 6,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "重复宝宝发出的音节，夸张口型。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 250
+    },
+    {
+      "code": "lang_body_parts_w024_w052",
+      "module": "language",
+      "title": "认识五官",
+      "description": "指认眼、鼻、口并缓慢命名。",
+      "purpose": "身体词汇。",
+      "minAgeWeek": 24,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "指认眼、鼻、口并缓慢命名。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 260
+    },
+    {
+      "code": "lang_sound_box_w012_w040",
+      "module": "language",
+      "title": "听音找物",
+      "description": "摇晃不同发声玩具，让宝宝寻找声源。",
+      "purpose": "听觉定位。",
+      "minAgeWeek": 12,
+      "maxAgeWeek": 40,
+      "minAgeMonth": 3,
+      "maxAgeMonth": 10,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "摇晃不同发声玩具，让宝宝寻找声源。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 270
+    },
+    {
+      "code": "lang_pause_song_w028_w052",
+      "module": "language",
+      "title": "停唱等待",
+      "description": "唱熟悉儿歌时在结尾停顿，等待宝宝发声。",
+      "purpose": "轮流与预期。",
+      "minAgeWeek": 28,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "唱熟悉儿歌时在结尾停顿，等待宝宝发声。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 280
+    },
+    {
+      "code": "lang_daily_narrate_w000_w052",
+      "module": "language",
+      "title": "生活解说",
+      "description": "换尿布、穿衣时缓慢解说正在做的事。",
+      "purpose": "情境语言输入。",
+      "minAgeWeek": 0,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 0,
+      "maxAgeMonth": 12,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "换尿布、穿衣时缓慢解说正在做的事。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 290
+    },
+    {
+      "code": "lang_gesture_wave_w032_w052",
+      "module": "language",
+      "title": "挥手再见",
+      "description": "分别时示范挥手并说「再见」。",
+      "purpose": "手势与社交语言。",
+      "minAgeWeek": 32,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "分别时示范挥手并说「再见」。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "语言启蒙"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 300
+    },
+    {
+      "code": "cog_high_contrast_w000_w016",
+      "module": "cognitive",
+      "title": "黑白卡追视",
+      "description": "用高对比卡片缓慢移动刺激视觉。",
+      "purpose": "视觉刺激与追视。",
+      "minAgeWeek": 0,
+      "maxAgeWeek": 16,
+      "minAgeMonth": 0,
+      "maxAgeMonth": 4,
+      "durationMin": 5,
+      "materials": "黑白卡",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "用高对比卡片缓慢移动刺激视觉。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 310
+    },
+    {
+      "code": "cog_mirror_face_w016_w052",
+      "module": "cognitive",
+      "title": "镜子里的我",
+      "description": "抱着宝宝看安全镜，指认五官。",
+      "purpose": "自我认知。",
+      "minAgeWeek": 16,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 4,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "materials": "安全镜",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "抱着宝宝看安全镜，指认五官。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 320
+    },
+    {
+      "code": "cog_texture_touch_w012_w040",
+      "module": "cognitive",
+      "title": "材质触摸",
+      "description": "让宝宝触摸不同材质布片。",
+      "purpose": "触觉探索。",
+      "minAgeWeek": 12,
+      "maxAgeWeek": 40,
+      "minAgeMonth": 3,
+      "maxAgeMonth": 10,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "让宝宝触摸不同材质布片。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 330
+    },
+    {
+      "code": "cog_hide_toy_w024_w052",
+      "module": "cognitive",
+      "title": "部分藏物",
+      "description": "用布部分盖住玩具，鼓励寻找。",
+      "purpose": "客体恒存初步体验。",
+      "minAgeWeek": 24,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "用布部分盖住玩具，鼓励寻找。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 340
+    },
+    {
+      "code": "cog_shape_fit_w036_w052",
+      "module": "cognitive",
+      "title": "形状入盒",
+      "description": "把大块形状放入对应开口。",
+      "purpose": "形状匹配。",
+      "minAgeWeek": 36,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "materials": "形状盒",
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "把大块形状放入对应开口。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 350
+    },
+    {
+      "code": "cog_color_sort_w040_w052",
+      "module": "cognitive",
+      "title": "颜色分组",
+      "description": "把同色积木放一起。",
+      "purpose": "颜色分类启蒙。",
+      "minAgeWeek": 40,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "把同色积木放一起。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 360
+    },
+    {
+      "code": "cog_sound_match_w020_w044",
+      "module": "cognitive",
+      "title": "听声找玩具",
+      "description": "摇晃不同玩具，让宝宝指认相同声音。",
+      "purpose": "听觉记忆。",
+      "minAgeWeek": 20,
+      "maxAgeWeek": 44,
+      "minAgeMonth": 5,
+      "maxAgeMonth": 11,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "摇晃不同玩具，让宝宝指认相同声音。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 370
+    },
+    {
+      "code": "cog_water_play_w028_w052",
+      "module": "cognitive",
+      "title": "安全玩水",
+      "description": "在浅盆内玩水、舀水。",
+      "purpose": "感官与因果。",
+      "minAgeWeek": 28,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "在浅盆内玩水、舀水。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "全程看护，水量浅、温度适宜。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 380
+    },
+    {
+      "code": "cog_light_shadow_w032_w052",
+      "module": "cognitive",
+      "title": "手影游戏",
+      "description": "用手电筒在墙上做简单手影。",
+      "purpose": "视觉与注意力。",
+      "minAgeWeek": 32,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "用手电筒在墙上做简单手影。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 390
+    },
+    {
+      "code": "cog_object_permanence_w028_w052",
+      "module": "cognitive",
+      "title": "完全藏猫猫",
+      "description": "完全盖住玩具再揭开。",
+      "purpose": "客体恒存。",
+      "minAgeWeek": 28,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "完全盖住玩具再揭开。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "感官认知"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 400
+    },
+    {
+      "code": "social_peekaboo_w012_w052",
+      "module": "social_emotional",
+      "title": "躲猫猫",
+      "description": "用手帕遮脸再打开，配合表情。",
+      "purpose": "社交微笑与预期。",
+      "minAgeWeek": 12,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 3,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "用手帕遮脸再打开，配合表情。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 410
+    },
+    {
+      "code": "social_face_guess_w016_w052",
+      "module": "social_emotional",
+      "title": "表情猜猜猜",
+      "description": "做出开心、惊讶表情，让宝宝观察。",
+      "purpose": "情绪识别。",
+      "minAgeWeek": 16,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 4,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "做出开心、惊讶表情，让宝宝观察。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 420
+    },
+    {
+      "code": "social_copy_me_w024_w052",
+      "module": "social_emotional",
+      "title": "模仿我",
+      "description": "做拍手、敲桌等简单动作，等待模仿。",
+      "purpose": "模仿与互动。",
+      "minAgeWeek": 24,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "做拍手、敲桌等简单动作，等待模仿。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 430
+    },
+    {
+      "code": "social_turn_take_w028_w052",
+      "module": "social_emotional",
+      "title": "轮流游戏",
+      "description": "滚球来回传递。",
+      "purpose": "轮流与社交规则。",
+      "minAgeWeek": 28,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "durationMin": 10,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "滚球来回传递。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 440
+    },
+    {
+      "code": "social_comfort_hug_w000_w052",
+      "module": "social_emotional",
+      "title": "拥抱安抚",
+      "description": "在清醒时进行温柔拥抱与轻拍。",
+      "purpose": "安全感建立。",
+      "minAgeWeek": 0,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 0,
+      "maxAgeMonth": 12,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "在清醒时进行温柔拥抱与轻拍。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 450
+    },
+    {
+      "code": "social_hello_stranger_w020_w044",
+      "module": "social_emotional",
+      "title": "熟悉人介绍",
+      "description": "向宝宝介绍来访的熟悉照顾者。",
+      "purpose": "陌生人焦虑过渡。",
+      "minAgeWeek": 20,
+      "maxAgeWeek": 44,
+      "minAgeMonth": 5,
+      "maxAgeMonth": 11,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "向宝宝介绍来访的熟悉照顾者。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 460
+    },
+    {
+      "code": "social_dance_hold_w008_w052",
+      "module": "social_emotional",
+      "title": "抱舞摇摆",
+      "description": "抱着宝宝随慢音乐轻轻摇摆。",
+      "purpose": "亲子联结。",
+      "minAgeWeek": 8,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 2,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "抱着宝宝随慢音乐轻轻摇摆。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 470
+    },
+    {
+      "code": "social_bye_routine_w032_w052",
+      "module": "social_emotional",
+      "title": "告别仪式",
+      "description": "固定告别流程：挥手、说再见、拥抱。",
+      "purpose": "分离预期。",
+      "minAgeWeek": 32,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "durationMin": 5,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "固定告别流程：挥手、说再见、拥抱。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 480
+    },
+    {
+      "code": "social_shared_laugh_w012_w052",
+      "module": "social_emotional",
+      "title": "逗笑互动",
+      "description": "用夸张表情和声音逗笑，观察回应。",
+      "purpose": "积极情绪共享。",
+      "minAgeWeek": 12,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 3,
+      "maxAgeMonth": 12,
+      "durationMin": 6,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "用夸张表情和声音逗笑，观察回应。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 490
+    },
+    {
+      "code": "social_help_hand_w036_w052",
+      "module": "social_emotional",
+      "title": "协助参与",
+      "description": "让宝宝参与简单家务，如递布。",
+      "purpose": "参与感与协作。",
+      "minAgeWeek": 36,
+      "maxAgeWeek": 52,
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "durationMin": 8,
+      "steps": [
+        {
+          "title": "准备",
+          "desc": "选择宝宝清醒、状态稳定的时间，准备好软垫与道具。"
+        },
+        {
+          "title": "互动",
+          "desc": "让宝宝参与简单家务，如递布。"
+        },
+        {
+          "title": "结束",
+          "desc": "宝宝出现烦躁、困倦或不适时立即停止。"
+        }
+      ],
+      "tips": "以下为育儿科普参考，不能替代医生诊断。",
+      "safetyTips": [
+        "全程看护",
+        "避免强迫",
+        "不适即停"
+      ],
+      "abilityTags": [
+        "社交"
+      ],
+      "sourceName": "AAP / CDC / NHS 公开资料改写",
+      "reviewStatus": "approved",
+      "contentVersion": "game-phase1",
+      "sortOrder": 500
+    }
+  ]
+}

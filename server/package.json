@@ -17,7 +17,12 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "import:games": "ts-node -r tsconfig-paths/register scripts/import-content.ts games",
+    "import:foods": "ts-node -r tsconfig-paths/register scripts/import-content.ts foods",
+    "import:games:dry": "ts-node -r tsconfig-paths/register scripts/import-content.ts games --dry-run",
+    "import:foods:dry": "ts-node -r tsconfig-paths/register scripts/import-content.ts foods --dry-run",
+    "content:export-json": "ts-node -r tsconfig-paths/register scripts/import-content.ts games --write-json && ts-node -r tsconfig-paths/register scripts/import-content.ts foods --write-json"
   },
   "dependencies": {
     "@nestjs/axios": "^4.0.1",

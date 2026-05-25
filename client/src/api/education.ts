@@ -83,6 +83,10 @@ export interface GameDetailView extends GameListItemView {
   tips: string | null
   safetyTips: string[] | null
   source: string | null
+  sourceName: string | null
+  sourceUrl: string | null
+  videoUrl: string | null
+  galleryImages: string[] | null
 }
 
 export interface GameListResult {

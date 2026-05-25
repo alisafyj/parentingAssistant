@@ -1,5 +1,6 @@
 import { Column, Entity, Index, OneToMany } from 'typeorm';
 import { BaseEntity } from '../../../common/entities/base.entity';
+import { ContentReviewStatus } from '../../../common/enums/content-review-status.enum';
 import { GameModule } from '../enums/game-module.enum';
 import { GameStatus } from '../enums/game-status.enum';
 import { GameLog } from './game-log.entity';
@@ -16,10 +17,20 @@ import { Plan } from './plan.entity';
  * Plan 通过 game_id 引用一条游戏作为本周/今日活动的模板。
  */
 @Entity({ name: 'games' })
+@Index('uq_games_code', ['code'], { unique: true, where: '"code" IS NOT NULL' })
 @Index('idx_games_module_age', ['module', 'minAgeMonth', 'maxAgeMonth'])
 @Index('idx_games_module_week', ['module', 'minAgeWeek', 'maxAgeWeek'])
 @Index('idx_games_status', ['status'])
 export class Game extends BaseEntity {
+  /** 稳定唯一编码，内容包导入 upsert 主键 */
+  @Column({
+    type: 'varchar',
+    length: 128,
+    nullable: true,
+    comment: '内容编码',
+  })
+  code?: string | null;
+
   /** 所属能力模块（大运动/精细动作/语言/认知/社交） */
   @Column({
     type: 'enum',
@@ -132,9 +143,58 @@ export class Game extends BaseEntity {
   })
   advancedVariants?: Array<Record<string, unknown>> | null;
 
-  /** 内容来源 / 参考依据 */
+  /** 内容来源 / 参考依据（兼容旧字段） */
   @Column({ type: 'text', nullable: true, comment: '内容来源' })
   source?: string | null;
+
+  /** 来源名称（结构化内容包） */
+  @Column({
+    name: 'source_name',
+    type: 'varchar',
+    length: 256,
+    nullable: true,
+    comment: '来源名称',
+  })
+  sourceName?: string | null;
+
+  /** 来源链接 */
+  @Column({
+    name: 'source_url',
+    type: 'varchar',
+    length: 512,
+    nullable: true,
+    comment: '来源链接',
+  })
+  sourceUrl?: string | null;
+
+  /** 内容审核状态 */
+  @Column({
+    name: 'review_status',
+    type: 'enum',
+    enum: ContentReviewStatus,
+    default: ContentReviewStatus.APPROVED,
+    comment: '审核状态',
+  })
+  reviewStatus!: ContentReviewStatus;
+
+  /** 内容版本标识，如 game-phase1 */
+  @Column({
+    name: 'content_version',
+    type: 'varchar',
+    length: 64,
+    nullable: true,
+    comment: '内容版本',
+  })
+  contentVersion?: string | null;
+
+  /** 推荐排序，同模块内越小越优先 */
+  @Column({
+    name: 'sort_order',
+    type: 'int',
+    default: 0,
+    comment: '排序值',
+  })
+  sortOrder!: number;
 
   /** 封面图（OSS/COS 链接） */
   @Column({
@@ -145,6 +205,25 @@ export class Game extends BaseEntity {
     comment: '封面图',
   })
   coverImage?: string | null;
+
+  /** 演示视频 URL */
+  @Column({
+    name: 'video_url',
+    type: 'varchar',
+    length: 512,
+    nullable: true,
+    comment: '演示视频',
+  })
+  videoUrl?: string | null;
+
+  /** 详情页多图 */
+  @Column({
+    name: 'gallery_images',
+    type: 'jsonb',
+    nullable: true,
+    comment: '详情图集',
+  })
+  galleryImages?: string[] | null;
 
   /** 上下架状态 */
   @Column({

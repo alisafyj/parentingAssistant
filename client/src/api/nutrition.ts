@@ -37,6 +37,13 @@ export interface FoodItemView {
   allergenLabel: string
   imageUrl: string | null
   introTip: string | null
+  nutritionNote?: string | null
+  prepareMethod?: string | null
+  firstTryAmount?: string | null
+  avoidWhen?: string[] | null
+  safetyTips?: string[] | null
+  sourceName?: string | null
+  sourceUrl?: string | null
   triedCount: number
   lastReaction: SolidFoodReaction | null
 }

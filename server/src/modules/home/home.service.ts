@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Between, In, Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
+import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
@@ -236,14 +237,19 @@ export class HomeService {
     }
 
     const ageMonth = Math.max(0, Math.floor(daysSinceBirth / 30));
-    const game = await this.gameRepo.findOne({
-      where: {
-        status: GameStatus.PUBLISHED,
-        minAgeMonth: Between(0, ageMonth),
-        maxAgeMonth: Between(ageMonth, 36),
-      },
-      order: { createdAt: 'ASC' },
-    });
+    const games = await this.gameRepo
+      .createQueryBuilder('game')
+      .where('game.status = :status', { status: GameStatus.PUBLISHED })
+      .andWhere('game.min_age_month <= :ageMonth', { ageMonth })
+      .andWhere('game.max_age_month >= :ageMonth', { ageMonth })
+      .andWhere(
+        '(game.review_status IS NULL OR game.review_status = :approved)',
+        { approved: ContentReviewStatus.APPROVED },
+      )
+      .orderBy('game.sort_order', 'ASC')
+      .addOrderBy('game.created_at', 'ASC')
+      .getMany();
+    const game = games.length > 0 ? games[weekNumber % games.length] : null;
     const fallback = pickStaticGame(weekNumber);
 
     return {

@@ -1,0 +1,6 @@
+{
+  "version": "phase1-placeholder",
+  "description": "媒体资源映射表。Phase 1 以占位图为主，CDN 域名配置好后批量替换 url。",
+  "cdnBaseUrl": "",
+  "items": []
+}

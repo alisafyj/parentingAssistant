@@ -7,6 +7,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Between, In, Repository, DataSource } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
+import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
@@ -48,6 +49,13 @@ export interface FoodItemView {
   allergenLabel: string;
   imageUrl: string | null;
   introTip: string | null;
+  nutritionNote: string | null;
+  prepareMethod: string | null;
+  firstTryAmount: string | null;
+  avoidWhen: string[] | null;
+  safetyTips: string[] | null;
+  sourceName: string | null;
+  sourceUrl: string | null;
   triedCount: number;
   lastReaction: SolidFoodReaction | null;
 }
@@ -194,6 +202,7 @@ export class NutritionService {
     const qb = this.foodItemRepo
       .createQueryBuilder('food')
       .where('food.status = :status', { status: FoodItemStatus.PUBLISHED });
+    NutritionService.applyApprovedContentFilter(qb);
 
     if (ageMonth !== undefined) {
       qb.andWhere('food.min_age_month <= :ageMonth', { ageMonth }).andWhere(
@@ -560,9 +569,25 @@ export class NutritionService {
       allergenLabel: NutritionService.allergenLabel(food.allergenLevel),
       imageUrl: food.imageUrl ?? null,
       introTip: food.introTip ?? null,
+      nutritionNote: food.nutritionNote ?? null,
+      prepareMethod: food.prepareMethod ?? null,
+      firstTryAmount: food.firstTryAmount ?? null,
+      avoidWhen: food.avoidWhen ?? null,
+      safetyTips: food.safetyTips ?? null,
+      sourceName: food.sourceName ?? null,
+      sourceUrl: food.sourceUrl ?? null,
       triedCount: stat?.triedCount ?? 0,
       lastReaction: stat?.lastReaction ?? null,
     };
+  }
+
+  private static applyApprovedContentFilter(
+    qb: ReturnType<Repository<FoodItem>['createQueryBuilder']>,
+  ): void {
+    qb.andWhere(
+      '(food.review_status IS NULL OR food.review_status = :approved)',
+      { approved: ContentReviewStatus.APPROVED },
+    );
   }
 
   private async invalidateWeeklyCache(babyId: string, weekStart: Date): Promise<void> {

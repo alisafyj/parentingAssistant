@@ -1,7 +1,7 @@
 /**
  * 游戏详情浮层。
  */
-import { Image, ScrollView, Text, View } from '@tarojs/components'
+import { Image, ScrollView, Text, Video, View } from '@tarojs/components'
 import type { GameDetailView } from '../../../../api/education'
 import { MODULE_EMOJI } from '../../constants'
 import styles from '../../index.module.scss'
@@ -28,6 +28,27 @@ export function GameDetailSheet({ detail, onClose }: GameDetailSheetProps) {
             <Text className={styles.detailTitle}>{detail.title}</Text>
             <Text className={styles.modulePill}>{detail.moduleLabel}</Text>
           </View>
+          {detail.videoUrl ? (
+            <Video
+              className={styles.detailVideo}
+              src={detail.videoUrl}
+              controls
+              showCenterPlayBtn
+              objectFit='contain'
+            />
+          ) : null}
+          {detail.galleryImages?.length ? (
+            <View className={styles.galleryRow}>
+              {detail.galleryImages.map((url) => (
+                <Image
+                  key={url}
+                  className={styles.galleryImage}
+                  src={url}
+                  mode='aspectFill'
+                />
+              ))}
+            </View>
+          ) : null}
           <Text className={styles.detailText}>{detail.purpose ?? detail.description}</Text>
           {detail.materials ? (
             <Text className={styles.detailText}>材料：{detail.materials}</Text>
@@ -44,8 +65,19 @@ export function GameDetailSheet({ detail, onClose }: GameDetailSheetProps) {
               ))}
             </View>
           ) : null}
-          {detail.tips ? <Text className={styles.safeTip}>安全提示：{detail.tips}</Text> : null}
-          {detail.source ? <Text className={styles.sourceText}>来源：{detail.source}</Text> : null}
+          {detail.safetyTips?.length
+            ? detail.safetyTips.map((tip) => (
+                <Text key={tip} className={styles.safeTip}>
+                  安全提示：{tip}
+                </Text>
+              ))
+            : null}
+          {detail.tips ? <Text className={styles.safeTip}>注意事项：{detail.tips}</Text> : null}
+          {detail.sourceName || detail.source ? (
+            <Text className={styles.sourceText}>
+              来源：{detail.sourceName ?? detail.source}
+            </Text>
+          ) : null}
         </ScrollView>
         <View className={styles.detailClose} onClick={onClose}>
           <Text>关闭</Text>

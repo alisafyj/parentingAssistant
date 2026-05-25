@@ -650,6 +650,27 @@
   background: linear-gradient(135deg, #fff0e4, #eaf8ff);
 }
 
+.detailVideo {
+  width: 100%;
+  height: 360rpx;
+  margin-top: 18rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.galleryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.galleryImage {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+}
+
 .detailScroll {
   max-height: 52vh;
   padding: 28rpx;

@@ -79,16 +79,28 @@ erDiagram
 
     GAME {
         uuid id PK
+        string code UK
         int module
         string title
         text description
+        text purpose
         int min_age_month
         int max_age_month
+        int min_age_week
+        int max_age_week
         int duration_min
         text materials
         jsonb steps
         text tips
+        jsonb safety_tips
         string cover_image
+        string video_url
+        jsonb gallery_images
+        string source_name
+        string source_url
+        int review_status
+        string content_version
+        int sort_order
         int status
         timestamptz created_at
     }
@@ -135,6 +147,7 @@ erDiagram
 
     FOOD_ITEM {
         uuid id PK
+        string code UK
         string name
         int category
         int min_age_month
@@ -143,6 +156,15 @@ erDiagram
         int allergen_level
         string image_url
         text intro_tip
+        text nutrition_note
+        text prepare_method
+        string first_try_amount
+        jsonb avoid_when
+        jsonb safety_tips
+        string source_name
+        string source_url
+        int review_status
+        string content_version
         int status
         int sort_order
         timestamptz created_at
