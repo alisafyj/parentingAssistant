@@ -2,8 +2,9 @@
  * 辅食食物库抽屉：搜索框 + 卡片式列表。
  */
 import { Input, ScrollView, Text, View } from '@tarojs/components'
-import type { FoodCategory, FoodItemView } from '../../../../api/nutrition'
+import type { FoodItemView } from '../../../../api/nutrition'
 import styles from '../index.module.scss'
+import { FoodAvatar } from './FoodAvatar'
 
 interface InputEvent {
   detail: {
@@ -20,17 +21,6 @@ export interface FoodLibraryDrawerProps {
   onClose: () => void
 }
 
-const CATEGORY_META: Record<
-  FoodCategory,
-  { emoji: string; tone: string; bg: string }
-> = {
-  grain: { emoji: '🌾', tone: '#b8862f', bg: '#fff6df' },
-  vegetable: { emoji: '🥬', tone: '#4f9a62', bg: '#eefbf1' },
-  fruit: { emoji: '🍎', tone: '#e06a52', bg: '#fff1ec' },
-  protein: { emoji: '🍗', tone: '#c97a3d', bg: '#fff4ea' },
-  dairy: { emoji: '🥛', tone: '#5b8fd8', bg: '#eef5ff' },
-}
-
 function FoodLibraryCard({
   food,
   tried,
@@ -38,15 +28,9 @@ function FoodLibraryCard({
   food: FoodItemView
   tried: boolean
 }) {
-  const meta = CATEGORY_META[food.category]
   return (
     <View className={styles.foodCard}>
-      <View
-        className={styles.foodAvatar}
-        style={{ background: meta.bg, color: meta.tone }}
-      >
-        <Text>{meta.emoji}</Text>
-      </View>
+      <FoodAvatar name={food.name} category={food.category} size='md' />
       <View className={styles.foodCardBody}>
         <View className={styles.foodCardTop}>
           <Text className={styles.foodCardName}>{food.name}</Text>

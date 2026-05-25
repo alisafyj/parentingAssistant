@@ -63,13 +63,16 @@
 .dayItem {
   position: relative;
   width: 92rpx;
-  height: 142rpx;
+  min-height: 168rpx;
+  padding-bottom: 10rpx;
   border-radius: 24rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8rpx;
+  justify-content: flex-start;
+  gap: 6rpx;
+  padding-top: 8rpx;
+  box-sizing: border-box;
 }
 
 .dayActive {
@@ -93,11 +96,21 @@
 
 .newDot {
   position: absolute;
-  bottom: 16rpx;
+  bottom: 8rpx;
   width: 12rpx;
   height: 12rpx;
   border-radius: 50%;
   background: #f59a23;
+}
+
+.dayFoodAvatar {
+  margin-top: 2rpx;
+}
+
+.dayFoodPlaceholder {
+  width: 44rpx;
+  height: 44rpx;
+  margin-top: 2rpx;
 }
 
 .legendRow {
@@ -145,59 +158,85 @@
 }
 
 .foodVisual {
-  width: 330rpx;
-  height: 150rpx;
+  min-width: 330rpx;
+  min-height: 150rpx;
+  padding: 16rpx 20rpx;
   border-radius: 24rpx;
   background: linear-gradient(135deg, #fff8ec 0%, #ffffff 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18rpx;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  box-sizing: border-box;
 }
 
-.riceBowl,
-.carrotBowl {
+.foodAvatar {
   position: relative;
-  width: 108rpx;
-  height: 82rpx;
-  border-radius: 50% 50% 42% 42%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   box-shadow:
-    inset 0 -12rpx 0 rgba(160, 108, 50, 0.08),
-    0 8rpx 16rpx rgba(93, 70, 42, 0.1);
+    inset 0 -6rpx 0 rgba(160, 108, 50, 0.06),
+    0 8rpx 16rpx rgba(93, 70, 42, 0.08);
 }
 
-.riceBowl {
-  background:
-    radial-gradient(circle at 45% 44%, #ffffff 0 40rpx, transparent 42rpx),
-    linear-gradient(180deg, #f4deba 0%, #fff7e8 100%);
+.foodAvatarSm {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 14rpx;
 }
 
-.carrotBowl {
-  background:
-    radial-gradient(circle at 50% 44%, #f8a349 0 38rpx, transparent 40rpx),
-    linear-gradient(180deg, #f2d5b3 0%, #fff4e0 100%);
+.foodAvatarMd {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 24rpx;
 }
 
-.plus {
-  color: #312b27;
-  font-size: 40rpx;
-  font-weight: 900;
+.foodAvatarLg {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 26rpx;
 }
 
-.newBadge {
+.foodAvatarSm .foodAvatarEmoji {
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.foodAvatarMd .foodAvatarEmoji {
+  font-size: 38rpx;
+  line-height: 1;
+}
+
+.foodAvatarLg .foodAvatarEmoji {
+  font-size: 46rpx;
+  line-height: 1;
+}
+
+.foodAvatarNewBadge {
   position: absolute;
-  right: -16rpx;
-  top: -18rpx;
-  width: 48rpx;
-  height: 48rpx;
+  right: -10rpx;
+  top: -12rpx;
+  width: 40rpx;
+  height: 40rpx;
   border-radius: 50%;
   background: #ff7182;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24rpx;
+  font-size: 20rpx;
   font-weight: 900;
+  box-shadow: 0 4rpx 10rpx rgba(255, 113, 130, 0.35);
+}
+
+.plus {
+  color: #312b27;
+  font-size: 36rpx;
+  font-weight: 900;
+  line-height: 1;
 }
 
 .foodInfo {
@@ -517,17 +556,6 @@
   align-items: flex-start;
   gap: 18rpx;
   box-sizing: border-box;
-}
-
-.foodAvatar {
-  width: 84rpx;
-  height: 84rpx;
-  border-radius: 24rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 38rpx;
-  flex-shrink: 0;
 }
 
 .foodCardBody {

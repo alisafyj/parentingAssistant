@@ -2,12 +2,15 @@
  * 辅食计划主卡片：食物组合、已吃按钮、反应选择与信息卡。
  */
 import { Text, View } from '@tarojs/components'
+import { Fragment } from 'react'
 import type {
   MealPlanItemView,
   SolidFoodReaction,
   SolidFoodWeeklyPlanView,
 } from '../../../../api/nutrition'
+import { extractFoodNames } from '../food-avatar'
 import styles from '../index.module.scss'
+import { FoodAvatar } from './FoodAvatar'
 
 const REACTION_OPTIONS: Array<{
   key: SolidFoodReaction
@@ -23,9 +26,7 @@ function ingredientLabel(plan: MealPlanItemView | null): string {
   if (!plan) {
     return '今日暂无计划'
   }
-  const names = plan.ingredients
-    .map((item) => (typeof item.name === 'string' ? item.name : ''))
-    .filter(Boolean)
+  const names = extractFoodNames(plan)
   if (names.length > 1) {
     return names.join(' + ')
   }
@@ -49,6 +50,8 @@ export function SolidFoodPlanCard({
   onEat,
   onPhoto,
 }: SolidFoodPlanCardProps) {
+  const foodNames = extractFoodNames(currentPlan)
+
   return (
     <>
       <View className={styles.planCard}>
@@ -58,11 +61,24 @@ export function SolidFoodPlanCard({
 
         <View className={styles.foodRow}>
           <View className={styles.foodVisual}>
-            <View className={styles.riceBowl} />
-            <Text className={styles.plus}>+</Text>
-            <View className={styles.carrotBowl}>
-              {currentPlan?.isNewFood ? <Text className={styles.newBadge}>新</Text> : null}
-            </View>
+            {foodNames.length ? (
+              foodNames.map((name, index) => (
+                <Fragment key={`${name}-${index}`}>
+                  {index > 0 ? <Text className={styles.plus}>+</Text> : null}
+                  <FoodAvatar
+                    name={name}
+                    category={currentPlan?.category}
+                    size='lg'
+                    showNewBadge={
+                      Boolean(currentPlan?.isNewFood) &&
+                      index === foodNames.length - 1
+                    }
+                  />
+                </Fragment>
+              ))
+            ) : (
+              <FoodAvatar name='暂无计划' size='lg' />
+            )}
           </View>
           <View className={styles.foodInfo}>
             <Text className={styles.foodName}>{ingredientLabel(currentPlan)}</Text>

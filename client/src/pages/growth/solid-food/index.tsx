@@ -16,7 +16,9 @@ import {
 } from '../../../api/nutrition'
 import { useAppContext } from '../../../context/AppContext'
 import { FoodLibraryDrawer } from './components/FoodLibraryDrawer'
+import { FoodAvatar } from './components/FoodAvatar'
 import { SolidFoodPlanCard } from './components/SolidFoodPlanCard'
+import { buildPlanByDate, extractFoodNames } from './food-avatar'
 import styles from './index.module.scss'
 import { GUEST_FOOD_ITEMS, createGuestSolidFoodPlan } from './sample-solid-food'
 
@@ -24,11 +26,6 @@ interface InputEvent {
   detail: {
     value: string
   }
-}
-
-function toMonthDay(ymd: string): string {
-  const [, month, day] = ymd.split('-')
-  return `${Number(month)}.${Number(day)}`
 }
 
 export default function SolidFoodPage() {
@@ -116,6 +113,8 @@ export default function SolidFoodPage() {
     )
   }, [plan, selectedDate])
 
+  const planByDate = useMemo(() => buildPlanByDate(plan?.plans ?? []), [plan])
+
   const handleSelectDay = useCallback((date: string) => {
     setSelectedDate(date)
   }, [])
@@ -187,17 +186,31 @@ export default function SolidFoodPage() {
       </View>
 
       <View className={styles.weekCard}>
-        {plan?.days.map((day) => (
-          <View
-            key={day.date}
-            className={`${styles.dayItem} ${selectedDate === day.date ? styles.dayActive : ''}`}
-            onClick={() => handleSelectDay(day.date)}
-          >
-            <Text className={styles.weekday}>{day.weekdayLabel}</Text>
-            <Text className={styles.dayNumber}>{day.dayOfMonth}</Text>
-            {day.hasNewFood ? <View className={styles.newDot} /> : null}
-          </View>
-        ))}
+        {plan?.days.map((day) => {
+          const dayPlan = planByDate.get(day.date) ?? null
+          const primaryFoodName = extractFoodNames(dayPlan)[0] ?? ''
+          return (
+            <View
+              key={day.date}
+              className={`${styles.dayItem} ${selectedDate === day.date ? styles.dayActive : ''}`}
+              onClick={() => handleSelectDay(day.date)}
+            >
+              <Text className={styles.weekday}>{day.weekdayLabel}</Text>
+              <Text className={styles.dayNumber}>{day.dayOfMonth}</Text>
+              {primaryFoodName ? (
+                <FoodAvatar
+                  name={primaryFoodName}
+                  category={dayPlan?.category}
+                  size='sm'
+                  className={styles.dayFoodAvatar}
+                />
+              ) : (
+                <View className={styles.dayFoodPlaceholder} />
+              )}
+              {day.hasNewFood ? <View className={styles.newDot} /> : null}
+            </View>
+          )
+        })}
       </View>
 
       <View className={styles.legendRow}>
