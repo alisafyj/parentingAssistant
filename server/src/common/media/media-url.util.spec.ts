@@ -7,32 +7,41 @@ import {
 describe('media-url.util', () => {
   const base = 'https://xiaoyouyuer.tos-cn-beijing.volces.com';
 
-  it('拼接 /assets 相对路径', () => {
-    expect(resolveMediaUrl('/assets/home/icon.png', base)).toBe(
-      `${base}/assets/home/icon.png`,
+  it('仅 /assets/content/ 拼接 CDN', () => {
+    expect(resolveMediaUrl('/assets/content/games/a/cover.png', base)).toBe(
+      `${base}/assets/content/games/a/cover.png`,
+    );
+    expect(shouldResolveMediaPath('/assets/content/games/a/cover.png')).toBe(
+      true,
     );
   });
 
-  it('保留 TabBar 本地图标路径', () => {
+  it('UI 静态图保持本地路径', () => {
+    expect(resolveMediaUrl('/assets/home/icon.png', base)).toBe(
+      '/assets/home/icon.png',
+    );
     expect(resolveMediaUrl('/assets/icons/tab-home.svg', base)).toBe(
       '/assets/icons/tab-home.svg',
     );
     expect(shouldResolveMediaPath('/assets/icons/tab-home.svg')).toBe(false);
+    expect(shouldResolveMediaPath('/assets/home/icon.png')).toBe(false);
   });
 
   it('已是 https 则原样返回', () => {
-    const url = `${base}/assets/guest/a.png`;
+    const url = `${base}/assets/content/games/a/cover.png`;
     expect(resolveMediaUrl(url, base)).toBe(url);
   });
 
-  it('深度转换响应体中的资源字段', () => {
+  it('深度转换响应体中的 content 资源字段', () => {
     const payload = {
       coverImage: '/assets/content/games/a/cover.png',
       nested: [{ imageUrl: '/assets/guest/x.png' }],
     };
     const resolved = resolveMediaPayload(payload, base);
-    expect(resolved.coverImage).toBe(`${base}/assets/content/games/a/cover.png`);
-    expect(resolved.nested[0].imageUrl).toBe(`${base}/assets/guest/x.png`);
+    expect(resolved.coverImage).toBe(
+      `${base}/assets/content/games/a/cover.png`,
+    );
+    expect(resolved.nested[0].imageUrl).toBe('/assets/guest/x.png');
   });
 
   it('不修改 JWT、UUID 等非资源字符串', () => {

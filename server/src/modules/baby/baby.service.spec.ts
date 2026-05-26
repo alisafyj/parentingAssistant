@@ -58,6 +58,36 @@ describe('BabyService', () => {
     expect(redis.del).toHaveBeenCalledWith('user:user-id:babies:v2');
   });
 
+  it('Owner 上传头像后写入 avatarUrl 并清理缓存', async () => {
+    const { service, redis, babyRepo, memberRepo } = createService();
+    babyRepo.findOne.mockResolvedValue({
+      id: 'baby-id',
+      name: '小汤圆',
+      createdBy: 'user-id',
+      gender: Gender.FEMALE,
+      birthDate: '2026-03-01',
+      expectedDate: null,
+      avatarUrl: null,
+    });
+    memberRepo.findOne.mockResolvedValue({
+      role: BabyMemberRole.OWNER,
+    });
+
+    const result = await service.updateAvatarUrl(
+      'user-id',
+      'baby-id',
+      'https://example.com/baby.png',
+    );
+
+    expect(result.avatarUrl).toBe('https://example.com/baby.png');
+    expect(babyRepo.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        avatarUrl: 'https://example.com/baby.png',
+      }),
+    );
+    expect(redis.del).toHaveBeenCalledWith('user:user-id:babies:v2');
+  });
+
   it('非 Owner 不能编辑宝宝档案', async () => {
     const { service, babyRepo, memberRepo } = createService();
     babyRepo.findOne.mockResolvedValue({

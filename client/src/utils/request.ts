@@ -314,3 +314,52 @@ export function del<T>(url: string, extra?: RequestExtra): Promise<T> {
     skipAuth: extra?.skipAuth,
   })
 }
+
+/**
+ * multipart 上传（如头像）；Taro.uploadFile 不走 JSON request 封装，但复用 Token 与 baseUrl。
+ */
+export async function uploadFile<T>(
+  url: string,
+  filePath: string,
+  fieldName = 'file',
+  formData?: Record<string, string>,
+): Promise<T> {
+  const snap = readAuthSnapshot()
+  const fullUrl = buildFullUrl(url)
+
+  let res: Taro.uploadFile.SuccessCallbackResult
+  try {
+    res = await Taro.uploadFile({
+      url: fullUrl,
+      filePath,
+      name: fieldName,
+      formData,
+      header: snap.accessToken
+        ? { Authorization: `Bearer ${snap.accessToken}` }
+        : {},
+    })
+  } catch {
+    void Taro.showToast({ title: '上传失败', icon: 'none' })
+    throw new ApiBusinessError(0, '上传失败')
+  }
+
+  let body: ApiEnvelope<T> | null = null
+  try {
+    body = JSON.parse(res.data) as ApiEnvelope<T>
+  } catch {
+    void Taro.showToast({ title: '上传响应异常', icon: 'none' })
+    throw new ApiBusinessError(res.statusCode || 500, '上传响应异常')
+  }
+
+  if (res.statusCode === 401 || body?.code === 401) {
+    clearSessionAndGoLogin('登录已过期，请重新登录')
+    throw new ApiBusinessError(401, body?.message ?? '未授权')
+  }
+
+  if (!body || body.code !== 200) {
+    void Taro.showToast({ title: body?.message || '上传失败', icon: 'none' })
+    throw new ApiBusinessError(body?.code ?? res.statusCode, body?.message ?? '上传失败')
+  }
+
+  return body.data as T
+}

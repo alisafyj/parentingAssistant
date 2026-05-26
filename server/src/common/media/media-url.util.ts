@@ -1,9 +1,10 @@
 /**
- * 静态资源 CDN URL 解析：库内仍存 /assets/... 相对路径，对外返回完整 URL。
+ * 静态资源 CDN URL 解析：库内仍存 /assets/... 相对路径，对外按需拼 CDN。
+ * 仅 /assets/content/ 走 CDN，其余 /assets/ 由小程序本地加载。
  */
 
-/** 小程序 TabBar 图标保留本地路径，不走 CDN */
-export const LOCAL_ONLY_ASSET_PREFIXES = ['/assets/icons/'] as const;
+/** 需要从 CDN 加载的资源前缀（游戏封面、辅食图等） */
+export const CDN_ASSET_PREFIXES = ['/assets/content/'] as const;
 
 export function getMediaCdnBaseUrl(raw?: string | null): string {
   return (raw ?? '').trim().replace(/\/$/, '');
@@ -13,7 +14,7 @@ export function shouldResolveMediaPath(path: string): boolean {
   if (!path.startsWith('/assets/')) {
     return false;
   }
-  return !LOCAL_ONLY_ASSET_PREFIXES.some((prefix) => path.startsWith(prefix));
+  return CDN_ASSET_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
 
 export function resolveMediaUrl(

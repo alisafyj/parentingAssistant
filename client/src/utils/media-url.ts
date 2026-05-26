@@ -1,7 +1,7 @@
 /**
- * 静态资源 CDN URL 解析（除 TabBar /assets/icons 外走 CDN）
+ * 静态资源 CDN URL 解析：仅 /assets/content/ 走 CDN，其余 /assets/ 使用本地包内路径。
  */
-import { LOCAL_ONLY_ASSET_PREFIXES } from './media-url.constants'
+import { CDN_ASSET_PREFIXES } from './media-url.constants'
 
 let cachedBaseUrl = (process.env.TARO_APP_MEDIA_CDN ?? '').trim().replace(/\/$/, '')
 const listeners = new Set<() => void>()
@@ -30,7 +30,7 @@ export function shouldResolveMediaPath(path: string): boolean {
   if (!path.startsWith('/assets/')) {
     return false
   }
-  return !LOCAL_ONLY_ASSET_PREFIXES.some((prefix) => path.startsWith(prefix))
+  return CDN_ASSET_PREFIXES.some((prefix) => path.startsWith(prefix))
 }
 
 export function mediaUrl(path: string | null | undefined): string {

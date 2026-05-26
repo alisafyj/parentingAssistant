@@ -3,7 +3,7 @@
  */
 import { ScrollView, Text, View } from '@tarojs/components'
 import { MediaImage } from '../../components/base/MediaImage'
-import Taro from '@tarojs/taro'
+import Taro, { useDidShow } from '@tarojs/taro'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { deleteAccountRemote } from '../../api/auth'
 import { listBabies, type BabyListItem } from '../../api/baby'
@@ -116,9 +116,9 @@ export default function MinePage() {
     }
   }, [currentBaby?.id, isGuest, setCurrentBaby])
 
-  useEffect(() => {
+  useDidShow(() => {
     void loadBabies()
-  }, [loadBabies])
+  })
 
   useEffect(() => {
     async function loadReport() {

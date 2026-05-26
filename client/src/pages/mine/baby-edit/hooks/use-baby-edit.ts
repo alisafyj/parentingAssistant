@@ -1,0 +1,156 @@
+/**
+ * 宝宝档案编辑：数据加载、头像上传与保存
+ */
+import Taro from '@tarojs/taro'
+import { useCallback, useEffect, useState } from 'react'
+import {
+  getBabyProfile,
+  updateBabyProfile,
+  uploadBabyAvatar,
+  type BabyFeedingType,
+  type BabyGender,
+  type BabyProfileView,
+} from '../../../../api/baby'
+import { useAppContext } from '../../../../context/AppContext'
+import { todayYmd } from '../constants'
+
+export function useBabyEdit(babyId: string | undefined) {
+  const { setCurrentBaby } = useAppContext()
+  const [baby, setBaby] = useState<BabyProfileView | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [name, setName] = useState('')
+  const [gender, setGender] = useState<BabyGender>('undisclosed')
+  const [mode, setMode] = useState<'born' | 'due'>('born')
+  const [birthDate, setBirthDate] = useState(todayYmd())
+  const [expectedDate, setExpectedDate] = useState(todayYmd())
+  const [feedingType, setFeedingType] = useState<BabyFeedingType>('breast')
+  const [allergyInfo, setAllergyInfo] = useState('')
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [uploadingAvatar, setUploadingAvatar] = useState(false)
+
+  useEffect(() => {
+    async function load() {
+      if (!babyId) {
+        setLoading(false)
+        return
+      }
+      setLoading(true)
+      try {
+        const profile = await getBabyProfile(babyId)
+        setBaby(profile)
+        setName(profile.name)
+        setGender(profile.gender)
+        setMode(profile.expectedDate ? 'due' : 'born')
+        setBirthDate(profile.birthDate ?? todayYmd())
+        setExpectedDate(profile.expectedDate ?? todayYmd())
+        setFeedingType(profile.feedingType ?? 'breast')
+        setAllergyInfo(profile.allergyInfo ?? '')
+        setAvatarUrl(profile.avatarUrl ?? null)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    void load()
+  }, [babyId])
+
+  const handleSave = useCallback(async () => {
+    if (!babyId || !name.trim()) {
+      void Taro.showToast({ title: '请填写宝宝小名', icon: 'none' })
+      return
+    }
+
+    setSaving(true)
+    try {
+      const updated = await updateBabyProfile(babyId, {
+        name: name.trim(),
+        gender,
+        birthDate: mode === 'born' ? birthDate : null,
+        expectedDate: mode === 'due' ? expectedDate : null,
+        feedingType,
+        allergyInfo: allergyInfo.trim() || null,
+        avatarUrl,
+      })
+      setCurrentBaby({
+        id: updated.id,
+        name: updated.name,
+        gender: updated.gender,
+      })
+      void Taro.showToast({ title: '已保存', icon: 'success' })
+      setTimeout(() => {
+        void Taro.navigateBack()
+      }, 350)
+    } finally {
+      setSaving(false)
+    }
+  }, [
+    allergyInfo,
+    avatarUrl,
+    babyId,
+    birthDate,
+    expectedDate,
+    feedingType,
+    gender,
+    mode,
+    name,
+    setCurrentBaby,
+  ])
+
+  const handleAvatar = useCallback(async () => {
+    if (!babyId || uploadingAvatar) {
+      return
+    }
+
+    try {
+      const pick = await Taro.chooseMedia({
+        count: 1,
+        mediaType: ['image'],
+        sizeType: ['compressed'],
+        sourceType: ['album', 'camera'],
+      })
+      const tempPath = pick.tempFiles[0]?.tempFilePath
+      if (!tempPath) {
+        return
+      }
+
+      setUploadingAvatar(true)
+      void Taro.showLoading({ title: '上传中…', mask: true })
+      const { url } = await uploadBabyAvatar(babyId, tempPath)
+      setAvatarUrl(url)
+      void Taro.showToast({ title: '头像已更新', icon: 'success' })
+    } catch (err) {
+      if (err instanceof Error && err.message.includes('cancel')) {
+        return
+      }
+      /* 其余错误由 uploadFile / request 统一 Toast */
+    } finally {
+      void Taro.hideLoading()
+      setUploadingAvatar(false)
+    }
+  }, [babyId, uploadingAvatar])
+
+  return {
+    baby,
+    loading,
+    name,
+    setName,
+    gender,
+    setGender,
+    mode,
+    setMode,
+    birthDate,
+    setBirthDate,
+    expectedDate,
+    setExpectedDate,
+    feedingType,
+    setFeedingType,
+    allergyInfo,
+    setAllergyInfo,
+    avatarUrl,
+    saving,
+    uploadingAvatar,
+    handleSave,
+    handleAvatar,
+  }
+}

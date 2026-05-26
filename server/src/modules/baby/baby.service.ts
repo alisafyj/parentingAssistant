@@ -37,6 +37,8 @@ export interface BabyListItem {
   birthDate?: string | null;
   expectedDate?: string | null;
   avatarUrl?: string | null;
+  feedingType?: Baby['feedingType'] | null;
+  allergyInfo?: string | null;
   role?: BabyMemberRole;
 }
 
@@ -146,6 +148,22 @@ export class BabyService {
     return result;
   }
 
+  /** 获取单个宝宝完整档案（含喂养方式、过敏史），供编辑页回填 */
+  async getProfileForUser(
+    babyId: string,
+    userId: string,
+  ): Promise<BabyProfileView> {
+    const baby = await this.assertUserCanAccessBaby(babyId, userId);
+    const member = await this.memberRepo.findOne({
+      where: { babyId, userId },
+    });
+    const role =
+      baby.createdBy === userId
+        ? BabyMemberRole.OWNER
+        : member?.role;
+    return BabyService.toProfileView(baby, role);
+  }
+
   /** 当前用户可访问的宝宝列表：首页进入时优先读取此接口 */
   async listForUser(userId: string): Promise<BabyListItem[]> {
     const cacheKey = BabyService.userBabiesCacheKey(userId);
@@ -173,6 +191,8 @@ export class BabyService {
         birthDate: member.baby!.birthDate ?? null,
         expectedDate: member.baby!.expectedDate ?? null,
         avatarUrl: member.baby!.avatarUrl ?? null,
+        feedingType: member.baby!.feedingType ?? null,
+        allergyInfo: member.baby!.allergyInfo ?? null,
         role: member.role,
       }));
 
@@ -232,6 +252,33 @@ export class BabyService {
     }
 
     BabyService.validateProfileDates(baby.birthDate, baby.expectedDate);
+    const saved = await this.babyRepo.save(baby);
+    await this.invalidateUserBabiesCache(userId);
+
+    return BabyService.toProfileView(saved, BabyMemberRole.OWNER);
+  }
+
+  /** 上传头像后立即写入数据库并清理列表缓存 */
+  async updateAvatarUrl(
+    userId: string,
+    babyId: string,
+    avatarUrl: string,
+  ): Promise<BabyProfileView> {
+    const baby = await this.babyRepo.findOne({ where: { id: babyId } });
+    if (!baby) {
+      throw new BusinessException(404, '宝宝不存在');
+    }
+
+    const member = await this.memberRepo.findOne({
+      where: { babyId, userId },
+    });
+    const isOwner =
+      baby.createdBy === userId || member?.role === BabyMemberRole.OWNER;
+    if (!isOwner) {
+      throw new BusinessException(403, '仅宝宝档案拥有者可更换头像');
+    }
+
+    baby.avatarUrl = avatarUrl;
     const saved = await this.babyRepo.save(baby);
     await this.invalidateUserBabiesCache(userId);
 

@@ -64,11 +64,6 @@ export default defineConfig<'vite'>(async (merge) => {
           from: 'src/assets/earlyEdu/',
           to: 'assets/earlyEdu/',
         },
-        /** 游戏独立封面（按 code 分目录，由 media:games:placeholders 或 AI 批量生成） */
-        {
-          from: 'src/assets/content/games/',
-          to: 'assets/content/games/',
-        },
         {
           from: 'src/assets/ai_assistant_guest_mode_illustration.png',
           to: 'assets/ai_assistant_guest_mode_illustration.png',

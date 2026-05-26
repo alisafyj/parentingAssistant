@@ -1,5 +1,5 @@
 /**
- * 带 CDN 前缀解析的 Image，TabBar /assets/icons 保持本地路径。
+ * 带 CDN 前缀解析的 Image；仅 /assets/content/ 走 CDN，其余本地路径原样使用。
  */
 import { Image, type ImageProps } from '@tarojs/components'
 import { useMediaUrl } from '../../../hooks/use-media-url'

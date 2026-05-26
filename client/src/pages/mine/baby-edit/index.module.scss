@@ -37,6 +37,10 @@
   font-size: calc(28rpx * var(--app-font-scale, 1));
 }
 
+.saveTextDisabled {
+  opacity: 0.55;
+}
+
 .title {
   font-size: calc(34rpx * var(--app-font-scale, 1));
   font-weight: 900;
@@ -48,9 +52,17 @@
   min-height: 0;
 }
 
+.scrollInner {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.scrollBottomSpacer {
+  height: calc(280rpx + env(safe-area-inset-bottom));
+}
+
 .formCard {
   margin: 8rpx 28rpx 28rpx;
-  padding: 34rpx 30rpx;
+  padding: 34rpx 30rpx 40rpx;
   border-radius: 34rpx;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 18rpx 42rpx rgba(214, 147, 162, 0.16);
@@ -61,6 +73,10 @@
   width: 150rpx;
   height: 150rpx;
   margin: 4rpx auto 0;
+}
+
+.avatarWrapDisabled {
+  opacity: 0.72;
 }
 
 .avatar {
@@ -88,18 +104,26 @@
 }
 
 .field,
-.fieldColumn {
-  min-height: 92rpx;
+.section {
   border-top: 1rpx solid #f1edf0;
 }
 
 .field {
+  min-height: 92rpx;
   display: flex;
   align-items: center;
 }
 
-.fieldColumn {
-  padding: 24rpx 0 6rpx;
+.section {
+  padding: 28rpx 0 8rpx;
+}
+
+.sectionTitle {
+  display: block;
+  margin-bottom: 20rpx;
+  color: #333545;
+  font-size: calc(27rpx * var(--app-font-scale, 1));
+  font-weight: 800;
 }
 
 .label {
@@ -110,23 +134,12 @@
 }
 
 .input,
-.valueText,
-.textInput {
+.valueText {
   flex: 1;
   min-width: 0;
   color: #626676;
   font-size: calc(27rpx * var(--app-font-scale, 1));
   text-align: right;
-}
-
-.textInput {
-  width: 100%;
-  margin-top: 18rpx;
-  padding: 20rpx 24rpx;
-  border-radius: 22rpx;
-  box-sizing: border-box;
-  text-align: left;
-  background: #fbf5f7;
 }
 
 .modeTabs {
@@ -156,9 +169,98 @@
   box-shadow: 0 8rpx 18rpx rgba(226, 111, 132, 0.14);
 }
 
+.feedingList {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.feedingCard,
+.feedingCardActive {
+  min-height: 96rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-sizing: border-box;
+}
+
+.feedingCard {
+  background: #fbf5f7;
+  border: 2rpx solid transparent;
+}
+
+.feedingCardActive {
+  background: #fff5f8;
+  border: 2rpx solid #efb8c5;
+  box-shadow: 0 8rpx 20rpx rgba(226, 111, 132, 0.12);
+}
+
+.feedingIcon {
+  width: 52rpx;
+  height: 52rpx;
+  flex-shrink: 0;
+}
+
+.feedingLabel {
+  flex: 1;
+  color: #4a4d5c;
+  font-size: calc(27rpx * var(--app-font-scale, 1));
+  font-weight: 700;
+}
+
+.radioOuter {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 2rpx solid #e8b4c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.radioInner {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #e6637a;
+}
+
+.textareaWrap {
+  position: relative;
+  padding-bottom: 36rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 22rpx;
+  box-sizing: border-box;
+  background: #fbf5f7;
+  color: #626676;
+  font-size: calc(27rpx * var(--app-font-scale, 1));
+  line-height: 1.55;
+}
+
+.textareaPlaceholder {
+  color: #b8bbc6;
+}
+
+.counter {
+  position: absolute;
+  right: 8rpx;
+  bottom: 0;
+  color: #b8bbc6;
+  font-size: 22rpx;
+}
+
 .helperText {
   display: block;
   padding: 0 34rpx 40rpx;
   color: #9b9ea9;
   font-size: 24rpx;
+  text-align: center;
 }

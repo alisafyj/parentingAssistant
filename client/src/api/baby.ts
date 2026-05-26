@@ -1,4 +1,4 @@
-import { get, patch, post } from '../utils/request'
+import { get, patch, post, uploadFile } from '../utils/request'
 
 export type BabyProfileMode = 'born' | 'due'
 export type BabyGender = 'male' | 'female' | 'undisclosed'
@@ -30,6 +30,8 @@ export interface BabyListItem {
   birthDate?: string | null
   expectedDate?: string | null
   avatarUrl?: string | null
+  feedingType?: BabyFeedingType | null
+  allergyInfo?: string | null
   role?: string
 }
 
@@ -58,6 +60,19 @@ export function createBabyProfile(
 /** 当前用户可访问的宝宝列表 */
 export function listBabies(): Promise<BabyListItem[]> {
   return get<BabyListItem[]>('/baby')
+}
+
+/** 获取单个宝宝完整档案（含喂养方式、过敏史） */
+export function getBabyProfile(babyId: string): Promise<BabyProfileView> {
+  return get<BabyProfileView>(`/baby/${babyId}`)
+}
+
+/** 上传宝宝头像（multipart），返回 CDN 完整 URL */
+export function uploadBabyAvatar(
+  babyId: string,
+  filePath: string,
+): Promise<{ url: string }> {
+  return uploadFile<{ url: string }>(`/baby/${babyId}/avatar`, filePath, 'file')
 }
 
 /** 编辑宝宝档案（仅 Owner） */
