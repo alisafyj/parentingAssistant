@@ -293,7 +293,12 @@ export function useGrowthPage() {
   }, [sleepTimerStart, saveWithOffline])
 
   const chartData = useMemo(
-    () => buildGrowthChartViewData(currentDashboard, activeMetric),
+    () =>
+      buildGrowthChartViewData(
+        currentDashboard,
+        activeMetric,
+        currentDashboard?.baby.birthDate,
+      ),
     [activeMetric, currentDashboard],
   )
 

@@ -27,7 +27,12 @@ import {
   withHour,
 } from './utils/growth-date.util';
 import {
-  buildStaticReferenceLines,
+  buildSleepPatternView,
+  resolveWeekStart,
+} from './utils/sleep-pattern.util';
+import {
+  buildWhoChartReferenceLines,
+  buildPointPercentile,
   readMetric,
   type GrowthMetric,
 } from './utils/growth-chart.util';
@@ -98,14 +103,15 @@ interface GrowthChartView {
     heightCm: number | null;
     headCircumCm: number | null;
     recordDate: string | null;
+    percentiles: Record<GrowthMetric, number | null>;
   };
   charts: Record<
     GrowthMetric,
     {
       unit: string;
-      points: Array<{ date: string; value: number }>;
+      points: Array<{ date: string; value: number; percentile: number | null }>;
       referenceLines: Array<{
-        label: 'P15' | 'P50' | 'P85';
+        label: 'P3' | 'P15' | 'P50' | 'P85' | 'P97';
         points: Array<{ month: number; value: number }>;
       }>;
     }
@@ -118,6 +124,7 @@ export interface GrowthDashboardView {
     id: string;
     name: string;
     gender: Baby['gender'];
+    birthDate: string;
     weekNumber: number;
     dayInWeek: number;
     daysSinceBirth: number;
@@ -163,7 +170,7 @@ export class GrowthService {
     const [feeding, sleep, growth] = await Promise.all([
       this.getFeedingSummary(baby.id, today),
       this.getSleepSummary(baby.id, today),
-      this.getGrowthChart(baby.id, baby.birthDate),
+      this.getGrowthChart(baby.id, baby.birthDate, baby.gender),
     ]);
 
     return {
@@ -171,6 +178,7 @@ export class GrowthService {
         id: baby.id,
         name: baby.name,
         gender: baby.gender,
+        birthDate: baby.birthDate,
         weekNumber: weekAge.weekNumber,
         dayInWeek: weekAge.dayInWeek,
         daysSinceBirth: weekAge.daysSinceBirth,
@@ -412,9 +420,40 @@ export class GrowthService {
     return result;
   }
 
+  async getSleepPattern(
+    userId: string,
+    babyId: string,
+    weekOffset = 0,
+  ) {
+    const baby = await this.babyService.assertUserCanAccessBaby(babyId, userId);
+    if (!baby.birthDate) {
+      throw new BusinessException(400, '成长模块第一版暂不支持预产期模式');
+    }
+
+    const weekStart = addDays(resolveWeekStart(new Date()), weekOffset * 7);
+    const weekEnd = addDays(weekStart, 7);
+    const records = await this.sleepRepo
+      .createQueryBuilder('sleep')
+      .where('sleep.baby_id = :babyId', { babyId })
+      .andWhere('sleep.start_time < :weekEnd', { weekEnd })
+      .andWhere('(sleep.end_time IS NULL OR sleep.end_time >= :weekStart)', {
+        weekStart,
+      })
+      .orderBy('sleep.start_time', 'ASC')
+      .getMany();
+
+    const weekAge = computeWeekAge(baby.birthDate);
+    return buildSleepPatternView({
+      records,
+      weekStart,
+      weekNumber: weekAge.weekNumber,
+    });
+  }
+
   private async getGrowthChart(
     babyId: string,
     birthDate: string,
+    gender: Baby['gender'],
   ): Promise<GrowthChartView> {
     const cacheKey = GrowthService.growthChartCacheKey(babyId);
     const cached = await this.redis.get(cacheKey);
@@ -438,23 +477,26 @@ export class GrowthService {
     const history = [...records]
       .sort((a, b) => b.recordDate.localeCompare(a.recordDate))
       .map(GrowthService.toGrowthRecordView);
-    const latest = GrowthService.buildLatestGrowth(records);
+    const latest = GrowthService.buildLatestGrowth(records, birthDate, gender);
     const result: GrowthChartView = {
       latest,
       charts: {
         weightKg: GrowthService.buildMetricChart(
           records,
           birthDate,
+          gender,
           'weightKg',
         ),
         heightCm: GrowthService.buildMetricChart(
           records,
           birthDate,
+          gender,
           'heightCm',
         ),
         headCircumCm: GrowthService.buildMetricChart(
           records,
           birthDate,
+          gender,
           'headCircumCm',
         ),
       },
@@ -590,6 +632,8 @@ export class GrowthService {
 
   private static buildLatestGrowth(
     records: GrowthRecord[],
+    birthDate: string,
+    gender: Baby['gender'],
   ): GrowthChartView['latest'] {
     const desc = [...records].sort((a, b) =>
       b.recordDate.localeCompare(a.recordDate),
@@ -600,33 +644,75 @@ export class GrowthService {
       );
       return matched ? readMetric(matched, metric) : null;
     };
+    const pickPercentile = (metric: GrowthMetric): number | null => {
+      const matched = desc.find(
+        (item) => readMetric(item, metric) !== null,
+      );
+      if (!matched) {
+        return null;
+      }
+      const value = readMetric(matched, metric);
+      if (value === null) {
+        return null;
+      }
+      return buildPointPercentile({
+        gender,
+        metric,
+        ageMonths: monthAge(birthDate, matched.recordDate),
+        value,
+      });
+    };
     return {
       weightKg: pick('weightKg'),
       heightCm: pick('heightCm'),
       headCircumCm: pick('headCircumCm'),
       recordDate: desc[0]?.recordDate ?? null,
+      percentiles: {
+        weightKg: pickPercentile('weightKg'),
+        heightCm: pickPercentile('heightCm'),
+        headCircumCm: pickPercentile('headCircumCm'),
+      },
     };
   }
 
   private static buildMetricChart(
     records: GrowthRecord[],
     birthDate: string,
+    gender: Baby['gender'],
     metric: GrowthMetric,
   ): GrowthChartView['charts'][GrowthMetric] {
     const points = records
-      .map((record) => ({
-        date: record.recordDate,
-        value: readMetric(record, metric),
-      }))
+      .map((record) => {
+        const value = readMetric(record, metric);
+        if (value === null) {
+          return null;
+        }
+        return {
+          date: record.recordDate,
+          value,
+          percentile: buildPointPercentile({
+            gender,
+            metric,
+            ageMonths: monthAge(birthDate, record.recordDate),
+            value,
+          }),
+        };
+      })
       .filter(
-        (point): point is { date: string; value: number } =>
-          point.value !== null,
+        (point): point is { date: string; value: number; percentile: number } =>
+          point !== null,
       );
 
     return {
       unit: metric === 'weightKg' ? 'kg' : 'cm',
       points,
-      referenceLines: buildStaticReferenceLines(monthAge(birthDate), metric),
+      referenceLines: buildWhoChartReferenceLines({
+        gender,
+        metric,
+        birthDate,
+        recordDates: points.map((point) => point.date),
+        monthAge,
+      }),
     };
   }
 

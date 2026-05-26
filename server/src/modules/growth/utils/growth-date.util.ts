@@ -47,17 +47,24 @@ export function toYmd(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-export function monthAge(birthDateYmd: string): number {
+export function monthAge(birthDateYmd: string, atDate?: string | Date): number {
   const birth = parseLocalYmd(birthDateYmd);
-  const today = startOfLocalDay(new Date());
+  const target =
+    atDate instanceof Date
+      ? startOfLocalDay(atDate)
+      : atDate
+        ? parseLocalYmd(atDate)
+        : startOfLocalDay(new Date());
   let months =
-    (today.getFullYear() - birth.getFullYear()) * 12 +
-    today.getMonth() -
+    (target.getFullYear() - birth.getFullYear()) * 12 +
+    target.getMonth() -
     birth.getMonth();
-  if (today.getDate() < birth.getDate()) {
+  if (target.getDate() < birth.getDate()) {
     months -= 1;
   }
-  return Math.max(0, months);
+  const dayDiff = (target.getTime() - birth.getTime()) / 86_400_000;
+  const fractional = Math.max(0, dayDiff / 30.4375);
+  return Math.max(0, Number(Math.max(months, fractional).toFixed(2)));
 }
 
 export function buildAgeLabel(

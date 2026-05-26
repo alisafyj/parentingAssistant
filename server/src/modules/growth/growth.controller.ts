@@ -17,6 +17,7 @@ import { CreateGrowthRecordDto } from './dto/create-growth-record.dto';
 import { CreateSleepRecordDto } from './dto/create-sleep-record.dto';
 import { GrowthDashboardQueryDto } from './dto/growth-dashboard-query.dto';
 import { MilestoneTreeQueryDto } from './dto/milestone-tree-query.dto';
+import { SleepPatternQueryDto } from './dto/sleep-pattern-query.dto';
 import { GrowthService } from './growth.service';
 import { MilestoneService } from './milestone.service';
 
@@ -76,6 +77,23 @@ export class GrowthController {
     @Body() dto: CreateGrowthRecordDto,
   ) {
     return this.growthService.createGrowthRecord(user.userId, babyId, dto);
+  }
+
+  /**
+   * 睡眠规律周视图
+   * GET /api/growth/baby/:babyId/sleep-pattern?weekOffset=
+   */
+  @Get('baby/:babyId/sleep-pattern')
+  async sleepPattern(
+    @CurrentUser() user: AuthUser,
+    @Param('babyId', ParseUUIDPipe) babyId: string,
+    @Query() query: SleepPatternQueryDto,
+  ) {
+    return this.growthService.getSleepPattern(
+      user.userId,
+      babyId,
+      query.weekOffset ?? 0,
+    );
   }
 
   /**

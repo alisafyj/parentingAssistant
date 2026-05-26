@@ -13,9 +13,15 @@ export interface SleepTabProps {
   summary: GrowthDashboard['sleep']
   onStartSleep: () => void
   onHistorySleep: () => void
+  onOpenSleepPattern: () => void
 }
 
-export function SleepTab({ summary, onStartSleep, onHistorySleep }: SleepTabProps) {
+export function SleepTab({
+  summary,
+  onStartSleep,
+  onHistorySleep,
+  onOpenSleepPattern,
+}: SleepTabProps) {
   return (
     <View className={styles.tabContent}>
       <View className={styles.sleepActionRow}>
@@ -65,7 +71,10 @@ export function SleepTab({ summary, onStartSleep, onHistorySleep }: SleepTabProp
         </View>
       </View>
 
-      <View className={`${styles.entryCard} ${styles.sleepEntry}`}>
+      <View
+        className={`${styles.entryCard} ${styles.sleepEntry}`}
+        onClick={onOpenSleepPattern}
+      >
         <View className={styles.entryIconWideClip}>
           <Image
             className={styles.iconCircleImg}

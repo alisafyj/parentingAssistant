@@ -10,6 +10,7 @@ export default defineAppConfig({
     'pages/growth/index',
     'pages/growth/solid-food/index',
     'pages/growth/milestones/index',
+    'pages/growth/sleep-pattern/index',
     'pages/ai-assistant/index',
     'pages/ai-assistant/history/index',
     'pages/early-edu/index',

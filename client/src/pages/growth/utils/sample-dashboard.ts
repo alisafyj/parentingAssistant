@@ -6,11 +6,15 @@ import { toYmd } from './date'
 
 export function createGuestGrowthDashboard(now = new Date()): GrowthDashboard {
   const today = toYmd(now)
+  const birth = new Date(now)
+  birth.setDate(birth.getDate() - 73)
+  const birthDate = toYmd(birth)
   return {
     baby: {
       id: 'guest-baby',
       name: '小汤圆',
       gender: 'female',
+      birthDate,
       weekNumber: 14,
       dayInWeek: 3,
       daysSinceBirth: 73,
@@ -84,44 +88,129 @@ export function createGuestGrowthDashboard(now = new Date()): GrowthDashboard {
         heightCm: 62,
         headCircumCm: 40.5,
         recordDate: today,
+        percentiles: {
+          weightKg: 62,
+          heightCm: 58,
+          headCircumCm: 55,
+        },
       },
       charts: {
         weightKg: {
           unit: 'kg',
           points: [
-            { date: '2026-03-25', value: 3.6 },
-            { date: '2026-04-08', value: 4.3 },
-            { date: '2026-04-22', value: 5.1 },
-            { date: '2026-05-06', value: 5.8 },
-            { date: today, value: 6.5 },
+            { date: '2026-03-25', value: 3.6, percentile: 48 },
+            { date: '2026-04-08', value: 4.3, percentile: 52 },
+            { date: '2026-04-22', value: 5.1, percentile: 55 },
+            { date: '2026-05-06', value: 5.8, percentile: 58 },
+            { date: today, value: 6.5, percentile: 62 },
           ],
           referenceLines: [
-            { label: 'P15', points: [{ month: 0, value: 2.8 }, { month: 6, value: 6 }] },
-            { label: 'P50', points: [{ month: 0, value: 3.4 }, { month: 6, value: 7.2 }] },
-            { label: 'P85', points: [{ month: 0, value: 4 }, { month: 6, value: 8.6 }] },
+            {
+              label: 'P3',
+              points: [
+                { month: 1, value: 3.4 },
+                { month: 2, value: 4.2 },
+                { month: 3, value: 4.9 },
+                { month: 4, value: 5.4 },
+              ],
+            },
+            {
+              label: 'P50',
+              points: [
+                { month: 1, value: 4.2 },
+                { month: 2, value: 5.1 },
+                { month: 3, value: 5.8 },
+                { month: 4, value: 6.4 },
+              ],
+            },
+            {
+              label: 'P97',
+              points: [
+                { month: 1, value: 5.1 },
+                { month: 2, value: 6.2 },
+                { month: 3, value: 7.1 },
+                { month: 4, value: 7.8 },
+              ],
+            },
           ],
         },
         heightCm: {
           unit: 'cm',
           points: [
-            { date: '2026-03-25', value: 50 },
-            { date: '2026-04-08', value: 53 },
-            { date: '2026-04-22', value: 56.5 },
-            { date: '2026-05-06', value: 59.5 },
-            { date: today, value: 62 },
+            { date: '2026-03-25', value: 50, percentile: 45 },
+            { date: '2026-04-08', value: 53, percentile: 48 },
+            { date: '2026-04-22', value: 56.5, percentile: 52 },
+            { date: '2026-05-06', value: 59.5, percentile: 55 },
+            { date: today, value: 62, percentile: 58 },
           ],
-          referenceLines: [],
+          referenceLines: [
+            {
+              label: 'P3',
+              points: [
+                { month: 1, value: 51.5 },
+                { month: 2, value: 55.5 },
+                { month: 3, value: 58.5 },
+                { month: 4, value: 61.0 },
+              ],
+            },
+            {
+              label: 'P50',
+              points: [
+                { month: 1, value: 53.7 },
+                { month: 2, value: 57.5 },
+                { month: 3, value: 60.0 },
+                { month: 4, value: 62.5 },
+              ],
+            },
+            {
+              label: 'P97',
+              points: [
+                { month: 1, value: 56.0 },
+                { month: 2, value: 59.8 },
+                { month: 3, value: 62.2 },
+                { month: 4, value: 64.5 },
+              ],
+            },
+          ],
         },
         headCircumCm: {
           unit: 'cm',
           points: [
-            { date: '2026-03-25', value: 36.5 },
-            { date: '2026-04-08', value: 37.5 },
-            { date: '2026-04-22', value: 38.5 },
-            { date: '2026-05-06', value: 39.5 },
-            { date: today, value: 40.5 },
+            { date: '2026-03-25', value: 36.5, percentile: 42 },
+            { date: '2026-04-08', value: 37.5, percentile: 45 },
+            { date: '2026-04-22', value: 38.5, percentile: 48 },
+            { date: '2026-05-06', value: 39.5, percentile: 51 },
+            { date: today, value: 40.5, percentile: 55 },
           ],
-          referenceLines: [],
+          referenceLines: [
+            {
+              label: 'P3',
+              points: [
+                { month: 1, value: 35.5 },
+                { month: 2, value: 37.0 },
+                { month: 3, value: 38.2 },
+                { month: 4, value: 39.2 },
+              ],
+            },
+            {
+              label: 'P50',
+              points: [
+                { month: 1, value: 36.5 },
+                { month: 2, value: 37.8 },
+                { month: 3, value: 39.0 },
+                { month: 4, value: 40.0 },
+              ],
+            },
+            {
+              label: 'P97',
+              points: [
+                { month: 1, value: 37.8 },
+                { month: 2, value: 39.0 },
+                { month: 3, value: 40.2 },
+                { month: 4, value: 41.2 },
+              ],
+            },
+          ],
         },
       },
       history: [

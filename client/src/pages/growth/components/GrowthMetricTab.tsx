@@ -1,10 +1,11 @@
 /**
- * 成长页 - 生长 Tab（曲线 + 历史 + FAB）
+ * 成长页 - 生长 Tab（WHO 曲线 + 历史 + FAB）
  */
 import { Image, Text, View } from '@tarojs/components'
 import type { GrowthDashboard, GrowthMetric } from '../../../api/growth'
 import { GROWTH_ASSETS, GROWTH_METRIC_OPTIONS } from '../constants'
 import type { GrowthChartViewData } from '../utils/chart'
+import { GrowthChart } from './GrowthChart'
 import styles from '../index.module.scss'
 import { EmptyLine, GrowthStat } from './growth-presentational'
 
@@ -37,6 +38,7 @@ export function GrowthMetricTab({
           value={latest.weightKg}
           unit='kg'
           tone='green'
+          percentile={latest.percentiles?.weightKg}
         />
         <GrowthStat
           icon={GROWTH_ASSETS.height}
@@ -44,6 +46,7 @@ export function GrowthMetricTab({
           value={latest.heightCm}
           unit='cm'
           tone='blue'
+          percentile={latest.percentiles?.heightCm}
         />
         <GrowthStat
           icon={GROWTH_ASSETS.head}
@@ -51,6 +54,7 @@ export function GrowthMetricTab({
           value={latest.headCircumCm}
           unit='cm'
           tone='purple'
+          percentile={latest.percentiles?.headCircumCm}
         />
       </View>
 
@@ -59,18 +63,11 @@ export function GrowthMetricTab({
           <View>
             <Text className={styles.chartTitle}>
               {metric.title}
-              <Text className={styles.chartTitleEn}>
-                {' '}
-                (
-                {metric.key === 'weightKg'
-                  ? 'Weight'
-                  : metric.key === 'heightCm'
-                    ? 'Height'
-                    : 'Head'}
-                )
-              </Text>
+              <Text className={styles.chartTitleEn}> (WHO)</Text>
             </Text>
-            <Text className={styles.chartSub}>WHO 生长曲线（静态参考线）</Text>
+            <Text className={styles.chartSub}>
+              灰色区域为 WHO 正常范围，虚线为同龄中位线
+            </Text>
           </View>
           <View className={styles.metricSwitch}>
             {GROWTH_METRIC_OPTIONS.map((item) => (
@@ -84,57 +81,13 @@ export function GrowthMetricTab({
             ))}
           </View>
         </View>
-        <View className={styles.chartCanvas}>
-          <Text className={styles.axisTop}>{chartData.max.toFixed(1)}</Text>
-          <Text className={styles.axisBottom}>{chartData.min.toFixed(1)}</Text>
-          {[0, 1, 2].map((line) => (
-            <View
-              key={line}
-              className={styles.referenceLine}
-              style={{ top: `${22 + line * 22}%` }}
-            >
-              <Text>{line === 0 ? 'P85' : line === 1 ? 'P50' : 'P15'}</Text>
-            </View>
-          ))}
-          {chartData.points.map((point, index) => {
-            const next = chartData.points[index + 1]
-            const dx = next ? next.left - point.left : 0
-            const dy = next ? next.bottom - point.bottom : 0
-            const width = next ? Math.sqrt(dx * dx + dy * dy) : 0
-            const angle = next ? Math.atan2(-dy, dx) * (180 / Math.PI) : 0
-            return (
-              <View key={point.date}>
-                {next ? (
-                  <View
-                    className={styles.chartSegment}
-                    style={{
-                      left: `${point.left}%`,
-                      bottom: `${point.bottom}%`,
-                      width: `${width}%`,
-                      transform: `rotate(${angle}deg)`,
-                      background: metric.color,
-                    }}
-                  />
-                ) : null}
-                <View
-                  className={styles.chartPoint}
-                  style={{
-                    left: `${point.left}%`,
-                    bottom: `${point.bottom}%`,
-                    borderColor: metric.color,
-                    background: metric.color,
-                  }}
-                >
-                  {index === chartData.points.length - 1 ? (
-                    <Text>
-                      {point.value} {metric.unit}
-                    </Text>
-                  ) : null}
-                </View>
-              </View>
-            )
-          })}
-        </View>
+        <GrowthChart
+          model={chartData.model}
+          accentColor={metric.color}
+          metricKey={activeMetric}
+          emptyHint={`记录第一次${metric.title}数据吧`}
+          onAddRecord={onAddRecord}
+        />
       </View>
 
       <View className={styles.entryCard} onClick={onOpenMilestones}>
@@ -153,7 +106,7 @@ export function GrowthMetricTab({
       <View className={styles.historyCard}>
         <View className={styles.historyHeader}>
           <Text>生长记录</Text>
-          <Text>查看更多 ›</Text>
+          <Text>近 6 个月</Text>
         </View>
         {growth.history.length ? (
           growth.history.map((record) => (
@@ -163,7 +116,6 @@ export function GrowthMetricTab({
               <Text>{record.weightKg ?? '--'} kg</Text>
               <Text>{record.heightCm ?? '--'} cm</Text>
               <Text>{record.headCircumCm ?? '--'} cm</Text>
-              <Text>›</Text>
             </View>
           ))
         ) : (

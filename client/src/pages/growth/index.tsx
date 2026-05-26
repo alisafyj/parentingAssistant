@@ -43,6 +43,19 @@ export default function GrowthPage() {
   const handleOpenMilestones = useCallback(() => {
     void Taro.navigateTo({ url: '/pages/growth/milestones/index' });
   }, []);
+  const handleOpenSleepPattern = useCallback(() => {
+    if (isGuest) {
+      void Taro.navigateTo({ url: '/pages/growth/sleep-pattern/index' });
+      return;
+    }
+    const id = page.currentDashboard?.baby.id;
+    if (!id) {
+      return;
+    }
+    void Taro.navigateTo({
+      url: `/pages/growth/sleep-pattern/index?babyId=${id}`,
+    });
+  }, [isGuest, page.currentDashboard?.baby.id]);
   const themeClass =
     styles[`theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`];
 
@@ -121,6 +134,7 @@ export default function GrowthPage() {
               summary={view.sleep}
               onStartSleep={page.handleStartSleep}
               onHistorySleep={() => page.openModal("sleep")}
+              onOpenSleepPattern={handleOpenSleepPattern}
             />
           ) : null}
           {page.activeTab === "growth" ? (

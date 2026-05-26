@@ -56,6 +56,7 @@ export interface GrowthDashboard {
     id: string
     name: string
     gender: BabyGender
+    birthDate: string
     weekNumber: number
     dayInWeek: number
     daysSinceBirth: number
@@ -85,14 +86,15 @@ export interface GrowthDashboard {
       heightCm: number | null
       headCircumCm: number | null
       recordDate: string | null
+      percentiles: Record<GrowthMetric, number | null>
     }
     charts: Record<
       GrowthMetric,
       {
         unit: string
-        points: Array<{ date: string; value: number }>
+        points: Array<{ date: string; value: number; percentile: number | null }>
         referenceLines: Array<{
-          label: 'P15' | 'P50' | 'P85'
+          label: 'P3' | 'P15' | 'P50' | 'P85' | 'P97'
           points: Array<{ month: number; value: number }>
         }>
       }
@@ -226,4 +228,31 @@ export function achieveGrowthMilestone(
     `/growth/baby/${babyId}/milestones/${milestoneId}/achieve`,
     data,
   )
+}
+
+export interface SleepPatternView {
+  weekStart: string
+  weekEnd: string
+  weekdayLabels: string[]
+  heatmap: Array<{ weekday: number; hour: number; minutes: number }>
+  dailyTotals: Array<{
+    date: string
+    weekday: number
+    weekdayLabel: string
+    totalMinutes: number
+  }>
+  weeklyAverageMinutes: number
+  whoRecommendation: {
+    minHours: number
+    maxHours: number
+    label: string
+  }
+  insights: string[]
+}
+
+export function getSleepPattern(
+  babyId: string,
+  params?: { weekOffset?: number },
+): Promise<SleepPatternView> {
+  return get<SleepPatternView>(`/growth/baby/${babyId}/sleep-pattern`, params)
 }

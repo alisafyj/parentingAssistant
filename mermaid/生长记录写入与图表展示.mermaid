@@ -2,7 +2,7 @@ flowchart LR
     A[用户在生长TAB] --> A1["GET /api/growth/dashboard<br/>包含 growth.latest / growth.charts / growth.history"]
     A1 --> A2{Redis图表缓存?}
     A2 -- 否 --> A3["查询最近6个月<br/>growth_record"]
-    A3 --> A4["生成图表JSON数据<br/>用户点 + 静态P15/P50/P85参考线"]
+    A3 --> A4["生成图表JSON数据<br/>WHO P3-P97 参考线 + 用户点百分位"]
     A4 --> A5["写入Redis<br/>baby:{bid}:growth_chart<br/>TTL 10分钟"]
     A5 --> A6[返回图表数据]
     A2 -- 是 --> A6

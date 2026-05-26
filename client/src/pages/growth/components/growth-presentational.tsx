@@ -34,9 +34,17 @@ export interface GrowthStatProps {
   value: number | null
   unit: string
   tone: 'green' | 'blue' | 'purple'
+  percentile?: number | null
 }
 
-export function GrowthStat({ icon, label, value, unit, tone }: GrowthStatProps) {
+export function GrowthStat({
+  icon,
+  label,
+  value,
+  unit,
+  tone,
+  percentile,
+}: GrowthStatProps) {
   return (
     <View className={`${styles.growthStat} ${styles[`growthStat${tone}`]}`}>
       <Image src={icon} mode='aspectFit' />
@@ -46,7 +54,11 @@ export function GrowthStat({ icon, label, value, unit, tone }: GrowthStatProps) 
           {value ?? '--'}
           <Text>{unit}</Text>
         </Text>
-        <Text className={styles.growthStatSub}>今天</Text>
+        <Text className={styles.growthStatSub}>
+          {percentile !== null && percentile !== undefined
+            ? `WHO ${Math.round(percentile)} 百分位`
+            : '最新测量'}
+        </Text>
       </View>
     </View>
   )
