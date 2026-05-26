@@ -32,7 +32,7 @@ import {
 } from './utils/plan-status.util';
 import {
   addDays,
-  buildWeekdaySlots,
+  buildWeeklyPlanSlots,
   secondsUntilWeekEnd,
   startOfWeekMonday,
   toYmd,
@@ -84,6 +84,7 @@ export interface WeeklyPlanView {
   weekend: {
     dates: string[];
     hint: string;
+    items: PlanItemView[];
   };
   plans: PlanItemView[];
 }
@@ -308,14 +309,8 @@ export class EducationService {
     userId: string,
     weekNumber: number,
   ): Promise<void> {
-    const existingCount = await this.planRepo.count({
-      where: { babyId: baby.id, weekNumber, planType: PlanType.WEEKLY },
-    });
-    if (existingCount >= ALL_GAME_MODULES.length) {
-      return;
-    }
-
-    const slots = buildWeekdaySlots(startOfWeekMonday());
+    const weekStart = startOfWeekMonday();
+    const slots = buildWeeklyPlanSlots(weekStart);
     const plans: Plan[] = [];
     for (const slot of slots) {
       const game = await this.pickGameForModule(slot.module, weekNumber);
@@ -404,6 +399,13 @@ export class EducationService {
     const todayYmd = toYmd(today);
     const todayItems = items.filter((item) => item.scheduledDate === todayYmd);
     const weekStart = startOfWeekMonday(today);
+    const weekendDates = [
+      toYmd(addDays(weekStart, 5)),
+      toYmd(addDays(weekStart, 6)),
+    ];
+    const weekendItems = items.filter((item) =>
+      weekendDates.includes(item.scheduledDate),
+    );
 
     return {
       baby: {
@@ -438,8 +440,9 @@ export class EducationService {
         others: todayItems.slice(1),
       },
       weekend: {
-        dates: [toYmd(addDays(weekStart, 5)), toYmd(addDays(weekStart, 6))],
+        dates: weekendDates,
         hint: '还没玩？随时可以开始，或换个时间～',
+        items: weekendItems,
       },
       plans: items,
     };
@@ -546,7 +549,7 @@ export class EducationService {
   }
 
   private static weeklyPlanCacheKey(babyId: string, weekNumber: number): string {
-    return `baby:${babyId}:weekly_plan:${weekNumber}`;
+    return `baby:${babyId}:weekly_plan:v2:${weekNumber}`;
   }
 
   private static buildAgeLabel(daysSinceBirth: number): string {

@@ -59,6 +59,7 @@ export interface WeeklyPlanView {
   weekend: {
     dates: string[]
     hint: string
+    items: PlanItemView[]
   }
   plans: PlanItemView[]
 }

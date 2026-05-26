@@ -38,6 +38,14 @@ function EarlyEduLoggedInPage() {
     page.setActiveTab('weekly')
   }, [page])
 
+  const handleViewDetailFromInteract = useCallback(
+    (gameId: string) => {
+      page.closeFeedback()
+      void page.openDetail(gameId)
+    },
+    [page],
+  )
+
   const baby = page.weeklyPlan?.baby
 
   return (
@@ -105,6 +113,7 @@ function EarlyEduLoggedInPage() {
           plan={page.feedbackPlan}
           onClose={page.closeFeedback}
           onSubmit={page.submitFeedback}
+          onViewDetail={handleViewDetailFromInteract}
         />
       ) : null}
     </View>

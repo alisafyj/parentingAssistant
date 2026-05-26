@@ -3,7 +3,7 @@
  */
 import { Text, View } from '@tarojs/components'
 import type { PlanItemView, WeeklyPlanView } from '../../../../api/education'
-import { MODULE_EMOJI, WEEKEND_PLACEHOLDER_COUNT } from '../../constants'
+import { MODULE_EMOJI } from '../../constants'
 import styles from '../../index.module.scss'
 import { GamePlanCard } from '../shared/GamePlanCard'
 
@@ -48,10 +48,19 @@ export function WeeklyPlanTab({
     )
   }
 
-  const featured = weeklyPlan.today.featured ?? weeklyPlan.plans[0] ?? null
-  const others = weeklyPlan.today.others.length
-    ? weeklyPlan.today.others
-    : weeklyPlan.plans.filter((item) => item.id !== featured?.id).slice(0, 2)
+  const featured =
+    weeklyPlan.today.featured ??
+    weeklyPlan.plans.find((item) => item.scheduledDate === weeklyPlan.today.date) ??
+    weeklyPlan.plans[0] ??
+    null
+
+  const weekendPlans = weeklyPlan.weekend.items ?? []
+  const weekendDateSet = new Set(weeklyPlan.weekend.dates)
+
+  const weekRecommendations = weeklyPlan.plans.filter(
+    (item) =>
+      item.id !== featured?.id && !weekendDateSet.has(item.scheduledDate),
+  )
 
   return (
     <View>
@@ -98,31 +107,51 @@ export function WeeklyPlanTab({
           onLeave={onLeavePlan}
           onInteract={onInteractPlan}
         />
+      ) : (
+        <View className={styles.emptyPlan}>
+          <Text className={styles.emptyText}>今天暂无排期，可从下方推荐中选择</Text>
+        </View>
+      )}
+
+      {weekRecommendations.length ? (
+        <>
+          <Text className={styles.sectionTitle}>
+            本周推荐（{weekRecommendations.length} 个）
+          </Text>
+          <View className={styles.sideGrid}>
+            {weekRecommendations.map((item) => (
+              <GamePlanCard
+                key={item.id}
+                plan={item}
+                onOpen={onOpenPlan}
+                onJoin={onJoinPlan}
+                onLeave={onLeavePlan}
+                onInteract={onInteractPlan}
+              />
+            ))}
+          </View>
+        </>
       ) : null}
 
-      <View className={styles.sideGrid}>
-        {others.map((item) => (
-          <GamePlanCard
-            key={item.id}
-            plan={item}
-            onOpen={onOpenPlan}
-            onJoin={onJoinPlan}
-            onLeave={onLeavePlan}
-            onInteract={onInteractPlan}
-          />
-        ))}
-      </View>
-
       <Text className={styles.sectionTitle}>周末活动（周六 - 周日）</Text>
-      <View className={styles.weekendGrid}>
-        {Array.from({ length: WEEKEND_PLACEHOLDER_COUNT }, (_, index) => (
-          <View key={index} className={styles.weekendPlaceholder}>
-            <Text className={styles.placeholderIcon}>🎈</Text>
-            <Text className={styles.placeholderTitle}>还没玩？</Text>
-            <Text className={styles.placeholderDesc}>随时可以开始</Text>
-          </View>
-        ))}
-      </View>
+      {weekendPlans.length ? (
+        <View className={styles.weekendGrid}>
+          {weekendPlans.map((item) => (
+            <GamePlanCard
+              key={item.id}
+              plan={item}
+              onOpen={onOpenPlan}
+              onJoin={onJoinPlan}
+              onLeave={onLeavePlan}
+              onInteract={onInteractPlan}
+            />
+          ))}
+        </View>
+      ) : (
+        <View className={styles.weekendHintBox}>
+          <Text className={styles.weekendHintText}>{weeklyPlan.weekend.hint}</Text>
+        </View>
+      )}
     </View>
   )
 }

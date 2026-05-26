@@ -53,6 +53,30 @@ export function buildWeekdaySlots(
   });
 }
 
+/** 周末（周六、周日）亲子游戏槽位 */
+export function buildWeekendSlots(weekStartMonday: Date): WeekDaySlot[] {
+  const weekendModules: GameModule[] = [
+    GameModule.SOCIAL_EMOTIONAL,
+    GameModule.LANGUAGE,
+  ];
+  return [5, 6].map((offset, index) => {
+    const date = addDays(weekStartMonday, offset);
+    return {
+      weekday: date.getDay(),
+      ymd: toYmd(date),
+      module: weekendModules[index] ?? GameModule.SOCIAL_EMOTIONAL,
+    };
+  });
+}
+
+/** 本周一至周日全部排期槽位 */
+export function buildWeeklyPlanSlots(weekStartMonday: Date): WeekDaySlot[] {
+  return [
+    ...buildWeekdaySlots(weekStartMonday),
+    ...buildWeekendSlots(weekStartMonday),
+  ];
+}
+
 export function secondsUntilWeekEnd(ref: Date = new Date()): number {
   const nextMonday = addDays(startOfWeekMonday(ref), 7);
   const seconds = Math.floor((nextMonday.getTime() - ref.getTime()) / 1000);

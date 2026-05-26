@@ -5,7 +5,7 @@ import { ScrollView, Text, Video, View } from '@tarojs/components'
 import { MediaImage } from '../../../../components/base/MediaImage'
 import type { GameDetailView } from '../../../../api/education'
 import { ContentCoverImage } from '../../../../components/business/ContentCoverImage'
-import { MODULE_EMOJI } from '../../constants'
+import { MODULE_EMOJI, TAB_BAR_SAFE_HEIGHT } from '../../constants'
 import styles from '../../index.module.scss'
 
 export interface GameDetailSheetProps {
@@ -17,15 +17,21 @@ export function GameDetailSheet({ detail, onClose }: GameDetailSheetProps) {
   return (
     <View className={styles.sheetOverlay} catchMove>
       <View className={styles.sheetMask} onClick={onClose} catchMove />
-      <View className={styles.detailPanel} catchMove>
+      <View
+        className={styles.detailPanel}
+        catchMove
+        style={{ paddingBottom: TAB_BAR_SAFE_HEIGHT }}
+      >
         <View className={styles.detailHero}>
-          <ContentCoverImage
-            src={detail.coverImage}
-            fallbackText={MODULE_EMOJI[detail.module]}
-            imageClassName={styles.detailImage}
-            wrapClassName={styles.detailEmoji}
-            animated
-          />
+          <View className={styles.detailImageWrap}>
+            <ContentCoverImage
+              src={detail.coverImage}
+              fallbackText={MODULE_EMOJI[detail.module]}
+              imageClassName={styles.detailImage}
+              wrapClassName={styles.detailEmoji}
+              mode='aspectFit'
+            />
+          </View>
         </View>
         <ScrollView className={styles.detailScroll} scrollY enhanced showScrollbar={false}>
           <View className={styles.detailHeader}>
@@ -48,7 +54,7 @@ export function GameDetailSheet({ detail, onClose }: GameDetailSheetProps) {
                   key={url}
                   className={styles.galleryImage}
                   src={url}
-                  mode='aspectFill'
+                  mode='aspectFit'
                 />
               ))}
             </View>

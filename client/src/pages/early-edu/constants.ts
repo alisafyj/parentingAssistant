@@ -33,4 +33,8 @@ export const MODULE_EMOJI: Record<string, string> = {
   social_emotional: '👪',
 }
 
-export const WEEKEND_PLACEHOLDER_COUNT = 2
+/** 周末活动槽位数（周六、周日） */
+export const WEEKEND_SLOT_COUNT = 2
+
+/** 自定义 TabBar 占用高度，弹窗底部留白避免遮挡 */
+export const TAB_BAR_SAFE_HEIGHT = 'calc(120rpx + env(safe-area-inset-bottom))'

@@ -13,6 +13,8 @@ export interface ContentCoverImageProps {
   imageClassName: string
   wrapClassName?: string
   animated?: boolean
+  /** 默认 aspectFit，完整展示封面原比例 */
+  mode?: 'aspectFit' | 'aspectFill' | 'widthFix'
 }
 
 export function ContentCoverImage({
@@ -21,6 +23,7 @@ export function ContentCoverImage({
   imageClassName,
   wrapClassName = '',
   animated = false,
+  mode = 'aspectFit',
 }: ContentCoverImageProps) {
   const resolvedSrc = useMediaUrl(src?.trim() ?? '')
   const initialSrc = useMemo(() => resolvedSrc, [resolvedSrc])
@@ -48,7 +51,7 @@ export function ContentCoverImage({
     <MediaImage
       className={`${imageClassName} ${animated ? styles.float : ''}`.trim()}
       src={currentSrc}
-      mode='aspectFill'
+      mode={mode}
       onError={handleError}
     />
   )

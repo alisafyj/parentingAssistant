@@ -263,25 +263,57 @@
 
 .planCover {
   width: 150rpx;
-  height: 150rpx;
+  aspect-ratio: 1;
   border-radius: 24rpx;
   background: linear-gradient(135deg, #eaf7ff, #fff3e8);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .planCardLarge .planCover {
   width: 240rpx;
-  height: 190rpx;
+  aspect-ratio: 1;
+  height: auto;
 }
 
 .planCoverImage,
-.gameCoverImage,
-.detailImage {
+.gameCoverImage {
   width: 100%;
   height: 100%;
+}
+
+.detailHero {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx 40rpx 24rpx;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #fff0e4, #eaf8ff);
+  flex-shrink: 0;
+}
+
+.detailImageWrap {
+  width: 520rpx;
+  max-width: 100%;
+  height: 520rpx;
+  max-height: 68vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28rpx;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.detailImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
 }
 
 .planCoverEmoji,
@@ -395,11 +427,43 @@
 
 .sideGrid .planCover {
   width: 100%;
-  height: 110rpx;
+  aspect-ratio: 1;
+  height: auto;
 }
 
 .sideGrid .planInfo {
   padding: 14rpx 0 0;
+}
+
+.weekendGrid .planCard {
+  width: calc(50% - 10rpx);
+  box-sizing: border-box;
+  min-height: 210rpx;
+  display: block;
+}
+
+.weekendGrid .planCover {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.weekendGrid .planInfo {
+  padding: 14rpx 0 0;
+}
+
+.weekendHintBox {
+  padding: 28rpx;
+  border-radius: 26rpx;
+  background: #fffdfa;
+  border: 2rpx dashed #efd7ce;
+}
+
+.weekendHintText {
+  color: #8d6a5d;
+  font-size: 26rpx;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .weekendPlaceholder {
@@ -525,11 +589,13 @@
 }
 
 .gameCover {
-  height: 190rpx;
+  width: 100%;
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #fff0e6, #eef9ff);
+  overflow: hidden;
 }
 
 .gameCardBody {
@@ -621,7 +687,7 @@
 .sheetOverlay {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 10001;
 }
 
 .sheetMask {
@@ -636,18 +702,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  max-height: 82vh;
+  max-height: 88vh;
   border-radius: 34rpx 34rpx 0 0;
   background: #fff;
   overflow: hidden;
-}
-
-.detailHero {
-  height: 230rpx;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #fff0e4, #eaf8ff);
+  flex-direction: column;
 }
 
 .detailVideo {
@@ -661,19 +721,23 @@
 .galleryRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 12rpx;
+  justify-content: center;
+  gap: 16rpx;
   margin-top: 18rpx;
 }
 
 .galleryImage {
-  width: 200rpx;
-  height: 200rpx;
-  border-radius: 12rpx;
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 16rpx;
+  background: #f6f7f9;
 }
 
 .detailScroll {
-  max-height: 52vh;
+  flex: 1;
+  max-height: none;
   padding: 28rpx;
+  box-sizing: border-box;
 }
 
 .detailHeader {
@@ -737,6 +801,144 @@
   font-weight: 900;
 }
 
+.sheetHandle {
+  width: 72rpx;
+  height: 8rpx;
+  margin: 16rpx auto 8rpx;
+  border-radius: 999rpx;
+  background: #e3e5ea;
+}
+
+.interactPanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88vh;
+  border-radius: 34rpx 34rpx 0 0;
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.interactScroll {
+  flex: 1;
+  max-height: 68vh;
+  padding: 0 28rpx 12rpx;
+  box-sizing: border-box;
+}
+
+.interactCoverWrap {
+  width: 320rpx;
+  aspect-ratio: 1;
+  margin: 8rpx auto 20rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff0e6, #eef9ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.interactCoverImage,
+.interactCoverFallback {
+  width: 100%;
+  height: 100%;
+}
+
+.interactHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.interactTitle {
+  font-size: 38rpx;
+  font-weight: 900;
+  color: #2f3440;
+}
+
+.interactDuration {
+  display: block;
+  margin-top: 14rpx;
+  color: #8a8f98;
+  font-size: 24rpx;
+}
+
+.interactSummary {
+  display: block;
+  margin-top: 16rpx;
+  color: #5f6672;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.interactTipCard {
+  margin-top: 22rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #fff7ef, #f3fbff);
+}
+
+.interactTipTitle {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #ff7a6f;
+}
+
+.interactTipText {
+  display: block;
+  margin-top: 10rpx;
+  color: #6f7480;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.interactSectionLabel {
+  display: block;
+  margin-top: 28rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #3a404c;
+}
+
+.interactFooter {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 28rpx 24rpx;
+  border-top: 2rpx solid #f2f3f5;
+  background: #fff;
+}
+
+.interactSecondaryBtn,
+.interactPrimaryBtn {
+  flex: 1;
+  padding: 22rpx 0;
+  border-radius: 999rpx;
+  text-align: center;
+  font-weight: 900;
+  font-size: 28rpx;
+}
+
+.interactSecondaryBtn {
+  background: #f2f3f5;
+  color: #5f6672;
+}
+
+.interactPrimaryBtn {
+  background: linear-gradient(135deg, #ff8a78, #ff6b6b);
+  color: #fff;
+}
+
+.emotionEmoji {
+  display: block;
+  font-size: 34rpx;
+  line-height: 1.1;
+}
+
 .feedbackPanel {
   padding: 34rpx 28rpx calc(38rpx + env(safe-area-inset-bottom));
 }
@@ -749,12 +951,12 @@
 
 .emotionChip {
   flex: 1;
-  padding: 16rpx 0;
+  padding: 16rpx 0 12rpx;
   border-radius: 18rpx;
   background: #f6f7f9;
   text-align: center;
   color: #6f7480;
-  font-size: 24rpx;
+  font-size: 22rpx;
 }
 
 .emotionChipActive {
