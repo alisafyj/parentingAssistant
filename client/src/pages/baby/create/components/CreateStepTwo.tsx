@@ -1,7 +1,8 @@
 /**
  * 创建宝宝 Step2：喂养方式、过敏史
  */
-import { Image, Text, Textarea, View } from '@tarojs/components'
+import { Text, Textarea, View } from '@tarojs/components'
+import { MediaImage } from '../../../../components/base/MediaImage'
 import type { BabyFeedingType } from '../../../../api/baby'
 import { FEEDING_OPTIONS, MAX_ALLERGY_LENGTH } from '../constants'
 import styles from '../index.module.scss'
@@ -41,7 +42,7 @@ export function CreateStepTwo({
               }
               onClick={() => onFeedingChange(item.value)}
             >
-              <Image className={styles.feedingIcon} src={item.icon} mode='aspectFit' />
+              <MediaImage className={styles.feedingIcon} src={item.icon} mode='aspectFit' />
               <Text className={styles.feedingLabel}>{item.label}</Text>
               <View className={styles.radioOuter}>
                 {feedingType === item.value ? <View className={styles.radioInner} /> : null}

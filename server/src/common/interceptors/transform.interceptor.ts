@@ -10,6 +10,7 @@ import { HTTP_CODE_METADATA } from '@nestjs/common/constants';
 import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { MediaService } from '../media/media.service';
 import { SKIP_RESPONSE_WRAP_KEY } from '../decorators/skip-response-wrap.decorator';
 
 /** 与 .cursorrules 一致的成功业务码（HTTP 层仍为 2xx，仅响应体语义） */
@@ -27,7 +28,10 @@ export const API_SUCCESS_MESSAGE = 'success' as const;
  */
 @Injectable()
 export class TransformInterceptor implements NestInterceptor {
-  constructor(private readonly reflector: Reflector) {}
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly mediaService: MediaService,
+  ) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     return next.handle().pipe(
@@ -67,9 +71,11 @@ export class TransformInterceptor implements NestInterceptor {
           return data;
         }
 
+        const resolvedBody = this.mediaService.resolvePayload(data ?? null);
+
         return {
           code: API_SUCCESS_CODE,
-          data: data ?? null,
+          data: resolvedBody ?? null,
           message: API_SUCCESS_MESSAGE,
         };
       }),

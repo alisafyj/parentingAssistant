@@ -1,8 +1,10 @@
 /**
  * 内容封面图：支持独立封面、加载失败兜底和轻动画。
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { MediaImage } from '../../base/MediaImage'
+import { useMediaUrl } from '../../../hooks/use-media-url'
 import styles from './index.module.scss'
 
 export interface ContentCoverImageProps {
@@ -20,14 +22,15 @@ export function ContentCoverImage({
   wrapClassName = '',
   animated = false,
 }: ContentCoverImageProps) {
-  const initialSrc = useMemo(() => src?.trim() ?? '', [src])
+  const resolvedSrc = useMediaUrl(src?.trim() ?? '')
+  const initialSrc = useMemo(() => resolvedSrc, [resolvedSrc])
   const [currentSrc, setCurrentSrc] = useState(initialSrc)
   const [failed, setFailed] = useState(!initialSrc)
 
   useEffect(() => {
-    setCurrentSrc(initialSrc)
-    setFailed(!initialSrc)
-  }, [initialSrc])
+    setCurrentSrc(resolvedSrc)
+    setFailed(!resolvedSrc)
+  }, [resolvedSrc])
 
   const handleError = useCallback(() => {
     setFailed(true)
@@ -42,7 +45,7 @@ export function ContentCoverImage({
   }
 
   return (
-    <Image
+    <MediaImage
       className={`${imageClassName} ${animated ? styles.float : ''}`.trim()}
       src={currentSrc}
       mode='aspectFill'

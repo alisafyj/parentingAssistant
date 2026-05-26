@@ -1,7 +1,8 @@
 /**
  * 首页主内容卡片：里程碑、FAQ、游戏、今日行动、简报、语录
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import type { HomeDashboard } from '../../../api/home'
 import { HOME_ASSETS } from '../constants'
 import styles from '../index.module.scss'
@@ -27,7 +28,7 @@ export function HomeContentCards({
   return (
     <>
       <View className={styles.mainCard}>
-        <Image className={styles.cardIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
+        <MediaImage className={styles.cardIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
         <View className={styles.cardBody}>
           <Text className={styles.cardTitle}>{dashboard.milestoneCard.title}</Text>
           <Text className={styles.cardText}>{dashboard.milestoneCard.content}</Text>
@@ -45,7 +46,7 @@ export function HomeContentCards({
       </View>
 
       <View className={styles.mainCard}>
-        <Image className={styles.cardIcon} src={HOME_ASSETS.faq} mode='aspectFit' />
+        <MediaImage className={styles.cardIcon} src={HOME_ASSETS.faq} mode='aspectFit' />
         <View className={styles.cardBodyWide}>
           <Text className={styles.cardTitle}>{dashboard.faqCard.title}</Text>
           <Text className={styles.cardText}>{dashboard.faqCard.content}</Text>
@@ -60,7 +61,7 @@ export function HomeContentCards({
       </View>
 
       <View className={styles.mainCard}>
-        <Image className={styles.cardIcon} src={HOME_ASSETS.game} mode='aspectFit' />
+        <MediaImage className={styles.cardIcon} src={HOME_ASSETS.game} mode='aspectFit' />
         <View className={styles.cardBody}>
           <Text className={styles.cardTitle}>本周的亲子时光：一起玩个游戏吧</Text>
           <Text className={styles.cardText}>{dashboard.gameCard.description}</Text>
@@ -76,7 +77,7 @@ export function HomeContentCards({
         </View>
         {dashboard.todayActions.slice(0, 3).map((action) => (
           <View key={action.id} className={styles.actionRow}>
-            <Image
+            <MediaImage
               className={styles.actionIcon}
               src={resolveTodayActionIcon(action.type)}
               mode='aspectFit'
@@ -96,15 +97,15 @@ export function HomeContentCards({
       </View>
 
       <View className={styles.reportButton} onClick={onOpenBriefing}>
-        <Image className={styles.reportIcon} src={HOME_ASSETS.share} mode='aspectFit' />
+        <MediaImage className={styles.reportIcon} src={HOME_ASSETS.share} mode='aspectFit' />
         <Text>生成今日育儿简报</Text>
       </View>
 
       <View className={styles.quoteCard}>
-        <Image className={styles.quoteBg} src={HOME_ASSETS.quoteBg} mode='aspectFill' />
+        <MediaImage className={styles.quoteBg} src={HOME_ASSETS.quoteBg} mode='aspectFill' />
         <Text className={styles.quoteText}>{dashboard.quote.text}</Text>
         <View className={styles.quoteRefresh} onClick={() => void onRefreshQuote()}>
-          <Image className={styles.refreshIcon} src={HOME_ASSETS.refresh} mode='aspectFit' />
+          <MediaImage className={styles.refreshIcon} src={HOME_ASSETS.refresh} mode='aspectFit' />
           <Text>换一句</Text>
         </View>
       </View>

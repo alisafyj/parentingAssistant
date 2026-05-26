@@ -1,7 +1,8 @@
 /**
  * 早教页游客态：Tab 与登录模式一致，游戏库展示示例与半透明登录引导。
  */
-import { Image, ScrollView, Text, View } from '@tarojs/components'
+import { ScrollView, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import Taro from '@tarojs/taro'
 import { useCallback, useMemo, useState } from 'react'
 import { EarlyEduTabs } from './EarlyEduTabs'
@@ -16,7 +17,7 @@ function GuestLoginPrompt({ onLogin }: { onLogin: () => void }) {
     <View className={styles.eduGuestLoginOverlay}>
       <View className={styles.eduGuestLoginCard}>
         <View className={styles.eduGuestLoginIllustrationWrap}>
-          <Image
+          <MediaImage
             className={styles.eduGuestLoginIllustration}
             src='/assets/guest/login_popup_family_illustration.png'
             mode='widthFix'
@@ -31,17 +32,17 @@ function GuestLoginPrompt({ onLogin }: { onLogin: () => void }) {
         </View>
         <View className={styles.eduGuestSocialProof}>
           <View className={styles.eduGuestSocialAvatars}>
-            <Image
+            <MediaImage
               className={styles.eduGuestSocialAvatar}
               src='/assets/guest/game_cover_grasping.png'
               mode='aspectFill'
             />
-            <Image
+            <MediaImage
               className={`${styles.eduGuestSocialAvatar} ${styles.eduGuestSocialAvatarMid}`}
               src='/assets/guest/game_cover_sound.png'
               mode='aspectFill'
             />
-            <Image
+            <MediaImage
               className={styles.eduGuestSocialAvatar}
               src='/assets/guest/game_cover_shape.png'
               mode='aspectFill'
@@ -82,7 +83,7 @@ export function EarlyEduGuestView() {
           <Text className={styles.eduGuestSub}>寓教于乐 · 快乐成长</Text>
         </View>
         <View className={styles.eduGuestStatusPill} onClick={goLogin}>
-          <Image
+          <MediaImage
             className={styles.eduGuestStatusAvatar}
             src='/assets/guest/game_guest_avatar_purple.png'
             mode='aspectFit'
@@ -120,7 +121,7 @@ export function EarlyEduGuestView() {
                       className={styles.eduGuestGameCard}
                       onClick={handleGameClick}
                     >
-                      <Image
+                      <MediaImage
                         className={styles.eduGuestGameCover}
                         src={game.coverImage}
                         mode='aspectFill'
@@ -133,7 +134,7 @@ export function EarlyEduGuestView() {
                         <Text>{game.ageLabel}</Text>
                       </View>
                       <View className={styles.eduGuestGameBadge}>
-                        <Image
+                        <MediaImage
                           className={styles.eduGuestGameBadgeIcon}
                           src='/assets/guest/game_nav_library_red.png'
                           mode='aspectFit'

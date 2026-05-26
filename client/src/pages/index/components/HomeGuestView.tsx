@@ -1,7 +1,8 @@
 /**
  * 首页游客态：价值展示橱窗与登录转化入口。
  */
-import { Image, ScrollView, Text, View } from '@tarojs/components'
+import { ScrollView, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import Taro from '@tarojs/taro'
 import { HOME_ASSETS } from '../constants'
 import styles from '../index.module.scss'
@@ -49,7 +50,7 @@ export function HomeGuestView() {
       <ScrollView className={styles.guestScroll} scrollY enhanced showScrollbar={false}>
         <View className={styles.guestContent}>
           <View className={styles.guestHero}>
-            <Image
+            <MediaImage
               className={styles.guestHeroImage}
               src='/assets/guest/home_bg.jpg'
               mode='aspectFill'
@@ -78,14 +79,14 @@ export function HomeGuestView() {
           >
             <View className={styles.guestSectionHead}>
               <View className={styles.guestSectionTitleWrap}>
-                <Image className={styles.guestSectionIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
+                <MediaImage className={styles.guestSectionIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
                 <Text className={styles.guestSectionTitle}>本周期待（示例）</Text>
               </View>
               <Text className={styles.guestSampleBadge}>仅为示例内容</Text>
             </View>
             <View className={styles.guestFeatureRow}>
               <View className={styles.guestBabyCover}>
-                <Image
+                <MediaImage
                   className={styles.guestBabyImage}
                   src='/assets/guest/game_cover_grasping.png'
                   mode='aspectFill'
@@ -108,7 +109,7 @@ export function HomeGuestView() {
           <View className={styles.guestSampleCard}>
             <View className={styles.guestSectionHead}>
               <View className={styles.guestSectionTitleWrap}>
-                <Image className={styles.guestSectionIcon} src={HOME_ASSETS.faq} mode='aspectFit' />
+                <MediaImage className={styles.guestSectionIcon} src={HOME_ASSETS.faq} mode='aspectFit' />
                 <Text className={styles.guestSectionTitle}>新手爸妈常见问题</Text>
               </View>
               <Text className={styles.guestSampleBadge}>仅为示例内容</Text>
@@ -120,7 +121,7 @@ export function HomeGuestView() {
                 onClick={() => openLoginGuide('查看更多问题与专业解答')}
               >
                 <View className={styles.guestFaqIconWrap}>
-                  <Image className={styles.guestFaqIcon} src={item.icon} mode='aspectFit' />
+                  <MediaImage className={styles.guestFaqIcon} src={item.icon} mode='aspectFit' />
                 </View>
                 <View className={styles.guestFaqText}>
                   <Text className={styles.guestFaqTitle}>{item.title}</Text>
@@ -142,7 +143,7 @@ export function HomeGuestView() {
             className={styles.guestFloatingLogin}
             onClick={() => void Taro.reLaunch({ url: '/pages/welcome/index' })}
           >
-            <Image className={styles.guestFloatingIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
+            <MediaImage className={styles.guestFloatingIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
             <Text>登录解锁更多功能 ✨</Text>
             <Text className={styles.guestFloatingClose}>×</Text>
           </View>

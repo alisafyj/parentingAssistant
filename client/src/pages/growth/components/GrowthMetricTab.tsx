@@ -1,7 +1,8 @@
 /**
  * 成长页 - 生长 Tab（WHO 曲线 + 历史 + FAB）
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import type { GrowthDashboard, GrowthMetric } from '../../../api/growth'
 import { GROWTH_ASSETS, GROWTH_METRIC_OPTIONS } from '../constants'
 import type { GrowthChartViewData } from '../utils/chart'
@@ -91,7 +92,7 @@ export function GrowthMetricTab({
       </View>
 
       <View className={styles.entryCard} onClick={onOpenMilestones}>
-        <Image
+        <MediaImage
           className={styles.entryIconMilestone}
           src={GROWTH_ASSETS.milestoneTree}
           mode='aspectFit'

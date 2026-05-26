@@ -1,7 +1,8 @@
 /**
  * 我的-宝宝档案编辑页。
  */
-import { Image, Input, Picker, ScrollView, Text, View } from '@tarojs/components'
+import { Input, Picker, ScrollView, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import Taro from '@tarojs/taro'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
@@ -141,8 +142,8 @@ export default function BabyEditPage() {
       <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
         <View className={styles.formCard}>
           <View className={styles.avatarWrap} onClick={handleAvatar}>
-            <Image className={styles.avatar} src={avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
-            <Image className={styles.cameraIcon} src='/assets/mine/profile_camera_icon.png' mode='aspectFit' />
+            <MediaImage className={styles.avatar} src={avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
+            <MediaImage className={styles.cameraIcon} src='/assets/mine/profile_camera_icon.png' mode='aspectFit' />
           </View>
           <Text className={styles.avatarTip}>点击更换头像</Text>
 

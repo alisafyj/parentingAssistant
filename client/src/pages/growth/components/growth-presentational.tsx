@@ -1,8 +1,9 @@
 /**
  * 成长页通用展示组件（无业务请求，仅渲染）
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
 import type { ReactNode } from 'react'
+import { MediaImage } from '../../../components/base/MediaImage'
 import styles from '../index.module.scss'
 
 export interface StatItemProps {
@@ -17,7 +18,7 @@ export function StatItem({ icon, label, value, sub, color }: StatItemProps) {
   return (
     <View className={styles.statItem}>
       <View className={styles.iconCircle}>
-        <Image className={styles.iconCircleImg} src={icon} mode='aspectFill' />
+        <MediaImage className={styles.iconCircleImg} src={icon} mode='aspectFill' />
       </View>
       <Text className={styles.statLabel}>{label}</Text>
       <Text className={styles.statValue} style={{ color }}>
@@ -47,7 +48,7 @@ export function GrowthStat({
 }: GrowthStatProps) {
   return (
     <View className={`${styles.growthStat} ${styles[`growthStat${tone}`]}`}>
-      <Image src={icon} mode='aspectFit' />
+      <MediaImage src={icon} mode='aspectFit' />
       <View>
         <Text className={styles.growthStatLabel}>{label}</Text>
         <Text className={styles.growthStatValue}>
@@ -76,7 +77,7 @@ export function TimelineRow({ time, icon, title, value }: TimelineRowProps) {
     <View className={styles.timelineRow}>
       <Text className={styles.timelineTime}>{time}</Text>
       <View className={styles.timelineIconClip}>
-        <Image className={styles.iconCircleImg} src={icon} mode='aspectFill' />
+        <MediaImage className={styles.iconCircleImg} src={icon} mode='aspectFill' />
       </View>
       <Text className={styles.timelineTitle}>{title}</Text>
       <Text className={styles.timelineValue}>{value}</Text>

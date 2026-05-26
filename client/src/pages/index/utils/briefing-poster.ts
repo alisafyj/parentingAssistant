@@ -3,6 +3,7 @@
  */
 import Taro from '@tarojs/taro'
 import type { HomeDashboard } from '../../../api/home'
+import { mediaUrl } from '../../../utils/media-url'
 import { HOME_ASSETS } from '../constants'
 import { resolveTodayActionIcon } from './home-ui'
 
@@ -200,7 +201,7 @@ function loadCanvasImage(
     const image = canvas.createImage()
     image.onload = () => resolve(image)
     image.onerror = () => resolve(undefined)
-    image.src = src
+    image.src = mediaUrl(src) || src
   })
 }
 

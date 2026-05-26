@@ -1,7 +1,8 @@
 /**
  * 游戏详情浮层。
  */
-import { Image, ScrollView, Text, Video, View } from '@tarojs/components'
+import { ScrollView, Text, Video, View } from '@tarojs/components'
+import { MediaImage } from '../../../../components/base/MediaImage'
 import type { GameDetailView } from '../../../../api/education'
 import { ContentCoverImage } from '../../../../components/business/ContentCoverImage'
 import { MODULE_EMOJI } from '../../constants'
@@ -43,7 +44,7 @@ export function GameDetailSheet({ detail, onClose }: GameDetailSheetProps) {
           {detail.galleryImages?.length ? (
             <View className={styles.galleryRow}>
               {detail.galleryImages.map((url) => (
-                <Image
+                <MediaImage
                   key={url}
                   className={styles.galleryImage}
                   src={url}

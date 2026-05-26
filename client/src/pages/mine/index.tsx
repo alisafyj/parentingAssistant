@@ -1,7 +1,8 @@
 /**
  * 我的页：控制中心与数据档案馆。
  */
-import { Image, ScrollView, Text, View } from '@tarojs/components'
+import { ScrollView, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../components/base/MediaImage'
 import Taro from '@tarojs/taro'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { deleteAccountRemote } from '../../api/auth'
@@ -73,7 +74,7 @@ interface MenuRowProps {
 function MenuRow({ icon, title, danger = false, extra, onClick }: MenuRowProps) {
   return (
     <View className={styles.menuRow} onClick={onClick}>
-      <Image className={styles.menuIcon} src={icon} mode='aspectFit' />
+      <MediaImage className={styles.menuIcon} src={icon} mode='aspectFit' />
       <Text className={`${styles.menuTitle} ${danger ? styles.menuTitleDanger : ''}`}>{title}</Text>
       {extra ? <Text className={styles.menuExtra}>{extra}</Text> : null}
       {!danger ? <Text className={styles.chevron}>›</Text> : null}
@@ -242,31 +243,31 @@ export default function MinePage() {
         <View className={styles.tabContent}>
           <View className={styles.profileCard}>
             <View className={styles.avatarWrap}>
-              <Image className={styles.avatar} src={activeBaby?.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
-              <Image className={styles.cameraIcon} src='/assets/mine/profile_camera_icon.png' mode='aspectFit' />
+              <MediaImage className={styles.avatar} src={activeBaby?.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
+              <MediaImage className={styles.cameraIcon} src='/assets/mine/profile_camera_icon.png' mode='aspectFit' />
             </View>
             <View className={styles.profileInfo}>
               <View className={styles.nameRow}>
                 <Text className={styles.babyName}>{activeBaby?.name ?? '添加宝宝'}</Text>
                 {activeBaby?.gender === 'female' ? (
-                  <Image className={styles.genderIcon} src='/assets/mine/profile_gender_female.png' mode='aspectFit' />
+                  <MediaImage className={styles.genderIcon} src='/assets/mine/profile_gender_female.png' mode='aspectFit' />
                 ) : null}
               </View>
               <View className={styles.ageRow}>
                 <Text>{formatBabyAge(activeBaby)}</Text>
-                <Image className={styles.infoIcon} src='/assets/mine/profile_info_i_icon.png' mode='aspectFit' />
+                <MediaImage className={styles.infoIcon} src='/assets/mine/profile_info_i_icon.png' mode='aspectFit' />
               </View>
               <Text className={styles.birthText}>{formatBirthText(activeBaby)}</Text>
             </View>
             <View className={styles.editButton} onClick={openBabyEdit}>
-              <Image src='/assets/mine/profile_edit_icon.png' className={styles.editIcon} mode='aspectFit' />
+              <MediaImage src='/assets/mine/profile_edit_icon.png' className={styles.editIcon} mode='aspectFit' />
               <Text>编辑</Text>
             </View>
 
             <View className={styles.babySwitcher}>
               {babies.map((baby) => (
                 <View key={baby.id} className={styles.babyThumbWrap} onClick={() => selectBaby(baby)}>
-                  <Image className={styles.babyThumb} src={baby.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
+                  <MediaImage className={styles.babyThumb} src={baby.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
                   {baby.id === activeBaby?.id ? <Text className={styles.babyThumbCheck}>✓</Text> : null}
                 </View>
               ))}
@@ -312,7 +313,7 @@ export default function MinePage() {
               <MenuRow icon='/assets/mine/profile_settings_blue_gear.png' title='设置' onClick={() => placeholder('设置')} />
               <MenuRow icon='/assets/mine/profile_reminder_red_bell.png' title='提醒管理' onClick={() => void Taro.navigateTo({ url: '/pages/mine/reminders/index' })} />
               <View className={styles.fontRow}>
-                <Image className={styles.menuIcon} src='/assets/mine/profile_font_size_blue_A.png' mode='aspectFit' />
+                <MediaImage className={styles.menuIcon} src='/assets/mine/profile_font_size_blue_A.png' mode='aspectFit' />
                 <Text className={styles.fontTitle}>字体大小</Text>
                 <View className={styles.fontChoices}>
                   {(
@@ -337,7 +338,7 @@ export default function MinePage() {
 
             <View className={styles.card}>
               <View className={styles.cardHeader}>
-                <Image className={styles.menuIcon} src='/assets/mine/profile_data_green_db.png' mode='aspectFit' />
+                <MediaImage className={styles.menuIcon} src='/assets/mine/profile_data_green_db.png' mode='aspectFit' />
                 <Text className={styles.cardHeaderText}>数据管理</Text>
               </View>
               <MenuRow icon='/assets/mine/profile_data_green_db.png' title='补录历史数据' onClick={() => void Taro.switchTab({ url: '/pages/growth/index' })} />
@@ -348,7 +349,7 @@ export default function MinePage() {
 
           <View className={styles.card}>
             <View className={styles.cardHeader}>
-              <Image className={styles.menuIcon} src='/assets/mine/profile_other_yellow_star.png' mode='aspectFit' />
+              <MediaImage className={styles.menuIcon} src='/assets/mine/profile_other_yellow_star.png' mode='aspectFit' />
               <Text className={styles.cardHeaderText}>其他</Text>
             </View>
             <MenuRow icon='/assets/mine/profile_ai_purple_chat.png' title='AI 问答历史' onClick={() => void Taro.navigateTo({ url: '/pages/ai-assistant/history/index' })} />

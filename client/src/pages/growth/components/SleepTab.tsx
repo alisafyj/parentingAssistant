@@ -1,7 +1,8 @@
 /**
  * 成长页 - 睡眠 Tab 内容
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import type { GrowthDashboard } from '../../../api/growth'
 import { GROWTH_ASSETS } from '../constants'
 import { formatHours } from '../utils/date'
@@ -26,7 +27,7 @@ export function SleepTab({
     <View className={styles.tabContent}>
       <View className={styles.sleepActionRow}>
         <View className={styles.primaryActionSleep} onClick={onStartSleep}>
-          <Image
+          <MediaImage
             className={`${styles.primaryIcon} ${styles.iconGlyph}`}
             src={GROWTH_ASSETS.startSleep}
             mode='aspectFit'
@@ -35,7 +36,7 @@ export function SleepTab({
         </View>
         <View className={styles.historyAction} onClick={onHistorySleep}>
           <View className={styles.historyIconClip}>
-            <Image
+            <MediaImage
               className={styles.iconCircleImg}
               src={GROWTH_ASSETS.sleepHistory}
               mode='aspectFill'
@@ -76,7 +77,7 @@ export function SleepTab({
         onClick={onOpenSleepPattern}
       >
         <View className={styles.entryIconWideClip}>
-          <Image
+          <MediaImage
             className={styles.iconCircleImg}
             src={GROWTH_ASSETS.sleepPattern}
             mode='aspectFill'

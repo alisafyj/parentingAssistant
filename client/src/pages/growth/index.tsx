@@ -1,7 +1,8 @@
 /**
  * 成长页入口：容器组件，业务逻辑在 useGrowthPage，UI 拆至 components/
  */
-import { Image, ScrollView, Text, View } from "@tarojs/components";
+import { ScrollView, Text, View } from "@tarojs/components";
+import { MediaImage } from "../../components/base/MediaImage";
 import Taro from "@tarojs/taro";
 import { useCallback } from "react";
 import { BabyStatusBar } from "../../components/BabyStatusBar";
@@ -78,7 +79,7 @@ export default function GrowthPage() {
       className={`${styles.page} ${themeClass} ${FONT_SCALE_CLASS_MAP[fontScale]}`}
     >
       <View className={styles.heroWrap}>
-        <Image
+        <MediaImage
           className={styles.tabHeroBg}
           src={page.headerBg}
           mode='aspectFill'
@@ -153,7 +154,7 @@ export default function GrowthPage() {
           <View className={styles.guestLoginOverlay}>
             <View className={styles.guestLoginCard}>
               <View className={styles.guestLoginIllustrationWrap}>
-                <Image
+                <MediaImage
                   className={styles.guestLoginIllustration}
                   src='/assets/guest/login_popup_family_illustration.png'
                   mode='widthFix'

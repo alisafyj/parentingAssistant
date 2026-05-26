@@ -1,7 +1,8 @@
 /**
  * 创建宝宝 Step1：小名、生日/预产期、性别
  */
-import { Image, Input, Text, View } from '@tarojs/components'
+import { Input, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../../components/base/MediaImage'
 import type { BabyGender, BabyProfileMode } from '../../../../api/baby'
 import { GENDER_OPTIONS, WEEKDAYS } from '../constants'
 import type { CalendarCell } from '../types'
@@ -156,7 +157,7 @@ export function CreateStepOne({
               className={gender === item.value ? styles.genderCardActive : styles.genderCard}
               onClick={() => onGenderChange(item.value)}
             >
-              <Image className={styles.genderIcon} src={item.icon} mode='aspectFit' />
+              <MediaImage className={styles.genderIcon} src={item.icon} mode='aspectFit' />
               <Text>{item.label}</Text>
             </View>
           ))}

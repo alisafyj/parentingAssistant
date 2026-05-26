@@ -1,7 +1,8 @@
 /**
  * 成长页 - 记录弹窗（喂养 / 睡眠 / 生长）
  */
-import { Button, Image, Input, Picker, ScrollView, Text, View } from '@tarojs/components'
+import { Button, Input, Picker, ScrollView, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import type { ReactNode } from 'react'
 import type { SleepQuality } from '../../../api/growth'
 import { FEEDING_TYPE_OPTIONS, GROWTH_ASSETS } from '../constants'
@@ -108,7 +109,7 @@ export function GrowthRecordModal({
 
         <View className={styles.modalHero} style={{ background: `${meta.accent}14` }}>
           <View className={styles.modalHeroIconWrap}>
-            <Image className={styles.modalHeroIcon} src={meta.icon} mode='aspectFit' />
+            <MediaImage className={styles.modalHeroIcon} src={meta.icon} mode='aspectFit' />
           </View>
           <View className={styles.modalHeroText}>
             <Text className={styles.modalHeroTitle}>{meta.subtitle}</Text>
@@ -130,7 +131,7 @@ export function GrowthRecordModal({
                     onClick={() => onFeedingFormChange({ type: item.type })}
                   >
                     <View className={styles.iconSolidClip}>
-                      <Image className={styles.iconCircleImg} src={item.icon} mode='aspectFill' />
+                      <MediaImage className={styles.iconCircleImg} src={item.icon} mode='aspectFill' />
                     </View>
                     <Text>{item.label}</Text>
                   </View>
@@ -279,7 +280,7 @@ export function GrowthRecordModal({
               <Text className={styles.formSectionTitle}>测量数据（至少填一项）</Text>
               <View className={styles.growthMetricCards}>
                 <View className={styles.growthMetricCard}>
-                  <Image src={GROWTH_ASSETS.weight} mode='aspectFit' />
+                  <MediaImage src={GROWTH_ASSETS.weight} mode='aspectFit' />
                   <Field label='体重 kg'>
                     <Input
                       type='digit'
@@ -292,7 +293,7 @@ export function GrowthRecordModal({
                   </Field>
                 </View>
                 <View className={styles.growthMetricCard}>
-                  <Image src={GROWTH_ASSETS.height} mode='aspectFit' />
+                  <MediaImage src={GROWTH_ASSETS.height} mode='aspectFit' />
                   <Field label='身长 cm'>
                     <Input
                       type='digit'

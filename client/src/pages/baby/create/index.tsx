@@ -1,7 +1,8 @@
 /**
  * 创建宝宝档案页入口
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import Taro from '@tarojs/taro'
 import { useMemo } from 'react'
 import { CREATE_ASSETS } from './constants'
@@ -35,7 +36,7 @@ export default function BabyCreatePage() {
           ‹
         </Text>
         <Text className={styles.title}>创建宝宝档案</Text>
-        <Image className={styles.elephant} src={CREATE_ASSETS.elephant} mode='aspectFit' />
+        <MediaImage className={styles.elephant} src={CREATE_ASSETS.elephant} mode='aspectFit' />
       </View>
 
       <View className={styles.content}>

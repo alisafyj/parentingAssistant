@@ -10,9 +10,11 @@ import {
 } from 'react'
 import * as AuthApi from '../api/auth'
 import type { WxLoginPayload } from '../api/auth'
+import { getMediaConfig } from '../api/media'
 import {
   STORAGE_CURRENT_BABY,
   STORAGE_FONT_SCALE,
+  STORAGE_MEDIA_CDN,
   STORAGE_USER_INFO,
 } from '../constants/storage-keys'
 import type { CurrentBabyState, UserInfo } from '../types/user'
@@ -20,6 +22,7 @@ import {
   normalizeFontScale,
   type AppFontScale,
 } from '../utils/font-scale'
+import { mediaUrl, setMediaCdnBaseUrl } from '../utils/media-url'
 import {
   clearPersistedAuth,
   persistLoginSuccess,
@@ -33,7 +36,9 @@ export interface AppContextValue {
   userInfo: UserInfo | null
   currentBaby: CurrentBabyState | null
   fontScale: AppFontScale
+  mediaCdnBaseUrl: string
   isGuest: boolean
+  resolveMediaUrl: (path: string | null | undefined) => string
   loginWithWeChat: (payload: WxLoginPayload) => Promise<void>
   logout: () => Promise<void>
   enterGuestMode: () => void
@@ -61,6 +66,35 @@ export function AppProvider({ children }: PropsWithChildren) {
     normalizeFontScale(Taro.getStorageSync(STORAGE_FONT_SCALE)),
   )
   const [isGuest, setIsGuest] = useState(snap0.isGuest)
+  const [mediaCdnBaseUrl, setMediaCdnBaseUrlState] = useState(() => {
+    const cached = Taro.getStorageSync(STORAGE_MEDIA_CDN) as string
+    if (cached) {
+      setMediaCdnBaseUrl(cached)
+    } else if (process.env.TARO_APP_MEDIA_CDN) {
+      setMediaCdnBaseUrl(process.env.TARO_APP_MEDIA_CDN)
+    }
+    return cached || process.env.TARO_APP_MEDIA_CDN || ''
+  })
+
+  useEffect(() => {
+    void getMediaConfig()
+      .then((config) => {
+        if (!config.cdnBaseUrl) {
+          return
+        }
+        setMediaCdnBaseUrl(config.cdnBaseUrl)
+        setMediaCdnBaseUrlState(config.cdnBaseUrl)
+        Taro.setStorageSync(STORAGE_MEDIA_CDN, config.cdnBaseUrl)
+      })
+      .catch(() => {
+        /* 保留缓存或 env 兜底 */
+      })
+  }, [])
+
+  const resolveMediaUrl = useCallback(
+    (path: string | null | undefined) => mediaUrl(path),
+    [mediaCdnBaseUrl],
+  )
 
   useEffect(() => {
     return subscribeAuthSnapshot((snap) => {
@@ -148,7 +182,9 @@ export function AppProvider({ children }: PropsWithChildren) {
       userInfo,
       currentBaby,
       fontScale,
+      mediaCdnBaseUrl,
       isGuest,
+      resolveMediaUrl,
       loginWithWeChat,
       logout,
       enterGuestMode,
@@ -163,7 +199,9 @@ export function AppProvider({ children }: PropsWithChildren) {
       userInfo,
       currentBaby,
       fontScale,
+      mediaCdnBaseUrl,
       isGuest,
+      resolveMediaUrl,
       loginWithWeChat,
       logout,
       enterGuestMode,

@@ -1,7 +1,8 @@
 /**
  * 成长页 - 喂养 Tab 内容
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import type { GrowthDashboard } from '../../../api/growth'
 import { GROWTH_ASSETS } from '../constants'
 import { resolveFeedingIcon } from '../utils/icon'
@@ -22,7 +23,7 @@ export function FeedingTab({
   return (
     <View className={styles.tabContent}>
       <View className={styles.primaryAction} onClick={onRecordFeeding}>
-        <Image
+        <MediaImage
           className={`${styles.primaryIcon} ${styles.iconGlyph}`}
           src={GROWTH_ASSETS.feedingRecord}
           mode='aspectFit'
@@ -33,7 +34,7 @@ export function FeedingTab({
       <View className={styles.summaryCard}>
         <View className={styles.cardHeader}>
           <View className={`${styles.iconCircle} ${styles.iconCircleSm}`}>
-            <Image
+            <MediaImage
               className={styles.iconCircleImg}
               src={GROWTH_ASSETS.feedingRecord}
               mode='aspectFill'
@@ -66,7 +67,7 @@ export function FeedingTab({
         {summary.solidSummary ? (
           <View className={styles.solidLine}>
             <View className={styles.iconSolidClip}>
-              <Image className={styles.iconCircleImg} src={GROWTH_ASSETS.solid} mode='aspectFill' />
+              <MediaImage className={styles.iconCircleImg} src={GROWTH_ASSETS.solid} mode='aspectFill' />
             </View>
             <Text>辅食：{summary.solidSummary}</Text>
           </View>
@@ -75,7 +76,7 @@ export function FeedingTab({
 
       <View className={styles.entryCard} onClick={onOpenSolidFood}>
         <View className={styles.entryIconClip}>
-          <Image className={styles.iconCircleImg} src={GROWTH_ASSETS.solid} mode='aspectFill' />
+          <MediaImage className={styles.iconCircleImg} src={GROWTH_ASSETS.solid} mode='aspectFill' />
         </View>
         <View className={styles.entryText}>
           <Text className={styles.entryTitle}>本周辅食计划</Text>

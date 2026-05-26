@@ -1,9 +1,11 @@
 /**
  * 业务组件：各主模块顶部统一的宝宝状态条
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useMemo } from 'react'
+import { MediaImage } from '../../base/MediaImage'
+import { useMediaUrl } from '../../../hooks/use-media-url'
 import {
   BABY_STATUS_BAR_CLASS,
   BABY_STATUS_BAR_DEFAULT_BG,
@@ -29,6 +31,8 @@ export function BabyStatusBar({
 }: BabyStatusBarProps) {
   const statusBarHeight = useMemo(getStatusBarHeight, [])
   const genderIcon = BABY_STATUS_GENDER_ICON[gender]
+  const resolvedBg = useMediaUrl(backgroundSrc)
+  const resolvedGenderIcon = useMediaUrl(genderIcon)
   const S = BABY_STATUS_BAR_CLASS
 
   return (
@@ -37,11 +41,11 @@ export function BabyStatusBar({
       style={{ paddingTop: `${statusBarHeight + 18}px` }}
       onClick={onClick}
     >
-      <Image className={S.heroBg} src={backgroundSrc} mode='aspectFill' />
+      <MediaImage className={S.heroBg} src={resolvedBg} mode='aspectFill' />
       <View className={S.heroContent}>
         <View className={S.babyInfo}>
-          {genderIcon ? (
-            <Image className={S.genderIcon} src={genderIcon} mode='aspectFit' />
+          {resolvedGenderIcon ? (
+            <MediaImage className={S.genderIcon} src={resolvedGenderIcon} mode='aspectFit' />
           ) : null}
           <Text className={S.babyStatus}>
             {name} · {ageLabel}

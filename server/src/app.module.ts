@@ -1,11 +1,12 @@
 import { BullModule } from '@nestjs/bull';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CommonModule } from './common/common.module';
+import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 import { typeOrmSslOption } from './config/database-env.util';
 import { AuthModule } from './modules/auth/auth.module';
 import { ExportModule } from './modules/export/export.module';
@@ -17,6 +18,7 @@ import { BabyModule } from './modules/baby/baby.module';
 import { EducationModule } from './modules/education/education.module';
 import { GrowthModule } from './modules/growth/growth.module';
 import { HomeModule } from './modules/home/home.module';
+import { MediaModule } from './modules/media/media.module';
 import { NutritionModule } from './modules/nutrition/nutrition.module';
 import { RedisModule } from './modules/redis/redis.module';
 import { UserModule } from './modules/user/user.module';
@@ -58,6 +60,7 @@ import { UserModule } from './modules/user/user.module';
       }),
     }),
     CommonModule,
+    MediaModule,
     RedisModule,
     UserModule,
     BabyModule,
@@ -77,6 +80,10 @@ import { UserModule } from './modules/user/user.module';
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: TransformInterceptor,
     },
   ],
 })

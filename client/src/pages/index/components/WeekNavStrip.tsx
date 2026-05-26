@@ -1,7 +1,8 @@
 /**
  * 首页横向周龄导航条
  */
-import { Image, ScrollView, Text, View } from '@tarojs/components'
+import { ScrollView, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import type { HomeDashboard } from '../../../api/home'
 import { HOME_ASSETS } from '../constants'
 import styles from '../index.module.scss'
@@ -29,7 +30,7 @@ export function WeekNavStrip({ weekNav, onWeekClick }: WeekNavStripProps) {
           >
             {week.completed ? (
               <View className={styles.weekCheck}>
-                <Image
+                <MediaImage
                   className={styles.weekCheckIcon}
                   src={HOME_ASSETS.weekCompleted}
                   mode='aspectFit'

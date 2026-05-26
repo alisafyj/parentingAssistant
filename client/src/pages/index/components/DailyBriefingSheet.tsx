@@ -1,7 +1,8 @@
 /**
  * 首页 - 今日育儿简报全屏预览与导出。
  */
-import { Canvas, Image, ScrollView, Text, View } from '@tarojs/components'
+import { Canvas, ScrollView, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../../components/base/MediaImage'
 import Taro from '@tarojs/taro'
 import { useCallback, useMemo, useState } from 'react'
 import type { HomeDashboard } from '../../../api/home'
@@ -94,7 +95,7 @@ export function DailyBriefingSheet({ dashboard, onClose }: DailyBriefingSheetPro
               <View className={`${styles.briefingCardHeadStrip} ${styles.briefingHeadStripMilestone}`}>
                 <View className={styles.briefingCardHead}>
                   <View className={`${styles.briefingIconWrap} ${styles.briefingIconMilestone}`}>
-                    <Image className={styles.briefingCardIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
+                    <MediaImage className={styles.briefingCardIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
                   </View>
                   <Text className={styles.briefingCardLabel}>发育里程碑</Text>
                 </View>
@@ -116,7 +117,7 @@ export function DailyBriefingSheet({ dashboard, onClose }: DailyBriefingSheetPro
               <View className={`${styles.briefingCardHeadStrip} ${styles.briefingHeadStripGame}`}>
                 <View className={styles.briefingCardHead}>
                   <View className={`${styles.briefingIconWrap} ${styles.briefingIconGame}`}>
-                    <Image className={styles.briefingCardIcon} src={HOME_ASSETS.game} mode='aspectFit' />
+                    <MediaImage className={styles.briefingCardIcon} src={HOME_ASSETS.game} mode='aspectFit' />
                   </View>
                   <Text className={styles.briefingCardLabel}>亲子游戏</Text>
                 </View>
@@ -139,7 +140,7 @@ export function DailyBriefingSheet({ dashboard, onClose }: DailyBriefingSheetPro
                 </View>
                 {dashboard.todayActions.slice(0, 3).map((action) => (
                   <View key={action.id} className={styles.briefingActionRow}>
-                    <Image
+                    <MediaImage
                       className={styles.briefingActionIcon}
                       src={resolveTodayActionIcon(action.type)}
                       mode='aspectFit'
@@ -154,7 +155,7 @@ export function DailyBriefingSheet({ dashboard, onClose }: DailyBriefingSheetPro
             ) : null}
 
             <View className={styles.briefingQuoteCard}>
-              <Image className={styles.briefingQuoteBg} src={HOME_ASSETS.quoteBg} mode='aspectFill' />
+              <MediaImage className={styles.briefingQuoteBg} src={HOME_ASSETS.quoteBg} mode='aspectFill' />
               <View className={styles.briefingQuoteInner}>
                 <Text className={styles.briefingQuoteLabel}>给父母的一句话</Text>
                 <Text className={styles.briefingQuoteText}>{dashboard.quote.text}</Text>

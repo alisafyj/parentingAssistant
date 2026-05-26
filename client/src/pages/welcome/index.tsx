@@ -1,7 +1,8 @@
 /**
  * 欢迎页：协议勾选 → 隐私授权 → 手机号登录 / 游客
  */
-import { Button, Image, Text, View } from '@tarojs/components'
+import { Button, Text, View } from '@tarojs/components'
+import { MediaImage } from '../../components/base/MediaImage'
 import {
   LEGAL_META,
   PRIVACY_CLAUSES,
@@ -30,7 +31,7 @@ export default function WelcomePage() {
 
   return (
     <View className={styles.page}>
-      <Image
+      <MediaImage
         className={styles.heroBg}
         src={loginPng('welcome-hero-bg.png')}
         mode='aspectFill'
@@ -43,7 +44,7 @@ export default function WelcomePage() {
                 <View
                   className={`${styles.iconCircle} ${iconClassMap[item.iconClassKey]}`}
                 >
-                  <Image
+                  <MediaImage
                     className={styles.valueIconImg}
                     src={item.iconSrc}
                     mode='aspectFit'
