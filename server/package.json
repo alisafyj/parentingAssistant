@@ -22,7 +22,11 @@
     "import:foods": "ts-node -r tsconfig-paths/register scripts/import-content.ts foods",
     "import:games:dry": "ts-node -r tsconfig-paths/register scripts/import-content.ts games --dry-run",
     "import:foods:dry": "ts-node -r tsconfig-paths/register scripts/import-content.ts foods --dry-run",
-    "content:export-json": "ts-node -r tsconfig-paths/register scripts/import-content.ts games --write-json && ts-node -r tsconfig-paths/register scripts/import-content.ts foods --write-json"
+    "content:export-json": "ts-node -r tsconfig-paths/register scripts/import-content.ts games --write-json && ts-node -r tsconfig-paths/register scripts/import-content.ts foods --write-json",
+    "media:games:prompts": "ts-node -r tsconfig-paths/register scripts/export-game-illustration-prompts.ts",
+    "media:games:placeholders": "ts-node -r tsconfig-paths/register scripts/generate-game-cover-placeholders.ts",
+    "media:games:generate": "ts-node -r tsconfig-paths/register scripts/generate-game-cover-images.ts",
+    "media:games:archive-legacy": "ts-node -r tsconfig-paths/register scripts/archive-legacy-games.ts"
   },
   "dependencies": {
     "@nestjs/axios": "^4.0.1",

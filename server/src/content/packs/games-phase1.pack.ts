@@ -3,6 +3,7 @@
  */
 import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
 import { GameModule } from '../../modules/education/enums/game-module.enum';
+import { gameCoverPublicUrl } from '../game-media.util';
 import type { GameContentPackFile, GameContentPackItem } from '../types/content-pack.types';
 
 const VERSION = 'game-phase1';
@@ -57,6 +58,7 @@ function buildGame(
     tips: draft.tips ?? '以下为育儿科普参考，不能替代医生诊断。',
     safetyTips: ['全程看护', '避免强迫', '不适即停'],
     abilityTags: draft.tags,
+    coverImage: gameCoverPublicUrl(code),
     sourceName: SOURCE,
     reviewStatus: ContentReviewStatus.APPROVED,
     contentVersion: VERSION,

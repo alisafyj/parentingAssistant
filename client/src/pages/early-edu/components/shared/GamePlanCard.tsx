@@ -1,8 +1,9 @@
 /**
  * 早教计划/游戏通用卡片。
  */
-import { Image, Text, View } from '@tarojs/components'
+import { Text, View } from '@tarojs/components'
 import type { PlanItemView } from '../../../../api/education'
+import { ContentCoverImage } from '../../../../components/business/ContentCoverImage'
 import { MODULE_EMOJI } from '../../constants'
 import styles from '../../index.module.scss'
 import { planStatusClassKey, planStatusLabel } from '../../utils/plan-status-ui'
@@ -36,13 +37,13 @@ export function GamePlanCard({
       onClick={() => onOpen(plan)}
     >
       <View className={styles.planCover}>
-        {plan.coverImage ? (
-          <Image className={styles.planCoverImage} src={plan.coverImage} mode='aspectFill' />
-        ) : (
-          <Text className={styles.planCoverEmoji}>
-            {MODULE_EMOJI[plan.module ?? ''] ?? '⭐'}
-          </Text>
-        )}
+        <ContentCoverImage
+          src={plan.coverImage}
+          fallbackText={MODULE_EMOJI[plan.module ?? ''] ?? '⭐'}
+          imageClassName={styles.planCoverImage}
+          wrapClassName={styles.planCoverEmoji}
+          animated
+        />
       </View>
       <View className={styles.planInfo}>
         <Text className={styles.planTitle}>{plan.title}</Text>

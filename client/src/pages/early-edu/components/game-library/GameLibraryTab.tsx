@@ -1,8 +1,9 @@
 /**
  * Tab2：游戏库。
  */
-import { Image, Input, ScrollView, Text, View } from '@tarojs/components'
+import { Input, ScrollView, Text, View } from '@tarojs/components'
 import type { GameListItemView, GameModule } from '../../../../api/education'
+import { ContentCoverImage } from '../../../../components/business/ContentCoverImage'
 import { AGE_RANGE_OPTIONS, MODULE_EMOJI, MODULE_FILTER_OPTIONS } from '../../constants'
 import styles from '../../index.module.scss'
 
@@ -86,11 +87,13 @@ export function GameLibraryTab({
         {games.map((game) => (
           <View key={game.id} className={styles.gameCard} onClick={() => onOpenGame(game.id)}>
             <View className={styles.gameCover}>
-              {game.coverImage ? (
-                <Image className={styles.gameCoverImage} src={game.coverImage} mode='aspectFill' />
-              ) : (
-                <Text className={styles.gameCoverEmoji}>{MODULE_EMOJI[game.module]}</Text>
-              )}
+              <ContentCoverImage
+                src={game.coverImage}
+                fallbackText={MODULE_EMOJI[game.module]}
+                imageClassName={styles.gameCoverImage}
+                wrapClassName={styles.gameCoverEmoji}
+                animated
+              />
             </View>
             <View className={styles.gameCardBody}>
               <Text className={styles.gameTitle}>{game.title}</Text>

@@ -3,6 +3,7 @@
  */
 import { Image, ScrollView, Text, Video, View } from '@tarojs/components'
 import type { GameDetailView } from '../../../../api/education'
+import { ContentCoverImage } from '../../../../components/business/ContentCoverImage'
 import { MODULE_EMOJI } from '../../constants'
 import styles from '../../index.module.scss'
 
@@ -17,11 +18,13 @@ export function GameDetailSheet({ detail, onClose }: GameDetailSheetProps) {
       <View className={styles.sheetMask} onClick={onClose} catchMove />
       <View className={styles.detailPanel} catchMove>
         <View className={styles.detailHero}>
-          {detail.coverImage ? (
-            <Image className={styles.detailImage} src={detail.coverImage} mode='aspectFill' />
-          ) : (
-            <Text className={styles.detailEmoji}>{MODULE_EMOJI[detail.module]}</Text>
-          )}
+          <ContentCoverImage
+            src={detail.coverImage}
+            fallbackText={MODULE_EMOJI[detail.module]}
+            imageClassName={styles.detailImage}
+            wrapClassName={styles.detailEmoji}
+            animated
+          />
         </View>
         <ScrollView className={styles.detailScroll} scrollY enhanced showScrollbar={false}>
           <View className={styles.detailHeader}>

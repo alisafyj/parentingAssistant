@@ -1,21 +1,43 @@
 /**
  * 内容包导入：按 code upsert 到 games / food_items。
  */
+import * as path from 'path';
 import { Repository } from 'typeorm';
 import { ContentReviewStatus } from '../common/enums/content-review-status.enum';
 import { Game } from '../modules/education/entities/game.entity';
 import { GameStatus } from '../modules/education/enums/game-status.enum';
 import { FoodItem } from '../modules/nutrition/entities/food-item.entity';
 import { FoodItemStatus } from '../modules/nutrition/enums/food-item-status.enum';
+import { resolveGameCoverForImport } from './game-media.util';
 import type {
   ContentImportReport,
   FoodContentPackFile,
   GameContentPackFile,
+  GameContentPackItem,
 } from './types/content-pack.types';
 import {
   validateFoodContentPack,
   validateGameContentPack,
 } from './validate-content-pack.util';
+
+const REPO_ROOT = path.join(__dirname, '../../..');
+
+function resolveGameCoverImage(
+  item: GameContentPackItem,
+  repoRoot: string,
+): string | null {
+  const localCover = resolveGameCoverForImport(item.code, repoRoot);
+  if (localCover) {
+    return localCover;
+  }
+  if (
+    item.coverImage?.startsWith('http://') ||
+    item.coverImage?.startsWith('https://')
+  ) {
+    return item.coverImage;
+  }
+  return null;
+}
 
 function mergeReport(
   base: ContentImportReport,
@@ -65,7 +87,7 @@ export async function importGameContentPack(
         tips: item.tips ?? null,
         safetyTips: item.safetyTips ?? null,
         abilityTags: item.abilityTags ?? null,
-        coverImage: item.coverImage ?? null,
+        coverImage: resolveGameCoverImage(item, REPO_ROOT),
         videoUrl: item.videoUrl ?? null,
         galleryImages: item.galleryImages ?? null,
         source: item.source ?? item.sourceName ?? null,

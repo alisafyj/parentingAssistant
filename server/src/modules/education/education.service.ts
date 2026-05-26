@@ -174,6 +174,7 @@ export class EducationService {
       .createQueryBuilder('game')
       .where('game.status = :status', { status: GameStatus.PUBLISHED });
     EducationService.applyApprovedContentFilter(qb);
+    EducationService.applyPhase1GameFilter(qb);
     qb.andWhere('game.min_age_month <= :maxMonth', { maxMonth })
       .andWhere('game.max_age_month >= :minMonth', { minMonth });
 
@@ -372,6 +373,7 @@ export class EducationService {
         '(game.review_status IS NULL OR game.review_status = :approved)',
         { approved: ContentReviewStatus.APPROVED },
       )
+      .andWhere('game.code IS NOT NULL')
       .orderBy('game.sort_order', 'ASC')
       .addOrderBy('game.created_at', 'ASC')
       .getMany()
@@ -520,6 +522,13 @@ export class EducationService {
       '(game.review_status IS NULL OR game.review_status = :approved)',
       { approved: ContentReviewStatus.APPROVED },
     );
+  }
+
+  /** Phase 1 内容包游戏均有 code；过滤掉早期无 code 的种子数据，避免列表前排无封面 */
+  private static applyPhase1GameFilter(
+    qb: ReturnType<Repository<Game>['createQueryBuilder']>,
+  ): void {
+    qb.andWhere('game.code IS NOT NULL');
   }
 
   private async invalidateWeeklyCache(

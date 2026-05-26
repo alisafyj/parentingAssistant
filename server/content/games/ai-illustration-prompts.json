@@ -1,0 +1,456 @@
+{
+  "version": "game-phase1",
+  "total": 50,
+  "prompts": [
+    {
+      "code": "gross_tummy_tracking_w004_w024",
+      "title": "趴卧追视",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_tummy_tracking_w004_w024/cover.png",
+      "publicUrl": "/assets/content/games/gross_tummy_tracking_w004_w024/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 趴卧追视. activity description: 让宝宝短时间趴卧，用高对比玩具缓慢引导视线移动。. development purpose: 帮助练习抬头与视觉追踪。. safe props: 软垫、摇铃. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_side_roll_prep_w012_w032",
+      "title": "侧卧翻身预备",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_side_roll_prep_w012_w032/cover.png",
+      "publicUrl": "/assets/content/games/gross_side_roll_prep_w012_w032/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 侧卧翻身预备. activity description: 辅助宝宝侧卧，轻推完成翻身体验。. development purpose: 增强躯干力量，为翻身做准备。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_supported_sit_w016_w036",
+      "title": "扶坐稳头",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_supported_sit_w016_w036/cover.png",
+      "publicUrl": "/assets/content/games/gross_supported_sit_w016_w036/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 扶坐稳头. activity description: 家长从背后环抱，让宝宝在支撑下短暂坐起。. development purpose: 练习头颈与躯干控制。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_reaching_play_w020_w040",
+      "title": "伸手够物",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_reaching_play_w020_w040/cover.png",
+      "publicUrl": "/assets/content/games/gross_reaching_play_w020_w040/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 伸手够物. activity description: 把玩具放在宝宝前方略远处，鼓励伸手够取。. development purpose: 促进上肢伸展与手眼协调。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_crawl_tunnel_w028_w048",
+      "title": "爬行通道",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_crawl_tunnel_w028_w048/cover.png",
+      "publicUrl": "/assets/content/games/gross_crawl_tunnel_w028_w048/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 爬行通道. activity description: 用枕头搭出低矮通道，引导宝宝爬过。. development purpose: 鼓励爬行与空间探索。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_pull_stand_w032_w052",
+      "title": "扶站体验",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_pull_stand_w032_w052/cover.png",
+      "publicUrl": "/assets/content/games/gross_pull_stand_w032_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 扶站体验. activity description: 在稳固家具旁让宝宝扶站片刻。. development purpose: 感受站立与下肢承重。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_ball_roll_w024_w052",
+      "title": "滚球追逐",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_ball_roll_w024_w052/cover.png",
+      "publicUrl": "/assets/content/games/gross_ball_roll_w024_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 滚球追逐. activity description: 缓慢滚软球，鼓励宝宝爬或伸手追。. development purpose: 结合大运动与追视。. safe props: 软球. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_leg_bicycle_w008_w028",
+      "title": "蹬腿游戏",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_leg_bicycle_w008_w028/cover.png",
+      "publicUrl": "/assets/content/games/gross_leg_bicycle_w008_w028/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 蹬腿游戏. activity description: 宝宝仰躺，轻轻交替屈伸双腿。. development purpose: 放松与下肢活动。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_tummy_reach_w016_w036",
+      "title": "趴卧伸手",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_tummy_reach_w016_w036/cover.png",
+      "publicUrl": "/assets/content/games/gross_tummy_reach_w016_w036/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 趴卧伸手. activity description: 趴卧时将玩具放在稍前方，鼓励伸手。. development purpose: 强化趴卧时的上肢力量。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "gross_cruise_walk_w040_w052",
+      "title": "扶走探索",
+      "module": "gross_motor",
+      "outputFile": "client/src/assets/content/games/gross_cruise_walk_w040_w052/cover.png",
+      "publicUrl": "/assets/content/games/gross_cruise_walk_w040_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 扶走探索. activity description: 沿沙发边沿扶走几步。. development purpose: 为独立行走做准备。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_rattle_grasp_w008_w036",
+      "title": "抓握小铃铛",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_rattle_grasp_w008_w036/cover.png",
+      "publicUrl": "/assets/content/games/fine_rattle_grasp_w008_w036/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 抓握小铃铛. activity description: 提供轻质摇铃，鼓励抓握摇晃。. development purpose: 促进手部抓握与听觉反馈。. safe props: 轻质摇铃. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_finger_food_pinch_w024_w052",
+      "title": "指捏软食块",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_finger_food_pinch_w024_w052/cover.png",
+      "publicUrl": "/assets/content/games/fine_finger_food_pinch_w024_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 指捏软食块. activity description: 提供合适大小的软食块，鼓励捏取。. development purpose: 锻炼拇食指对捏。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_cloth_pull_w020_w044",
+      "title": "抽纸巾游戏",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_cloth_pull_w020_w044/cover.png",
+      "publicUrl": "/assets/content/games/fine_cloth_pull_w020_w044/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 抽纸巾游戏. activity description: 在监督下让宝宝抽软纸巾。. development purpose: 练习抓拉动作。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_stack_cups_w028_w052",
+      "title": "叠杯游戏",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_stack_cups_w028_w052/cover.png",
+      "publicUrl": "/assets/content/games/fine_stack_cups_w028_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 叠杯游戏. activity description: 示范把软杯叠起再推倒。. development purpose: 手眼协调与因果理解。. safe props: 软质叠杯. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_transfer_bowl_w032_w052",
+      "title": "容器转移",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_transfer_bowl_w032_w052/cover.png",
+      "publicUrl": "/assets/content/games/fine_transfer_bowl_w032_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 容器转移. activity description: 把小块物品从一碗转移到另一碗。. development purpose: 练习松手与精准投放。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_stick_post_w036_w052",
+      "title": "插棒入孔",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_stick_post_w036_w052/cover.png",
+      "publicUrl": "/assets/content/games/fine_stick_post_w036_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 插棒入孔. activity description: 用粗棒插入大孔容器。. development purpose: 对位与精细控制。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_page_turn_w024_w052",
+      "title": "翻硬板书",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_page_turn_w024_w052/cover.png",
+      "publicUrl": "/assets/content/games/fine_page_turn_w024_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 翻硬板书. activity description: 一起翻厚纸板书页。. development purpose: 手指灵活与阅读兴趣。. safe props: 硬板书. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_shake_bottle_w016_w040",
+      "title": "摇响瓶",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_shake_bottle_w016_w040/cover.png",
+      "publicUrl": "/assets/content/games/fine_shake_bottle_w016_w040/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 摇响瓶. activity description: 在密封瓶内放少量颗粒，一起摇晃。. development purpose: 握持与摇晃动作。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_peel_sticker_w040_w052",
+      "title": "撕贴游戏",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_peel_sticker_w040_w052/cover.png",
+      "publicUrl": "/assets/content/games/fine_peel_sticker_w040_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 撕贴游戏. activity description: 在大贴纸边缘辅助撕下再粘贴。. development purpose: 拇食指配合。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "fine_spoon_scoop_w036_w052",
+      "title": "勺子舀取",
+      "module": "fine_motor",
+      "outputFile": "client/src/assets/content/games/fine_spoon_scoop_w036_w052/cover.png",
+      "publicUrl": "/assets/content/games/fine_spoon_scoop_w036_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 勺子舀取. activity description: 用软勺舀大颗粒食物。. development purpose: 自助进食前的手部练习。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_vowel_echo_w004_w052",
+      "title": "元音回应",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_vowel_echo_w004_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_vowel_echo_w004_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 元音回应. activity description: 缓慢发出「啊、哦」，等待宝宝回应。. development purpose: 建立轮流发声。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_nursery_clap_w008_w052",
+      "title": "儿歌节奏拍",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_nursery_clap_w008_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_nursery_clap_w008_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 儿歌节奏拍. activity description: 边唱儿歌边轻拍手心或脚丫。. development purpose: 节奏感与语言韵律。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_name_call_w012_w052",
+      "title": "叫名回应",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_name_call_w012_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_name_call_w012_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 叫名回应. activity description: 在侧方轻声叫宝宝名字，观察转头。. development purpose: 名字识别与听觉注意。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_picture_name_w020_w052",
+      "title": "指图命名",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_picture_name_w020_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_picture_name_w020_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 指图命名. activity description: 指认绘本中的常见物品并缓慢命名。. development purpose: 词汇输入。. safe props: 硬板书. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_babble_copy_w016_w052",
+      "title": "模仿咿呀",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_babble_copy_w016_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_babble_copy_w016_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 模仿咿呀. activity description: 重复宝宝发出的音节，夸张口型。. development purpose: 鼓励发声尝试。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_body_parts_w024_w052",
+      "title": "认识五官",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_body_parts_w024_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_body_parts_w024_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 认识五官. activity description: 指认眼、鼻、口并缓慢命名。. development purpose: 身体词汇。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_sound_box_w012_w040",
+      "title": "听音找物",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_sound_box_w012_w040/cover.png",
+      "publicUrl": "/assets/content/games/lang_sound_box_w012_w040/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 听音找物. activity description: 摇晃不同发声玩具，让宝宝寻找声源。. development purpose: 听觉定位。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_pause_song_w028_w052",
+      "title": "停唱等待",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_pause_song_w028_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_pause_song_w028_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 停唱等待. activity description: 唱熟悉儿歌时在结尾停顿，等待宝宝发声。. development purpose: 轮流与预期。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_daily_narrate_w000_w052",
+      "title": "生活解说",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_daily_narrate_w000_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_daily_narrate_w000_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 生活解说. activity description: 换尿布、穿衣时缓慢解说正在做的事。. development purpose: 情境语言输入。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "lang_gesture_wave_w032_w052",
+      "title": "挥手再见",
+      "module": "language",
+      "outputFile": "client/src/assets/content/games/lang_gesture_wave_w032_w052/cover.png",
+      "publicUrl": "/assets/content/games/lang_gesture_wave_w032_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 挥手再见. activity description: 分别时示范挥手并说「再见」。. development purpose: 手势与社交语言。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_high_contrast_w000_w016",
+      "title": "黑白卡追视",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_high_contrast_w000_w016/cover.png",
+      "publicUrl": "/assets/content/games/cog_high_contrast_w000_w016/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 黑白卡追视. activity description: 用高对比卡片缓慢移动刺激视觉。. development purpose: 视觉刺激与追视。. safe props: 黑白卡. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_mirror_face_w016_w052",
+      "title": "镜子里的我",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_mirror_face_w016_w052/cover.png",
+      "publicUrl": "/assets/content/games/cog_mirror_face_w016_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 镜子里的我. activity description: 抱着宝宝看安全镜，指认五官。. development purpose: 自我认知。. safe props: 安全镜. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_texture_touch_w012_w040",
+      "title": "材质触摸",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_texture_touch_w012_w040/cover.png",
+      "publicUrl": "/assets/content/games/cog_texture_touch_w012_w040/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 材质触摸. activity description: 让宝宝触摸不同材质布片。. development purpose: 触觉探索。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_hide_toy_w024_w052",
+      "title": "部分藏物",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_hide_toy_w024_w052/cover.png",
+      "publicUrl": "/assets/content/games/cog_hide_toy_w024_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 部分藏物. activity description: 用布部分盖住玩具，鼓励寻找。. development purpose: 客体恒存初步体验。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_shape_fit_w036_w052",
+      "title": "形状入盒",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_shape_fit_w036_w052/cover.png",
+      "publicUrl": "/assets/content/games/cog_shape_fit_w036_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 形状入盒. activity description: 把大块形状放入对应开口。. development purpose: 形状匹配。. safe props: 形状盒. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_color_sort_w040_w052",
+      "title": "颜色分组",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_color_sort_w040_w052/cover.png",
+      "publicUrl": "/assets/content/games/cog_color_sort_w040_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 颜色分组. activity description: 把同色积木放一起。. development purpose: 颜色分类启蒙。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_sound_match_w020_w044",
+      "title": "听声找玩具",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_sound_match_w020_w044/cover.png",
+      "publicUrl": "/assets/content/games/cog_sound_match_w020_w044/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 听声找玩具. activity description: 摇晃不同玩具，让宝宝指认相同声音。. development purpose: 听觉记忆。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_water_play_w028_w052",
+      "title": "安全玩水",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_water_play_w028_w052/cover.png",
+      "publicUrl": "/assets/content/games/cog_water_play_w028_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 安全玩水. activity description: 在浅盆内玩水、舀水。. development purpose: 感官与因果。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_light_shadow_w032_w052",
+      "title": "手影游戏",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_light_shadow_w032_w052/cover.png",
+      "publicUrl": "/assets/content/games/cog_light_shadow_w032_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 手影游戏. activity description: 用手电筒在墙上做简单手影。. development purpose: 视觉与注意力。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "cog_object_permanence_w028_w052",
+      "title": "完全藏猫猫",
+      "module": "cognitive",
+      "outputFile": "client/src/assets/content/games/cog_object_permanence_w028_w052/cover.png",
+      "publicUrl": "/assets/content/games/cog_object_permanence_w028_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 完全藏猫猫. activity description: 完全盖住玩具再揭开。. development purpose: 客体恒存。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_peekaboo_w012_w052",
+      "title": "躲猫猫",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_peekaboo_w012_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_peekaboo_w012_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 躲猫猫. activity description: 用手帕遮脸再打开，配合表情。. development purpose: 社交微笑与预期。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_face_guess_w016_w052",
+      "title": "表情猜猜猜",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_face_guess_w016_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_face_guess_w016_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 表情猜猜猜. activity description: 做出开心、惊讶表情，让宝宝观察。. development purpose: 情绪识别。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_copy_me_w024_w052",
+      "title": "模仿我",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_copy_me_w024_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_copy_me_w024_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 模仿我. activity description: 做拍手、敲桌等简单动作，等待模仿。. development purpose: 模仿与互动。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_turn_take_w028_w052",
+      "title": "轮流游戏",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_turn_take_w028_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_turn_take_w028_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 轮流游戏. activity description: 滚球来回传递。. development purpose: 轮流与社交规则。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_comfort_hug_w000_w052",
+      "title": "拥抱安抚",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_comfort_hug_w000_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_comfort_hug_w000_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 拥抱安抚. activity description: 在清醒时进行温柔拥抱与轻拍。. development purpose: 安全感建立。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_hello_stranger_w020_w044",
+      "title": "熟悉人介绍",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_hello_stranger_w020_w044/cover.png",
+      "publicUrl": "/assets/content/games/social_hello_stranger_w020_w044/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 熟悉人介绍. activity description: 向宝宝介绍来访的熟悉照顾者。. development purpose: 陌生人焦虑过渡。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_dance_hold_w008_w052",
+      "title": "抱舞摇摆",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_dance_hold_w008_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_dance_hold_w008_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 抱舞摇摆. activity description: 抱着宝宝随慢音乐轻轻摇摆。. development purpose: 亲子联结。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_bye_routine_w032_w052",
+      "title": "告别仪式",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_bye_routine_w032_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_bye_routine_w032_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 告别仪式. activity description: 固定告别流程：挥手、说再见、拥抱。. development purpose: 分离预期。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_shared_laugh_w012_w052",
+      "title": "逗笑互动",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_shared_laugh_w012_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_shared_laugh_w012_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 逗笑互动. activity description: 用夸张表情和声音逗笑，观察回应。. development purpose: 积极情绪共享。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    },
+    {
+      "code": "social_help_hand_w036_w052",
+      "title": "协助参与",
+      "module": "social_emotional",
+      "outputFile": "client/src/assets/content/games/social_help_hand_w036_w052/cover.png",
+      "publicUrl": "/assets/content/games/social_help_hand_w036_w052/cover.png",
+      "prompt": "warm pastel vector illustration, soft rounded shapes, gentle Chinese parenting app style, 0-12 month baby and caregiver interaction, safe supervised indoor scene, clean background, no text, no logo, no medical device. activity title: 协助参与. activity description: 让宝宝参与简单家务，如递布。. development purpose: 参与感与协作。. minimal safe baby toys. composition: baby and caregiver are both visible, caregiver hands nearby for supervision. aspect ratio 1:1, app card cover, centered subject",
+      "negativePrompt": "photorealistic, unsafe baby posture, baby alone on high furniture, choking hazard, small detachable parts, watermark, text, logo, hospital diagnosis scene"
+    }
+  ]
+}

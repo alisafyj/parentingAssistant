@@ -1,6 +1,12 @@
 {
-  "version": "phase1-placeholder",
-  "description": "媒体资源映射表。Phase 1 以占位图为主，CDN 域名配置好后批量替换 url。",
+  "version": "game-phase1-ai-cover",
+  "description": "游戏库独立封面图规则。AI 生成后按 code 放入 client/src/assets/content/games/{code}/cover.png，再执行 npm run import:games 批量写入数据库。",
   "cdnBaseUrl": "",
+  "gameCoverRule": {
+    "workspacePattern": "client/src/assets/content/games/{code}/cover.png",
+    "publicUrlPattern": "/assets/content/games/{code}/cover.png",
+    "promptJson": "server/content/games/ai-illustration-prompts.json",
+    "promptCsv": "server/content/games/ai-illustration-prompts.csv"
+  },
   "items": []
 }
