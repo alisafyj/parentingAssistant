@@ -49,7 +49,9 @@ export function TrialAttemptTimeline({ attempts }: TrialAttemptTimelineProps) {
               {attempt.isNewFood ? ' · 新食物首日' : ''}
             </Text>
             {note ? <Text className={styles.trialTimelineNote}>{note}</Text> : null}
-            <Text className={styles.trialTimelineSource}>来自：本周计划打卡</Text>
+            <Text className={styles.trialTimelineSource}>
+              来自：{attempt.source === 'manual' ? '食物库补录' : '本周计划打卡'}
+            </Text>
           </View>
         )
       })}

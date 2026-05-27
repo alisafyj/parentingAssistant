@@ -24,6 +24,7 @@ import {
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
 import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
+import { LogRetroactiveTrialDto } from './dto/log-retroactive-trial.dto';
 import { SolidFoodTrialDetailQueryDto } from './dto/solid-food-trial-detail-query.dto';
 import {
   SolidFoodTrialFilter,
@@ -203,6 +204,7 @@ export interface SolidFoodTrialDetailView {
   attempts: SolidFoodTrialAttemptItem[];
 }
 
+const RETROACTIVE_MAX_DAYS = 30;
 const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 const ABNORMAL_REACTIONS = [
   SolidFoodReaction.RASH,
@@ -495,6 +497,136 @@ export class NutritionService {
       plan: this.toMealPlanItem(saved.mealPlan),
       feedingRecordId: saved.feedingRecord.id,
       showMedicalTip: ABNORMAL_REACTIONS.includes(reaction),
+    };
+  }
+
+  /**
+   * 食物库补录：用户忘记当天打卡时，事后记录已尝试食物。
+   * 若同日已有未打卡的同名计划，则合并为计划打卡。
+   */
+  async logRetroactiveTrial(
+    userId: string,
+    dto: LogRetroactiveTrialDto,
+  ): Promise<{
+    plan: MealPlanItemView;
+    feedingRecordId: string;
+    showMedicalTip: boolean;
+    foodKey: string;
+    linkedExistingPlan: boolean;
+  }> {
+    const baby = await this.resolveBaby(userId, dto.babyId);
+    this.assertSolidFoodReady(baby);
+
+    const food = await this.foodItemRepo.findOne({
+      where: { id: dto.foodItemId },
+    });
+    if (!food) {
+      throw new BusinessException(404, '食物不存在');
+    }
+
+    const eatenAt = new Date(dto.eatenAt);
+    NutritionService.assertRetroactiveEatenAt(eatenAt);
+    const planDateYmd = toYmd(eatenAt);
+    const eatPayload: EatMealPlanDto = {
+      reaction: dto.reaction,
+      grams: dto.grams,
+      spoons: dto.spoons,
+      eatenAt: dto.eatenAt,
+      reactionNote: dto.reactionNote,
+      note: dto.note,
+    };
+
+    const pendingPlan = await this.mealPlanRepo.findOne({
+      where: {
+        babyId: baby.id,
+        planDate: planDateYmd,
+        foodItemId: food.id,
+        status: MealPlanStatus.PLANNED,
+      },
+    });
+    if (pendingPlan) {
+      const linked = await this.eatPlan(userId, pendingPlan.id, eatPayload);
+      return {
+        ...linked,
+        foodKey: food.id,
+        linkedExistingPlan: true,
+      };
+    }
+
+    const triedStats = await this.buildFoodStats(baby.id);
+    const isNewFood = !triedStats.has(food.name);
+    const reaction = dto.reaction ?? SolidFoodReaction.NONE;
+    const ageMonth = monthAgeInt(baby.birthDate!);
+    const grams =
+      dto.grams ??
+      NutritionService.parseGramHint(food.firstTryAmount) ??
+      this.defaultAmount(ageMonth);
+
+    const saved = await this.dataSource.transaction(async (manager) => {
+      let mealPlan = manager.create(MealPlan, {
+        babyId: baby.id,
+        createdBy: userId,
+        foodItemId: food.id,
+        planDate: planDateYmd,
+        mealType: MealType.MORNING_SNACK,
+        foodName: food.name,
+        ingredients: [{ name: food.name, grams }],
+        amount: grams,
+        status: MealPlanStatus.EATEN,
+        source: MealPlanSource.MANUAL,
+        isNewFood,
+        reaction,
+        reactionNote: dto.reactionNote?.trim() || null,
+        eatenAt,
+        note: dto.note?.trim() || '食物库补录',
+      });
+      mealPlan = await manager.save(MealPlan, mealPlan);
+
+      const foodDetail = {
+        source: 'solid_food_plan',
+        mealPlanId: mealPlan.id,
+        foodItemId: food.id,
+        foodName: food.name,
+        grams,
+        spoons: dto.spoons ?? null,
+        reaction,
+        retroactive: true,
+      };
+      const feedingRecord = await manager.save(
+        FeedingRecord,
+        manager.create(FeedingRecord, {
+          babyId: baby.id,
+          type: FeedingRecordType.SOLID,
+          startTime: eatenAt,
+          endTime: null,
+          amount: null,
+          foodDetail,
+          note: dto.note?.trim() || null,
+        }),
+      );
+
+      mealPlan.feedingRecordId = feedingRecord.id;
+      await manager.save(MealPlan, mealPlan);
+
+      const fullPlan = await manager.findOne(MealPlan, {
+        where: { id: mealPlan.id },
+        relations: ['foodItem'],
+      });
+      return { mealPlan: fullPlan!, feedingRecord };
+    });
+
+    await Promise.all([
+      this.invalidateWeeklyCache(baby.id, startOfWeekMonday(eatenAt)),
+      this.invalidateFeedingSummary(baby.id, eatenAt),
+      this.invalidateHomeDashboard(baby.id),
+    ]);
+
+    return {
+      plan: this.toMealPlanItem(saved.mealPlan),
+      feedingRecordId: saved.feedingRecord.id,
+      showMedicalTip: ABNORMAL_REACTIONS.includes(reaction),
+      foodKey: food.id,
+      linkedExistingPlan: false,
     };
   }
 
@@ -832,7 +964,7 @@ export class NutritionService {
       photoNote: null,
       photoTakenAt: null,
       feedingRecordId: plan.feedingRecordId ?? null,
-      source: 'plan',
+      source: plan.source === MealPlanSource.MANUAL ? 'manual' : 'plan',
       planDate: plan.planDate,
     };
   }
@@ -854,6 +986,30 @@ export class NutritionService {
       return `name:${query.foodName}`;
     }
     throw new BusinessException(400, '请提供 foodKey、foodItemId 或 foodName');
+  }
+
+  private static assertRetroactiveEatenAt(eatenAt: Date): void {
+    const now = new Date();
+    if (eatenAt.getTime() > now.getTime() + 60_000) {
+      throw new BusinessException(400, '补录时间不能晚于当前时间');
+    }
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const minDate = addDays(todayStart, -RETROACTIVE_MAX_DAYS);
+    if (eatenAt < minDate) {
+      throw new BusinessException(400, '仅支持补录最近 30 天内的记录');
+    }
+  }
+
+  private static parseGramHint(value?: string | null): number | null {
+    if (!value) {
+      return null;
+    }
+    const matched = value.match(/(\d+)\s*g/i);
+    if (!matched) {
+      return null;
+    }
+    const grams = Number(matched[1]);
+    return Number.isFinite(grams) && grams > 0 ? grams : null;
   }
 
   private static matchTrialFilter(

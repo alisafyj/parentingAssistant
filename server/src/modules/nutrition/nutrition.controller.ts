@@ -17,6 +17,7 @@ import {
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
 import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
+import { LogRetroactiveTrialDto } from './dto/log-retroactive-trial.dto';
 import { SolidFoodTrialDetailQueryDto } from './dto/solid-food-trial-detail-query.dto';
 import { SolidFoodTrialRecordsQueryDto } from './dto/solid-food-trial-records-query.dto';
 import { SolidFoodWeeklyPlanQueryDto } from './dto/solid-food-weekly-plan-query.dto';
@@ -75,6 +76,15 @@ export class NutritionController {
     @Query() query: SolidFoodTrialRecordsQueryDto,
   ) {
     return this.nutritionService.getTrialRecords(user.userId, query);
+  }
+
+  /** 食物库补录已尝试（支持最近 30 天内）。 */
+  @Post('solid-food/trial-records/log')
+  logRetroactiveTrial(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: LogRetroactiveTrialDto,
+  ) {
+    return this.nutritionService.logRetroactiveTrial(user.userId, dto);
   }
 
   /** 标记计划已吃，并同步写入 feeding_records。 */

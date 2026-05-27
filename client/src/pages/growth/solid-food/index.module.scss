@@ -627,6 +627,170 @@
   line-height: 1.5;
 }
 
+.foodCardTrialRow {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 2rpx solid #f4efe6;
+}
+
+.foodCardTrialMeta {
+  display: block;
+  color: #9a9084;
+  font-size: 22rpx;
+}
+
+.foodCardLogRow {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 2rpx solid #f4efe6;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.foodCardInlineActions {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8rpx;
+}
+
+.foodCardInlineLink {
+  color: #a0886e;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+}
+
+.foodCardInlineDivider {
+  color: #d8cdc0;
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.logTrialMask {
+  z-index: 22;
+}
+
+.logTrialDrawer {
+  max-height: 78vh;
+}
+
+.logTrialScroll {
+  max-height: 52vh;
+}
+
+.logTrialFoodRow {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.logTrialFoodName {
+  color: #332c24;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.logTrialFieldRow {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.logTrialField {
+  flex: 1;
+  margin-bottom: 16rpx;
+}
+
+.logTrialLabel {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #857567;
+  font-size: 24rpx;
+}
+
+.logTrialPickerValue,
+.logTrialInput {
+  height: 72rpx;
+  padding: 0 20rpx;
+  border-radius: 18rpx;
+  background: #fff;
+  border: 2rpx solid #f2e4c8;
+  color: #3d342c;
+  font-size: 28rpx;
+  line-height: 72rpx;
+  box-sizing: border-box;
+}
+
+.logTrialTextarea {
+  width: 100%;
+  min-height: 120rpx;
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #fff;
+  border: 2rpx solid #f2e4c8;
+  color: #3d342c;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.logTrialFooter {
+  margin-top: 12rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.logTrialCancelBtn,
+.logTrialSubmitBtn {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.logTrialCancelBtn {
+  background: #f7f2ea;
+  color: #8d7864;
+}
+
+.logTrialSubmitBtn {
+  background: linear-gradient(180deg, #ff8a98 0%, #f15a68 100%);
+  color: #fff;
+}
+
+.logTrialSubmitDisabled {
+  opacity: 0.6;
+}
+
+.foodLibraryTrialsEntry {
+  margin-bottom: 8rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 18rpx;
+  background: #f3ffe8;
+  border: 2rpx solid #def0c8;
+}
+
+.foodLibraryTrialsEntryText {
+  color: #5f8a42;
+  font-size: 24rpx;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
 .emptyHint {
   min-height: 96rpx;
   padding: 24rpx 20rpx;

@@ -260,6 +260,27 @@ export function getSolidFoodTrialDetail(params: {
   )
 }
 
+export interface LogRetroactiveTrialPayload {
+  babyId?: string
+  foodItemId: string
+  eatenAt: string
+  reaction?: SolidFoodReaction
+  grams?: number
+  spoons?: number
+  reactionNote?: string
+  note?: string
+}
+
+export function logRetroactiveTrial(payload: LogRetroactiveTrialPayload): Promise<{
+  plan: MealPlanItemView
+  feedingRecordId: string
+  showMedicalTip: boolean
+  foodKey: string
+  linkedExistingPlan: boolean
+}> {
+  return post('/nutrition/solid-food/trial-records/log', payload)
+}
+
 export function eatSolidFoodPlan(
   planId: string,
   payload: EatMealPlanPayload,

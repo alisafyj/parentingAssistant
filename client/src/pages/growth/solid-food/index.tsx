@@ -9,6 +9,7 @@ import {
   generateSolidFoodWeeklyPlan,
   getSolidFoodWeeklyPlan,
   listSolidFoodItems,
+  logRetroactiveTrial,
   type FoodItemView,
   type SolidFoodReaction,
   type SolidFoodWeeklyPlanView,
@@ -16,6 +17,7 @@ import {
 import { useAppContext } from '../../../context/AppContext'
 import { FoodLibraryDrawer } from './components/FoodLibraryDrawer'
 import { FoodAvatar } from './components/FoodAvatar'
+import { LogTrialSheet } from './components/LogTrialSheet'
 import { SolidFoodPlanCard } from './components/SolidFoodPlanCard'
 import { TrialDetailDrawer } from './components/TrialDetailDrawer'
 import { TrialRecordsDrawer } from './components/TrialRecordsDrawer'
@@ -41,6 +43,8 @@ export default function SolidFoodPage() {
   const [trialsRefreshKey, setTrialsRefreshKey] = useState(0)
   const [keyword, setKeyword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [logTrialFood, setLogTrialFood] = useState<FoodItemView | null>(null)
+  const [logTrialSubmitting, setLogTrialSubmitting] = useState(false)
 
   const babyId = currentBaby?.id
 
@@ -185,6 +189,78 @@ export default function SolidFoodPage() {
     setTrialDetailFoodKey(null)
   }, [])
 
+  const handleViewTrialFromLibrary = useCallback((food: FoodItemView) => {
+    setLibraryOpen(false)
+    setTrialsOpen(true)
+    setTrialDetailFoodKey(food.id)
+    refreshTrials()
+  }, [refreshTrials])
+
+  const handleOpenAllTrialsFromLibrary = useCallback(() => {
+    setLibraryOpen(false)
+    setTrialsOpen(true)
+    setTrialDetailFoodKey(null)
+    refreshTrials()
+  }, [refreshTrials])
+
+  const handleOpenLogTrial = useCallback(
+    (food: FoodItemView) => {
+      if (requireLogin()) {
+        return
+      }
+      setLogTrialFood(food)
+    },
+    [requireLogin],
+  )
+
+  const handleCloseLogTrial = useCallback(() => {
+    if (logTrialSubmitting) {
+      return
+    }
+    setLogTrialFood(null)
+  }, [logTrialSubmitting])
+
+  const handleSubmitLogTrial = useCallback(
+    async (payload: {
+      eatenAt: string
+      reaction: SolidFoodReaction
+      grams?: number
+      note?: string
+    }) => {
+      if (!logTrialFood || requireLogin()) {
+        return
+      }
+      setLogTrialSubmitting(true)
+      try {
+        const result = await logRetroactiveTrial({
+          babyId,
+          foodItemId: logTrialFood.id,
+          eatenAt: payload.eatenAt,
+          reaction: payload.reaction,
+          grams: payload.grams,
+          note: payload.note,
+        })
+        setLogTrialFood(null)
+        void Taro.showToast({
+          title: result.linkedExistingPlan ? '已关联到计划并记录' : '补录成功',
+          icon: 'success',
+        })
+        if (result.showMedicalTip) {
+          void Taro.showModal({
+            title: '建议暂停该食物',
+            content: '已记录异常反应。若症状明显或持续，请及时咨询医生。',
+            showCancel: false,
+          })
+        }
+        await Promise.all([loadPlan(), loadFoods()])
+        refreshTrials()
+      } finally {
+        setLogTrialSubmitting(false)
+      }
+    },
+    [babyId, loadFoods, loadPlan, logTrialFood, refreshTrials, requireLogin],
+  )
+
   const handleOpenFoodLibraryFromTrial = useCallback(
     async (foodItemId: string) => {
       setTrialsOpen(false)
@@ -280,8 +356,19 @@ export default function SolidFoodPage() {
           onKeywordInput={handleKeywordInput}
           onSearch={() => void handleSearch()}
           onClose={handleCloseLibrary}
+          onViewTrialRecord={handleViewTrialFromLibrary}
+          onOpenAllTrials={handleOpenAllTrialsFromLibrary}
+          onLogTrial={handleOpenLogTrial}
         />
       ) : null}
+
+      <LogTrialSheet
+        food={logTrialFood}
+        open={Boolean(logTrialFood)}
+        submitting={logTrialSubmitting}
+        onClose={handleCloseLogTrial}
+        onSubmit={handleSubmitLogTrial}
+      />
 
       <TrialRecordsDrawer
         babyId={babyId}

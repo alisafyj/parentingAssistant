@@ -32,7 +32,7 @@ export function reactionLabel(reaction: SolidFoodReaction | null | undefined): s
   if (!reaction) {
     return '未记录'
   }
-  return REACTION_LABELS[reaction]
+  return REACTION_LABELS[reaction] ?? '未记录'
 }
 
 /** 反应对应 emoji */
@@ -77,4 +77,39 @@ export function formatDateTime(iso: string | null | undefined): string {
 /** 首次 · 最近 日期对 */
 export function formatFirstLastRange(firstAt: string, lastAt: string): string {
   return `${formatShortDate(firstAt)} 首次 · ${formatShortDate(lastAt)} 最近`
+}
+
+/** 格式化为 YYYY-MM-DD */
+export function formatYmd(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}
+
+/** 补录日期选择范围与默认值 */
+export function getRetroactiveDateDefaults(): {
+  minDate: string
+  maxDate: string
+  defaultDate: string
+  defaultTime: string
+} {
+  const now = new Date()
+  const maxDate = formatYmd(now)
+  const min = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  min.setDate(min.getDate() - 30)
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  yesterday.setDate(yesterday.getDate() - 1)
+  const defaultDate = formatYmd(yesterday)
+  const defaultTime = '12:00'
+  return {
+    minDate: formatYmd(min),
+    maxDate,
+    defaultDate,
+    defaultTime,
+  }
+}
+
+/** 合并日期与时间字符串为 ISO */
+export function combineDateTimeToIso(date: string, time: string): string {
+  return new Date(`${date}T${time}:00`).toISOString()
 }
