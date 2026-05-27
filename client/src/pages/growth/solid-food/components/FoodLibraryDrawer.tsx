@@ -1,5 +1,5 @@
 /**
- * 辅食食物库抽屉：搜索框 + 卡片式列表。
+ * 辅食食物库抽屉：搜索 + 适龄食物列表。
  */
 import { Input, ScrollView, Text, View } from '@tarojs/components'
 import type { FoodItemView } from '../../../../api/nutrition'
@@ -15,28 +15,21 @@ interface InputEvent {
 export interface FoodLibraryDrawerProps {
   keyword: string
   foods: FoodItemView[]
-  triedFoods: FoodItemView[]
   onKeywordInput: (event: InputEvent) => void
   onSearch: () => void
   onClose: () => void
 }
 
-function FoodLibraryCard({
-  food,
-  tried,
-}: {
-  food: FoodItemView
-  tried: boolean
-}) {
+function FoodLibraryCard({ food }: { food: FoodItemView }) {
   return (
     <View className={styles.foodCard}>
       <FoodAvatar name={food.name} category={food.category} size='md' />
       <View className={styles.foodCardBody}>
         <View className={styles.foodCardTop}>
           <Text className={styles.foodCardName}>{food.name}</Text>
-          {tried ? (
-            <View className={styles.triedBadge}>
-              <Text>已尝试 {food.triedCount} 次</Text>
+          {food.triedCount > 0 ? (
+            <View className={styles.triedOnceBadge}>
+              <Text>已尝试过</Text>
             </View>
           ) : (
             <View className={styles.newTryBadge}>
@@ -74,7 +67,6 @@ function EmptyHint({ text }: { text: string }) {
 export function FoodLibraryDrawer({
   keyword,
   foods,
-  triedFoods,
   onKeywordInput,
   onSearch,
   onClose,
@@ -109,27 +101,11 @@ export function FoodLibraryDrawer({
         <ScrollView scrollY className={styles.foodList} enhanced showScrollbar={false}>
           <View className={styles.sectionBlock}>
             <View className={styles.sectionHead}>
-              <Text className={styles.sectionTitle}>已尝试食物</Text>
-              <Text className={styles.sectionCount}>{triedFoods.length} 种</Text>
-            </View>
-            {triedFoods.length ? (
-              triedFoods.map((food) => (
-                <FoodLibraryCard key={`tried-${food.id}`} food={food} tried />
-              ))
-            ) : (
-              <EmptyHint text='还没有记录，完成打卡后会出现在这里' />
-            )}
-          </View>
-
-          <View className={styles.sectionBlock}>
-            <View className={styles.sectionHead}>
               <Text className={styles.sectionTitle}>可尝试食物</Text>
               <Text className={styles.sectionCount}>{foods.length} 种</Text>
             </View>
             {foods.length ? (
-              foods.map((food) => (
-                <FoodLibraryCard key={food.id} food={food} tried={false} />
-              ))
+              foods.map((food) => <FoodLibraryCard key={food.id} food={food} />)
             ) : (
               <EmptyHint text='没有匹配的食材，换个关键词试试' />
             )}

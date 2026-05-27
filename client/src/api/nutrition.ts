@@ -72,6 +72,83 @@ export interface MealPlanItemView {
   note: string | null
 }
 
+export type SolidFoodTrialSafetyStatus = 'safe' | 'observing' | 'paused'
+export type SolidFoodTrialFilter = 'all' | 'safe' | 'abnormal' | 'paused'
+
+export interface SolidFoodTrialRecordItem {
+  foodKey: string
+  foodItemId: string | null
+  foodName: string
+  category: FoodCategory | null
+  categoryLabel: string | null
+  coverUrl: string | null
+  trialCount: number
+  firstTriedAt: string
+  lastTriedAt: string
+  lastReaction: SolidFoodReaction | null
+  lastReactionLabel: string
+  safetyStatus: SolidFoodTrialSafetyStatus
+  hasPhoto: boolean
+  latestPhotoUrl: string | null
+  autoPlanEligible: boolean
+}
+
+export interface SolidFoodTrialRecordsView {
+  baby: {
+    id: string
+    name: string
+    ageMonth: number
+    ageLabel: string
+  }
+  summary: {
+    totalFoodCount: number
+    weekNewFoodCount: number
+    pausedCount: number
+    abnormalCount: number
+  }
+  list: SolidFoodTrialRecordItem[]
+  total: number
+  page: number
+  pageSize: number
+}
+
+export interface SolidFoodTrialAttemptItem {
+  id: string
+  eatenAt: string
+  weekdayLabel: string
+  reaction: SolidFoodReaction | null
+  reactionLabel: string
+  reactionNote: string | null
+  grams: number | null
+  spoons: number | null
+  note: string | null
+  isNewFood: boolean
+  photoUrl: string | null
+  photoNote: string | null
+  photoTakenAt: string | null
+  feedingRecordId: string | null
+  source: 'plan' | 'manual'
+  planDate: string
+}
+
+export interface SolidFoodTrialDetailView {
+  foodKey: string
+  foodItemId: string | null
+  foodName: string
+  categoryLabel: string | null
+  stageLabel: string | null
+  allergenLabel: string | null
+  coverUrl: string | null
+  safetyStatus: SolidFoodTrialSafetyStatus
+  trialCount: number
+  firstTriedAt: string
+  lastTriedAt: string
+  autoPlanEligible: boolean
+  introTip: string | null
+  prepareMethod: string | null
+  attempts: SolidFoodTrialAttemptItem[]
+}
+
 export interface SolidFoodWeeklyPlanView {
   baby: {
     id: string
@@ -102,6 +179,8 @@ export interface SolidFoodWeeklyPlanView {
     eatenCount: number
     newFoodCount: number
     triedFoodCount: number
+    pausedCount: number
+    abnormalCount: number
   }
   tips: string[]
   todayPlan: MealPlanItemView | null
@@ -157,6 +236,27 @@ export function listTriedSolidFoods(
   return get<{ list: FoodItemView[]; total: number }>(
     '/nutrition/solid-food/tried-foods',
     { babyId },
+  )
+}
+
+export function getSolidFoodTrialRecords(params: {
+  babyId?: string
+  filter?: SolidFoodTrialFilter
+  page?: number
+  pageSize?: number
+}): Promise<SolidFoodTrialRecordsView> {
+  return get<SolidFoodTrialRecordsView>('/nutrition/solid-food/trial-records', params)
+}
+
+export function getSolidFoodTrialDetail(params: {
+  babyId?: string
+  foodKey?: string
+  foodItemId?: string
+  foodName?: string
+}): Promise<SolidFoodTrialDetailView> {
+  return get<SolidFoodTrialDetailView>(
+    '/nutrition/solid-food/trial-records/detail',
+    params,
   )
 }
 

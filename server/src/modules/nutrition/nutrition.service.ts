@@ -24,6 +24,11 @@ import {
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
 import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
+import { SolidFoodTrialDetailQueryDto } from './dto/solid-food-trial-detail-query.dto';
+import {
+  SolidFoodTrialFilter,
+  SolidFoodTrialRecordsQueryDto,
+} from './dto/solid-food-trial-records-query.dto';
 import { SolidFoodWeeklyPlanQueryDto } from './dto/solid-food-weekly-plan-query.dto';
 import { FoodItem } from './entities/food-item.entity';
 import { MealPlan } from './entities/meal-plan.entity';
@@ -114,10 +119,88 @@ export interface SolidFoodWeeklyPlanView {
     eatenCount: number;
     newFoodCount: number;
     triedFoodCount: number;
+    pausedCount: number;
+    abnormalCount: number;
   };
   tips: string[];
   todayPlan: MealPlanItemView | null;
   plans: MealPlanItemView[];
+}
+
+export type SolidFoodTrialSafetyStatus = 'safe' | 'observing' | 'paused';
+
+export interface SolidFoodTrialRecordItem {
+  foodKey: string;
+  foodItemId: string | null;
+  foodName: string;
+  category: FoodCategory | null;
+  categoryLabel: string | null;
+  coverUrl: string | null;
+  trialCount: number;
+  firstTriedAt: string;
+  lastTriedAt: string;
+  lastReaction: SolidFoodReaction | null;
+  lastReactionLabel: string;
+  safetyStatus: SolidFoodTrialSafetyStatus;
+  hasPhoto: boolean;
+  latestPhotoUrl: string | null;
+  autoPlanEligible: boolean;
+}
+
+export interface SolidFoodTrialRecordsView {
+  baby: {
+    id: string;
+    name: string;
+    ageMonth: number;
+    ageLabel: string;
+  };
+  summary: {
+    totalFoodCount: number;
+    weekNewFoodCount: number;
+    pausedCount: number;
+    abnormalCount: number;
+  };
+  list: SolidFoodTrialRecordItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface SolidFoodTrialAttemptItem {
+  id: string;
+  eatenAt: string;
+  weekdayLabel: string;
+  reaction: SolidFoodReaction | null;
+  reactionLabel: string;
+  reactionNote: string | null;
+  grams: number | null;
+  spoons: number | null;
+  note: string | null;
+  isNewFood: boolean;
+  photoUrl: string | null;
+  photoNote: string | null;
+  photoTakenAt: string | null;
+  feedingRecordId: string | null;
+  source: 'plan' | 'manual';
+  planDate: string;
+}
+
+export interface SolidFoodTrialDetailView {
+  foodKey: string;
+  foodItemId: string | null;
+  foodName: string;
+  categoryLabel: string | null;
+  stageLabel: string | null;
+  allergenLabel: string | null;
+  coverUrl: string | null;
+  safetyStatus: SolidFoodTrialSafetyStatus;
+  trialCount: number;
+  firstTriedAt: string;
+  lastTriedAt: string;
+  autoPlanEligible: boolean;
+  introTip: string | null;
+  prepareMethod: string | null;
+  attempts: SolidFoodTrialAttemptItem[];
 }
 
 const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -240,9 +323,13 @@ export class NutritionService {
     userId: string,
     query: SolidFoodWeeklyPlanQueryDto,
   ): Promise<{ list: FoodItemView[]; total: number }> {
-    const baby = await this.resolveBaby(userId, query.babyId);
-    const stats = await this.buildFoodStats(baby.id);
-    const names = [...stats.keys()];
+    const result = await this.getTrialRecords(userId, {
+      babyId: query.babyId,
+      filter: SolidFoodTrialFilter.ALL,
+      page: 1,
+      pageSize: 100,
+    });
+    const names = result.list.map((item) => item.foodName);
     if (names.length === 0) {
       return { list: [], total: 0 };
     }
@@ -250,10 +337,90 @@ export class NutritionService {
       where: { name: In(names) },
       order: { sortOrder: 'ASC', createdAt: 'ASC' },
     });
+    const recordMap = new Map(result.list.map((item) => [item.foodName, item]));
     return {
-      list: foods.map((food) => this.toFoodItemView(food, stats.get(food.name))),
+      list: foods.map((food) => {
+        const record = recordMap.get(food.name);
+        return this.toFoodItemView(food, {
+          triedCount: record?.trialCount ?? 0,
+          lastReaction: record?.lastReaction ?? null,
+        });
+      }),
       total: foods.length,
     };
+  }
+
+  async getTrialRecords(
+    userId: string,
+    query: SolidFoodTrialRecordsQueryDto,
+  ): Promise<SolidFoodTrialRecordsView> {
+    const baby = await this.resolveBaby(userId, query.babyId);
+    const ageMonth = baby.birthDate ? monthAgeInt(baby.birthDate) : 0;
+    const weekAge = baby.birthDate ? computeWeekAge(baby.birthDate) : null;
+    const page = query.page ?? 1;
+    const pageSize = query.pageSize ?? 20;
+    const filter = query.filter ?? SolidFoodTrialFilter.ALL;
+
+    const aggregates = await this.buildTrialAggregates(baby.id);
+    const filtered = aggregates.filter((item) =>
+      NutritionService.matchTrialFilter(item, filter),
+    );
+    const total = filtered.length;
+    const list = filtered.slice((page - 1) * pageSize, page * pageSize);
+
+    const weekStart = startOfWeekMonday();
+    const weekEnd = addDays(weekStart, 6);
+    const weekStartYmd = toYmd(weekStart);
+    const weekEndYmd = toYmd(weekEnd);
+    const weekNewFoodCount = new Set(
+      aggregates
+        .flatMap((item) => item.plans)
+        .filter(
+          (plan) =>
+            plan.isNewFood &&
+            plan.planDate >= weekStartYmd &&
+            plan.planDate <= weekEndYmd,
+        )
+        .map((plan) => NutritionService.buildFoodKey(plan)),
+    ).size;
+
+    return {
+      baby: {
+        id: baby.id,
+        name: baby.name,
+        ageMonth,
+        ageLabel: weekAge
+          ? NutritionService.buildAgeLabel(ageMonth, weekAge.daysSinceBirth)
+          : `${ageMonth}个月`,
+      },
+      summary: {
+        totalFoodCount: aggregates.length,
+        weekNewFoodCount,
+        pausedCount: aggregates.filter((item) => item.safetyStatus === 'paused')
+          .length,
+        abnormalCount: aggregates.filter((item) =>
+          NutritionService.hasAbnormalReaction(item.lastReaction),
+        ).length,
+      },
+      list: list.map((item) => this.toTrialRecordItem(item)),
+      total,
+      page,
+      pageSize,
+    };
+  }
+
+  async getTrialDetail(
+    userId: string,
+    query: SolidFoodTrialDetailQueryDto,
+  ): Promise<SolidFoodTrialDetailView> {
+    const baby = await this.resolveBaby(userId, query.babyId);
+    const aggregates = await this.buildTrialAggregates(baby.id);
+    const targetKey = NutritionService.resolveTrialFoodKey(query);
+    const aggregate = aggregates.find((item) => item.foodKey === targetKey);
+    if (!aggregate) {
+      throw new BusinessException(404, '未找到该食物的排敏记录');
+    }
+    return this.toTrialDetailView(aggregate);
   }
 
   async eatPlan(
@@ -461,7 +628,7 @@ export class NutritionService {
       };
     });
     const weekAge = computeWeekAge(baby.birthDate!);
-    const triedStats = await this.buildFoodStats(baby.id);
+    const trialSummary = await this.buildTrialSummary(baby.id);
     return {
       baby: {
         id: baby.id,
@@ -485,7 +652,9 @@ export class NutritionService {
         eatenCount: items.filter((item) => item.status === MealPlanStatus.EATEN)
           .length,
         newFoodCount: items.filter((item) => item.isNewFood).length,
-        triedFoodCount: triedStats.size,
+        triedFoodCount: trialSummary.totalFoodCount,
+        pausedCount: trialSummary.pausedCount,
+        abnormalCount: trialSummary.abnormalCount,
       },
       tips: [
         '新食物建议连续观察 2-3 天，每次只新增一种。',
@@ -494,6 +663,237 @@ export class NutritionService {
       todayPlan: items.find((item) => item.planDate === todayYmd) ?? items[0] ?? null,
       plans: items,
     };
+  }
+
+  private async buildTrialSummary(babyId: string): Promise<{
+    totalFoodCount: number;
+    pausedCount: number;
+    abnormalCount: number;
+  }> {
+    const aggregates = await this.buildTrialAggregates(babyId);
+    return {
+      totalFoodCount: aggregates.length,
+      pausedCount: aggregates.filter((item) => item.safetyStatus === 'paused').length,
+      abnormalCount: aggregates.filter((item) =>
+        NutritionService.hasAbnormalReaction(item.lastReaction),
+      ).length,
+    };
+  }
+
+  private async buildTrialAggregates(babyId: string): Promise<
+    Array<{
+      foodKey: string;
+      foodItemId: string | null;
+      foodName: string;
+      category: FoodCategory | null;
+      categoryLabel: string | null;
+      coverUrl: string | null;
+      introTip: string | null;
+      prepareMethod: string | null;
+      stageLabel: string | null;
+      allergenLabel: string | null;
+      plans: MealPlan[];
+      trialCount: number;
+      firstTriedAt: Date;
+      lastTriedAt: Date;
+      lastReaction: SolidFoodReaction | null;
+      safetyStatus: SolidFoodTrialSafetyStatus;
+      hasPhoto: boolean;
+      latestPhotoUrl: string | null;
+      autoPlanEligible: boolean;
+    }>
+  > {
+    const eatenPlans = await this.mealPlanRepo.find({
+      where: { babyId, status: MealPlanStatus.EATEN },
+      relations: ['foodItem'],
+      order: { eatenAt: 'DESC', createdAt: 'DESC' },
+    });
+    const grouped = new Map<string, MealPlan[]>();
+    eatenPlans.forEach((plan) => {
+      const key = NutritionService.buildFoodKey(plan);
+      const current = grouped.get(key) ?? [];
+      current.push(plan);
+      grouped.set(key, current);
+    });
+
+    const aggregates = [...grouped.entries()].map(([foodKey, plans]) => {
+      const sorted = [...plans].sort(
+        (a, b) =>
+          (b.eatenAt?.getTime() ?? 0) - (a.eatenAt?.getTime() ?? 0),
+      );
+      const latest = sorted[0];
+      const oldest = sorted[sorted.length - 1];
+      const foodItem = latest.foodItem ?? oldest.foodItem ?? null;
+      const hasAbnormal = sorted.some((plan) =>
+        NutritionService.hasAbnormalReaction(plan.reaction ?? null),
+      );
+      const safetyStatus: SolidFoodTrialSafetyStatus = hasAbnormal
+        ? 'paused'
+        : 'safe';
+
+      return {
+        foodKey,
+        foodItemId: latest.foodItemId ?? foodItem?.id ?? null,
+        foodName: latest.foodName,
+        category: foodItem?.category ?? null,
+        categoryLabel: foodItem
+          ? NutritionService.categoryLabel(foodItem.category)
+          : null,
+        coverUrl: foodItem?.imageUrl ?? null,
+        introTip: foodItem?.introTip ?? null,
+        prepareMethod: foodItem?.prepareMethod ?? null,
+        stageLabel: foodItem
+          ? NutritionService.stageLabel(foodItem.stage)
+          : null,
+        allergenLabel: foodItem
+          ? NutritionService.allergenLabel(foodItem.allergenLevel)
+          : null,
+        plans: sorted,
+        trialCount: sorted.length,
+        firstTriedAt: oldest.eatenAt ?? oldest.createdAt,
+        lastTriedAt: latest.eatenAt ?? latest.createdAt,
+        lastReaction: latest.reaction ?? null,
+        safetyStatus,
+        hasPhoto: false,
+        latestPhotoUrl: null,
+        autoPlanEligible: !hasAbnormal,
+      };
+    });
+
+    return aggregates.sort(
+      (a, b) => b.lastTriedAt.getTime() - a.lastTriedAt.getTime(),
+    );
+  }
+
+  private toTrialRecordItem(
+    aggregate: Awaited<ReturnType<NutritionService['buildTrialAggregates']>>[number],
+  ): SolidFoodTrialRecordItem {
+    return {
+      foodKey: aggregate.foodKey,
+      foodItemId: aggregate.foodItemId,
+      foodName: aggregate.foodName,
+      category: aggregate.category,
+      categoryLabel: aggregate.categoryLabel,
+      coverUrl: aggregate.coverUrl,
+      trialCount: aggregate.trialCount,
+      firstTriedAt: aggregate.firstTriedAt.toISOString(),
+      lastTriedAt: aggregate.lastTriedAt.toISOString(),
+      lastReaction: aggregate.lastReaction,
+      lastReactionLabel: NutritionService.reactionLabel(aggregate.lastReaction),
+      safetyStatus: aggregate.safetyStatus,
+      hasPhoto: aggregate.hasPhoto,
+      latestPhotoUrl: aggregate.latestPhotoUrl,
+      autoPlanEligible: aggregate.autoPlanEligible,
+    };
+  }
+
+  private toTrialDetailView(
+    aggregate: Awaited<ReturnType<NutritionService['buildTrialAggregates']>>[number],
+  ): SolidFoodTrialDetailView {
+    return {
+      foodKey: aggregate.foodKey,
+      foodItemId: aggregate.foodItemId,
+      foodName: aggregate.foodName,
+      categoryLabel: aggregate.categoryLabel,
+      stageLabel: aggregate.stageLabel,
+      allergenLabel: aggregate.allergenLabel,
+      coverUrl: aggregate.coverUrl,
+      safetyStatus: aggregate.safetyStatus,
+      trialCount: aggregate.trialCount,
+      firstTriedAt: aggregate.firstTriedAt.toISOString(),
+      lastTriedAt: aggregate.lastTriedAt.toISOString(),
+      autoPlanEligible: aggregate.autoPlanEligible,
+      introTip: aggregate.introTip,
+      prepareMethod: aggregate.prepareMethod,
+      attempts: aggregate.plans.map((plan) => this.toTrialAttemptItem(plan)),
+    };
+  }
+
+  private toTrialAttemptItem(plan: MealPlan): SolidFoodTrialAttemptItem {
+    const eatenAt = plan.eatenAt ?? plan.createdAt;
+    const date = NutritionService.parseYmd(plan.planDate);
+    const spoons =
+      typeof plan.ingredients?.[0]?.spoons === 'number'
+        ? (plan.ingredients[0].spoons as number)
+        : null;
+
+    return {
+      id: plan.id,
+      eatenAt: eatenAt.toISOString(),
+      weekdayLabel: WEEKDAY_LABELS[date.getDay()],
+      reaction: plan.reaction ?? null,
+      reactionLabel: NutritionService.reactionLabel(plan.reaction ?? null),
+      reactionNote: plan.reactionNote ?? null,
+      grams: plan.amount ?? null,
+      spoons,
+      note: plan.note ?? null,
+      isNewFood: plan.isNewFood,
+      photoUrl: null,
+      photoNote: null,
+      photoTakenAt: null,
+      feedingRecordId: plan.feedingRecordId ?? null,
+      source: 'plan',
+      planDate: plan.planDate,
+    };
+  }
+
+  private static buildFoodKey(plan: Pick<MealPlan, 'foodItemId' | 'foodName'>): string {
+    return plan.foodItemId ?? `name:${plan.foodName}`;
+  }
+
+  private static resolveTrialFoodKey(
+    query: SolidFoodTrialDetailQueryDto,
+  ): string {
+    if (query.foodKey) {
+      return query.foodKey;
+    }
+    if (query.foodItemId) {
+      return query.foodItemId;
+    }
+    if (query.foodName) {
+      return `name:${query.foodName}`;
+    }
+    throw new BusinessException(400, '请提供 foodKey、foodItemId 或 foodName');
+  }
+
+  private static matchTrialFilter(
+    aggregate: Awaited<ReturnType<NutritionService['buildTrialAggregates']>>[number],
+    filter: SolidFoodTrialFilter,
+  ): boolean {
+    switch (filter) {
+      case SolidFoodTrialFilter.SAFE:
+        return aggregate.safetyStatus === 'safe';
+      case SolidFoodTrialFilter.ABNORMAL:
+        return aggregate.plans.some((plan) =>
+          NutritionService.hasAbnormalReaction(plan.reaction ?? null),
+        );
+      case SolidFoodTrialFilter.PAUSED:
+        return aggregate.safetyStatus === 'paused';
+      case SolidFoodTrialFilter.ALL:
+      default:
+        return true;
+    }
+  }
+
+  private static hasAbnormalReaction(
+    reaction: SolidFoodReaction | null,
+  ): boolean {
+    return reaction !== null && ABNORMAL_REACTIONS.includes(reaction);
+  }
+
+  private static reactionLabel(reaction: SolidFoodReaction | null): string {
+    const labels: Record<SolidFoodReaction, string> = {
+      [SolidFoodReaction.NONE]: '无异常',
+      [SolidFoodReaction.REFUSE]: '拒食',
+      [SolidFoodReaction.RASH]: '皮疹',
+      [SolidFoodReaction.VOMIT]: '呕吐',
+      [SolidFoodReaction.DIARRHEA]: '腹泻',
+      [SolidFoodReaction.OTHER]: '其他异常',
+    };
+    if (!reaction) {
+      return '未记录';
+    }
+    return labels[reaction];
   }
 
   private async buildFoodStats(

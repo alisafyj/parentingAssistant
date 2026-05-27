@@ -9,7 +9,6 @@ import {
   generateSolidFoodWeeklyPlan,
   getSolidFoodWeeklyPlan,
   listSolidFoodItems,
-  listTriedSolidFoods,
   type FoodItemView,
   type SolidFoodReaction,
   type SolidFoodWeeklyPlanView,
@@ -18,6 +17,8 @@ import { useAppContext } from '../../../context/AppContext'
 import { FoodLibraryDrawer } from './components/FoodLibraryDrawer'
 import { FoodAvatar } from './components/FoodAvatar'
 import { SolidFoodPlanCard } from './components/SolidFoodPlanCard'
+import { TrialDetailDrawer } from './components/TrialDetailDrawer'
+import { TrialRecordsDrawer } from './components/TrialRecordsDrawer'
 import { buildPlanByDate, extractFoodNames } from './food-avatar'
 import styles from './index.module.scss'
 import { GUEST_FOOD_ITEMS, createGuestSolidFoodPlan } from './sample-solid-food'
@@ -32,10 +33,12 @@ export default function SolidFoodPage() {
   const { currentBaby, isGuest, setCurrentBaby } = useAppContext()
   const [plan, setPlan] = useState<SolidFoodWeeklyPlanView | null>(null)
   const [foods, setFoods] = useState<FoodItemView[]>([])
-  const [triedFoods, setTriedFoods] = useState<FoodItemView[]>([])
   const [selectedDate, setSelectedDate] = useState('')
   const [selectedReaction, setSelectedReaction] = useState<SolidFoodReaction>('none')
   const [libraryOpen, setLibraryOpen] = useState(false)
+  const [trialsOpen, setTrialsOpen] = useState(false)
+  const [trialDetailFoodKey, setTrialDetailFoodKey] = useState<string | null>(null)
+  const [trialsRefreshKey, setTrialsRefreshKey] = useState(0)
   const [keyword, setKeyword] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -61,15 +64,14 @@ export default function SolidFoodPage() {
   const loadFoods = useCallback(async () => {
     if (isGuest) {
       setFoods(GUEST_FOOD_ITEMS)
-      setTriedFoods(GUEST_FOOD_ITEMS.filter((item) => item.triedCount > 0))
       return
     }
-    const [foodResult, triedResult] = await Promise.all([
-      listSolidFoodItems({ babyId, keyword: keyword || undefined, pageSize: 60 }),
-      listTriedSolidFoods(babyId),
-    ])
+    const foodResult = await listSolidFoodItems({
+      babyId,
+      keyword: keyword || undefined,
+      pageSize: 60,
+    })
     setFoods(foodResult.list)
-    setTriedFoods(triedResult.list)
   }, [babyId, isGuest, keyword])
 
   const loadPlan = useCallback(async () => {
@@ -96,6 +98,10 @@ export default function SolidFoodPage() {
       setLoading(false)
     }
   }, [babyId, isGuest, setCurrentBaby])
+
+  const refreshTrials = useCallback(() => {
+    setTrialsRefreshKey((value) => value + 1)
+  }, [])
 
   useDidShow(() => {
     void loadPlan()
@@ -141,7 +147,8 @@ export default function SolidFoodPage() {
       })
     }
     await loadPlan()
-  }, [currentPlan, loadPlan, requireLogin, selectedReaction])
+    refreshTrials()
+  }, [currentPlan, loadPlan, refreshTrials, requireLogin, selectedReaction])
 
   const handleGenerate = useCallback(async () => {
     if (requireLogin()) {
@@ -160,6 +167,34 @@ export default function SolidFoodPage() {
   const handleCloseLibrary = useCallback(() => {
     setLibraryOpen(false)
   }, [])
+
+  const handleOpenTrials = useCallback(() => {
+    setTrialsOpen(true)
+  }, [])
+
+  const handleCloseTrials = useCallback(() => {
+    setTrialsOpen(false)
+    setTrialDetailFoodKey(null)
+  }, [])
+
+  const handleSelectTrialFood = useCallback((foodKey: string) => {
+    setTrialDetailFoodKey(foodKey)
+  }, [])
+
+  const handleBackTrialDetail = useCallback(() => {
+    setTrialDetailFoodKey(null)
+  }, [])
+
+  const handleOpenFoodLibraryFromTrial = useCallback(
+    async (foodItemId: string) => {
+      setTrialsOpen(false)
+      setTrialDetailFoodKey(null)
+      setLibraryOpen(true)
+      await loadFoods()
+      void foodItemId
+    },
+    [loadFoods],
+  )
 
   const handleKeywordInput = useCallback((event: InputEvent) => {
     setKeyword(event.detail.value)
@@ -226,13 +261,14 @@ export default function SolidFoodPage() {
           onReaction={handleReaction}
           onEat={() => void handleEat()}
           onPhoto={handlePhoto}
+          onOpenTrials={handleOpenTrials}
         />
       </ScrollView>
 
       <View className={styles.libraryButton} onClick={() => void handleOpenLibrary()}>
         <Text className={styles.libraryIcon}>⌕</Text>
         <View className={styles.libraryTextWrap}>
-          <Text className={styles.libraryLine}>查看食物库</Text>
+          <Text className={styles.libraryLine}>食物库</Text>
           <Text className={styles.libraryLine}>搜索</Text>
         </View>
       </View>
@@ -241,12 +277,31 @@ export default function SolidFoodPage() {
         <FoodLibraryDrawer
           keyword={keyword}
           foods={foods}
-          triedFoods={triedFoods}
           onKeywordInput={handleKeywordInput}
           onSearch={() => void handleSearch()}
           onClose={handleCloseLibrary}
         />
       ) : null}
+
+      <TrialRecordsDrawer
+        babyId={babyId}
+        isGuest={isGuest}
+        open={trialsOpen}
+        refreshKey={trialsRefreshKey}
+        onClose={handleCloseTrials}
+        onSelectFood={handleSelectTrialFood}
+        onRequireLogin={requireLogin}
+      />
+
+      <TrialDetailDrawer
+        babyId={babyId}
+        isGuest={isGuest}
+        foodKey={trialDetailFoodKey}
+        refreshKey={trialsRefreshKey}
+        onBack={handleBackTrialDetail}
+        onClose={handleCloseTrials}
+        onOpenFoodLibrary={handleOpenFoodLibraryFromTrial}
+      />
 
       {loading ? (
         <View className={styles.loadingLayer}>

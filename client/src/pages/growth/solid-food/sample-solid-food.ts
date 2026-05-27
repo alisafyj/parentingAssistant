@@ -4,6 +4,9 @@
 import type {
   FoodItemView,
   MealPlanItemView,
+  SolidFoodTrialDetailView,
+  SolidFoodTrialFilter,
+  SolidFoodTrialRecordsView,
   SolidFoodWeeklyPlanView,
 } from '../../../api/nutrition'
 
@@ -88,7 +91,9 @@ export function createGuestSolidFoodPlan(): SolidFoodWeeklyPlanView {
       plannedCount: plans.length,
       eatenCount: 2,
       newFoodCount: 4,
-      triedFoodCount: 15,
+      triedFoodCount: 2,
+      pausedCount: 0,
+      abnormalCount: 0,
     },
     tips: ['胡萝卜需蒸熟后打成细腻泥状，与米粉混合喂养。'],
     todayPlan: plans[2],
@@ -130,3 +135,109 @@ export const GUEST_FOOD_ITEMS: FoodItemView[] = [
     lastReaction: null,
   },
 ]
+
+const GUEST_TRIAL_LIST = [
+  {
+    foodKey: 'rice',
+    foodItemId: 'rice',
+    foodName: '高铁米粉',
+    category: 'grain' as const,
+    categoryLabel: '谷物主食',
+    coverUrl: null,
+    trialCount: 2,
+    firstTriedAt: buildDate(0).date.toISOString(),
+    lastTriedAt: buildDate(1).date.toISOString(),
+    lastReaction: 'none' as const,
+    lastReactionLabel: '无异常',
+    safetyStatus: 'safe' as const,
+    hasPhoto: false,
+    latestPhotoUrl: null,
+    autoPlanEligible: true,
+  },
+  {
+    foodKey: 'carrot',
+    foodItemId: 'carrot',
+    foodName: '胡萝卜泥',
+    category: 'vegetable' as const,
+    categoryLabel: '蔬菜',
+    coverUrl: null,
+    trialCount: 1,
+    firstTriedAt: buildDate(0).date.toISOString(),
+    lastTriedAt: buildDate(0).date.toISOString(),
+    lastReaction: 'none' as const,
+    lastReactionLabel: '无异常',
+    safetyStatus: 'safe' as const,
+    hasPhoto: false,
+    latestPhotoUrl: null,
+    autoPlanEligible: true,
+  },
+]
+
+export function createGuestTrialRecords(
+  filter: SolidFoodTrialFilter = 'all',
+): SolidFoodTrialRecordsView {
+  const list =
+    filter === 'all'
+      ? GUEST_TRIAL_LIST
+      : filter === 'safe'
+        ? GUEST_TRIAL_LIST
+        : []
+  return {
+    baby: {
+      id: 'guest-baby',
+      name: '小汤圆',
+      ageMonth: 6,
+      ageLabel: '6个月第1周',
+    },
+    summary: {
+      totalFoodCount: GUEST_TRIAL_LIST.length,
+      weekNewFoodCount: 2,
+      pausedCount: 0,
+      abnormalCount: 0,
+    },
+    list,
+    total: list.length,
+    page: 1,
+    pageSize: 50,
+  }
+}
+
+export function createGuestTrialDetail(foodKey: string): SolidFoodTrialDetailView {
+  const item = GUEST_TRIAL_LIST.find((entry) => entry.foodKey === foodKey) ?? GUEST_TRIAL_LIST[0]
+  return {
+    foodKey: item.foodKey,
+    foodItemId: item.foodItemId,
+    foodName: item.foodName,
+    categoryLabel: item.categoryLabel,
+    stageLabel: '细腻泥糊',
+    allergenLabel: '低敏',
+    coverUrl: null,
+    safetyStatus: item.safetyStatus,
+    trialCount: item.trialCount,
+    firstTriedAt: item.firstTriedAt,
+    lastTriedAt: item.lastTriedAt,
+    autoPlanEligible: item.autoPlanEligible,
+    introTip: '示例数据：登录后可查看真实排敏记录。',
+    prepareMethod: null,
+    attempts: [
+      {
+        id: `${item.foodKey}-attempt-1`,
+        eatenAt: item.lastTriedAt,
+        weekdayLabel: '周一',
+        reaction: item.lastReaction,
+        reactionLabel: item.lastReactionLabel,
+        reactionNote: null,
+        grams: 15,
+        spoons: null,
+        note: '示例打卡记录',
+        isNewFood: true,
+        photoUrl: null,
+        photoNote: null,
+        photoTakenAt: null,
+        feedingRecordId: null,
+        source: 'plan',
+        planDate: buildDate(0).ymd,
+      },
+    ],
+  }
+}

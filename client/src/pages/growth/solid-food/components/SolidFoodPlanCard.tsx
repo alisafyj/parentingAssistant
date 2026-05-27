@@ -40,6 +40,7 @@ export interface SolidFoodPlanCardProps {
   onReaction: (reaction: SolidFoodReaction) => void
   onEat: () => void
   onPhoto: () => void
+  onOpenTrials: () => void
 }
 
 export function SolidFoodPlanCard({
@@ -49,6 +50,7 @@ export function SolidFoodPlanCard({
   onReaction,
   onEat,
   onPhoto,
+  onOpenTrials,
 }: SolidFoodPlanCardProps) {
   const foodNames = extractFoodNames(currentPlan)
 
@@ -121,12 +123,23 @@ export function SolidFoodPlanCard({
         <Text className={styles.infoIcon}>💡</Text>
         <Text>建议：{currentPlan?.introTip ?? plan?.tips[0] ?? '少量尝试，观察宝宝反应。'}</Text>
       </View>
-      <View className={`${styles.infoCard} ${styles.progressCard}`}>
+      <View
+        className={`${styles.infoCard} ${styles.progressCard} ${styles.progressCardClickable}`}
+        onClick={onOpenTrials}
+      >
         <Text className={styles.infoIcon}>▮</Text>
-        <Text>
-          排敏进度：本周已尝试 {plan?.progress.newFoodCount ?? 0} 种新食物，累计{' '}
-          {plan?.progress.triedFoodCount ?? 0} 种。
-        </Text>
+        <View className={styles.progressCardBody}>
+          <Text>
+            排敏进度：本周新食物 {plan?.progress.newFoodCount ?? 0} 种 · 累计已尝试{' '}
+            {plan?.progress.triedFoodCount ?? 0} 种
+          </Text>
+          {(plan?.progress.pausedCount ?? 0) > 0 ? (
+            <Text className={styles.progressSub}>
+              其中 {plan?.progress.pausedCount} 种需观察或已暂停
+            </Text>
+          ) : null}
+        </View>
+        <Text className={styles.progressChevron}>›</Text>
       </View>
       <View className={`${styles.infoCard} ${styles.aiCard}`}>
         <Text className={styles.infoIcon}>🤖</Text>

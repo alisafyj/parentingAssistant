@@ -17,6 +17,8 @@ import {
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
 import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
+import { SolidFoodTrialDetailQueryDto } from './dto/solid-food-trial-detail-query.dto';
+import { SolidFoodTrialRecordsQueryDto } from './dto/solid-food-trial-records-query.dto';
 import { SolidFoodWeeklyPlanQueryDto } from './dto/solid-food-weekly-plan-query.dto';
 import { NutritionService } from './nutrition.service';
 
@@ -48,13 +50,31 @@ export class NutritionController {
     return this.nutritionService.listFoods(user.userId, query);
   }
 
-  /** 已尝试食物列表。 */
+  /** 已尝试食物列表（兼容旧版，建议改用 trial-records）。 */
   @Get('solid-food/tried-foods')
   getTriedFoods(
     @CurrentUser() user: AuthUser,
     @Query() query: SolidFoodWeeklyPlanQueryDto,
   ) {
     return this.nutritionService.getTriedFoods(user.userId, query);
+  }
+
+  /** 排敏记录：按食物聚合的尝试列表。 */
+  @Get('solid-food/trial-records/detail')
+  getTrialDetail(
+    @CurrentUser() user: AuthUser,
+    @Query() query: SolidFoodTrialDetailQueryDto,
+  ) {
+    return this.nutritionService.getTrialDetail(user.userId, query);
+  }
+
+  /** 排敏记录列表。 */
+  @Get('solid-food/trial-records')
+  getTrialRecords(
+    @CurrentUser() user: AuthUser,
+    @Query() query: SolidFoodTrialRecordsQueryDto,
+  ) {
+    return this.nutritionService.getTrialRecords(user.userId, query);
   }
 
   /** 标记计划已吃，并同步写入 feeding_records。 */
