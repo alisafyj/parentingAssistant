@@ -10,6 +10,7 @@ import {
   type BabyProfileMode,
   type CreateBabyPayload,
 } from '../../../../api/baby'
+import { MAX_BABY_COUNT } from '../../../../constants/baby'
 import { useAppContext } from '../../../../context/AppContext'
 import type { CalendarCell, CreateBabyStep } from '../types'
 import {
@@ -52,8 +53,8 @@ export function useBabyCreate() {
   }
 
   function handleAddBaby(): void {
-    if (babyNames.length >= 8) {
-      void Taro.showToast({ title: '最多可一次添加 8 个宝宝', icon: 'none' })
+    if (babyNames.length >= MAX_BABY_COUNT) {
+      void Taro.showToast({ title: `最多可一次添加 ${MAX_BABY_COUNT} 个宝宝`, icon: 'none' })
       return
     }
     setBabyNames((prev) => [...prev, ''])

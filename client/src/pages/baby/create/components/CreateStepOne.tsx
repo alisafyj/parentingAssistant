@@ -4,6 +4,7 @@
 import { Input, Text, View } from '@tarojs/components'
 import { MediaImage } from '../../../../components/base/MediaImage'
 import type { BabyGender, BabyProfileMode } from '../../../../api/baby'
+import { MAX_BABY_COUNT } from '../../../../constants/baby'
 import { GENDER_OPTIONS, WEEKDAYS } from '../constants'
 import type { CalendarCell } from '../types'
 import styles from '../index.module.scss'
@@ -164,10 +165,12 @@ export function CreateStepOne({
         </View>
       </View>
 
-      <View className={styles.addBaby} onClick={onAddBaby}>
-        <Text className={styles.addBabyPlus}>＋</Text>
-        <Text>添加另一个宝宝（双胞胎 / 多胞胎）</Text>
-      </View>
+      {babyNames.length < MAX_BABY_COUNT ? (
+        <View className={styles.addBaby} onClick={onAddBaby}>
+          <Text className={styles.addBabyPlus}>＋</Text>
+          <Text>添加另一个宝宝（双胞胎 / 多胞胎）</Text>
+        </View>
+      ) : null}
 
       <View
         className={canGoNext ? styles.primaryButton : styles.primaryButtonDisabled}

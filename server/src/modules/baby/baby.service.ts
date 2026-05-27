@@ -10,6 +10,7 @@ import { BabyMemberRole } from './enums/baby-member-role.enum';
 import { BabyProfileMode } from './enums/baby-profile-mode.enum';
 import { BabyMember } from './entities/baby-member.entity';
 import { Baby } from './entities/baby.entity';
+import { MAX_BABY_COUNT_PER_USER } from './constants/baby-limit.constant';
 
 /** GET /baby/:id/week-age 响应体（由全局拦截器再包一层信封） */
 export interface BabyWeekAgeView {
@@ -111,6 +112,16 @@ export class BabyService {
     dto: CreateBabyDto,
   ): Promise<CreateBabyProfilesResult> {
     this.validateCreateDates(dto);
+
+    const ownedCount = await this.babyRepo.count({
+      where: { createdBy: userId },
+    });
+    if (ownedCount + dto.babies.length > MAX_BABY_COUNT_PER_USER) {
+      throw new BusinessException(
+        400,
+        `最多可管理 ${MAX_BABY_COUNT_PER_USER} 个宝宝`,
+      );
+    }
 
     const result = await this.dataSource.transaction(async (manager) => {
       const babies: BabyCreatedItem[] = [];

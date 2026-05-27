@@ -13,6 +13,7 @@ import {
   CUSTOM_TAB_BAR_INDEX,
   useCustomTabBarSelected,
 } from '../../utils/custom-tab-bar'
+import { MAX_BABY_COUNT } from '../../constants/baby'
 import { FONT_SCALE_CLASS_MAP, type AppFontScale } from '../../utils/font-scale'
 import styles from './index.module.scss'
 
@@ -100,6 +101,8 @@ export default function MinePage() {
     [babies, currentBaby?.id],
   )
 
+  const canAddBaby = babies.length < MAX_BABY_COUNT
+
   const loadBabies = useCallback(async () => {
     if (isGuest) {
       setBabies([])
@@ -107,11 +110,15 @@ export default function MinePage() {
     }
     const data = await listBabies()
     setBabies(data)
-    if (!currentBaby?.id && data[0]) {
+    const matched = currentBaby?.id
+      ? data.find((baby) => baby.id === currentBaby.id)
+      : undefined
+    const nextBaby = matched ?? data[0]
+    if (nextBaby && nextBaby.id !== currentBaby?.id) {
       setCurrentBaby({
-        id: data[0].id,
-        name: data[0].name,
-        gender: data[0].gender,
+        id: nextBaby.id,
+        name: nextBaby.name,
+        gender: nextBaby.gender,
       })
     }
   }, [currentBaby?.id, isGuest, setCurrentBaby])
@@ -157,13 +164,36 @@ export default function MinePage() {
     [setCurrentBaby],
   )
 
+  const openBabyCreate = useCallback(() => {
+    if (babies.length >= MAX_BABY_COUNT) {
+      void Taro.showToast({ title: `最多添加 ${MAX_BABY_COUNT} 个宝宝`, icon: 'none' })
+      return
+    }
+    void Taro.navigateTo({ url: '/pages/baby/create/index' })
+  }, [babies.length])
+
   const openBabyEdit = useCallback(() => {
     if (!activeBaby) {
-      void Taro.navigateTo({ url: '/pages/baby/create/index' })
+      openBabyCreate()
       return
     }
     void Taro.navigateTo({ url: `/pages/mine/baby-edit/index?babyId=${activeBaby.id}` })
-  }, [activeBaby])
+  }, [activeBaby, openBabyCreate])
+
+  const openBabyPicker = useCallback(() => {
+    if (babies.length <= 1) {
+      return
+    }
+    void Taro.showActionSheet({
+      itemList: babies.map((baby) => baby.name),
+      success: (result) => {
+        const baby = babies[result.tapIndex]
+        if (baby) {
+          selectBaby(baby)
+        }
+      },
+    })
+  }, [babies, selectBaby])
 
   const setFont = useCallback(
     (scale: AppFontScale) => {
@@ -242,7 +272,7 @@ export default function MinePage() {
       <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
         <View className={styles.tabContent}>
           <View className={styles.profileCard}>
-            <View className={styles.avatarWrap}>
+            <View className={styles.avatarWrap} onClick={openBabyPicker}>
               <MediaImage className={styles.avatar} src={activeBaby?.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
               <MediaImage className={styles.cameraIcon} src='/assets/mine/profile_camera_icon.png' mode='aspectFit' />
             </View>
@@ -264,18 +294,13 @@ export default function MinePage() {
               <Text>编辑</Text>
             </View>
 
-            <View className={styles.babySwitcher}>
-              {babies.map((baby) => (
-                <View key={baby.id} className={styles.babyThumbWrap} onClick={() => selectBaby(baby)}>
-                  <MediaImage className={styles.babyThumb} src={baby.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
-                  {baby.id === activeBaby?.id ? <Text className={styles.babyThumbCheck}>✓</Text> : null}
+            {canAddBaby ? (
+              <View className={styles.babySwitcher}>
+                <View className={styles.addBabyButton} onClick={openBabyCreate}>
+                  <Text className={styles.addBabyPlus}>＋</Text>
                 </View>
-              ))}
-              <View className={styles.addBaby} onClick={() => void Taro.navigateTo({ url: '/pages/baby/create/index' })}>
-                <Text className={styles.addBabyPlus}>＋</Text>
-                <Text>添加宝宝</Text>
               </View>
-            </View>
+            ) : null}
           </View>
 
           <View className={styles.reportCard}>

@@ -185,24 +185,24 @@
   font-weight: 900;
 }
 
-.addBaby {
+.addBabyButton {
+  width: 70rpx;
+  height: 70rpx;
   display: flex;
   align-items: center;
-  gap: 18rpx;
-  margin-left: 6rpx;
-  color: #92909d;
-  font-size: calc(25rpx * var(--app-font-scale, 1));
+  justify-content: center;
+  border-radius: 50%;
+  border: 2rpx solid #f3d7df;
+  background: #fff5f7;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .addBabyPlus {
-  width: 68rpx;
-  height: 68rpx;
-  line-height: 64rpx;
-  text-align: center;
-  border-radius: 50%;
-  border: 2rpx dashed #e7dbe1;
   color: #e15f76;
   font-size: 38rpx;
+  line-height: 1;
+  font-weight: 500;
 }
 
 .reportCard,

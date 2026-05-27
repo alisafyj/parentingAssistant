@@ -23,6 +23,7 @@ import {
   type AppFontScale,
 } from '../utils/font-scale'
 import { mediaUrl, setMediaCdnBaseUrl } from '../utils/media-url'
+import { resolveCurrentBaby } from '../utils/resolve-current-baby'
 import {
   clearPersistedAuth,
   persistLoginSuccess,
@@ -131,6 +132,27 @@ export function AppProvider({ children }: PropsWithChildren) {
       Taro.removeStorageSync(STORAGE_CURRENT_BABY)
     }
   }, [])
+
+  /** 登录态下校验本地 currentBaby，避免已删除宝宝 id 继续被各 Tab 使用 */
+  useEffect(() => {
+    if (isGuest || !accessToken) {
+      return
+    }
+    let cancelled = false
+    void resolveCurrentBaby(readAuthSnapshot().currentBaby)
+      .then((resolved) => {
+        if (cancelled || !resolved?.fallbackFromStale) {
+          return
+        }
+        setCurrentBaby(resolved.state)
+      })
+      .catch(() => {
+        /* 网络失败时保留本地缓存，由各页 load 时再兜底 */
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [accessToken, isGuest, setCurrentBaby])
 
   const setFontScale = useCallback((scale: AppFontScale) => {
     setFontScaleState(scale)

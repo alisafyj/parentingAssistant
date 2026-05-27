@@ -3,7 +3,6 @@
  */
 import Taro, { useDidShow, usePullDownRefresh } from '@tarojs/taro'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { listBabies } from '../../../api/baby'
 import {
   createFeedingRecord,
   createGrowthRecord,
@@ -17,6 +16,7 @@ import {
 } from '../../../api/growth'
 import { useAppContext } from '../../../context/AppContext'
 import { ApiBusinessError } from '../../../types/api'
+import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
 import {
   enqueueGrowthOfflineRecord,
   flushGrowthOfflineQueue,
@@ -67,18 +67,15 @@ export function useGrowthPage() {
         setLoading(true)
       }
       try {
-        let nextBabyId = currentBaby?.id
-        if (!nextBabyId) {
-          const babies = await listBabies()
-          const first = babies[0]
-          if (!first) {
-            void Taro.reLaunch({ url: '/pages/baby/create/index' })
-            return
-          }
-          nextBabyId = first.id
-          setCurrentBaby({ id: first.id, name: first.name, gender: first.gender })
+        const resolved = await resolveCurrentBaby(currentBaby)
+        if (!resolved) {
+          void Taro.reLaunch({ url: '/pages/baby/create/index' })
+          return
         }
-        const data = await getGrowthDashboard({ babyId: nextBabyId })
+        if (resolved.fallbackFromStale) {
+          setCurrentBaby(resolved.state)
+        }
+        const data = await getGrowthDashboard({ babyId: resolved.baby.id })
         setDashboard(data)
         setCurrentBaby({
           id: data.baby.id,

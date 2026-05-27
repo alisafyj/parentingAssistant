@@ -3,7 +3,6 @@
  */
 import Taro, { useDidShow, usePullDownRefresh } from '@tarojs/taro'
 import { useCallback, useState } from 'react'
-import { listBabies } from '../../../api/baby'
 import {
   achieveMilestone,
   getHomeDashboard,
@@ -11,6 +10,7 @@ import {
   type HomeDashboard,
 } from '../../../api/home'
 import { useAppContext } from '../../../context/AppContext'
+import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
 
 export interface UseHomePageResult {
   isGuest: boolean
@@ -46,19 +46,19 @@ export function useHomePage(): UseHomePageResult {
         setLoading(true)
       }
       try {
-        let babyId = currentBaby?.id
-        if (!babyId) {
-          const babies = await listBabies()
-          const first = babies[0]
-          if (!first) {
-            void Taro.reLaunch({ url: '/pages/baby/create/index' })
-            return
-          }
-          babyId = first.id
-          setCurrentBaby({ id: first.id, name: first.name, gender: first.gender })
+        const resolved = await resolveCurrentBaby(currentBaby)
+        if (!resolved) {
+          void Taro.reLaunch({ url: '/pages/baby/create/index' })
+          return
+        }
+        if (resolved.fallbackFromStale) {
+          setCurrentBaby(resolved.state)
         }
 
-        const data = await getHomeDashboard({ babyId, weekNumber })
+        const data = await getHomeDashboard({
+          babyId: resolved.baby.id,
+          weekNumber,
+        })
         setDashboard(data)
         setCurrentBaby({
           id: data.baby.id,
