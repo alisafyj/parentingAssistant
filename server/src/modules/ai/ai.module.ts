@@ -14,11 +14,12 @@ import { AiService } from './ai.service';
 import { AiMessage } from './entities/ai-message.entity';
 import { AiSession } from './entities/ai-session.entity';
 import { DeepSeekProvider } from './providers/deepseek.provider';
+import { SpeechToTextService } from './speech-to-text.service';
 
 @Module({
   imports: [BabyModule, HttpModule, TypeOrmModule.forFeature([AiSession, AiMessage])],
   controllers: [AiController],
-  providers: [AiService, AiSafetyService, AiPromptService, DeepSeekProvider],
+  providers: [AiService, AiSafetyService, AiPromptService, DeepSeekProvider, SpeechToTextService],
   exports: [AiService],
 })
 export class AiModule {}

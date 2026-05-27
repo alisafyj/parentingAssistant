@@ -15,10 +15,12 @@ pages/ai-assistant/
 ├── constants.ts
 ├── types.ts
 ├── hooks/
-│   └── use-ai-assistant-page.ts
+│   ├── use-ai-assistant-page.ts
+│   └── use-voice-input.ts
 ├── utils/
 │   ├── emergency-keyword.ts
-│   └── history-group.ts
+│   ├── history-group.ts
+│   └── voice-recorder.ts
 ├── components/
 │   ├── AiHeader.tsx
 │   ├── DisclaimerBar.tsx
@@ -27,7 +29,8 @@ pages/ai-assistant/
 │   ├── MessageList.tsx
 │   ├── FivePartAnswerCard.tsx # 通用结构化回答卡片（兼容旧文件名）
 │   ├── EmergencyCard.tsx
-│   └── ChatInputBar.tsx
+│   ├── ChatInputBar.tsx
+│   └── VoiceRecordOverlay.tsx
 └── history/
     ├── index.tsx
     ├── index.module.scss
@@ -43,6 +46,17 @@ pages/ai-assistant/
 - 追问按钮：每条 AI 回复底部展示 1-2 个追问按钮，点击后直接发送。
 - 紧急卡片：命中安全围栏时全屏展示红色就医提示，并提供拨打电话入口。
 - 历史记录：独立页面展示今天/昨天/更早分组，支持点击进入与左滑删除。
+- 语音输入：按住底部麦克风说话，松开后上传录音并由**服务端**转写为文字，再走与文本相同的安全围栏与流式问答。**个人小程序可用，无需微信同声传译插件。**
+
+## 语音输入配置
+
+1. 小程序端仅需 `scope.record` 权限（已在 `app.config.ts` 声明）。
+2. 服务端配置 OpenAI 兼容 Whisper 接口（`.env`）：
+   - `SPEECH_TO_TEXT_API_KEY` — 必填
+   - `SPEECH_TO_TEXT_BASE_URL` — 默认 `https://api.openai.com/v1`；国内可用 [硅基流动](https://siliconflow.cn) 等：`https://api.siliconflow.cn/v1`
+   - `SPEECH_TO_TEXT_MODEL` — 默认 `whisper-1`
+3. 接口：`POST /api/ai/speech-to-text`（multipart 字段 `file`）。
+4. 请用**真机**测试录音；开发者工具对麦克风支持有限。
 
 ## 测试
 

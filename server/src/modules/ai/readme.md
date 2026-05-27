@@ -36,6 +36,11 @@ DEEPSEEK_API_KEY=服务端环境变量，不写入代码或文档
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-chat
 AI_EMERGENCY_PHONE=120
+
+# 语音转文字（OpenAI 兼容 Whisper；个人小程序 AI 语音输入）
+SPEECH_TO_TEXT_API_KEY=
+SPEECH_TO_TEXT_BASE_URL=https://api.openai.com/v1
+SPEECH_TO_TEXT_MODEL=whisper-1
 ```
 
 ## 测试

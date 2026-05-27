@@ -17,6 +17,7 @@ import { useAppContext } from '../../../context/AppContext'
 import type { AiPresetCategoryKey } from '../types'
 import { checkEmergencyKeyword } from '../utils/emergency-keyword'
 import { consumeAiPendingPrompt } from '../../../utils/tab-navigation-intent'
+import { useVoiceInput } from './use-voice-input'
 
 export interface UseAiAssistantPageResult {
   activeCategory: AiPresetCategoryKey
@@ -40,6 +41,14 @@ export interface UseAiAssistantPageResult {
   sendQuestion: (question?: string) => Promise<void>
   closeEmergency: () => void
   callEmergency: () => void
+  voicePhase: ReturnType<typeof useVoiceInput>['phase']
+  voicePartialText: string
+  voiceCancelHint: boolean
+  isVoiceActive: boolean
+  handleVoiceTouchStart: ReturnType<typeof useVoiceInput>['handleVoiceTouchStart']
+  handleVoiceTouchMove: ReturnType<typeof useVoiceInput>['handleVoiceTouchMove']
+  handleVoiceTouchEnd: ReturnType<typeof useVoiceInput>['handleVoiceTouchEnd']
+  handleVoiceTouchCancel: ReturnType<typeof useVoiceInput>['handleVoiceTouchCancel']
 }
 
 function createLocalUserMessage(content: string): AiMessageView {
@@ -70,6 +79,8 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
   const streamingDisplayedRef = useRef('')
   const typingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const typingCompleteResolverRef = useRef<(() => void) | null>(null)
+  const generatingRef = useRef(false)
+  const sendQuestionRef = useRef<(question?: string) => Promise<void>>(async () => {})
 
   const babyLabel = useMemo(() => {
     if (!currentBaby?.weekNumber && currentBaby?.weekNumber !== 0) {
@@ -177,11 +188,9 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
 
   useEffect(() => resetTypewriter, [resetTypewriter])
 
-  useDidShow(() => {
-    if (!isGuest) {
-      void refreshCurrentBabyWeekAge()
-    }
-  })
+  useEffect(() => {
+    generatingRef.current = generating
+  }, [generating])
 
   const ensureSession = useCallback(async () => {
     if (sessionId) {
@@ -316,12 +325,26 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     void Taro.makePhoneCall({ phoneNumber: emergency.phone })
   }, [emergency?.phone])
 
-  const sendQuestionRef = useRef(sendQuestion)
+  const handleVoiceRecognized = useCallback((text: string) => {
+    setInputValue(text)
+    void sendQuestionRef.current(text)
+  }, [])
+
+  const voice = useVoiceInput({
+    disabled: generating,
+    isGuest,
+    onRequireLogin: requireLogin,
+    onRecognized: handleVoiceRecognized,
+  })
+
   sendQuestionRef.current = sendQuestion
 
   useDidShow(() => {
+    if (!isGuest) {
+      void refreshCurrentBabyWeekAge()
+    }
     const prompt = consumeAiPendingPrompt()
-    if (!prompt || isGuest) {
+    if (!prompt || isGuest || generatingRef.current) {
       return
     }
     void sendQuestionRef.current(prompt)
@@ -349,5 +372,13 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     sendQuestion,
     closeEmergency,
     callEmergency,
+    voicePhase: voice.phase,
+    voicePartialText: voice.partialText,
+    voiceCancelHint: voice.cancelHint,
+    isVoiceActive: voice.isVoiceActive,
+    handleVoiceTouchStart: voice.handleVoiceTouchStart,
+    handleVoiceTouchMove: voice.handleVoiceTouchMove,
+    handleVoiceTouchEnd: voice.handleVoiceTouchEnd,
+    handleVoiceTouchCancel: voice.handleVoiceTouchCancel,
   }
 }

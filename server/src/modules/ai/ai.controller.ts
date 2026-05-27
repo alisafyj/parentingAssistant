@@ -6,12 +6,18 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   ParseUUIDPipe,
   Post,
   Query,
   Res,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
 import type { Response } from 'express';
 import { SkipResponseWrap } from '../../common/decorators/skip-response-wrap.decorator';
 import {
@@ -19,6 +25,7 @@ import {
   CurrentUser,
 } from '../../common/decorators/current-user.decorator';
 import { AiService } from './ai.service';
+import { SpeechToTextService } from './speech-to-text.service';
 import { CreateAiSessionDto } from './dto/create-ai-session.dto';
 import { ListAiSessionsQueryDto } from './dto/list-ai-sessions-query.dto';
 import { SendAiMessageDto } from './dto/send-ai-message.dto';
@@ -35,7 +42,10 @@ function writeSseEvent(
 
 @Controller('ai')
 export class AiController {
-  constructor(private readonly aiService: AiService) {}
+  constructor(
+    private readonly aiService: AiService,
+    private readonly speechToTextService: SpeechToTextService,
+  ) {}
 
   /** 新建独立 AI 会话。 */
   @Post('sessions')
@@ -116,5 +126,21 @@ export class AiController {
     } finally {
       res.end();
     }
+  }
+
+  /**
+   * 语音转文字（个人小程序可用：RecorderManager 录音后上传）。
+   * POST /api/ai/speech-to-text multipart field: file
+   */
+  @Post('speech-to-text')
+  @HttpCode(HttpStatus.OK)
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: memoryStorage(),
+      limits: { fileSize: 4 * 1024 * 1024 },
+    }),
+  )
+  speechToText(@UploadedFile() file: Express.Multer.File) {
+    return this.speechToTextService.transcribe(file);
   }
 }

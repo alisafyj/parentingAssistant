@@ -35,6 +35,8 @@ export function useWelcomeLogin() {
   const [legalSheet, setLegalSheet] = useState<LegalSheetType>(null)
   const [wxPrivacyChecked, setWxPrivacyChecked] = useState(!isWeapp)
   const [wxPrivacyReady, setWxPrivacyReady] = useState(!isWeapp)
+  /** 用户主动点击「微信一键登录」后才挂载 getPhoneNumber，避免页面加载/热更新触发「调用过频」 */
+  const [phoneLoginArmed, setPhoneLoginArmed] = useState(false)
   const busyRef = useRef(false)
 
   useEffect(() => {
@@ -61,6 +63,12 @@ export function useWelcomeLogin() {
       },
     })
   }, [isWeapp])
+
+  useEffect(() => {
+    if (!agreedToTerms) {
+      setPhoneLoginArmed(false)
+    }
+  }, [agreedToTerms])
 
   const openPrivacy = useCallback(() => setLegalSheet('privacy'), [])
   const openTerms = useCallback(() => setLegalSheet('terms'), [])
@@ -100,22 +108,47 @@ export function useWelcomeLogin() {
         title: '需要授权手机号才能提供个性化服务哦',
         icon: 'none',
       })
+      setPhoneLoginArmed(false)
+      return
+    }
+    if (lower.includes('too frequently') || lower.includes('too often')) {
+      void Taro.showToast({
+        title: '操作过于频繁，请稍后再试',
+        icon: 'none',
+      })
+      setPhoneLoginArmed(false)
       return
     }
     void Taro.showToast({
       title: '当前环境暂不支持手机号登录，请在真机上测试',
       icon: 'none',
     })
+    setPhoneLoginArmed(false)
   }, [])
 
   const handleAgreePrivacyAuthorization = useCallback((e: BaseEventOrig) => {
     console.error('[agreePrivacyAuthorization] detail:', e.detail)
     setWxPrivacyReady(true)
+    setPhoneLoginArmed(false)
     void Taro.showToast({
       title: '请继续点击「微信一键登录」',
       icon: 'none',
     })
   }, [])
+
+  const handleArmPhoneLogin = useCallback(() => {
+    if (loginLoading || busyRef.current) {
+      return
+    }
+    if (!agreedToTerms) {
+      handleRequireAgreement()
+      return
+    }
+    if (isWeapp && !wxPrivacyReady) {
+      return
+    }
+    setPhoneLoginArmed(true)
+  }, [agreedToTerms, handleRequireAgreement, isWeapp, loginLoading, wxPrivacyReady])
 
   const handleGetPhoneNumber = useCallback(
     async (e: BaseEventOrig<GetPhoneNumberDetail>) => {
@@ -181,12 +214,14 @@ export function useWelcomeLogin() {
     legalSheet,
     wxPrivacyChecked,
     wxPrivacyReady,
+    phoneLoginArmed,
     openPrivacy,
     openTerms,
     closeLegal,
     toggleAgree,
     handleRequireAgreement,
     handleAgreePrivacyAuthorization,
+    handleArmPhoneLogin,
     handleGetPhoneNumber,
     handleSkipGuest,
   }

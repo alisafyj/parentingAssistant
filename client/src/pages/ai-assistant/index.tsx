@@ -16,6 +16,7 @@ import { DisclaimerBar } from './components/DisclaimerBar'
 import { EmergencyCard } from './components/EmergencyCard'
 import { MessageList } from './components/MessageList'
 import { PresetQuestionPanel } from './components/PresetQuestionPanel'
+import { VoiceRecordOverlay } from './components/VoiceRecordOverlay'
 import { WelcomeBubble } from './components/WelcomeBubble'
 import { useAiAssistantPage } from './hooks/use-ai-assistant-page'
 import styles from './index.module.scss'
@@ -71,9 +72,24 @@ export default function AiAssistantPage() {
         value={page.inputValue}
         disabled={page.generating}
         isGuest={page.isGuest}
+        voicePhase={page.voicePhase}
         onChange={page.setInputValue}
         onSubmit={() => void page.sendQuestion()}
         onRequireLogin={page.requireLogin}
+        onVoiceTouchStart={page.handleVoiceTouchStart}
+        onVoiceTouchMove={page.handleVoiceTouchMove}
+        onVoiceTouchEnd={page.handleVoiceTouchEnd}
+        onVoiceTouchCancel={page.handleVoiceTouchCancel}
+      />
+
+      <VoiceRecordOverlay
+        visible={page.isVoiceActive}
+        phase={page.voicePhase}
+        partialText={page.voicePartialText}
+        cancelHint={page.voiceCancelHint}
+        onTouchMove={page.handleVoiceTouchMove}
+        onTouchEnd={page.handleVoiceTouchEnd}
+        onTouchCancel={page.handleVoiceTouchCancel}
       />
 
       {page.emergency ? (

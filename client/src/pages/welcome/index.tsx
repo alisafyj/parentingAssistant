@@ -81,7 +81,7 @@ export default function WelcomePage() {
                         同意《小程序用户隐私保护指引》
                       </Text>
                     </Button>
-                  ) : (
+                  ) : login.phoneLoginArmed ? (
                     <Button
                       plain
                       className={`${styles.loginPhoneBtn} ${
@@ -92,6 +92,19 @@ export default function WelcomePage() {
                       openType='getPhoneNumber'
                       disabled={login.loginLoading}
                       onGetPhoneNumber={login.handleGetPhoneNumber}
+                    >
+                      <Text className={styles.loginBtnText}>授权手机号并登录</Text>
+                    </Button>
+                  ) : (
+                    <Button
+                      plain
+                      className={`${styles.loginPhoneBtn} ${
+                        login.loginLoading ? styles.loginTriggerDisabled : ''
+                      }`}
+                      hoverClass={styles.loginTriggerHover}
+                      hoverStayTime={100}
+                      disabled={login.loginLoading}
+                      onClick={login.handleArmPhoneLogin}
                     >
                       <Text className={styles.loginBtnText}>微信一键登录</Text>
                     </Button>

@@ -1,7 +1,7 @@
 /**
  * AI 助手 API 封装。
  */
-import { del, get, post } from '../utils/request'
+import { del, get, post, uploadFile } from '../utils/request'
 import {
   sendAiMessageStreamRequest,
   type AiStreamRequestHandlers,
@@ -123,4 +123,13 @@ export function sendAiMessageStream(
   handlers: AiStreamRequestHandlers,
 ): Promise<void> {
   return sendAiMessageStreamRequest(sessionId, content, handlers)
+}
+
+export interface SpeechToTextResult {
+  text: string
+}
+
+/** 上传录音并由服务端转写为文本（个人小程序可用，无需微信插件） */
+export function speechToText(filePath: string): Promise<SpeechToTextResult> {
+  return uploadFile<SpeechToTextResult>('/ai/speech-to-text', filePath, 'file')
 }

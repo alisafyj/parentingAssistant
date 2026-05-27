@@ -54,5 +54,10 @@ export default defineAppConfig({
         text: '我的'
       }
     ]
-  }
+  },
+  permission: {
+    'scope.record': {
+      desc: '用于 AI 助手语音提问',
+    },
+  },
 })

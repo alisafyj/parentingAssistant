@@ -412,7 +412,7 @@
   font-size: 28rpx;
 }
 
-.voicePlaceholder {
+.voiceButton {
   width: 56rpx;
   height: 56rpx;
   display: flex;
@@ -420,7 +420,100 @@
   justify-content: center;
   color: #7764e8;
   font-size: 34rpx;
-  opacity: 0.7;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.voiceButtonActive {
+  transform: scale(1.08);
+  background: rgba(126, 109, 240, 0.16);
+}
+
+.voiceButtonDisabled {
+  opacity: 0.45;
+}
+
+.voiceOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: calc(180rpx + var(--custom-tab-bar-offset));
+  background: rgba(20, 16, 40, 0.28);
+  box-sizing: border-box;
+}
+
+.voiceOverlayCard {
+  min-width: 420rpx;
+  max-width: 620rpx;
+  padding: 36rpx 40rpx 32rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18rpx 48rpx rgba(72, 58, 160, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.voiceOverlayCardCancel {
+  background: rgba(255, 244, 244, 0.98);
+}
+
+.voiceWave {
+  display: flex;
+  align-items: flex-end;
+  gap: 10rpx;
+  height: 48rpx;
+  margin-bottom: 18rpx;
+}
+
+.voiceWaveBar {
+  width: 8rpx;
+  height: 24rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #8b7cf0, #5c63df);
+  animation: voiceWavePulse 0.9s ease-in-out infinite;
+}
+
+.voiceWaveBar:nth-child(2) {
+  animation-delay: 0.15s;
+  height: 36rpx;
+}
+
+.voiceWaveBar:nth-child(3) {
+  animation-delay: 0.3s;
+  height: 28rpx;
+}
+
+@keyframes voiceWavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.65);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1.2);
+    opacity: 1;
+  }
+}
+
+.voiceOverlayHint {
+  font-size: 28rpx;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #3a3550;
+}
+
+.voiceOverlayPreview {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #666a7a;
+  text-align: center;
+  max-width: 100%;
 }
 
 .sendButton {
