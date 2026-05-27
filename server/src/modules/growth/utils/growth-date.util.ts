@@ -67,6 +67,24 @@ export function monthAge(birthDateYmd: string, atDate?: string | Date): number {
   return Math.max(0, Number(Math.max(months, fractional).toFixed(2)));
 }
 
+/** 整月数（日历月），用于 min_age_month 等整数库字段筛选 */
+export function monthAgeInt(birthDateYmd: string, atDate?: string | Date): number {
+  const birth = parseLocalYmd(birthDateYmd);
+  const target =
+    atDate instanceof Date
+      ? startOfLocalDay(atDate)
+      : atDate
+        ? parseLocalYmd(atDate)
+        : startOfLocalDay(new Date());
+  let months =
+    (target.getFullYear() - birth.getFullYear()) * 12 +
+    (target.getMonth() - birth.getMonth());
+  if (target.getDate() < birth.getDate()) {
+    months -= 1;
+  }
+  return Math.max(0, months);
+}
+
 export function buildAgeLabel(
   birthDateYmd: string,
   daysSinceBirth: number,

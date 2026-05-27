@@ -14,7 +14,7 @@ import { BabyService } from '../baby/baby.service';
 import { FeedingRecord } from '../feeding/entities/feeding-record.entity';
 import { FeedingRecordType } from '../feeding/enums/feeding-record-type.enum';
 import { RedisService } from '../redis/redis.service';
-import { monthAge } from '../growth/utils/growth-date.util';
+import { monthAgeInt } from '../growth/utils/growth-date.util';
 import {
   addDays,
   secondsUntilWeekEnd,
@@ -196,7 +196,7 @@ export class NutritionService {
     let ageMonth = query.ageMonth;
     if (query.babyId) {
       const baby = await this.resolveBaby(userId, query.babyId);
-      ageMonth = baby.birthDate ? monthAge(baby.birthDate) : ageMonth;
+      ageMonth = baby.birthDate ? monthAgeInt(baby.birthDate) : ageMonth;
     }
 
     const qb = this.foodItemRepo
@@ -341,7 +341,7 @@ export class NutritionService {
     if (!baby.birthDate) {
       throw new BusinessException(400, '预产期模式暂不支持辅食计划');
     }
-    const ageMonth = monthAge(baby.birthDate);
+    const ageMonth = monthAgeInt(baby.birthDate);
     if (ageMonth < 4) {
       throw new BusinessException(400, '宝宝满 4 个月后再开启辅食计划更合适');
     }
