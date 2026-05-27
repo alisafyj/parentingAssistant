@@ -50,6 +50,7 @@ export interface HomeDashboardView {
     content: string;
     achieved: boolean;
     encouragement: string;
+    achievedDate?: string;
   };
   faqCard: {
     title: string;

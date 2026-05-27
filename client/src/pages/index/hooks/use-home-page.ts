@@ -8,9 +8,16 @@ import {
   getHomeDashboard,
   refreshHomeQuote,
   type HomeDashboard,
+  type TodayActionType,
 } from '../../../api/home'
 import { useAppContext } from '../../../context/AppContext'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
+import {
+  navigateFromFaqAction,
+  navigateFromTodayAction,
+  navigateToBabyEdit,
+  navigateToMilestones,
+} from '../utils/home-navigation'
 
 export interface UseHomePageResult {
   isGuest: boolean
@@ -20,8 +27,11 @@ export interface UseHomePageResult {
   loadDashboard: (weekNumber?: number, silent?: boolean) => Promise<void>
   handleWeekClick: (weekNumber: number, locked: boolean) => Promise<void>
   handleMilestoneAchieve: () => Promise<void>
+  handleMilestoneCardClick: () => void
+  handleFaqActionClick: (action: { text: string; type: string }) => void
+  handleTodayActionClick: (type: TodayActionType) => void
   handleRefreshQuote: () => Promise<void>
-  navigateGrowth: () => void
+  navigateBabyEdit: () => void
   navigateGame: () => void
   briefingVisible: boolean
   handleOpenBriefing: () => void
@@ -101,7 +111,11 @@ export function useHomePage(): UseHomePageResult {
   }
 
   async function handleMilestoneAchieve(): Promise<void> {
-    if (!dashboard || dashboard.milestoneCard.achieved) {
+    if (!dashboard) {
+      return
+    }
+    if (dashboard.milestoneCard.achieved) {
+      navigateToMilestones(dashboard.milestoneCard.id)
       return
     }
     const result = await achieveMilestone(
@@ -111,7 +125,11 @@ export function useHomePage(): UseHomePageResult {
     if (result.achieved) {
       setDashboard({
         ...dashboard,
-        milestoneCard: { ...dashboard.milestoneCard, achieved: true },
+        milestoneCard: {
+          ...dashboard.milestoneCard,
+          achieved: true,
+          achievedDate: result.achievedDate,
+        },
         quote: { ...dashboard.quote, text: dashboard.milestoneCard.encouragement },
       })
       setMilestoneBurst(true)
@@ -119,13 +137,34 @@ export function useHomePage(): UseHomePageResult {
     }
   }
 
+  function handleMilestoneCardClick(): void {
+    if (!dashboard) {
+      return
+    }
+    navigateToMilestones(dashboard.milestoneCard.id)
+  }
+
+  function handleFaqActionClick(action: { text: string; type: string }): void {
+    if (!dashboard) {
+      return
+    }
+    navigateFromFaqAction(action, dashboard.faqCard, dashboard.baby.id)
+  }
+
+  function handleTodayActionClick(type: TodayActionType): void {
+    navigateFromTodayAction(type, dashboard?.baby.id)
+  }
+
   async function handleRefreshQuote(): Promise<void> {
     const quote = await refreshHomeQuote()
     setDashboard((prev) => (prev ? { ...prev, quote } : prev))
   }
 
-  function navigateGrowth(): void {
-    void Taro.switchTab({ url: '/pages/growth/index' })
+  function navigateBabyEdit(): void {
+    if (!dashboard?.baby.id) {
+      return
+    }
+    navigateToBabyEdit(dashboard.baby.id)
   }
 
   function navigateGame(): void {
@@ -148,8 +187,11 @@ export function useHomePage(): UseHomePageResult {
     loadDashboard,
     handleWeekClick,
     handleMilestoneAchieve,
+    handleMilestoneCardClick,
+    handleFaqActionClick,
+    handleTodayActionClick,
     handleRefreshQuote,
-    navigateGrowth,
+    navigateBabyEdit,
     navigateGame,
     briefingVisible,
     handleOpenBriefing,

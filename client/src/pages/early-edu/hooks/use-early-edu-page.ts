@@ -21,6 +21,7 @@ import { useAppContext } from '../../../context/AppContext'
 import type { EarlyEduTabKey } from '../types'
 import { guessAgeRangeKey, resolveAgeRange } from '../utils/age-range'
 import { buildWeekCalendarDays, toYmd } from '../utils/week-calendar'
+import { consumeEarlyEduTabIntent } from '../../../utils/tab-navigation-intent'
 
 export interface UseEarlyEduPageResult {
   activeTab: EarlyEduTabKey
@@ -135,6 +136,10 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   }, [loadLibrary, loadMyPlan, loadWeeklyPlan])
 
   useDidShow(() => {
+    const intent = consumeEarlyEduTabIntent()
+    if (intent?.tab) {
+      setActiveTab(intent.tab)
+    }
     void loadAll()
   })
 

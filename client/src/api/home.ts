@@ -30,6 +30,7 @@ export interface HomeDashboard {
     content: string
     achieved: boolean
     encouragement: string
+    achievedDate?: string
   }
   faqCard: {
     title: string

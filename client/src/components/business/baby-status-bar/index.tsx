@@ -27,7 +27,7 @@ export function BabyStatusBar({
   daysSinceBirth,
   gender = 'undisclosed',
   backgroundSrc = BABY_STATUS_BAR_DEFAULT_BG,
-  onClick,
+  onBirthDaysClick,
 }: BabyStatusBarProps) {
   const statusBarHeight = useMemo(getStatusBarHeight, [])
   const genderIcon = BABY_STATUS_GENDER_ICON[gender]
@@ -36,11 +36,7 @@ export function BabyStatusBar({
   const S = BABY_STATUS_BAR_CLASS
 
   return (
-    <View
-      className={S.hero}
-      style={{ paddingTop: `${statusBarHeight + 18}px` }}
-      onClick={onClick}
-    >
+    <View className={S.hero} style={{ paddingTop: `${statusBarHeight + 18}px` }}>
       <MediaImage className={S.heroBg} src={resolvedBg} mode='aspectFill' />
       <View className={S.heroContent}>
         <View className={S.babyInfo}>
@@ -51,7 +47,11 @@ export function BabyStatusBar({
             {name} · {ageLabel}
           </Text>
         </View>
-        <View className={S.birthDays}>
+        <View
+          className={S.birthDays}
+          onClick={onBirthDaysClick}
+          hoverClass={onBirthDaysClick ? S.birthDaysActive : undefined}
+        >
           <Text className={S.birthDaysText}>出生第{daysSinceBirth}天</Text>
           <Text className={`${S.birthDaysText} ${S.birthArrow}`}>›</Text>
         </View>

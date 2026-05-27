@@ -3,7 +3,7 @@
  */
 import { Text, View } from '@tarojs/components'
 import { MediaImage } from '../../../components/base/MediaImage'
-import type { HomeDashboard } from '../../../api/home'
+import type { HomeDashboard, TodayActionType } from '../../../api/home'
 import { HOME_ASSETS } from '../constants'
 import styles from '../index.module.scss'
 import { resolveTodayActionIcon } from '../utils/home-ui'
@@ -12,26 +12,48 @@ export interface HomeContentCardsProps {
   dashboard: HomeDashboard
   milestoneBurst: boolean
   onMilestoneAchieve: () => void
+  onMilestoneCardClick: () => void
+  onFaqActionClick: (action: { text: string; type: string }) => void
+  onTodayActionClick: (type: TodayActionType) => void
   onNavigateGame: () => void
   onRefreshQuote: () => void
   onOpenBriefing: () => void
+}
+
+function formatAchievedDate(ymd?: string): string | null {
+  if (!ymd) {
+    return null
+  }
+  const parts = ymd.split('-')
+  if (parts.length !== 3) {
+    return null
+  }
+  return `记录于 ${Number(parts[1])} 月 ${Number(parts[2])} 日`
 }
 
 export function HomeContentCards({
   dashboard,
   milestoneBurst,
   onMilestoneAchieve,
+  onMilestoneCardClick,
+  onFaqActionClick,
+  onTodayActionClick,
   onNavigateGame,
   onRefreshQuote,
   onOpenBriefing,
 }: HomeContentCardsProps) {
+  const achievedDateLabel = formatAchievedDate(dashboard.milestoneCard.achievedDate)
+
   return (
     <>
       <View className={styles.mainCard}>
         <MediaImage className={styles.cardIcon} src={HOME_ASSETS.milestone} mode='aspectFit' />
-        <View className={styles.cardBody}>
+        <View className={styles.cardBody} onClick={onMilestoneCardClick}>
           <Text className={styles.cardTitle}>{dashboard.milestoneCard.title}</Text>
           <Text className={styles.cardText}>{dashboard.milestoneCard.content}</Text>
+          {achievedDateLabel ? (
+            <Text className={styles.cardMeta}>{achievedDateLabel}</Text>
+          ) : null}
         </View>
         <View
           className={[
@@ -52,7 +74,11 @@ export function HomeContentCards({
           <Text className={styles.cardText}>{dashboard.faqCard.content}</Text>
           <View className={styles.faqActions}>
             {dashboard.faqCard.actions.map((action) => (
-              <View key={action.text} className={styles.smallButton}>
+              <View
+                key={action.text}
+                className={styles.smallButton}
+                onClick={() => onFaqActionClick(action)}
+              >
                 <Text>{action.text}</Text>
               </View>
             ))}
@@ -89,6 +115,7 @@ export function HomeContentCards({
                 action.type === 'game' ? styles.actionLinkBlue : '',
                 action.type === 'sleep' ? styles.actionLinkPurple : '',
               ].join(' ')}
+              onClick={() => onTodayActionClick(action.type)}
             >
               {action.actionText} ›
             </Text>

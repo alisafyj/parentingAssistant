@@ -17,6 +17,7 @@ import {
 import { useAppContext } from '../../../context/AppContext'
 import { ApiBusinessError } from '../../../types/api'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
+import { consumeGrowthTabIntent } from '../../../utils/tab-navigation-intent'
 import {
   enqueueGrowthOfflineRecord,
   flushGrowthOfflineQueue,
@@ -107,9 +108,18 @@ export function useGrowthPage() {
   }, [isGuest, loadDashboard])
 
   useDidShow(() => {
+    const intent = consumeGrowthTabIntent()
+    if (intent?.tab) {
+      setActiveTab(intent.tab)
+    }
     void syncOfflineQueue().finally(() => {
       void loadDashboard(true)
     })
+    if (intent?.openModal) {
+      setTimeout(() => {
+        setModal(intent.openModal ?? null)
+      }, 120)
+    }
   })
 
   usePullDownRefresh(() => {

@@ -45,7 +45,7 @@ export default function Index() {
           ageLabel={dashboard.baby.ageLabel}
           daysSinceBirth={dashboard.baby.daysSinceBirth}
           gender={dashboard.baby.gender}
-          onClick={page.navigateGrowth}
+          onBirthDaysClick={page.navigateBabyEdit}
         />
       </View>
 
@@ -65,6 +65,9 @@ export default function Index() {
               dashboard={dashboard}
               milestoneBurst={page.milestoneBurst}
               onMilestoneAchieve={() => void page.handleMilestoneAchieve()}
+              onMilestoneCardClick={page.handleMilestoneCardClick}
+              onFaqActionClick={page.handleFaqActionClick}
+              onTodayActionClick={page.handleTodayActionClick}
               onNavigateGame={page.navigateGame}
               onRefreshQuote={() => void page.handleRefreshQuote()}
               onOpenBriefing={page.handleOpenBriefing}

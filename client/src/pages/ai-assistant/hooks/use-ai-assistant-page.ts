@@ -16,6 +16,7 @@ import {
 import { useAppContext } from '../../../context/AppContext'
 import type { AiPresetCategoryKey } from '../types'
 import { checkEmergencyKeyword } from '../utils/emergency-keyword'
+import { consumeAiPendingPrompt } from '../../../utils/tab-navigation-intent'
 
 export interface UseAiAssistantPageResult {
   activeCategory: AiPresetCategoryKey
@@ -314,6 +315,17 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     }
     void Taro.makePhoneCall({ phoneNumber: emergency.phone })
   }, [emergency?.phone])
+
+  const sendQuestionRef = useRef(sendQuestion)
+  sendQuestionRef.current = sendQuestion
+
+  useDidShow(() => {
+    const prompt = consumeAiPendingPrompt()
+    if (!prompt || isGuest) {
+      return
+    }
+    void sendQuestionRef.current(prompt)
+  })
 
   return {
     activeCategory,

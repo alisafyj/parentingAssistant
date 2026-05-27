@@ -71,6 +71,7 @@ export interface HomeMilestoneCardView {
   content: string;
   achieved: boolean;
   encouragement: string;
+  achievedDate?: string;
 }
 
 const ABILITY_META: Record<GameModule, { label: string; themeColor: string }> = {
@@ -286,16 +287,27 @@ export class MilestoneService {
     const fallback = pickStaticMilestone(weekNumber);
 
     if (!milestone) {
+      const milestoneCode = `${MilestoneService.STATIC_MILESTONE_CODE_PREFIX}${weekNumber}`;
+      const staticEvent = await this.milestoneRepo.findOne({
+        where: { milestoneCode },
+      });
+      const achievedRecord = staticEvent
+        ? await this.babyMilestoneRepo.findOne({
+            where: { babyId, milestoneEventId: staticEvent.id },
+          })
+        : null;
+
       return {
         id: `static-week-${weekNumber}`,
         title: fallback.title,
         content: fallback.content,
-        achieved: false,
+        achieved: Boolean(achievedRecord),
         encouragement: fallback.encouragement,
+        achievedDate: achievedRecord?.achievedDate,
       };
     }
 
-    const achieved = await this.babyMilestoneRepo.exist({
+    const achievedRecord = await this.babyMilestoneRepo.findOne({
       where: { babyId, milestoneEventId: milestone.id },
     });
 
@@ -303,8 +315,9 @@ export class MilestoneService {
       id: milestone.id,
       title: fallback.title,
       content: milestone.description,
-      achieved,
+      achieved: Boolean(achievedRecord),
       encouragement: fallback.encouragement,
+      achievedDate: achievedRecord?.achievedDate,
     };
   }
 

@@ -9,5 +9,6 @@ export interface BabyStatusBarProps {
   daysSinceBirth: number
   gender?: BabyGender
   backgroundSrc?: string
-  onClick?: () => void
+  /** 仅「出生第 X 天 ›」区域可点，用于跳转宝宝档案等 */
+  onBirthDaysClick?: () => void
 }

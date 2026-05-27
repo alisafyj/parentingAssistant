@@ -21,6 +21,7 @@ export const BABY_STATUS_BAR_CLASS = {
   genderIcon: 'babyStatusBar-genderIcon',
   babyStatus: 'babyStatusBar-babyStatus',
   birthDays: 'babyStatusBar-birthDays',
+  birthDaysActive: 'babyStatusBar-birthDaysActive',
   birthDaysText: 'babyStatusBar-birthDaysText',
   birthArrow: 'babyStatusBar-birthArrow',
 } as const
