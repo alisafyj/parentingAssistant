@@ -64,6 +64,7 @@ export interface FeedingRecordView {
   note: string | null;
   displayTime: string;
   displayText: string;
+  photoUrl: string | null;
 }
 
 export interface SleepRecordView {
@@ -561,7 +562,15 @@ export class GrowthService {
       note: record.note ?? null,
       displayTime: formatTime(record.startTime),
       displayText: GrowthService.formatFeedingRecord(record),
+      photoUrl: GrowthService.extractSolidPhotoUrl(record.foodDetail),
     };
+  }
+
+  private static extractSolidPhotoUrl(
+    foodDetail: Record<string, unknown> | null | undefined,
+  ): string | null {
+    const value = foodDetail?.photoUrl;
+    return typeof value === 'string' && value.trim() ? value : null;
   }
 
   private static toSleepRecordView(record: SleepRecord): SleepRecordView {

@@ -5,11 +5,13 @@ import { ScrollView, Text, View } from '@tarojs/components'
 import Taro, { useDidShow } from '@tarojs/taro'
 import { useCallback, useMemo, useState } from 'react'
 import {
+  deleteSolidFoodPlanPhoto,
   eatSolidFoodPlan,
   generateSolidFoodWeeklyPlan,
   getSolidFoodWeeklyPlan,
   listSolidFoodItems,
   logRetroactiveTrial,
+  uploadSolidFoodPlanPhoto,
   type FoodItemView,
   type SolidFoodReaction,
   type SolidFoodWeeklyPlanView,
@@ -18,6 +20,7 @@ import { useAppContext } from '../../../context/AppContext'
 import { FoodLibraryDrawer } from './components/FoodLibraryDrawer'
 import { FoodAvatar } from './components/FoodAvatar'
 import { LogTrialSheet } from './components/LogTrialSheet'
+import { PlanPhotoSheet, type PlanPhotoTarget } from './components/PlanPhotoSheet'
 import { SolidFoodPlanCard } from './components/SolidFoodPlanCard'
 import { TrialDetailDrawer } from './components/TrialDetailDrawer'
 import { TrialRecordsDrawer } from './components/TrialRecordsDrawer'
@@ -45,6 +48,8 @@ export default function SolidFoodPage() {
   const [loading, setLoading] = useState(false)
   const [logTrialFood, setLogTrialFood] = useState<FoodItemView | null>(null)
   const [logTrialSubmitting, setLogTrialSubmitting] = useState(false)
+  const [photoTarget, setPhotoTarget] = useState<PlanPhotoTarget | null>(null)
+  const [photoSubmitting, setPhotoSubmitting] = useState(false)
 
   const babyId = currentBaby?.id
 
@@ -141,6 +146,7 @@ export default function SolidFoodPage() {
       reaction: selectedReaction,
       grams: currentPlan.amount ?? undefined,
       eatenAt: new Date().toISOString(),
+      photoUrl: currentPlan.photoUrl ?? undefined,
     })
     void Taro.showToast({ title: '已记录到喂养', icon: 'success' })
     if (result.showMedicalTip) {
@@ -281,8 +287,77 @@ export default function SolidFoodPage() {
   }, [loadFoods])
 
   const handlePhoto = useCallback(() => {
-    void Taro.showToast({ title: '拍照记录将在下一阶段接入', icon: 'none' })
-  }, [])
+    if (requireLogin()) {
+      return
+    }
+    if (!currentPlan) {
+      void Taro.showToast({ title: '当前日期暂无计划', icon: 'none' })
+      return
+    }
+    setPhotoTarget({
+      planId: currentPlan.id,
+      foodName: currentPlan.foodName,
+      photoUrl: currentPlan.photoUrl,
+      photoNote: currentPlan.photoNote,
+    })
+  }, [currentPlan, requireLogin])
+
+  const handleClosePhoto = useCallback(() => {
+    if (photoSubmitting) {
+      return
+    }
+    setPhotoTarget(null)
+  }, [photoSubmitting])
+
+  const handleOpenPhotoForPlan = useCallback(
+    (payload: PlanPhotoTarget) => {
+      if (requireLogin()) {
+        return
+      }
+      setPhotoTarget(payload)
+    },
+    [requireLogin],
+  )
+
+  const handleSubmitPhoto = useCallback(
+    async (payload: { filePath: string; note?: string }) => {
+      if (!photoTarget || requireLogin()) {
+        return
+      }
+      setPhotoSubmitting(true)
+      try {
+        const result = await uploadSolidFoodPlanPhoto(
+          photoTarget.planId,
+          payload.filePath,
+          payload.note,
+        )
+        setPhotoTarget(null)
+        void Taro.showToast({ title: '照片已保存', icon: 'success' })
+        await loadPlan()
+        refreshTrials()
+        void result
+      } finally {
+        setPhotoSubmitting(false)
+      }
+    },
+    [babyId, loadPlan, photoTarget, refreshTrials, requireLogin],
+  )
+
+  const handleDeletePhoto = useCallback(async () => {
+    if (!photoTarget || requireLogin()) {
+      return
+    }
+    setPhotoSubmitting(true)
+    try {
+      await deleteSolidFoodPlanPhoto(photoTarget.planId)
+      setPhotoTarget(null)
+      void Taro.showToast({ title: '已删除照片', icon: 'success' })
+      await loadPlan()
+      refreshTrials()
+    } finally {
+      setPhotoSubmitting(false)
+    }
+  }, [loadPlan, photoTarget, refreshTrials, requireLogin])
 
   return (
     <View className={styles.page}>
@@ -370,6 +445,15 @@ export default function SolidFoodPage() {
         onSubmit={handleSubmitLogTrial}
       />
 
+      <PlanPhotoSheet
+        target={photoTarget}
+        open={Boolean(photoTarget)}
+        submitting={photoSubmitting}
+        onClose={handleClosePhoto}
+        onSubmit={handleSubmitPhoto}
+        onDelete={handleDeletePhoto}
+      />
+
       <TrialRecordsDrawer
         babyId={babyId}
         isGuest={isGuest}
@@ -388,6 +472,7 @@ export default function SolidFoodPage() {
         onBack={handleBackTrialDetail}
         onClose={handleCloseTrials}
         onOpenFoodLibrary={handleOpenFoodLibraryFromTrial}
+        onAddPhoto={handleOpenPhotoForPlan}
       />
 
       {loading ? (

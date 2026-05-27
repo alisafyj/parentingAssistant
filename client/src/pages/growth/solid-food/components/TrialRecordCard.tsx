@@ -3,6 +3,7 @@
  */
 import { Text, View } from '@tarojs/components'
 import type { SolidFoodTrialRecordItem } from '../../../../api/nutrition'
+import { MediaImage } from '../../../../components/base/MediaImage'
 import {
   formatFirstLastRange,
   reactionLabel,
@@ -19,12 +20,20 @@ export interface TrialRecordCardProps {
 export function TrialRecordCard({ item, onClick }: TrialRecordCardProps) {
   return (
     <View className={styles.trialRecordCard} onClick={() => onClick(item.foodKey)}>
-      <FoodAvatar
-        name={item.foodName}
-        category={item.category ?? undefined}
-        size='md'
-        className={styles.trialRecordAvatar}
-      />
+      {item.latestPhotoUrl ? (
+        <MediaImage
+          className={styles.trialRecordPhoto}
+          src={item.latestPhotoUrl}
+          mode='aspectFill'
+        />
+      ) : (
+        <FoodAvatar
+          name={item.foodName}
+          category={item.category ?? undefined}
+          size='md'
+          className={styles.trialRecordAvatar}
+        />
+      )}
       <View className={styles.trialRecordBody}>
         <View className={styles.trialRecordTop}>
           <Text className={styles.trialRecordName}>{item.foodName}</Text>

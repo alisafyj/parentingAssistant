@@ -44,4 +44,10 @@ export class EatMealPlanDto {
   @IsString()
   @MaxLength(500)
   note?: string;
+
+  /** 先拍照后打卡时传入已有 photoUrl */
+  @IsOptional()
+  @IsString()
+  @MaxLength(512)
+  photoUrl?: string;
 }

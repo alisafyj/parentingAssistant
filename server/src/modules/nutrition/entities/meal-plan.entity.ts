@@ -170,6 +170,34 @@ export class MealPlan {
   @Column({ type: 'text', nullable: true, comment: '备注' })
   note?: string | null;
 
+  /** 互动照片 CDN URL */
+  @Column({
+    name: 'photo_url',
+    type: 'varchar',
+    length: 512,
+    nullable: true,
+    comment: '互动照片',
+  })
+  photoUrl?: string | null;
+
+  /** 照片备注 */
+  @Column({
+    name: 'photo_note',
+    type: 'text',
+    nullable: true,
+    comment: '照片备注',
+  })
+  photoNote?: string | null;
+
+  /** 照片上传时间 */
+  @Column({
+    name: 'photo_taken_at',
+    type: 'timestamptz',
+    nullable: true,
+    comment: '照片上传时间',
+  })
+  photoTakenAt?: Date | null;
+
   /** 创建时间 */
   @CreateDateColumn({
     name: 'created_at',

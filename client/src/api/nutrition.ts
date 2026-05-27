@@ -1,7 +1,7 @@
 /**
  * 辅食搭建器 API 封装。
  */
-import { get, post } from '../utils/request'
+import { del, get, post, uploadFile } from '../utils/request'
 import type { BabyGender } from './baby'
 
 export type FoodCategory = 'grain' | 'vegetable' | 'fruit' | 'protein' | 'dairy'
@@ -70,6 +70,9 @@ export interface MealPlanItemView {
   eatenAt: string | null
   feedingRecordId: string | null
   note: string | null
+  photoUrl: string | null
+  photoNote: string | null
+  photoTakenAt: string | null
 }
 
 export type SolidFoodTrialSafetyStatus = 'safe' | 'observing' | 'paused'
@@ -203,6 +206,7 @@ export interface EatMealPlanPayload {
   eatenAt?: string
   reactionNote?: string
   note?: string
+  photoUrl?: string
 }
 
 export function getSolidFoodWeeklyPlan(
@@ -290,4 +294,21 @@ export function eatSolidFoodPlan(
   showMedicalTip: boolean
 }> {
   return post(`/nutrition/solid-food/plans/${planId}/eat`, payload)
+}
+
+export function uploadSolidFoodPlanPhoto(
+  planId: string,
+  filePath: string,
+  note?: string,
+): Promise<{ plan: MealPlanItemView }> {
+  return uploadFile<{ plan: MealPlanItemView }>(
+    `/nutrition/solid-food/plans/${planId}/photo`,
+    filePath,
+    'file',
+    note ? { note } : undefined,
+  )
+}
+
+export function deleteSolidFoodPlanPhoto(planId: string): Promise<{ plan: MealPlanItemView }> {
+  return del<{ plan: MealPlanItemView }>(`/nutrition/solid-food/plans/${planId}/photo`)
 }

@@ -1166,3 +1166,119 @@
   color: #b5a592;
   font-size: 22rpx;
 }
+
+/* 计划卡 / 拍照半屏 */
+.planPhotoThumbWrap {
+  margin-top: 16rpx;
+  padding: 14rpx;
+  border-radius: 18rpx;
+  background: #faf6ef;
+  border: 2rpx solid #efe4d4;
+}
+
+.planPhotoThumb {
+  width: 100%;
+  height: 220rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
+}
+
+.planPhotoThumbNote {
+  display: block;
+  margin-top: 10rpx;
+  color: #857567;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.planPhotoPreviewWrap {
+  margin-top: 8rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #f7f2ea;
+  border: 2rpx dashed #dccfbe;
+}
+
+.planPhotoPreview {
+  width: 100%;
+  height: 360rpx;
+}
+
+.planPhotoPlaceholder {
+  min-height: 360rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.planPhotoPlaceholderIcon {
+  font-size: 56rpx;
+}
+
+.planPhotoPlaceholderText {
+  color: #a69380;
+  font-size: 26rpx;
+}
+
+.planPhotoActions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.planPhotoPickBtn,
+.planPhotoDeleteBtn {
+  flex: 1;
+  min-height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.planPhotoPickBtn {
+  background: linear-gradient(180deg, #fff6ea 0%, #ffe8d4 100%);
+  color: #8d6b4a;
+  border: 2rpx solid #f0dcc4;
+}
+
+.planPhotoDeleteBtn {
+  background: #fff5f3;
+  color: #c25544;
+  border: 2rpx solid #f5d8d2;
+}
+
+/* 排敏时间线 / L1 卡片照片 */
+.trialTimelinePhotoWrap {
+  margin-top: 14rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
+}
+
+.trialTimelinePhoto {
+  width: 100%;
+  height: 200rpx;
+}
+
+.trialTimelineAddPhoto {
+  margin-top: 12rpx;
+  padding: 8rpx 0;
+}
+
+.trialTimelineAddPhoto Text {
+  color: #7a9a5c;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.trialRecordPhoto {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+}

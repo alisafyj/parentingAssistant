@@ -6,6 +6,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BabyModule } from '../baby/baby.module';
+import { MediaModule } from '../media/media.module';
 import { FeedingRecord } from '../feeding/entities/feeding-record.entity';
 import { FoodItem } from './entities/food-item.entity';
 import { MealPlan } from './entities/meal-plan.entity';
@@ -14,7 +15,11 @@ import { NutritionFoodItemsSeedService } from './nutrition-food-items.seed';
 import { NutritionService } from './nutrition.service';
 
 @Module({
-  imports: [BabyModule, TypeOrmModule.forFeature([FoodItem, MealPlan, FeedingRecord])],
+  imports: [
+    BabyModule,
+    MediaModule,
+    TypeOrmModule.forFeature([FoodItem, MealPlan, FeedingRecord]),
+  ],
   controllers: [NutritionController],
   providers: [NutritionService, NutritionFoodItemsSeedService],
   exports: [NutritionService],

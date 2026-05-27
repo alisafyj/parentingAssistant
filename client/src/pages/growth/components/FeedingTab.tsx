@@ -94,6 +94,7 @@ export function FeedingTab({
               icon={resolveFeedingIcon(record.type)}
               title={record.displayText.replace(/\s?\d+ml$/, '')}
               value={record.amount ? `${record.amount}ml` : ''}
+              photoUrl={record.type === 'solid' ? record.photoUrl : null}
             />
           ))
         ) : (

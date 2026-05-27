@@ -4,12 +4,19 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   ParseUUIDPipe,
   Post,
   Query,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
 import {
   AuthUser,
   CurrentUser,
@@ -18,6 +25,7 @@ import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
 import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
 import { LogRetroactiveTrialDto } from './dto/log-retroactive-trial.dto';
+import { MealPlanPhotoDto } from './dto/meal-plan-photo.dto';
 import { SolidFoodTrialDetailQueryDto } from './dto/solid-food-trial-detail-query.dto';
 import { SolidFoodTrialRecordsQueryDto } from './dto/solid-food-trial-records-query.dto';
 import { SolidFoodWeeklyPlanQueryDto } from './dto/solid-food-weekly-plan-query.dto';
@@ -95,5 +103,32 @@ export class NutritionController {
     @Body() dto: EatMealPlanDto,
   ) {
     return this.nutritionService.eatPlan(user.userId, planId, dto);
+  }
+
+  /** 上传计划互动照片。 */
+  @Post('solid-food/plans/:id/photo')
+  @HttpCode(HttpStatus.OK)
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: memoryStorage(),
+      limits: { fileSize: 5 * 1024 * 1024 },
+    }),
+  )
+  uploadPlanPhoto(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) planId: string,
+    @UploadedFile() file: Express.Multer.File,
+    @Body() dto: MealPlanPhotoDto,
+  ) {
+    return this.nutritionService.uploadPlanPhoto(user.userId, planId, file, dto);
+  }
+
+  /** 删除计划互动照片。 */
+  @Delete('solid-food/plans/:id/photo')
+  deletePlanPhoto(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) planId: string,
+  ) {
+    return this.nutritionService.deletePlanPhoto(user.userId, planId);
   }
 }

@@ -2,6 +2,7 @@
  * 成长页通用展示组件（无业务请求，仅渲染）
  */
 import { Text, View } from '@tarojs/components'
+import Taro from '@tarojs/taro'
 import type { ReactNode } from 'react'
 import { MediaImage } from '../../../components/base/MediaImage'
 import styles from '../index.module.scss'
@@ -70,9 +71,17 @@ export interface TimelineRowProps {
   icon: string
   title: string
   value: string
+  photoUrl?: string | null
 }
 
-export function TimelineRow({ time, icon, title, value }: TimelineRowProps) {
+export function TimelineRow({ time, icon, title, value, photoUrl }: TimelineRowProps) {
+  function handlePreviewPhoto(): void {
+    if (!photoUrl) {
+      return
+    }
+    void Taro.previewImage({ urls: [photoUrl], current: photoUrl })
+  }
+
   return (
     <View className={styles.timelineRow}>
       <Text className={styles.timelineTime}>{time}</Text>
@@ -80,7 +89,16 @@ export function TimelineRow({ time, icon, title, value }: TimelineRowProps) {
         <MediaImage className={styles.iconCircleImg} src={icon} mode='aspectFill' />
       </View>
       <Text className={styles.timelineTitle}>{title}</Text>
-      <Text className={styles.timelineValue}>{value}</Text>
+      {photoUrl ? (
+        <MediaImage
+          className={styles.timelinePhotoThumb}
+          src={photoUrl}
+          mode='aspectFill'
+          onClick={handlePreviewPhoto}
+        />
+      ) : (
+        <Text className={styles.timelineValue}>{value}</Text>
+      )}
       <Text className={styles.rowArrow}>›</Text>
     </View>
   )

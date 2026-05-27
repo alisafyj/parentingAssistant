@@ -2,7 +2,9 @@
  * 辅食计划主卡片：食物组合、已吃按钮、反应选择与信息卡。
  */
 import { Text, View } from '@tarojs/components'
+import Taro from '@tarojs/taro'
 import { Fragment } from 'react'
+import { MediaImage } from '../../../../components/base/MediaImage'
 import type {
   MealPlanItemView,
   SolidFoodReaction,
@@ -53,6 +55,17 @@ export function SolidFoodPlanCard({
   onOpenTrials,
 }: SolidFoodPlanCardProps) {
   const foodNames = extractFoodNames(currentPlan)
+  const hasPhoto = Boolean(currentPlan?.photoUrl)
+
+  function handlePreviewPhoto(): void {
+    if (!currentPlan?.photoUrl) {
+      return
+    }
+    void Taro.previewImage({
+      urls: [currentPlan.photoUrl],
+      current: currentPlan.photoUrl,
+    })
+  }
 
   return (
     <>
@@ -115,8 +128,20 @@ export function SolidFoodPlanCard({
 
         <View className={styles.photoButton} onClick={onPhoto}>
           <Text>📷</Text>
-          <Text>拍照记录互动</Text>
+          <Text>{hasPhoto ? '已记录 · 查看 / 更换' : '拍照记录互动'}</Text>
         </View>
+        {hasPhoto && currentPlan?.photoUrl ? (
+          <View className={styles.planPhotoThumbWrap} onClick={handlePreviewPhoto}>
+            <MediaImage
+              className={styles.planPhotoThumb}
+              src={currentPlan.photoUrl}
+              mode='aspectFill'
+            />
+            {currentPlan.photoNote ? (
+              <Text className={styles.planPhotoThumbNote}>{currentPlan.photoNote}</Text>
+            ) : null}
+          </View>
+        ) : null}
       </View>
 
       <View className={`${styles.infoCard} ${styles.tipCard}`}>

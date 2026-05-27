@@ -18,9 +18,17 @@ flowchart TD
     I2 --> J
 
     J --> K[前端按设计图展示本周辅食计划]
+    K --> K1[用户点击「拍照记录互动」]
+    K1 --> K2["POST /api/nutrition/solid-food/plans/:id/photo<br/>multipart 上传至 TOS"]
+    K2 --> K3["更新 meal_plan.photo_url / photo_note<br/>未打卡时 status 仍为 planned"]
+    K3 --> K4{该 plan 是否已打卡?}
+    K4 -- 是 --> K5["同步 feeding_records.food_detail.photoUrl"]
+    K4 -- 否 --> K
+    K5 --> K
+
     K --> L[用户点击「标记已吃」]
     L --> M[选择宝宝反应/填写份量与备注]
-    M --> N["POST /api/nutrition/solid-food/plans/:id/eat"]
+    M --> N["POST /api/nutrition/solid-food/plans/:id/eat<br/>可选携带 photoUrl"]
     N --> O["事务开始<br/>校验宝宝权限 + plan归属"]
     O --> P["更新 meal_plan<br/>status=eaten, reaction, eaten_at"]
     P --> Q["创建 feeding_records<br/>type=solid, food_detail含mealPlanId/reaction"]

@@ -22,6 +22,12 @@ export interface TrialDetailDrawerProps {
   onBack: () => void
   onClose: () => void
   onOpenFoodLibrary?: (foodItemId: string) => void
+  onAddPhoto?: (payload: {
+    planId: string
+    foodName: string
+    photoUrl: string | null
+    photoNote: string | null
+  }) => void
 }
 
 export function TrialDetailDrawer({
@@ -32,6 +38,7 @@ export function TrialDetailDrawer({
   onBack,
   onClose,
   onOpenFoodLibrary,
+  onAddPhoto,
 }: TrialDetailDrawerProps) {
   const [loading, setLoading] = useState(false)
   const [detail, setDetail] = useState<SolidFoodTrialDetailView | null>(null)
@@ -121,7 +128,11 @@ export function TrialDetailDrawer({
               ) : null}
 
               <Text className={styles.trialSectionTitle}>尝试记录</Text>
-              <TrialAttemptTimeline attempts={detail.attempts} />
+              <TrialAttemptTimeline
+                attempts={detail.attempts}
+                foodName={detail.foodName}
+                onAddPhoto={onAddPhoto}
+              />
             </>
           )}
         </ScrollView>

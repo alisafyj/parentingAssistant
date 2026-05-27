@@ -8,6 +8,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Between, In, Repository, DataSource } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
+import { TosStorageService } from '../../common/media/tos-storage.service';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
@@ -22,6 +23,7 @@ import {
   toYmd,
 } from '../education/utils/weekly-plan-schedule.util';
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
+import { MealPlanPhotoDto } from './dto/meal-plan-photo.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
 import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
 import { LogRetroactiveTrialDto } from './dto/log-retroactive-trial.dto';
@@ -88,6 +90,9 @@ export interface MealPlanItemView {
   eatenAt: string | null;
   feedingRecordId: string | null;
   note: string | null;
+  photoUrl: string | null;
+  photoNote: string | null;
+  photoTakenAt: string | null;
 }
 
 export interface SolidFoodWeeklyPlanView {
@@ -219,6 +224,7 @@ export class NutritionService {
     private readonly dataSource: DataSource,
     private readonly babyService: BabyService,
     private readonly redis: RedisService,
+    private readonly tosStorage: TosStorageService,
     @InjectRepository(FoodItem)
     private readonly foodItemRepo: Repository<FoodItem>,
     @InjectRepository(MealPlan)
@@ -425,6 +431,81 @@ export class NutritionService {
     return this.toTrialDetailView(aggregate);
   }
 
+  /** 上传计划互动照片（可与打卡解耦）。 */
+  async uploadPlanPhoto(
+    userId: string,
+    planId: string,
+    file: Express.Multer.File,
+    dto: MealPlanPhotoDto,
+  ): Promise<{ plan: MealPlanItemView }> {
+    const plan = await this.mealPlanRepo.findOne({
+      where: { id: planId },
+      relations: ['foodItem'],
+    });
+    if (!plan) {
+      throw new BusinessException(404, '辅食计划不存在');
+    }
+    await this.babyService.assertUserCanAccessBaby(plan.babyId, userId);
+
+    const uploaded = await this.tosStorage.uploadSolidFoodPhoto(
+      plan.babyId,
+      plan.id,
+      file,
+    );
+    const takenAt = new Date();
+    plan.photoUrl = uploaded.url;
+    plan.photoNote = dto.note?.trim() || null;
+    plan.photoTakenAt = takenAt;
+
+    const saved = await this.dataSource.transaction(async (manager) => {
+      const mealPlan = await manager.save(MealPlan, plan);
+      await this.syncPlanPhotoToFeedingRecord(manager, mealPlan);
+      return mealPlan;
+    });
+
+    await Promise.all([
+      this.invalidateWeeklyCache(plan.babyId, startOfWeekMonday(takenAt)),
+      this.invalidateFeedingSummary(plan.babyId, takenAt),
+      this.invalidateHomeDashboard(plan.babyId),
+    ]);
+
+    return { plan: this.toMealPlanItem(saved) };
+  }
+
+  /** 删除计划互动照片。 */
+  async deletePlanPhoto(
+    userId: string,
+    planId: string,
+  ): Promise<{ plan: MealPlanItemView }> {
+    const plan = await this.mealPlanRepo.findOne({
+      where: { id: planId },
+      relations: ['foodItem'],
+    });
+    if (!plan) {
+      throw new BusinessException(404, '辅食计划不存在');
+    }
+    await this.babyService.assertUserCanAccessBaby(plan.babyId, userId);
+
+    plan.photoUrl = null;
+    plan.photoNote = null;
+    plan.photoTakenAt = null;
+
+    const saved = await this.dataSource.transaction(async (manager) => {
+      const mealPlan = await manager.save(MealPlan, plan);
+      await this.syncPlanPhotoToFeedingRecord(manager, mealPlan);
+      return mealPlan;
+    });
+
+    const refDate = saved.eatenAt ?? new Date();
+    await Promise.all([
+      this.invalidateWeeklyCache(plan.babyId, startOfWeekMonday(refDate)),
+      this.invalidateFeedingSummary(plan.babyId, refDate),
+      this.invalidateHomeDashboard(plan.babyId),
+    ]);
+
+    return { plan: this.toMealPlanItem(saved) };
+  }
+
   async eatPlan(
     userId: string,
     planId: string,
@@ -442,6 +523,9 @@ export class NutritionService {
     const reaction = dto.reaction ?? SolidFoodReaction.NONE;
     const eatenAt = dto.eatenAt ? new Date(dto.eatenAt) : new Date();
     const grams = dto.grams ?? plan.amount ?? undefined;
+    if (dto.photoUrl) {
+      plan.photoUrl = dto.photoUrl;
+    }
     const saved = await this.dataSource.transaction(async (manager) => {
       let record = plan.feedingRecordId
         ? await manager.findOne(FeedingRecord, {
@@ -449,14 +533,12 @@ export class NutritionService {
           })
         : null;
 
-      const foodDetail = {
-        mealPlanId: plan.id,
-        foodItemId: plan.foodItemId ?? null,
-        foodName: plan.foodName,
-        grams: grams ?? null,
-        spoons: dto.spoons ?? null,
+      const foodDetail = NutritionService.buildSolidFoodDetail(
+        plan,
         reaction,
-      };
+        grams ?? null,
+        dto.spoons ?? null,
+      );
       if (record) {
         record.startTime = eatenAt;
         record.foodDetail = foodDetail;
@@ -582,16 +664,13 @@ export class NutritionService {
       });
       mealPlan = await manager.save(MealPlan, mealPlan);
 
-      const foodDetail = {
-        source: 'solid_food_plan',
-        mealPlanId: mealPlan.id,
-        foodItemId: food.id,
-        foodName: food.name,
-        grams,
-        spoons: dto.spoons ?? null,
+      const foodDetail = NutritionService.buildSolidFoodDetail(
+        mealPlan,
         reaction,
-        retroactive: true,
-      };
+        grams ?? null,
+        dto.spoons ?? null,
+      );
+      foodDetail.retroactive = true;
       const feedingRecord = await manager.save(
         FeedingRecord,
         manager.create(FeedingRecord, {
@@ -862,6 +941,8 @@ export class NutritionService {
       const safetyStatus: SolidFoodTrialSafetyStatus = hasAbnormal
         ? 'paused'
         : 'safe';
+      const latestPhotoPlan = sorted.find((plan) => plan.photoUrl);
+      const latestPhotoUrl = latestPhotoPlan?.photoUrl ?? null;
 
       return {
         foodKey,
@@ -871,7 +952,7 @@ export class NutritionService {
         categoryLabel: foodItem
           ? NutritionService.categoryLabel(foodItem.category)
           : null,
-        coverUrl: foodItem?.imageUrl ?? null,
+        coverUrl: latestPhotoUrl ?? foodItem?.imageUrl ?? null,
         introTip: foodItem?.introTip ?? null,
         prepareMethod: foodItem?.prepareMethod ?? null,
         stageLabel: foodItem
@@ -886,8 +967,8 @@ export class NutritionService {
         lastTriedAt: latest.eatenAt ?? latest.createdAt,
         lastReaction: latest.reaction ?? null,
         safetyStatus,
-        hasPhoto: false,
-        latestPhotoUrl: null,
+        hasPhoto: sorted.some((plan) => Boolean(plan.photoUrl)),
+        latestPhotoUrl,
         autoPlanEligible: !hasAbnormal,
       };
     });
@@ -960,9 +1041,9 @@ export class NutritionService {
       spoons,
       note: plan.note ?? null,
       isNewFood: plan.isNewFood,
-      photoUrl: null,
-      photoNote: null,
-      photoTakenAt: null,
+      photoUrl: plan.photoUrl ?? null,
+      photoNote: plan.photoNote ?? null,
+      photoTakenAt: plan.photoTakenAt?.toISOString() ?? null,
       feedingRecordId: plan.feedingRecordId ?? null,
       source: plan.source === MealPlanSource.MANUAL ? 'manual' : 'plan',
       planDate: plan.planDate,
@@ -1105,6 +1186,50 @@ export class NutritionService {
       eatenAt: plan.eatenAt?.toISOString() ?? null,
       feedingRecordId: plan.feedingRecordId ?? null,
       note: plan.note ?? null,
+      photoUrl: plan.photoUrl ?? null,
+      photoNote: plan.photoNote ?? null,
+      photoTakenAt: plan.photoTakenAt?.toISOString() ?? null,
+    };
+  }
+
+  private async syncPlanPhotoToFeedingRecord(
+    manager: DataSource['manager'],
+    plan: MealPlan,
+  ): Promise<void> {
+    if (!plan.feedingRecordId) {
+      return;
+    }
+    const record = await manager.findOne(FeedingRecord, {
+      where: { id: plan.feedingRecordId },
+    });
+    if (!record) {
+      return;
+    }
+    const current = record.foodDetail ?? {};
+    record.foodDetail = {
+      ...current,
+      photoUrl: plan.photoUrl ?? null,
+      photoNote: plan.photoNote ?? null,
+    };
+    await manager.save(FeedingRecord, record);
+  }
+
+  private static buildSolidFoodDetail(
+    plan: MealPlan,
+    reaction: SolidFoodReaction,
+    grams: number | null,
+    spoons: number | null,
+  ): Record<string, unknown> {
+    return {
+      source: 'solid_food_plan',
+      mealPlanId: plan.id,
+      foodItemId: plan.foodItemId ?? null,
+      foodName: plan.foodName,
+      grams,
+      spoons,
+      reaction,
+      photoUrl: plan.photoUrl ?? null,
+      photoNote: plan.photoNote ?? null,
     };
   }
 

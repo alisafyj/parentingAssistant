@@ -28,6 +28,7 @@ export interface FeedingRecordView {
   note: string | null
   displayTime: string
   displayText: string
+  photoUrl: string | null
 }
 
 export interface SleepRecordView {

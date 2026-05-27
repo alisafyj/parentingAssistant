@@ -528,6 +528,15 @@
   white-space: nowrap;
 }
 
+.timelinePhotoThumb {
+  width: 72rpx;
+  height: 72rpx;
+  margin-left: 10rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
 .rowArrow {
   margin-left: 12rpx;
   color: #b7bdc7;

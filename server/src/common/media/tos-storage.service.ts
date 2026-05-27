@@ -36,6 +36,25 @@ export class TosStorageService {
     babyId: string,
     file: Express.Multer.File,
   ): Promise<TosUploadedObject> {
+    const key = `assets/uploads/baby-avatars/${babyId}/${Date.now()}-${randomUUID()}${TosStorageService.extFromFile(file)}`;
+    return this.putImageObject(file, key, '头像上传失败，请稍后重试');
+  }
+
+  /** 辅食计划互动照片 */
+  async uploadSolidFoodPhoto(
+    babyId: string,
+    mealPlanId: string,
+    file: Express.Multer.File,
+  ): Promise<TosUploadedObject> {
+    const key = `assets/uploads/solid-food/${babyId}/${mealPlanId}/${Date.now()}-${randomUUID()}${TosStorageService.extFromFile(file)}`;
+    return this.putImageObject(file, key, '照片上传失败，请稍后重试');
+  }
+
+  private async putImageObject(
+    file: Express.Multer.File,
+    key: string,
+    failureMessage: string,
+  ): Promise<TosUploadedObject> {
     if (!file?.buffer?.length) {
       throw new BadRequestException('请上传图片文件');
     }
@@ -47,8 +66,6 @@ export class TosStorageService {
       throw new BadRequestException('仅支持 JPG、PNG、WebP 格式');
     }
 
-    const ext = TosStorageService.extFromMime(mime);
-    const key = `assets/uploads/baby-avatars/${babyId}/${Date.now()}-${randomUUID()}${ext}`;
     const client = this.getClient();
     const bucket = this.requireConfig('TOS_BUCKET');
 
@@ -60,10 +77,9 @@ export class TosStorageService {
         contentType: mime,
       });
     } catch (err) {
-      const detail =
-        err instanceof Error ? err.message : String(err);
+      const detail = err instanceof Error ? err.message : String(err);
       this.logger.error(
-        `TOS 上传失败 babyId=${babyId} key=${key} reason=${detail}`,
+        `TOS 上传失败 key=${key} reason=${detail}`,
         err instanceof Error ? err.stack : undefined,
       );
       if (/signature/i.test(detail)) {
@@ -71,7 +87,7 @@ export class TosStorageService {
           'TOS 密钥校验失败，请核对 TOS_ACCESS_KEY_ID / TOS_SECRET_ACCESS_KEY 是否为同一对密钥',
         );
       }
-      throw new ServiceUnavailableException('头像上传失败，请稍后重试');
+      throw new ServiceUnavailableException(failureMessage);
     }
 
     const cdnBase = getMediaCdnBaseUrl(
@@ -103,6 +119,10 @@ export class TosStorageService {
     });
 
     return this.client;
+  }
+
+  private static extFromFile(file: Express.Multer.File): string {
+    return TosStorageService.extFromMime((file.mimetype ?? '').toLowerCase());
   }
 
   private static extFromMime(mime: string): string {
