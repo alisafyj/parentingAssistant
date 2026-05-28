@@ -14,6 +14,8 @@ export interface GrowthMetricTabProps {
   growth: GrowthDashboard['growth']
   activeMetric: GrowthMetric
   chartData: GrowthChartViewData
+  /** 记录弹窗打开时隐藏曲线，避免与遮罩层叠 */
+  chartObscured?: boolean
   onMetricChange: (metric: GrowthMetric) => void
   onAddRecord: () => void
   onOpenMilestones: () => void
@@ -23,6 +25,7 @@ export function GrowthMetricTab({
   growth,
   activeMetric,
   chartData,
+  chartObscured = false,
   onMetricChange,
   onAddRecord,
   onOpenMilestones,
@@ -86,6 +89,7 @@ export function GrowthMetricTab({
           model={chartData.model}
           accentColor={metric.color}
           metricKey={activeMetric}
+          obscured={chartObscured}
           emptyHint={`记录第一次${metric.title}数据吧`}
           onAddRecord={onAddRecord}
         />

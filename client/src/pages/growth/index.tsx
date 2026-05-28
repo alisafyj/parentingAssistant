@@ -144,6 +144,7 @@ export default function GrowthPage() {
               growth={view.growth}
               activeMetric={page.activeMetric}
               chartData={page.chartData}
+              chartObscured={page.modal !== null}
               onMetricChange={page.setActiveMetric}
               onAddRecord={() => page.openModal("growth")}
               onOpenMilestones={handleOpenMilestones}

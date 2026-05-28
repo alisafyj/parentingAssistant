@@ -6,6 +6,9 @@ import type { ChartCoord, GrowthChartModel } from './chart'
 
 export const GROWTH_CHART_CANVAS_PREFIX = 'growthChartCanvas'
 
+/** 固定离屏画布 id，避免切换指标时反复挂载 Canvas 引发闪动 */
+export const GROWTH_CHART_OFFSCREEN_CANVAS_ID = `${GROWTH_CHART_CANVAS_PREFIX}_offscreen`
+
 export interface ChartLayout {
   width: number
   height: number
@@ -250,36 +253,94 @@ export function drawGrowthChartOnContext(
   drawAxes(ctx, layout, model)
 }
 
-export function renderGrowthChart(
+/** 离屏画布尺寸（px），与 chartCanvasWrap 视觉区域对齐 */
+export function getGrowthChartCanvasSizePx(): { width: number; height: number } {
+  const { windowWidth } = Taro.getSystemInfoSync()
+  const width = Math.max(280, Math.floor(windowWidth - 56))
+  const height = Math.floor((340 * windowWidth) / 750)
+  return { width, height }
+}
+
+interface GrowthChartCanvasHandle {
+  canvas: HTMLCanvasElement
+  cssWidth: number
+  cssHeight: number
+  dpr: number
+}
+
+function acquireGrowthChartCanvas(
   canvasId: string,
-  model: GrowthChartModel,
-  accentColor: string,
-): Promise<void> {
+  cssWidth: number,
+  cssHeight: number,
+): Promise<GrowthChartCanvasHandle> {
   return new Promise((resolve, reject) => {
     Taro.createSelectorQuery()
       .select(`#${canvasId}`)
       .fields({ node: true, size: true })
       .exec((res) => {
         const canvas = res[0]?.node as HTMLCanvasElement | undefined
-        const cssWidth = res[0]?.width as number | undefined
-        const cssHeight = res[0]?.height as number | undefined
-
-        if (!canvas || !cssWidth || !cssHeight) {
+        if (!canvas) {
           reject(new Error('生长曲线画布未就绪'))
           return
         }
-
         const dpr = Taro.getSystemInfoSync().pixelRatio || 2
-        canvas.width = cssWidth * dpr
-        canvas.height = cssHeight * dpr
-        const ctx = canvas.getContext('2d')
-        if (!ctx) {
-          reject(new Error('画布上下文不可用'))
-          return
-        }
-        ctx.scale(dpr, dpr)
-        drawGrowthChartOnContext(ctx, cssWidth, cssHeight, model, accentColor)
-        resolve()
+        resolve({ canvas, cssWidth, cssHeight, dpr })
       })
+  })
+}
+
+function paintGrowthChartOnCanvas(
+  handle: GrowthChartCanvasHandle,
+  model: GrowthChartModel,
+  accentColor: string,
+): void {
+  const { canvas, cssWidth, cssHeight, dpr } = handle
+  canvas.width = cssWidth * dpr
+  canvas.height = cssHeight * dpr
+  const ctx = canvas.getContext('2d')
+  if (!ctx) {
+    throw new Error('画布上下文不可用')
+  }
+  ctx.scale(dpr, dpr)
+  drawGrowthChartOnContext(ctx, cssWidth, cssHeight, model, accentColor)
+}
+
+/** 在离屏 Canvas 上绘制（供导出图片，避免原生层悬浮） */
+export async function renderGrowthChart(
+  canvasId: string,
+  model: GrowthChartModel,
+  accentColor: string,
+): Promise<void> {
+  const size = getGrowthChartCanvasSizePx()
+  const handle = await acquireGrowthChartCanvas(canvasId, size.width, size.height)
+  paintGrowthChartOnCanvas(handle, model, accentColor)
+}
+
+/**
+ * 绘制生长曲线并导出为临时图片路径，用于页面内 Image 展示（随 ScrollView 滚动、可被弹窗遮盖）。
+ */
+export async function exportGrowthChartImage(
+  canvasId: string,
+  model: GrowthChartModel,
+  accentColor: string,
+): Promise<string> {
+  const size = getGrowthChartCanvasSizePx()
+  const handle = await acquireGrowthChartCanvas(canvasId, size.width, size.height)
+  paintGrowthChartOnCanvas(handle, model, accentColor)
+
+  const { canvas, cssWidth, cssHeight, dpr } = handle
+  return new Promise((resolve, reject) => {
+    Taro.canvasToTempFilePath({
+      canvas,
+      x: 0,
+      y: 0,
+      width: cssWidth * dpr,
+      height: cssHeight * dpr,
+      destWidth: cssWidth * dpr,
+      destHeight: cssHeight * dpr,
+      fileType: 'png',
+      success: (file) => resolve(file.tempFilePath),
+      fail: (err) => reject(err),
+    })
   })
 }

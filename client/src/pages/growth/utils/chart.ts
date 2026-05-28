@@ -229,3 +229,32 @@ export function formatPercentile(value: number | null | undefined): string {
   }
   return `WHO P${Math.round(value)}`
 }
+
+/** 曲线数据签名，用于判断是否需要重新导出图片，避免父组件重渲染导致闪烁 */
+export function buildGrowthChartModelSignature(
+  metricKey: string,
+  model: GrowthChartModel,
+  accentColor: string,
+): string {
+  const coordKey = (coords: ChartCoord[]) =>
+    coords.map((c) => `${c.month},${c.value}`).join(';')
+
+  return JSON.stringify({
+    metricKey,
+    accentColor,
+    unit: model.unit,
+    xDomain: model.xDomain,
+    yDomain: model.yDomain,
+    yTicks: model.yTicks,
+    xTickMonths: model.xTicks.map((t) => t.month),
+    normalUpper: model.normalBand ? coordKey(model.normalBand.upper) : '',
+    normalLower: model.normalBand ? coordKey(model.normalBand.lower) : '',
+    median: coordKey(model.medianLine),
+    userLine: coordKey(model.userLine),
+    userPoints: model.userPoints
+      .map((p) => `${p.date}:${p.value}:${p.isLatest}`)
+      .join(';'),
+    hasUserData: model.hasUserData,
+    hasReference: model.hasReference,
+  })
+}

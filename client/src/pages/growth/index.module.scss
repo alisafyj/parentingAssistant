@@ -286,6 +286,7 @@
 .chartCard,
 .historyCard {
   position: relative;
+  z-index: 0;
   margin-bottom: 24rpx;
   padding: 28rpx;
   border-radius: 24rpx;
@@ -703,8 +704,18 @@
   box-shadow: 0 3rpx 10rpx rgba(45, 70, 90, 0.08);
 }
 
+/** 离屏绘制，避免原生 Canvas 在 ScrollView 中悬浮、遮挡弹窗 */
+.growthChartCanvasOffscreen {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
 .chartCanvasWrap {
   position: relative;
+  z-index: 0;
   margin: 8rpx 0 0;
   padding: 8rpx 8rpx 0;
   border-radius: 16rpx;
@@ -713,6 +724,18 @@
     rgba(48, 191, 160, 0.04) 0%,
     rgba(255, 255, 255, 0) 100%
   );
+  overflow: hidden;
+}
+
+.chartImage {
+  display: block;
+  width: 100%;
+}
+
+.chartImagePlaceholder {
+  width: 100%;
+  border-radius: 12rpx;
+  background: rgba(48, 191, 160, 0.06);
 }
 
 .chartCanvas2d {
