@@ -217,14 +217,6 @@ export function getSolidFoodWeeklyPlan(
   })
 }
 
-export function generateSolidFoodWeeklyPlan(
-  babyId?: string,
-): Promise<SolidFoodWeeklyPlanView> {
-  return post<SolidFoodWeeklyPlanView>('/nutrition/solid-food/weekly-plan/generate', {
-    babyId,
-  })
-}
-
 export function listSolidFoodItems(
   params: FoodListParams,
 ): Promise<{ list: FoodItemView[]; total: number; page: number }> {

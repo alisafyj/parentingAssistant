@@ -8,7 +8,7 @@
 
 - `entities/`：`FoodItem` 食物库、`MealPlan` 辅食计划实体。
 - `enums/`：食物分类、阶段、过敏风险、计划状态、宝宝反应等枚举。
-- `dto/`：本周计划、食物库、重新生成、已吃打卡入参。
+- `dto/`：本周计划、食物库、已吃打卡入参。
 - `data/`：P1-A 食物库种子数据。
 - `nutrition.service.ts`：计划生成、打卡同步喂养记录、缓存清理等业务逻辑。
 - `nutrition.controller.ts`：`/api/nutrition/solid-food/*` HTTP 接口。
@@ -23,7 +23,6 @@
 ## 接口说明
 
 - `GET /api/nutrition/solid-food/weekly-plan`：获取本周辅食计划，不存在时自动生成。
-- `POST /api/nutrition/solid-food/weekly-plan/generate`：重新生成本周未打卡的系统计划。
 - `GET /api/nutrition/solid-food/foods`：查询食物库。
 - `GET /api/nutrition/solid-food/tried-foods`：查询已尝试食物。
 - `POST /api/nutrition/solid-food/plans/:id/eat`：标记已吃并写入喂养记录。

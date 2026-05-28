@@ -27,7 +27,6 @@ import { CreateCustomFoodItemDto } from './dto/create-custom-food-item.dto';
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { MealPlanPhotoDto } from './dto/meal-plan-photo.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
-import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
 import { LogRetroactiveTrialDto } from './dto/log-retroactive-trial.dto';
 import { SolidFoodTrialDetailQueryDto } from './dto/solid-food-trial-detail-query.dto';
 import {
@@ -258,26 +257,6 @@ export class NutritionService {
     const view = await this.buildWeeklyPlanView(baby, ageMonth, weekStart, weekEnd);
     await this.redis.setex(cacheKey, secondsUntilWeekEnd(), JSON.stringify(view));
     return view;
-  }
-
-  async generateWeeklyPlan(
-    userId: string,
-    dto: GenerateSolidFoodPlanDto,
-  ): Promise<SolidFoodWeeklyPlanView> {
-    const baby = await this.resolveBaby(userId, dto.babyId);
-    const ageMonth = this.assertSolidFoodReady(baby);
-    const weekStart = startOfWeekMonday();
-    const weekEnd = addDays(weekStart, 6);
-
-    await this.mealPlanRepo.delete({
-      babyId: baby.id,
-      planDate: Between(toYmd(weekStart), toYmd(weekEnd)),
-      status: MealPlanStatus.PLANNED,
-      source: MealPlanSource.GENERATED,
-    });
-    await this.ensureWeeklyPlans(baby, userId, ageMonth, weekStart);
-    await this.invalidateWeeklyCache(baby.id, weekStart);
-    return this.buildWeeklyPlanView(baby, ageMonth, weekStart, weekEnd);
   }
 
   async listFoods(

@@ -7,7 +7,6 @@ import { useCallback, useMemo, useState } from 'react'
 import {
   deleteSolidFoodPlanPhoto,
   eatSolidFoodPlan,
-  generateSolidFoodWeeklyPlan,
   getSolidFoodWeeklyPlan,
   listSolidFoodItems,
   logRetroactiveTrial,
@@ -159,15 +158,6 @@ export default function SolidFoodPage() {
     await loadPlan()
     refreshTrials()
   }, [currentPlan, loadPlan, refreshTrials, requireLogin, selectedReaction])
-
-  const handleGenerate = useCallback(async () => {
-    if (requireLogin()) {
-      return
-    }
-    const data = await generateSolidFoodWeeklyPlan(babyId)
-    setPlan(data)
-    void Taro.showToast({ title: '已生成本周计划', icon: 'success' })
-  }, [babyId, requireLogin])
 
   const handleOpenLibrary = useCallback(async () => {
     setLibraryOpen(true)
@@ -366,9 +356,6 @@ export default function SolidFoodPage() {
           <Text>‹</Text>
         </View>
         <Text className={styles.navTitle}>本周辅食计划</Text>
-        <Text className={styles.regenButton} onClick={() => void handleGenerate()}>
-          重新生成
-        </Text>
       </View>
 
       <View className={styles.weekCard}>

@@ -24,7 +24,6 @@ import {
 import { CreateCustomFoodItemDto } from './dto/create-custom-food-item.dto';
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
-import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
 import { LogRetroactiveTrialDto } from './dto/log-retroactive-trial.dto';
 import { MealPlanPhotoDto } from './dto/meal-plan-photo.dto';
 import { SolidFoodTrialDetailQueryDto } from './dto/solid-food-trial-detail-query.dto';
@@ -43,15 +42,6 @@ export class NutritionController {
     @Query() query: SolidFoodWeeklyPlanQueryDto,
   ) {
     return this.nutritionService.getWeeklyPlan(user.userId, query);
-  }
-
-  /** 重新生成本周计划，仅替换未打卡的系统生成计划。 */
-  @Post('solid-food/weekly-plan/generate')
-  generateWeeklyPlan(
-    @CurrentUser() user: AuthUser,
-    @Body() dto: GenerateSolidFoodPlanDto,
-  ) {
-    return this.nutritionService.generateWeeklyPlan(user.userId, dto);
   }
 
   /** 食物库：按宝宝月龄、分类或关键字筛选。 */
