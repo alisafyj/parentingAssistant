@@ -83,6 +83,7 @@ interface FeedingSummaryView {
   totalCount: number;
   totalAmountMl: number;
   breastCount: number;
+  bottleBreastAmountMl: number;
   formulaCount: number;
   solidCount: number;
   solidSummary: string | null;
@@ -212,6 +213,8 @@ export class GrowthService {
       throw new BusinessException(400, '喂养结束时间不能早于开始时间');
     }
 
+    GrowthService.assertFeedingRecordRules(dto, startTime, endTime);
+
     const record = await this.feedingRepo.save(
       this.feedingRepo.create({
         babyId,
@@ -340,11 +343,12 @@ export class GrowthService {
     const result: Omit<FeedingSummaryView, 'date'> = {
       totalCount: records.length,
       totalAmountMl: records.reduce((sum, item) => sum + (item.amount ?? 0), 0),
-      breastCount: records.filter((item) =>
-        [FeedingRecordType.BREAST, FeedingRecordType.BOTTLE_BREAST].includes(
-          item.type,
-        ),
+      breastCount: records.filter(
+        (item) => item.type === FeedingRecordType.BREAST,
       ).length,
+      bottleBreastAmountMl: records
+        .filter((item) => item.type === FeedingRecordType.BOTTLE_BREAST)
+        .reduce((sum, item) => sum + (item.amount ?? 0), 0),
       formulaCount: records.filter(
         (item) => item.type === FeedingRecordType.FORMULA,
       ).length,
@@ -763,6 +767,31 @@ export class GrowthService {
       throw new BusinessException(400, message);
     }
     return date;
+  }
+
+  /** 喂养写入业务校验：时间与奶量规则 */
+  private static assertFeedingRecordRules(
+    dto: CreateFeedingRecordDto,
+    startTime: Date,
+    endTime: Date | null,
+  ): void {
+    const now = Date.now();
+    if (startTime.getTime() > now + 60_000) {
+      throw new BusinessException(400, '喂养时间不能晚于当前时间');
+    }
+    if (endTime && endTime.getTime() > now + 60_000) {
+      throw new BusinessException(400, '结束时间不能晚于当前时间');
+    }
+
+    const needsAmount = [
+      FeedingRecordType.FORMULA,
+      FeedingRecordType.BOTTLE_BREAST,
+    ].includes(dto.type);
+    if (needsAmount) {
+      if (dto.amount === undefined || dto.amount < 1 || dto.amount > 2000) {
+        throw new BusinessException(400, '请填写 1–2000 ml 的奶量');
+      }
+    }
   }
 
   private static feedingSummaryCacheKey(babyId: string, ymd: string): string {

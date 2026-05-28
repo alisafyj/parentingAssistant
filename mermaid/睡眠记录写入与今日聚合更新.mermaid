@@ -6,8 +6,11 @@ flowchart TD
     A4 --> A5["写入Redis<br/>baby:{bid}:feed_summary:{today}<br/>baby:{bid}:sleep_summary:{today}<br/>TTL 1分钟"]
     A5 --> A3
     A3 --> B{选择喂养 or 睡眠}
-    B -- 喂养 --> C[点击“记录喂养”]
-    C --> D[填入类型、时间、奶量等]
+    B -- 喂养 --> C{记录本次 or 补录历史?}
+    C -- 记录本次 --> C1[默认当前时间<br/>亲喂/瓶喂母乳/配方/辅食]
+    C -- 补录历史 --> C2[选择过去日期时间<br/>亲喂可跨天结束]
+    C1 --> D[填入类型、时间、奶量等]
+    C2 --> D
     D --> E["POST /api/growth/baby/:babyId/feeding-records"]
     E --> F[写入feeding_record表]
     F --> G["删除Redis今日汇总缓存<br/>baby:{bid}:feed_summary:{today}<br/>并清理 baby:{bid}:home_dashboard:*"]

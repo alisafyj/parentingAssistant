@@ -731,6 +731,14 @@
   box-sizing: border-box;
 }
 
+.logTrialFieldHint {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9a8f82;
+  line-height: 1.4;
+}
+
 .logTrialTextarea {
   width: 100%;
   min-height: 120rpx;

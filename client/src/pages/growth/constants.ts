@@ -2,7 +2,7 @@
  * 成长页常量：静态资源路径、Tab、表单选项
  */
 import type { FeedingRecordType } from '../../api/growth'
-import type { GrowthMetric, GrowthTabKey } from './types'
+import type { BreastFeedMode, GrowthMetric, GrowthTabKey } from './types'
 
 /** 成长页静态资源（构建时 copy 至 dist/assets/growth） */
 export const GROWTH_ASSET_DIR = '/assets/growth'
@@ -32,6 +32,11 @@ export const GROWTH_TAB_LIST: Array<{ key: GrowthTabKey; label: string }> = [
   { key: 'feeding', label: '喂养' },
   { key: 'sleep', label: '睡眠' },
   { key: 'growth', label: '生长' },
+]
+
+export const BREAST_FEED_MODE_OPTIONS: Array<{ mode: BreastFeedMode; label: string }> = [
+  { mode: 'direct', label: '亲喂' },
+  { mode: 'bottle', label: '瓶喂' },
 ]
 
 export const FEEDING_TYPE_OPTIONS: Array<{

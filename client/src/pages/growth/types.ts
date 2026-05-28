@@ -7,12 +7,27 @@ export type GrowthTabKey = 'feeding' | 'sleep' | 'growth'
 
 export type GrowthModalKey = 'feeding' | 'sleep' | 'growth' | null
 
+/** 喂养弹窗模式：即时记录 vs 补录历史 */
+export type FeedingModalMode = 'now' | 'backfill'
+
+/** 母乳子模式：亲喂计时 / 瓶喂挤奶 */
+export type BreastFeedMode = 'direct' | 'bottle'
+
+/** 辅食来源：食物库选择 / 手动输入 */
+export type SolidFoodSource = 'library' | 'custom'
+
 export interface FeedingFormState {
   type: FeedingRecordType
+  breastMode: BreastFeedMode
   date: string
   time: string
+  endDate: string
   endTime: string
   amount: string
+  solidFoodSource: SolidFoodSource
+  foodItemId: string | null
+  /** 从今日计划带入或用户确认同步的计划 ID */
+  mealPlanId: string | null
   foodName: string
   spoons: string
   grams: string

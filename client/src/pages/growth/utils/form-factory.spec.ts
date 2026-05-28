@@ -11,8 +11,15 @@ describe('growth form factory', () => {
   it('createEmptyFeedingForm 默认配方奶', () => {
     const form = createEmptyFeedingForm(fixed)
     expect(form.type).toBe('formula')
+    expect(form.breastMode).toBe('direct')
     expect(form.date).toBe('2026-05-20')
     expect(form.time).toBe('10:00')
+  })
+
+  it('createEmptyFeedingForm 补录模式默认一小时前', () => {
+    const form = createEmptyFeedingForm(fixed, 'backfill')
+    expect(form.date).toBe('2026-05-20')
+    expect(form.time).toBe('09:00')
   })
 
   it('createEmptySleepForm 结束时间 +90 分钟', () => {

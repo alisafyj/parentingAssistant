@@ -4,6 +4,7 @@
  * 覆盖：本周辅食排敏计划、食物库、已吃打卡、已尝试食物。
  */
 import { Injectable } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Between, In, Repository, DataSource } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
@@ -22,6 +23,7 @@ import {
   startOfWeekMonday,
   toYmd,
 } from '../education/utils/weekly-plan-schedule.util';
+import { CreateCustomFoodItemDto } from './dto/create-custom-food-item.dto';
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { MealPlanPhotoDto } from './dto/meal-plan-photo.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
@@ -324,6 +326,57 @@ export class NutritionService {
       list: foods.map((food) => this.toFoodItemView(food, stats.get(food.name))),
       total,
       page,
+    };
+  }
+
+  /**
+   * 家长手动输入的食物：按名称去重后写入 food_items，供后续喂养/排敏复用。
+   */
+  async createOrGetCustomFoodItem(
+    userId: string,
+    dto: CreateCustomFoodItemDto,
+  ): Promise<{ food: FoodItemView; created: boolean }> {
+    const baby = await this.resolveBaby(userId, dto.babyId);
+    const ageMonth = this.assertSolidFoodReady(baby);
+    const name = dto.name.trim();
+    if (!name) {
+      throw new BusinessException(400, '食物名称不能为空');
+    }
+
+    const existing = await this.foodItemRepo
+      .createQueryBuilder('food')
+      .where('food.status = :status', { status: FoodItemStatus.PUBLISHED })
+      .andWhere('food.name ILIKE :name', { name })
+      .getOne();
+
+    if (existing) {
+      const stats = await this.buildFoodStats(baby.id);
+      return {
+        food: this.toFoodItemView(existing, stats.get(existing.name)),
+        created: false,
+      };
+    }
+
+    const saved = await this.foodItemRepo.save(
+      this.foodItemRepo.create({
+        code: `user-${randomUUID()}`,
+        name,
+        category: FoodCategory.GRAIN,
+        minAgeMonth: Math.max(4, ageMonth),
+        maxAgeMonth: 12,
+        stage: FoodStage.PUREE,
+        allergenLevel: AllergenLevel.MEDIUM,
+        introTip: '家长自定义食材，首次尝试请少量并观察 3 天。',
+        status: FoodItemStatus.PUBLISHED,
+        reviewStatus: ContentReviewStatus.APPROVED,
+        sourceName: '家长添加',
+        sortOrder: 9999,
+      }),
+    );
+
+    return {
+      food: this.toFoodItemView(saved, undefined),
+      created: true,
     };
   }
 

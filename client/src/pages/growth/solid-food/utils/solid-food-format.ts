@@ -113,3 +113,61 @@ export function getRetroactiveDateDefaults(): {
 export function combineDateTimeToIso(date: string, time: string): string {
   return new Date(`${date}T${time}:00`).toISOString()
 }
+
+/** 婴儿辅食勺约 7g（用于将「勺」文案换算为克，仅作输入提示） */
+const GRAMS_PER_BABY_SPOON = 7
+
+/**
+ * 从 firstTryAmount 解析建议克数（输入框统一用克，不展示勺数占位）。
+ * 支持：`15g`、`1-2 小勺`、`1-2 勺` 等。
+ */
+export function parseGramsFromFirstTryAmount(value?: string | null): string {
+  if (!value?.trim()) {
+    return ''
+  }
+  const trimmed = value.trim()
+  const gramMatch = trimmed.match(/(\d+)\s*g/i)
+  if (gramMatch) {
+    return gramMatch[1]
+  }
+  const spoonRange = trimmed.match(/(\d+)\s*[-~至]\s*(\d+)\s*(?:小)?勺/)
+  if (spoonRange) {
+    const low = Number(spoonRange[1])
+    const high = Number(spoonRange[2])
+    const grams = Math.round(((low + high) / 2) * GRAMS_PER_BABY_SPOON)
+    return grams > 0 ? String(grams) : ''
+  }
+  const singleSpoon = trimmed.match(/(\d+)\s*(?:小)?勺/)
+  if (singleSpoon) {
+    const grams = Math.round(Number(singleSpoon[1]) * GRAMS_PER_BABY_SPOON)
+    return grams > 0 ? String(grams) : ''
+  }
+  if (!trimmed.includes('勺')) {
+    const digits = trimmed.match(/(\d+)/)
+    if (digits) {
+      return digits[1]
+    }
+  }
+  return ''
+}
+
+/** 克数输入框占位文案（统一为克） */
+export function formatGramInputPlaceholder(
+  firstTryAmount?: string | null,
+  fallbackGrams = 15,
+): string {
+  const grams = parseGramsFromFirstTryAmount(firstTryAmount)
+  return grams ? `如 ${grams}` : `如 ${fallbackGrams}`
+}
+
+/** 若有勺数原文，生成辅助说明（展示在输入框下方，可选） */
+export function formatSpoonEquivalentHint(firstTryAmount?: string | null): string | null {
+  if (!firstTryAmount?.includes('勺')) {
+    return null
+  }
+  const grams = parseGramsFromFirstTryAmount(firstTryAmount)
+  if (!grams) {
+    return null
+  }
+  return `约 ${firstTryAmount.trim()}，折合约 ${grams} 克`
+}

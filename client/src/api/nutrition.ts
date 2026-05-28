@@ -234,6 +234,16 @@ export function listSolidFoodItems(
   )
 }
 
+export function createCustomSolidFood(payload: {
+  babyId?: string
+  name: string
+}): Promise<{ food: FoodItemView; created: boolean }> {
+  return post<{ food: FoodItemView; created: boolean }>(
+    '/nutrition/solid-food/foods/custom',
+    payload,
+  )
+}
+
 export function listTriedSolidFoods(
   babyId?: string,
 ): Promise<{ list: FoodItemView[]; total: number }> {

@@ -117,7 +117,8 @@
 }
 
 .primaryAction,
-.primaryActionSleep {
+.primaryActionSleep,
+.primaryActionFeeding {
   width: 584rpx;
   height: 96rpx;
   margin: 0 auto 26rpx;
@@ -138,6 +139,12 @@
   margin: 0;
   background: linear-gradient(135deg, #55abff 0%, #2878f2 100%);
   box-shadow: 0 18rpx 30rpx rgba(44, 128, 244, 0.24);
+}
+
+/** 喂养 Tab 双按钮布局中的主按钮：保持暖色，宽度与睡眠 Tab 侧栏布局一致 */
+.primaryActionFeeding {
+  width: 394rpx;
+  margin: 0;
 }
 
 .primaryIcon {
@@ -227,7 +234,17 @@
   background: #eef6ff;
 }
 
-.sleepActionRow {
+.feedingHistoryIconClip {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #fff0ee;
+}
+
+.sleepActionRow,
+.feedingActionRow {
   display: flex;
   align-items: center;
   gap: 24rpx;
@@ -246,7 +263,21 @@
   font-weight: 800;
 }
 
-.historyAction image {
+/** 喂养 Tab「补录历史」：暖色文字，与 themeFeeding 一致 */
+.feedingHistoryAction {
+  flex: 1;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  color: #f35e6d;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.historyAction image,
+.feedingHistoryAction image {
   width: 48rpx;
   height: 48rpx;
 }
@@ -1236,6 +1267,301 @@
   background: #6f7cff;
   color: #fff;
   font-weight: 700;
+}
+
+/** 喂养弹窗 - 母乳亲喂/瓶喂切换（暖色系，勿复用睡眠 qualityActive） */
+.feedingModeRow {
+  display: flex;
+  gap: 12rpx;
+}
+
+.feedingModeChip {
+  flex: 1;
+  height: 72rpx;
+  border-radius: 18rpx;
+  border: 2rpx solid #ffe4df;
+  background: #fff5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #d46a62;
+}
+
+.feedingModeChipActive {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff6a72 0%, #ff5164 100%);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8rpx 16rpx rgba(255, 83, 102, 0.22);
+}
+
+/** 配方奶 / 瓶喂母乳 / 辅食份量 - 紧凑型数字输入 */
+.compactAmountWrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  min-height: 48rpx;
+}
+
+.compactAmountInput {
+  flex: 1;
+  min-width: 0;
+  height: 48rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #252b36;
+  line-height: 48rpx;
+}
+
+.compactAmountUnit {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #9aa3af;
+}
+
+/** 辅食 - 已选食物行 */
+.solidFoodSelectedRow,
+.solidFoodPickTrigger {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-height: 56rpx;
+}
+
+.solidFoodSelectedName {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #252b36;
+}
+
+.solidFoodSelectedAction {
+  font-size: 24rpx;
+  color: #ee5363;
+  font-weight: 700;
+}
+
+.solidFoodPickTrigger text {
+  font-size: 28rpx;
+  color: #ee5363;
+  font-weight: 700;
+}
+
+.solidFoodSwitchLink {
+  margin-top: 10rpx;
+}
+
+.solidFoodSwitchLink text {
+  font-size: 24rpx;
+  color: #ee5363;
+}
+
+/** 辅食食物库选择半屏 */
+.solidFoodPickerMask {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(18, 22, 28, 0.45);
+  display: flex;
+  align-items: flex-end;
+}
+
+.solidFoodPickerPanel {
+  width: 100%;
+  max-height: 78vh;
+  padding: 12rpx 24rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-radius: 28rpx 28rpx 0 0;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.solidFoodPickerHandle {
+  width: 72rpx;
+  height: 8rpx;
+  margin: 0 auto 16rpx;
+  border-radius: 999rpx;
+  background: #e5e8ed;
+}
+
+.solidFoodPickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.solidFoodPickerTitle {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #252b36;
+}
+
+.solidFoodPickerClose {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #9aa3af;
+}
+
+.solidFoodPickerSub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #9aa3af;
+}
+
+.solidFoodSearchBox {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin: 18rpx 0 12rpx;
+  padding: 0 18rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  background: #f5f6f8;
+}
+
+.solidFoodSearchIcon {
+  font-size: 28rpx;
+  color: #9aa3af;
+}
+
+.solidFoodSearchInput {
+  flex: 1;
+  height: 72rpx;
+  font-size: 28rpx;
+  color: #252b36;
+}
+
+.solidFoodPickList {
+  max-height: 52vh;
+}
+
+.solidFoodPickSection {
+  margin-bottom: 12rpx;
+}
+
+.solidFoodPickSectionTitle {
+  display: block;
+  margin: 8rpx 0 10rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.solidFoodPickRow {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.solidFoodPickBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.solidFoodPickName {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #252b36;
+}
+
+.solidFoodPickMeta {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #9aa3af;
+}
+
+.solidFoodPickAction {
+  font-size: 24rpx;
+  color: #ee5363;
+  font-weight: 700;
+}
+
+.solidFoodPickEmpty {
+  display: block;
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #9aa3af;
+}
+
+.solidFoodCustomEntry {
+  margin-top: 8rpx;
+  padding: 18rpx 0 4rpx;
+  text-align: center;
+  border-top: 1rpx solid #f0f2f5;
+}
+
+.solidFoodCustomEntry text {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+/** 今日辅食计划快捷带入 */
+.todayPlanBanner {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #fff8ef 0%, #fff3e6 100%);
+  border: 2rpx solid #f5dfc4;
+}
+
+.todayPlanBannerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.todayPlanBannerTitle {
+  display: block;
+  font-size: 22rpx;
+  color: #b07a45;
+  font-weight: 700;
+}
+
+.todayPlanBannerFood {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #5c3d1e;
+}
+
+.todayPlanBannerMeta {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #9a734c;
+}
+
+.todayPlanBannerAction {
+  flex-shrink: 0;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #d46a62;
+}
+
+.todayPlanSyncedHint {
+  margin-bottom: 10rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 14rpx;
+  background: #f0faf4;
+}
+
+.todayPlanSyncedHint text {
+  font-size: 24rpx;
+  color: #3d8b63;
 }
 
 .saveButton {

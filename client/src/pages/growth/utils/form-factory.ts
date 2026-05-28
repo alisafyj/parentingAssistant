@@ -2,16 +2,28 @@
  * 成长页表单初始状态工厂
  */
 import type { FeedingFormState, GrowthFormState, SleepFormState } from '../types'
+import type { FeedingModalMode } from '../types'
 import { toHm, toYmd } from './date'
 
-export function createEmptyFeedingForm(now = new Date()): FeedingFormState {
+export function createEmptyFeedingForm(
+  now = new Date(),
+  mode: FeedingModalMode = 'now',
+): FeedingFormState {
+  const backfillStart =
+    mode === 'backfill' ? new Date(now.getTime() - 60 * 60 * 1000) : now
+  const end = new Date(backfillStart.getTime() + 20 * 60 * 1000)
   return {
     type: 'formula',
-    date: toYmd(now),
-    time: toHm(now),
-    endTime: toHm(now),
+    breastMode: 'direct',
+    date: toYmd(backfillStart),
+    time: toHm(backfillStart),
+    endDate: toYmd(end),
+    endTime: toHm(end),
     amount: '',
-    foodName: '米粉糊',
+    solidFoodSource: 'library',
+    foodItemId: null,
+    mealPlanId: null,
+    foodName: '',
     spoons: '',
     grams: '',
     note: '',

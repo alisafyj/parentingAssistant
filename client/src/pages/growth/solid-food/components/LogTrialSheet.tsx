@@ -7,7 +7,10 @@ import type { FoodItemView, SolidFoodReaction } from '../../../../api/nutrition'
 import type { GrowthPickerEvent } from '../../types'
 import {
   combineDateTimeToIso,
+  formatGramInputPlaceholder,
+  formatSpoonEquivalentHint,
   getRetroactiveDateDefaults,
+  parseGramsFromFirstTryAmount,
 } from '../utils/solid-food-format'
 import styles from '../index.module.scss'
 import { FoodAvatar } from './FoodAvatar'
@@ -44,6 +47,14 @@ export function LogTrialSheet({
   onSubmit,
 }: LogTrialSheetProps) {
   const bounds = useMemo(() => getRetroactiveDateDefaults(), [])
+  const gramPlaceholder = useMemo(
+    () => formatGramInputPlaceholder(food?.firstTryAmount),
+    [food?.firstTryAmount],
+  )
+  const spoonHint = useMemo(
+    () => formatSpoonEquivalentHint(food?.firstTryAmount),
+    [food?.firstTryAmount],
+  )
   const [date, setDate] = useState(bounds.defaultDate)
   const [time, setTime] = useState(bounds.defaultTime)
   const [reaction, setReaction] = useState<SolidFoodReaction>('none')
@@ -57,7 +68,7 @@ export function LogTrialSheet({
     setDate(bounds.defaultDate)
     setTime(bounds.defaultTime)
     setReaction('none')
-    setGrams('')
+    setGrams(parseGramsFromFirstTryAmount(food.firstTryAmount))
     setNote('')
   }, [bounds.defaultDate, bounds.defaultTime, food, open])
 
@@ -136,9 +147,12 @@ export function LogTrialSheet({
               className={styles.logTrialInput}
               type='number'
               value={grams}
-              placeholder={food.firstTryAmount ?? '如 15'}
+              placeholder={gramPlaceholder}
               onInput={(event) => setGrams(event.detail.value)}
             />
+            {spoonHint ? (
+              <Text className={styles.logTrialFieldHint}>{spoonHint}</Text>
+            ) : null}
           </View>
 
           <Text className={styles.logTrialLabel}>宝宝反应</Text>

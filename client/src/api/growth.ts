@@ -68,6 +68,7 @@ export interface GrowthDashboard {
     totalCount: number
     totalAmountMl: number
     breastCount: number
+    bottleBreastAmountMl: number
     formulaCount: number
     solidCount: number
     solidSummary: string | null

@@ -126,7 +126,8 @@ export default function GrowthPage() {
           {page.activeTab === "feeding" ? (
             <FeedingTab
               summary={view.feeding}
-              onRecordFeeding={() => page.openModal("feeding")}
+              onRecordFeeding={() => page.openModal('feeding', { feedingMode: 'now' })}
+              onBackfillFeeding={() => page.openModal('feeding', { feedingMode: 'backfill' })}
               onOpenSolidFood={handleOpenSolidFood}
             />
           ) : null}
@@ -183,9 +184,12 @@ export default function GrowthPage() {
       {page.modal ? (
         <GrowthRecordModal
           modal={page.modal}
+          feedingModalMode={page.feedingModalMode}
           feedingForm={page.feedingForm}
           sleepForm={page.sleepForm}
           growthForm={page.growthForm}
+          babyId={page.currentDashboard?.baby.id}
+          isGuest={isGuest}
           onClose={() => page.setModal(null)}
           onFeedingFormChange={(patch) =>
             page.setFeedingForm((prev) => ({ ...prev, ...patch }))

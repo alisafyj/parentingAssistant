@@ -2,12 +2,20 @@
  * 成长页 - 记录弹窗（喂养 / 睡眠 / 生长）
  */
 import { Button, Input, Picker, ScrollView, Text, View } from '@tarojs/components'
-import { MediaImage } from '../../../components/base/MediaImage'
+import Taro from '@tarojs/taro'
+import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { MediaImage } from '../../../components/base/MediaImage'
 import type { SleepQuality } from '../../../api/growth'
-import { FEEDING_TYPE_OPTIONS, GROWTH_ASSETS } from '../constants'
+import type { FoodItemView, MealPlanItemView } from '../../../api/nutrition'
+import { FEEDING_TYPE_OPTIONS, GROWTH_ASSETS, BREAST_FEED_MODE_OPTIONS } from '../constants'
+import { useFeedingFoodLibrary } from '../hooks/use-feeding-food-library'
+import { useFeedingTodayPlan } from '../hooks/use-feeding-today-plan'
+import { FoodAvatar } from '../solid-food/components/FoodAvatar'
+import { parseGramsFromFirstTryAmount } from '../solid-food/utils/solid-food-format'
 import type {
   FeedingFormState,
+  FeedingModalMode,
   GrowthFormState,
   GrowthInputEvent,
   GrowthModalKey,
@@ -15,13 +23,19 @@ import type {
   SleepFormState,
 } from '../types'
 import styles from '../index.module.scss'
+import { CompactAmountInput } from './CompactAmountInput'
 import { DateTimeFields } from './growth-form-fields'
+import { MlAmountInput } from './MlAmountInput'
+import { SolidFoodPickerSheet } from './SolidFoodPickerSheet'
 
 export interface GrowthRecordModalProps {
   modal: Exclude<GrowthModalKey, null>
+  feedingModalMode: FeedingModalMode
   feedingForm: FeedingFormState
   sleepForm: SleepFormState
   growthForm: GrowthFormState
+  babyId?: string
+  isGuest: boolean
   onClose: () => void
   onFeedingFormChange: (patch: Partial<FeedingFormState>) => void
   onSleepFormChange: (patch: Partial<SleepFormState>) => void
@@ -36,9 +50,9 @@ const MODAL_META: Record<
   { title: string; subtitle: string; tips: string[]; icon: string; accent: string }
 > = {
   feeding: {
-    title: '记录本次喂养',
+    title: '记录喂养',
     subtitle: '记录奶量、时长或辅食，便于回顾今日摄入',
-    tips: ['母乳可填写结束时间自动计算时长', '配方奶建议记录实际喝入量', '辅食可补充食物名称与份量'],
+    tips: ['母乳可选亲喂或瓶喂', '可从今日辅食计划一键带入', '勺数、克数至少填一项'],
     icon: GROWTH_ASSETS.feedingRecord,
     accent: '#ff8f6b',
   },
@@ -83,11 +97,61 @@ function TipList({ tips }: { tips: string[] }) {
   )
 }
 
+function applyFoodToForm(
+  food: FoodItemView,
+  onFeedingFormChange: (patch: Partial<FeedingFormState>) => void,
+  extra?: Partial<FeedingFormState>,
+): void {
+  onFeedingFormChange({
+    solidFoodSource: 'library',
+    foodItemId: food.id,
+    foodName: food.name,
+    mealPlanId: null,
+    grams: parseGramsFromFirstTryAmount(food.firstTryAmount),
+    ...extra,
+  })
+}
+
+function applyTodayPlanToForm(
+  plan: MealPlanItemView,
+  onFeedingFormChange: (patch: Partial<FeedingFormState>) => void,
+): void {
+  onFeedingFormChange({
+    type: 'solid',
+    solidFoodSource: 'library',
+    foodItemId: plan.foodItemId,
+    foodName: plan.foodName,
+    mealPlanId: plan.status === 'planned' ? plan.id : null,
+    grams: plan.amount != null ? String(plan.amount) : '',
+    spoons: '',
+  })
+}
+
+function promptSyncTodayPlan(
+  plan: MealPlanItemView,
+  onFeedingFormChange: (patch: Partial<FeedingFormState>) => void,
+): void {
+  void Taro.showModal({
+    title: '同步今日计划',
+    content: `今日辅食计划为「${plan.foodName}」，是否同步标记为已完成？`,
+    confirmText: '同步完成',
+    cancelText: '仅记喂养',
+    success: (res) => {
+      onFeedingFormChange({
+        mealPlanId: res.confirm ? plan.id : null,
+      })
+    },
+  })
+}
+
 export function GrowthRecordModal({
   modal,
+  feedingModalMode,
   feedingForm,
   sleepForm,
   growthForm,
+  babyId,
+  isGuest,
   onClose,
   onFeedingFormChange,
   onSleepFormChange,
@@ -96,7 +160,50 @@ export function GrowthRecordModal({
   onSubmitSleep,
   onSubmitGrowth,
 }: GrowthRecordModalProps) {
-  const meta = MODAL_META[modal]
+  const [solidPickerOpen, setSolidPickerOpen] = useState(false)
+  const solidLibraryEnabled = modal === 'feeding' && feedingForm.type === 'solid'
+  const {
+    foods,
+    recentFoods,
+    keyword,
+    setKeyword,
+    loading: solidFoodLoading,
+    reload: reloadSolidFoods,
+  } = useFeedingFoodLibrary({
+    babyId,
+    isGuest,
+    enabled: solidLibraryEnabled,
+  })
+  const { todayPlan, findPendingPlanForFood } = useFeedingTodayPlan({
+    babyId,
+    isGuest,
+    enabled: solidLibraryEnabled,
+  })
+  const baseMeta = MODAL_META[modal]
+  const meta =
+    modal === 'feeding'
+      ? {
+          ...baseMeta,
+          title: feedingModalMode === 'backfill' ? '补录喂养' : '记录本次喂养',
+          subtitle:
+            feedingModalMode === 'backfill'
+              ? '补充过去某次喂养，亲喂可跨天填写结束时间'
+              : baseMeta.subtitle,
+          tips:
+            feedingModalMode === 'backfill'
+              ? ['可选择任意过去日期', '补录后会计入对应日期的统计', '瓶喂母乳请填写实际 ml']
+              : baseMeta.tips,
+        }
+      : baseMeta
+
+  const showBreastEndDate =
+    feedingForm.type === 'breast' &&
+    feedingForm.breastMode === 'direct' &&
+    feedingModalMode === 'backfill'
+
+  const showAmountField =
+    feedingForm.type === 'formula' ||
+    (feedingForm.type === 'breast' && feedingForm.breastMode === 'bottle')
 
   return (
     <View className={styles.modalMask} catchMove>
@@ -128,7 +235,22 @@ export function GrowthRecordModal({
                     className={`${styles.typeCard} ${
                       feedingForm.type === item.type ? styles.typeCardActive : ''
                     }`}
-                    onClick={() => onFeedingFormChange({ type: item.type })}
+                    onClick={() => {
+                      if (item.type === 'solid') {
+                        onFeedingFormChange({
+                          type: 'solid',
+                          solidFoodSource: 'library',
+                          foodItemId: null,
+                          mealPlanId: null,
+                          foodName: '',
+                          spoons: '',
+                          grams: '',
+                        })
+                        setSolidPickerOpen(true)
+                        return
+                      }
+                      onFeedingFormChange({ type: item.type })
+                    }}
                   >
                     <View className={styles.iconSolidClip}>
                       <MediaImage className={styles.iconCircleImg} src={item.icon} mode='aspectFill' />
@@ -137,68 +259,159 @@ export function GrowthRecordModal({
                   </View>
                 ))}
               </View>
+              {feedingForm.type === 'breast' ? (
+                <>
+                  <Text className={styles.formSectionTitle}>喂养方式</Text>
+                  <View className={styles.feedingModeRow}>
+                    {BREAST_FEED_MODE_OPTIONS.map((item) => (
+                      <View
+                        key={item.mode}
+                        className={`${styles.feedingModeChip} ${
+                          feedingForm.breastMode === item.mode ? styles.feedingModeChipActive : ''
+                        }`}
+                        onClick={() => onFeedingFormChange({ breastMode: item.mode })}
+                      >
+                        <Text>{item.label}</Text>
+                      </View>
+                    ))}
+                  </View>
+                </>
+              ) : null}
               <DateTimeFields
-                title='开始时间'
+                title={feedingModalMode === 'backfill' ? '喂养时间' : '开始时间'}
                 date={feedingForm.date}
                 time={feedingForm.time}
-                onDate={(date) => onFeedingFormChange({ date })}
+                onDate={(date) =>
+                  onFeedingFormChange({
+                    date,
+                    endDate: feedingForm.breastMode === 'direct' ? date : feedingForm.endDate,
+                  })
+                }
                 onTime={(time) => onFeedingFormChange({ time })}
               />
-              {feedingForm.type === 'breast' ? (
-                <Field label='结束时间' hint='用于估算亲喂时长'>
-                  <Picker
-                    mode='time'
-                    value={feedingForm.endTime}
-                    onChange={(e: GrowthPickerEvent) =>
-                      onFeedingFormChange({ endTime: String(e.detail.value) })
-                    }
-                  >
-                    <Text className={styles.pickerText}>{feedingForm.endTime}</Text>
-                  </Picker>
-                </Field>
+              {feedingForm.type === 'breast' && feedingForm.breastMode === 'direct' ? (
+                <>
+                  {showBreastEndDate ? (
+                    <DateTimeFields
+                      title='结束时间'
+                      date={feedingForm.endDate}
+                      time={feedingForm.endTime}
+                      onDate={(endDate) => onFeedingFormChange({ endDate })}
+                      onTime={(endTime) => onFeedingFormChange({ endTime })}
+                    />
+                  ) : (
+                    <Field label='结束时间' hint='用于估算亲喂时长'>
+                      <Picker
+                        mode='time'
+                        value={feedingForm.endTime}
+                        onChange={(e: GrowthPickerEvent) =>
+                          onFeedingFormChange({ endTime: String(e.detail.value) })
+                        }
+                      >
+                        <Text className={styles.pickerText}>{feedingForm.endTime}</Text>
+                      </Picker>
+                    </Field>
+                  )}
+                </>
               ) : null}
-              {feedingForm.type === 'formula' ? (
-                <Field label='实际喝入量' hint='单位 ml'>
-                  <Input
-                    type='number'
+              {showAmountField ? (
+                <Field
+                  label={feedingForm.type === 'breast' ? '瓶喂母乳量' : '实际喝入量'}
+                  hint='单位 ml'
+                >
+                  <MlAmountInput
                     value={feedingForm.amount}
-                    placeholder='如 120'
-                    onInput={(e: GrowthInputEvent) =>
-                      onFeedingFormChange({ amount: e.detail.value })
-                    }
+                    placeholder='120'
+                    onChange={(amount) => onFeedingFormChange({ amount })}
                   />
                 </Field>
               ) : null}
               {feedingForm.type === 'solid' ? (
                 <>
-                  <Field label='食物名称'>
-                    <Input
-                      value={feedingForm.foodName}
-                      placeholder='如 米粉糊、南瓜泥'
-                      onInput={(e: GrowthInputEvent) =>
-                        onFeedingFormChange({ foodName: e.detail.value })
-                      }
-                    />
-                  </Field>
-                  <View className={styles.twoFields}>
-                    <Field label='勺数'>
+                  {todayPlan && todayPlan.status === 'planned' ? (
+                    <View
+                      className={styles.todayPlanBanner}
+                      onClick={() => applyTodayPlanToForm(todayPlan, onFeedingFormChange)}
+                    >
+                      <View className={styles.todayPlanBannerText}>
+                        <Text className={styles.todayPlanBannerTitle}>今日辅食计划</Text>
+                        <Text className={styles.todayPlanBannerFood}>{todayPlan.foodName}</Text>
+                        {todayPlan.amount != null ? (
+                          <Text className={styles.todayPlanBannerMeta}>
+                            建议 {todayPlan.amount}g · 点击一键带入
+                          </Text>
+                        ) : (
+                          <Text className={styles.todayPlanBannerMeta}>点击一键带入</Text>
+                        )}
+                      </View>
+                      <Text className={styles.todayPlanBannerAction}>带入 ›</Text>
+                    </View>
+                  ) : null}
+                  {feedingForm.mealPlanId ? (
+                    <View className={styles.todayPlanSyncedHint}>
+                      <Text>已关联今日计划，保存后将同步打卡</Text>
+                    </View>
+                  ) : null}
+                  {feedingForm.solidFoodSource === 'custom' ? (
+                    <Field label='食物名称' hint='不在库内时手动填写'>
                       <Input
-                        type='number'
-                        value={feedingForm.spoons}
-                        placeholder='3'
+                        value={feedingForm.foodName}
+                        placeholder='如 外婆做的肉泥'
                         onInput={(e: GrowthInputEvent) =>
-                          onFeedingFormChange({ spoons: e.detail.value })
+                          onFeedingFormChange({
+                            foodName: e.detail.value,
+                            foodItemId: null,
+                          })
                         }
                       />
+                      <View
+                        className={styles.solidFoodSwitchLink}
+                        onClick={() => {
+                          onFeedingFormChange({ solidFoodSource: 'library' })
+                          setSolidPickerOpen(true)
+                        }}
+                      >
+                        <Text>改从食物库选择 ›</Text>
+                      </View>
                     </Field>
-                    <Field label='克数' hint='可选'>
-                      <Input
-                        type='number'
+                  ) : (
+                    <Field label='选择食物' hint='与辅食计划共用食物库'>
+                      {feedingForm.foodName ? (
+                        <View
+                          className={styles.solidFoodSelectedRow}
+                          onClick={() => setSolidPickerOpen(true)}
+                        >
+                          <FoodAvatar name={feedingForm.foodName} size='sm' />
+                          <Text className={styles.solidFoodSelectedName}>{feedingForm.foodName}</Text>
+                          <Text className={styles.solidFoodSelectedAction}>更换</Text>
+                        </View>
+                      ) : (
+                        <View
+                          className={styles.solidFoodPickTrigger}
+                          onClick={() => setSolidPickerOpen(true)}
+                        >
+                          <Text>从食物库选择 ›</Text>
+                        </View>
+                      )}
+                    </Field>
+                  )}
+                  <View className={styles.twoFields}>
+                    <Field label='勺数' hint='二选一'>
+                      <CompactAmountInput
+                        value={feedingForm.spoons}
+                        placeholder='3'
+                        unit='勺'
+                        maxlength={3}
+                        onChange={(spoons) => onFeedingFormChange({ spoons })}
+                      />
+                    </Field>
+                    <Field label='克数' hint='二选一'>
+                      <CompactAmountInput
                         value={feedingForm.grams}
-                        placeholder='可选'
-                        onInput={(e: GrowthInputEvent) =>
-                          onFeedingFormChange({ grams: e.detail.value })
-                        }
+                        placeholder='15'
+                        unit='g'
+                        maxlength={4}
+                        onChange={(grams) => onFeedingFormChange({ grams })}
                       />
                     </Field>
                   </View>
@@ -344,10 +557,43 @@ export function GrowthRecordModal({
               void onSubmitGrowth()
             }}
           >
-            {modal === 'feeding' ? '保存喂养记录' : modal === 'sleep' ? '保存睡眠记录' : '保存生长数据'}
+            {modal === 'feeding'
+              ? feedingModalMode === 'backfill'
+                ? '保存补录'
+                : '保存喂养记录'
+              : modal === 'sleep'
+                ? '保存睡眠记录'
+                : '保存生长数据'}
           </Button>
         </View>
       </View>
+
+      <SolidFoodPickerSheet
+        open={solidPickerOpen}
+        keyword={keyword}
+        foods={foods}
+        recentFoods={recentFoods}
+        loading={solidFoodLoading}
+        onKeywordChange={setKeyword}
+        onSearch={() => void reloadSolidFoods()}
+        onSelect={(food) => {
+          applyFoodToForm(food, onFeedingFormChange)
+          setSolidPickerOpen(false)
+          const pending = findPendingPlanForFood(food.id, food.name)
+          if (pending) {
+            promptSyncTodayPlan(pending, onFeedingFormChange)
+          }
+        }}
+        onCustom={() => {
+          onFeedingFormChange({
+            solidFoodSource: 'custom',
+            foodItemId: null,
+            foodName: '',
+          })
+          setSolidPickerOpen(false)
+        }}
+        onClose={() => setSolidPickerOpen(false)}
+      />
     </View>
   )
 }

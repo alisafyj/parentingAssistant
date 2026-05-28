@@ -29,7 +29,9 @@ pages/growth/
 
 ## 核心逻辑
 
-- `useGrowthPage`：对齐 mermaid「生长记录写入与图表展示」流程，负责 dashboard 拉取、记录提交、离线队列同步。
+- `useGrowthPage`：对齐 mermaid「睡眠记录写入与今日聚合更新」流程，负责 dashboard 拉取、记录提交、离线队列同步。
+- **喂养 V1.1**：双入口（记录本次 / 补录历史）、母乳亲喂/瓶喂子模式，详见 [`docs/feeding-module-design.md`](../../../docs/feeding-module-design.md)。
+- `utils/feeding-submit.ts`：喂养表单校验与 API 载荷构建。
 - 子 Tab 组件只接收 props，不直接请求 API（笨组件原则）。
 - 纯函数置于 `utils/`，配套 `*.spec.ts` 单元测试。
 
@@ -39,4 +41,4 @@ pages/growth/
 cd client && npm run test
 ```
 
-覆盖：`date`、`icon`、`form-factory`、`chart`、`constants`。
+覆盖：`date`、`icon`、`form-factory`、`feeding-submit`、`chart`、`constants`。

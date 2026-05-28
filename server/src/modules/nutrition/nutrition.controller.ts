@@ -21,6 +21,7 @@ import {
   AuthUser,
   CurrentUser,
 } from '../../common/decorators/current-user.decorator';
+import { CreateCustomFoodItemDto } from './dto/create-custom-food-item.dto';
 import { EatMealPlanDto } from './dto/eat-meal-plan.dto';
 import { FoodItemListQueryDto } from './dto/food-item-list-query.dto';
 import { GenerateSolidFoodPlanDto } from './dto/generate-solid-food-plan.dto';
@@ -57,6 +58,15 @@ export class NutritionController {
   @Get('solid-food/foods')
   listFoods(@CurrentUser() user: AuthUser, @Query() query: FoodItemListQueryDto) {
     return this.nutritionService.listFoods(user.userId, query);
+  }
+
+  /** 家长手动添加食物到库（名称去重，已存在则直接返回）。 */
+  @Post('solid-food/foods/custom')
+  createCustomFood(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: CreateCustomFoodItemDto,
+  ) {
+    return this.nutritionService.createOrGetCustomFoodItem(user.userId, dto);
   }
 
   /** 已尝试食物列表（兼容旧版，建议改用 trial-records）。 */

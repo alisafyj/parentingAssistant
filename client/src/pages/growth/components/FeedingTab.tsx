@@ -12,23 +12,40 @@ import { EmptyLine, RecordSection, StatItem, TimelineRow } from './growth-presen
 export interface FeedingTabProps {
   summary: GrowthDashboard['feeding']
   onRecordFeeding: () => void
+  onBackfillFeeding: () => void
   onOpenSolidFood: () => void
 }
 
 export function FeedingTab({
   summary,
   onRecordFeeding,
+  onBackfillFeeding,
   onOpenSolidFood,
 }: FeedingTabProps) {
+  const bottleBreastMl = summary.bottleBreastAmountMl ?? 0
+
   return (
     <View className={styles.tabContent}>
-      <View className={styles.primaryAction} onClick={onRecordFeeding}>
-        <MediaImage
-          className={`${styles.primaryIcon} ${styles.iconGlyph}`}
-          src={GROWTH_ASSETS.feedingRecord}
-          mode='aspectFit'
-        />
-        <Text>记录本次喂养</Text>
+      <View className={styles.feedingActionRow}>
+        <View className={styles.primaryActionFeeding} onClick={onRecordFeeding}>
+          <MediaImage
+            className={`${styles.primaryIcon} ${styles.iconGlyph}`}
+            src={GROWTH_ASSETS.feedingRecord}
+            mode='aspectFit'
+          />
+          <Text>记录本次喂养</Text>
+        </View>
+        <View className={styles.feedingHistoryAction} onClick={onBackfillFeeding}>
+          <View className={styles.feedingHistoryIconClip}>
+            <MediaImage
+              className={styles.iconCircleImg}
+              src={GROWTH_ASSETS.feedingRecord}
+              mode='aspectFill'
+            />
+          </View>
+          <Text>补录历史</Text>
+          <Text>›</Text>
+        </View>
       </View>
 
       <View className={styles.summaryCard}>
@@ -53,7 +70,7 @@ export function FeedingTab({
           />
           <StatItem
             icon={GROWTH_ASSETS.breastfeeding}
-            label='母乳'
+            label='亲喂'
             value={`${summary.breastCount} 次`}
             color='#f06f7e'
           />
@@ -64,6 +81,18 @@ export function FeedingTab({
             color='#4f94d8'
           />
         </View>
+        {bottleBreastMl > 0 ? (
+          <View className={styles.solidLine}>
+            <View className={styles.iconSolidClip}>
+              <MediaImage
+                className={styles.iconCircleImg}
+                src={GROWTH_ASSETS.breastfeeding}
+                mode='aspectFill'
+              />
+            </View>
+            <Text>瓶喂母乳：{bottleBreastMl} ml</Text>
+          </View>
+        ) : null}
         {summary.solidSummary ? (
           <View className={styles.solidLine}>
             <View className={styles.iconSolidClip}>

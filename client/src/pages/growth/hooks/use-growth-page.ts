@@ -25,14 +25,15 @@ import {
 } from '../../../utils/growth-offline-queue'
 import { resolveGrowthHeaderBg } from '../constants'
 import type {
-  FeedingFormState,
+  FeedingModalMode,
   GrowthFormState,
   GrowthModalKey,
   GrowthTabKey,
   SleepFormState,
 } from '../types'
 import { buildGrowthChartViewData } from '../utils/chart'
-import { combineLocalDateTime, numberOrUndefined } from '../utils/date'
+import { buildFeedingSubmitResult } from '../utils/feeding-submit'
+import { submitSolidFeedingRecord } from '../utils/submit-solid-feeding'
 import {
   createEmptyFeedingForm,
   createEmptyGrowthForm,
@@ -47,6 +48,7 @@ export function useGrowthPage() {
   const [dashboard, setDashboard] = useState<GrowthDashboard | null>(null)
   const [loading, setLoading] = useState(false)
   const [modal, setModal] = useState<GrowthModalKey>(null)
+  const [feedingModalMode, setFeedingModalMode] = useState<FeedingModalMode>('now')
   const [feedingForm, setFeedingForm] = useState(createEmptyFeedingForm)
   const [sleepForm, setSleepForm] = useState(createEmptySleepForm)
   const [growthForm, setGrowthForm] = useState(createEmptyGrowthForm)
@@ -168,12 +170,17 @@ export function useGrowthPage() {
   }, [isGuest])
 
   const openModal = useCallback(
-    (next: Exclude<GrowthModalKey, null>) => {
+    (
+      next: Exclude<GrowthModalKey, null>,
+      options?: { feedingMode?: FeedingModalMode },
+    ) => {
       if (requireLogin()) {
         return
       }
       if (next === 'feeding') {
-        setFeedingForm(createEmptyFeedingForm())
+        const mode = options?.feedingMode ?? 'now'
+        setFeedingModalMode(mode)
+        setFeedingForm(createEmptyFeedingForm(new Date(), mode))
       }
       if (next === 'sleep') {
         setSleepForm(createEmptySleepForm())
@@ -230,25 +237,42 @@ export function useGrowthPage() {
   )
 
   const handleSubmitFeeding = useCallback(async () => {
-    const startTime = combineLocalDateTime(feedingForm.date, feedingForm.time)
-    const payload: CreateFeedingRecordPayload = {
-      type: feedingForm.type,
-      startTime,
-      note: feedingForm.note || undefined,
-    }
-    if (feedingForm.type === 'breast') {
-      payload.endTime = combineLocalDateTime(feedingForm.date, feedingForm.endTime)
-    } else if (feedingForm.type === 'formula') {
-      payload.amount = numberOrUndefined(feedingForm.amount)
-    } else if (feedingForm.type === 'solid') {
-      payload.foodDetail = {
-        foodName: feedingForm.foodName || '辅食',
-        spoons: numberOrUndefined(feedingForm.spoons),
-        grams: numberOrUndefined(feedingForm.grams),
+    if (feedingForm.type === 'solid') {
+      if (requireLogin()) {
+        return
       }
+      if (!babyId) {
+        return
+      }
+      const saved = await submitSolidFeedingRecord({
+        babyId,
+        form: feedingForm,
+        mode: feedingModalMode,
+        isGuest,
+        foods: [],
+      })
+      if (saved) {
+        setModal(null)
+        await loadDashboard(true)
+      }
+      return
     }
-    await saveWithOffline('feeding', payload)
-  }, [feedingForm, saveWithOffline])
+
+    const result = buildFeedingSubmitResult(feedingForm, new Date(), feedingModalMode)
+    if (!result.ok) {
+      void Taro.showToast({ title: result.message, icon: 'none' })
+      return
+    }
+    await saveWithOffline('feeding', result.payload)
+  }, [
+    babyId,
+    feedingForm,
+    feedingModalMode,
+    isGuest,
+    loadDashboard,
+    requireLogin,
+    saveWithOffline,
+  ])
 
   const handleSubmitSleep = useCallback(async () => {
     await saveWithOffline('sleep', {
@@ -319,6 +343,7 @@ export function useGrowthPage() {
     currentDashboard,
     modal,
     setModal,
+    feedingModalMode,
     feedingForm,
     setFeedingForm,
     sleepForm,
