@@ -18,6 +18,8 @@ export interface PrenatalGrowthPanelProps {
   activeTab: GrowthTabKey
   babyId: string
   concerns: NonNullable<GrowthDashboard['prenatalConcerns']>
+  /** 出生后预习 Tab：展示全部关注点 */
+  showAllConcerns?: boolean
 }
 
 function resolveCards(
@@ -37,8 +39,11 @@ export function PrenatalGrowthPanel({
   activeTab,
   babyId,
   concerns,
+  showAllConcerns = false,
 }: PrenatalGrowthPanelProps) {
-  const cards = resolveCards(activeTab, concerns)
+  const cards = showAllConcerns
+    ? [...concerns.feeding, ...concerns.sleep, ...concerns.growth]
+    : resolveCards(activeTab, concerns)
 
   const handleAskAi = (prompt?: string) => {
     if (!prompt) {

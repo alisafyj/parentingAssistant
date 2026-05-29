@@ -9,6 +9,10 @@ import {
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { BabyService } from '../baby/baby.service';
 import { PrenatalContentService } from '../prenatal/prenatal-content.service';
+import {
+  PrenatalGrowthDashboardSlice,
+  PrenatalUltrasoundService,
+} from './prenatal-ultrasound.service';
 import { Baby } from '../baby/entities/baby.entity';
 import { FeedingRecord } from '../feeding/entities/feeding-record.entity';
 import { FeedingRecordType } from '../feeding/enums/feeding-record-type.enum';
@@ -155,6 +159,7 @@ export interface GrowthDashboardView {
     sleep: PrenatalConcernCard[];
     growth: PrenatalConcernCard[];
   };
+  prenatalGrowth?: PrenatalGrowthDashboardSlice;
   emptyState?: {
     title: string;
     content: string;
@@ -169,6 +174,7 @@ export class GrowthService {
   constructor(
     private readonly babyService: BabyService,
     private readonly prenatalContent: PrenatalContentService,
+    private readonly prenatalUltrasound: PrenatalUltrasoundService,
     private readonly redis: RedisService,
     @InjectRepository(FeedingRecord)
     private readonly feedingRepo: Repository<FeedingRecord>,
@@ -195,8 +201,10 @@ export class GrowthService {
       }
       const status = computeDueDateStatus(baby.expectedDate);
       const pregnancyWeek = status.pregnancyWeek ?? 20;
-      const prenatalConcerns =
-        this.prenatalContent.getWeekConcerns(pregnancyWeek);
+      const [prenatalConcerns, prenatalGrowth] = await Promise.all([
+        Promise.resolve(this.prenatalContent.getWeekConcerns(pregnancyWeek)),
+        this.prenatalUltrasound.buildDashboardSlice(baby.id, status),
+      ]);
       return {
         mode: 'prenatal',
         baby: {
@@ -211,6 +219,7 @@ export class GrowthService {
           ageLabel: buildDueAgeLabel(status),
         },
         prenatalConcerns,
+        prenatalGrowth,
       };
     }
 

@@ -30,6 +30,7 @@ import type {
   GrowthFormState,
   GrowthModalKey,
   GrowthTabKey,
+  PrenatalGrowthTabKey,
   SleepFormState,
 } from '../types'
 import { buildGrowthChartViewData } from '../utils/chart'
@@ -45,6 +46,7 @@ import { createGuestGrowthDashboard } from '../utils/sample-dashboard'
 export function useGrowthPage() {
   const { currentBaby, setCurrentBaby, isGuest } = useAppContext()
   const [activeTab, setActiveTab] = useState<GrowthTabKey>('feeding')
+  const [prenatalTab, setPrenatalTab] = useState<PrenatalGrowthTabKey>('fetal')
   const [activeMetric, setActiveMetric] = useState<GrowthMetric>('weightKg')
   const [dashboard, setDashboard] = useState<GrowthDashboard | null>(null)
   const [loading, setLoading] = useState(false)
@@ -356,6 +358,8 @@ export function useGrowthPage() {
     reloadDashboard: () => loadDashboard(false),
     activeTab,
     setActiveTab,
+    prenatalTab,
+    setPrenatalTab,
     activeMetric,
     setActiveMetric,
     headerBg,

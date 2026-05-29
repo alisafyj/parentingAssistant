@@ -5,6 +5,9 @@ import type { FeedingRecordType, GrowthMetric, SleepQuality } from '../../api/gr
 
 export type GrowthTabKey = 'feeding' | 'sleep' | 'growth'
 
+/** 预产期模式成长子 Tab */
+export type PrenatalGrowthTabKey = 'fetal' | 'preview'
+
 export type GrowthModalKey = 'feeding' | 'sleep' | 'growth' | null
 
 /** 喂养弹窗模式：即时记录 vs 补录历史 */

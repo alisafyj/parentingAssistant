@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseUUIDPipe,
@@ -18,14 +19,17 @@ import { CreateSleepRecordDto } from './dto/create-sleep-record.dto';
 import { GrowthDashboardQueryDto } from './dto/growth-dashboard-query.dto';
 import { MilestoneTreeQueryDto } from './dto/milestone-tree-query.dto';
 import { SleepPatternQueryDto } from './dto/sleep-pattern-query.dto';
+import { UpsertPrenatalUltrasoundDto } from './dto/upsert-prenatal-ultrasound.dto';
 import { GrowthService } from './growth.service';
 import { MilestoneService } from './milestone.service';
+import { PrenatalUltrasoundService } from './prenatal-ultrasound.service';
 
 @Controller('growth')
 export class GrowthController {
   constructor(
     private readonly growthService: GrowthService,
     private readonly milestoneService: MilestoneService,
+    private readonly prenatalUltrasound: PrenatalUltrasoundService,
   ) {}
 
   /**
@@ -70,6 +74,53 @@ export class GrowthController {
    * 添加或更新某日生长数据
    * POST /api/growth/baby/:babyId/growth-records
    */
+  /**
+   * 孕期 B 超记录列表（预产期模式）
+   */
+  @Get('baby/:babyId/prenatal-ultrasound-records')
+  async listPrenatalUltrasound(
+    @CurrentUser() user: AuthUser,
+    @Param('babyId', ParseUUIDPipe) babyId: string,
+  ) {
+    return this.prenatalUltrasound.listRecords(user.userId, babyId);
+  }
+
+  @Get('baby/:babyId/prenatal-ultrasound-records/:recordId')
+  async getPrenatalUltrasound(
+    @CurrentUser() user: AuthUser,
+    @Param('babyId', ParseUUIDPipe) babyId: string,
+    @Param('recordId', ParseUUIDPipe) recordId: string,
+  ) {
+    return this.prenatalUltrasound.getRecord(
+      user.userId,
+      babyId,
+      recordId,
+    );
+  }
+
+  @Post('baby/:babyId/prenatal-ultrasound-records')
+  async upsertPrenatalUltrasound(
+    @CurrentUser() user: AuthUser,
+    @Param('babyId', ParseUUIDPipe) babyId: string,
+    @Body() dto: UpsertPrenatalUltrasoundDto,
+  ) {
+    return this.prenatalUltrasound.upsertRecord(user.userId, babyId, dto);
+  }
+
+  @Delete('baby/:babyId/prenatal-ultrasound-records/:recordId')
+  async deletePrenatalUltrasound(
+    @CurrentUser() user: AuthUser,
+    @Param('babyId', ParseUUIDPipe) babyId: string,
+    @Param('recordId', ParseUUIDPipe) recordId: string,
+  ) {
+    await this.prenatalUltrasound.deleteRecord(
+      user.userId,
+      babyId,
+      recordId,
+    );
+    return { success: true };
+  }
+
   @Post('baby/:babyId/growth-records')
   async createGrowthRecord(
     @CurrentUser() user: AuthUser,

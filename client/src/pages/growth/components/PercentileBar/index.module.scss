@@ -1,0 +1,55 @@
+.wrap {
+  margin-top: 16rpx;
+}
+
+.track {
+  position: relative;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(
+    90deg,
+    #ffe8e8 0%,
+    #fff4e6 35%,
+    #e8f8ef 65%,
+    #ffe8e8 100%
+  );
+}
+
+.band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999rpx;
+  background: rgba(72, 187, 120, 0.35);
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  width: 20rpx;
+  height: 20rpx;
+  margin-top: -10rpx;
+  margin-left: -10rpx;
+  border: 4rpx solid #fff;
+  border-radius: 50%;
+  background: #ff6b6b;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.45);
+}
+
+.labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+}
+
+.label {
+  font-size: 22rpx;
+  color: #9aa3b5;
+}
+
+.pValue {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #5c6478;
+}

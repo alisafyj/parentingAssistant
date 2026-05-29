@@ -15,10 +15,11 @@ import { FONT_SCALE_CLASS_MAP } from "../../utils/font-scale";
 import { FeedingTab } from "./components/FeedingTab";
 import { GrowthMetricTab } from "./components/GrowthMetricTab";
 import { GrowthRecordModal } from "./components/GrowthRecordModal";
+import { PrenatalFetalGrowthPanel } from "./components/PrenatalFetalGrowthPanel";
 import { PrenatalGrowthPanel } from "./components/PrenatalGrowthPanel";
 import { SleepTab } from "./components/SleepTab";
 import { SleepTimerOverlay } from "./components/SleepTimerOverlay";
-import { GROWTH_TAB_LIST } from "./constants";
+import { GROWTH_TAB_LIST, PRENATAL_GROWTH_TAB_LIST } from "./constants";
 import { useGrowthPage } from "./hooks/use-growth-page";
 import styles from "./index.module.scss";
 
@@ -115,13 +116,28 @@ export default function GrowthPage() {
 
       <View className={styles.sheet}>
         <View className={styles.tabs}>
-          {GROWTH_TAB_LIST.map((tab) => (
+          {(view.mode === 'prenatal'
+            ? PRENATAL_GROWTH_TAB_LIST
+            : GROWTH_TAB_LIST
+          ).map((tab) => (
             <View
               key={tab.key}
               className={`${styles.tabItem} ${
-                page.activeTab === tab.key ? styles.tabItemActive : ""
+                view.mode === 'prenatal'
+                  ? page.prenatalTab === tab.key
+                    ? styles.tabItemActive
+                    : ''
+                  : page.activeTab === tab.key
+                    ? styles.tabItemActive
+                    : ''
               }`}
-              onClick={() => page.setActiveTab(tab.key)}
+              onClick={() => {
+                if (view.mode === 'prenatal') {
+                  page.setPrenatalTab(tab.key as typeof page.prenatalTab)
+                } else {
+                  page.setActiveTab(tab.key as typeof page.activeTab)
+                }
+              }}
             >
               <Text>{tab.label}</Text>
             </View>
@@ -143,11 +159,22 @@ export default function GrowthPage() {
           enhanced
           showScrollbar={false}
         >
-          {view.mode === 'prenatal' && view.prenatalConcerns ? (
+          {view.mode === 'prenatal' &&
+          page.prenatalTab === 'fetal' &&
+          view.prenatalGrowth ? (
+            <PrenatalFetalGrowthPanel
+              babyId={view.baby.id}
+              growth={view.prenatalGrowth}
+            />
+          ) : null}
+          {view.mode === 'prenatal' &&
+          page.prenatalTab === 'preview' &&
+          view.prenatalConcerns ? (
             <PrenatalGrowthPanel
-              activeTab={page.activeTab}
+              activeTab="feeding"
               babyId={view.baby.id}
               concerns={view.prenatalConcerns}
+              showAllConcerns
             />
           ) : null}
           {view.mode !== 'prenatal' && page.activeTab === "feeding" ? (

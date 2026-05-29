@@ -20,6 +20,26 @@ describe('buildGrowthChartModel', () => {
     expect(model.hasUserData).toBe(false)
     expect(model.yDomain.max).toBeGreaterThan(model.yDomain.min)
   })
+
+  it('预产期 dashboard 无 growth 字段时不抛错', () => {
+    const prenatalDashboard = {
+      mode: 'prenatal' as const,
+      baby: {
+        id: 'b1',
+        name: '小宝',
+        gender: 'female' as const,
+        weekNumber: 28,
+        dayInWeek: 3,
+        daysSinceBirth: 0,
+        ageLabel: '孕 28 周',
+      },
+    }
+    expect(() =>
+      buildGrowthChartModel(prenatalDashboard, 'weightKg'),
+    ).not.toThrow()
+    const model = buildGrowthChartModel(prenatalDashboard, 'weightKg')
+    expect(model.hasUserData).toBe(false)
+  })
 })
 
 describe('buildGrowthChartViewData', () => {

@@ -130,7 +130,7 @@ export function buildGrowthChartModel(
   activeMetric: GrowthMetric,
   birthDate?: string,
 ): GrowthChartModel {
-  const chart = dashboard?.growth.charts[activeMetric]
+  const chart = dashboard?.growth?.charts?.[activeMetric]
   const userPointsRaw = chart?.points ?? []
   const birth = birthDate ?? dashboard?.baby?.birthDate
   const referenceLines = chart?.referenceLines ?? []
@@ -202,7 +202,7 @@ export function buildGrowthChartViewData(
   birthDate?: string,
 ): GrowthChartViewData {
   const model = buildGrowthChartModel(dashboard, activeMetric, birthDate)
-  const chart = dashboard?.growth.charts[activeMetric]
+  const chart = dashboard?.growth?.charts?.[activeMetric]
 
   return {
     chart,

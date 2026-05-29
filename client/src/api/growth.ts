@@ -1,4 +1,4 @@
-import { get, post } from '../utils/request'
+import { del, get, post } from '../utils/request'
 import type { BabyGender } from './baby'
 
 export type GrowthTab = 'feeding' | 'sleep' | 'growth'
@@ -112,6 +112,7 @@ export interface GrowthDashboard {
     sleep: Array<{ title: string; body: string; aiPrompt?: string }>
     growth: Array<{ title: string; body: string; aiPrompt?: string }>
   }
+  prenatalGrowth?: PrenatalGrowthDashboard
   emptyState?: {
     title: string
     content: string
@@ -175,6 +176,52 @@ export interface CreateSleepRecordPayload {
   startTime: string
   endTime?: string
   quality?: SleepQuality
+  note?: string
+}
+
+export interface PrenatalUltrasoundRecord {
+  id: string
+  examDate: string
+  pregnancyWeek: number
+  pregnancyDay: number
+  bpdMm: number | null
+  acMm: number | null
+  flMm: number | null
+  hcMm: number | null
+  efwGrams: number | null
+  efwPercentile: number | null
+  bpdPercentile: number | null
+  acPercentile: number | null
+  flPercentile: number | null
+  hcPercentile: number | null
+  formulaCode: string | null
+  formulaLabel: string
+  note: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface PrenatalGrowthDashboard {
+  pregnancyWeek: number
+  pregnancyDay: number
+  referenceWeight: {
+    p10Grams: number
+    p50Grams: number
+    p90Grams: number
+  } | null
+  latestRecord: PrenatalUltrasoundRecord | null
+  recordCount: number
+  standardsSource: string
+}
+
+export interface UpsertPrenatalUltrasoundPayload {
+  examDate: string
+  pregnancyWeek: number
+  pregnancyDay?: number
+  bpdMm?: number
+  acMm?: number
+  flMm?: number
+  hcMm?: number
   note?: string
 }
 
@@ -270,4 +317,40 @@ export function getSleepPattern(
   params?: { weekOffset?: number },
 ): Promise<SleepPatternView> {
   return get<SleepPatternView>(`/growth/baby/${babyId}/sleep-pattern`, params)
+}
+
+export function listPrenatalUltrasoundRecords(
+  babyId: string,
+): Promise<PrenatalUltrasoundRecord[]> {
+  return get<PrenatalUltrasoundRecord[]>(
+    `/growth/baby/${babyId}/prenatal-ultrasound-records`,
+  )
+}
+
+export function getPrenatalUltrasoundRecord(
+  babyId: string,
+  recordId: string,
+): Promise<PrenatalUltrasoundRecord> {
+  return get<PrenatalUltrasoundRecord>(
+    `/growth/baby/${babyId}/prenatal-ultrasound-records/${recordId}`,
+  )
+}
+
+export function upsertPrenatalUltrasoundRecord(
+  babyId: string,
+  data: UpsertPrenatalUltrasoundPayload,
+): Promise<PrenatalUltrasoundRecord> {
+  return post<PrenatalUltrasoundRecord>(
+    `/growth/baby/${babyId}/prenatal-ultrasound-records`,
+    data,
+  )
+}
+
+export function deletePrenatalUltrasoundRecord(
+  babyId: string,
+  recordId: string,
+): Promise<{ success: boolean }> {
+  return del<{ success: boolean }>(
+    `/growth/baby/${babyId}/prenatal-ultrasound-records/${recordId}`,
+  )
 }

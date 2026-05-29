@@ -1,0 +1,198 @@
+.page {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff5f2 0%, #f7f8fb 32%, #f7f8fb 100%);
+  box-sizing: border-box;
+}
+
+.scroll {
+  height: 100%;
+}
+
+.scrollInner {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 180rpx);
+  box-sizing: border-box;
+}
+
+.loadingWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 28rpx;
+  color: #9aa3b5;
+}
+
+.header {
+  padding: 24rpx 28rpx 8rpx;
+  padding-top: calc(env(safe-area-inset-top) + 84rpx);
+}
+
+.backRow {
+  margin-bottom: 12rpx;
+}
+
+.backText {
+  font-size: 30rpx;
+  color: #ff6b6b;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #22242a;
+}
+
+.heroCard {
+  margin: 20rpx 28rpx 0;
+  padding: 32rpx 28rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(145deg, #fff8f3 0%, #fff 55%);
+  box-shadow: 0 12rpx 36rpx rgba(255, 107, 107, 0.1);
+}
+
+.efw {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #222733;
+}
+
+.meta {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: #9aa3b5;
+}
+
+.interpret {
+  display: block;
+  margin-top: 24rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 16rpx;
+  background: #fff8f3;
+  font-size: 26rpx;
+  line-height: 1.55;
+  color: #5c6478;
+}
+
+.section {
+  margin: 24rpx 28rpx 0;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding-left: 4rpx;
+}
+
+.sectionDot {
+  width: 8rpx;
+  height: 28rpx;
+  margin-right: 12rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #ffb4b4, #ff6b6b);
+}
+
+.sectionTitle {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222733;
+}
+
+.card {
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 28rpx rgba(34, 39, 51, 0.06);
+}
+
+.lineRow {
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f0f2f6;
+}
+
+.lineRow:last-child {
+  border-bottom: none;
+}
+
+.lineLabel {
+  display: block;
+  font-size: 24rpx;
+  color: #9aa3b5;
+}
+
+.lineValue {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222733;
+}
+
+.noteBlock {
+  padding: 20rpx 0 8rpx;
+}
+
+.disclaimer {
+  margin: 24rpx 28rpx 0;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.disclaimer Text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.55;
+  color: #9aa3b5;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  padding: 16rpx 28rpx calc(env(safe-area-inset-bottom) + 16rpx);
+  background: #f7f8fb;
+  border-top: 1rpx solid #eef1f6;
+  box-shadow: 0 -12rpx 32rpx rgba(34, 39, 51, 0.08);
+  box-sizing: border-box;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn {
+  flex: 1;
+  padding: 26rpx;
+  border-radius: 999rpx;
+  text-align: center;
+}
+
+.btnPrimary {
+  background: linear-gradient(90deg, #ff8f7a, #ff6b6b);
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.3);
+}
+
+.btnPrimaryText {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.btnDanger {
+  background: #fff;
+  border: 2rpx solid #e8ebf0;
+}
+
+.btnDangerText {
+  font-size: 30rpx;
+  color: #7a8194;
+}
