@@ -3,13 +3,13 @@
  */
 import { Text, View } from '@tarojs/components'
 import { MediaImage } from '../../../components/base/MediaImage'
-import type { HomeDashboard, TodayActionType } from '../../../api/home'
+import type { BornHomeDashboard, TodayActionType } from '../../../api/home'
 import { HOME_ASSETS } from '../constants'
 import styles from '../index.module.scss'
 import { resolveTodayActionIcon } from '../utils/home-ui'
 
 export interface HomeContentCardsProps {
-  dashboard: HomeDashboard
+  dashboard: BornHomeDashboard
   milestoneBurst: boolean
   onMilestoneAchieve: () => void
   onMilestoneCardClick: () => void

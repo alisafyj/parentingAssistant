@@ -29,7 +29,12 @@ function FoodPickRow({
 }) {
   return (
     <View className={styles.solidFoodPickRow} onClick={() => onSelect(food)}>
-      <FoodAvatar name={food.name} category={food.category} size='sm' />
+      <FoodAvatar
+        name={food.name}
+        category={food.category}
+        imageUrl={food.imageUrl}
+        size='sm'
+      />
       <View className={styles.solidFoodPickBody}>
         <Text className={styles.solidFoodPickName}>{food.name}</Text>
         <Text className={styles.solidFoodPickMeta}>

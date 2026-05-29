@@ -1,18 +1,22 @@
 /**
- * 首页数据加载、周龄切换、里程碑与语录交互
+ * 首页数据加载、周龄/孕周切换、里程碑与语录交互
  */
 import Taro, { useDidShow, usePullDownRefresh } from '@tarojs/taro'
 import { useCallback, useState } from 'react'
 import {
   achieveMilestone,
   getHomeDashboard,
+  isBornHomeDashboard,
+  isDueHomeDashboard,
   refreshHomeQuote,
+  type DueTodayActionType,
   type HomeDashboard,
   type TodayActionType,
 } from '../../../api/home'
 import { useAppContext } from '../../../context/AppContext'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
 import {
+  navigateFromDueTodayAction,
   navigateFromFaqAction,
   navigateFromTodayAction,
   navigateToBabyEdit,
@@ -26,12 +30,15 @@ export interface UseHomePageResult {
   milestoneBurst: boolean
   loadDashboard: (weekNumber?: number, silent?: boolean) => Promise<void>
   handleWeekClick: (weekNumber: number, locked: boolean) => Promise<void>
+  handleDueWeekClick: (pregnancyWeek: number, locked: boolean) => Promise<void>
   handleMilestoneAchieve: () => Promise<void>
   handleMilestoneCardClick: () => void
   handleFaqActionClick: (action: { text: string; type: string }) => void
   handleTodayActionClick: (type: TodayActionType) => void
+  handleDueTodayActionClick: (type: DueTodayActionType) => void
   handleRefreshQuote: () => Promise<void>
   navigateBabyEdit: () => void
+  navigateHospitalBag: () => void
   navigateGame: () => void
   briefingVisible: boolean
   handleOpenBriefing: () => void
@@ -42,9 +49,47 @@ export function useHomePage(): UseHomePageResult {
   const { currentBaby, setCurrentBaby, isGuest } = useAppContext()
   const [dashboard, setDashboard] = useState<HomeDashboard | null>(null)
   const [selectedWeek, setSelectedWeek] = useState<number | undefined>()
+  const [selectedPregnancyWeek, setSelectedPregnancyWeek] = useState<
+    number | undefined
+  >()
   const [loading, setLoading] = useState(false)
   const [milestoneBurst, setMilestoneBurst] = useState(false)
   const [briefingVisible, setBriefingVisible] = useState(false)
+
+  const syncCurrentBaby = useCallback(
+    (data: HomeDashboard) => {
+      if (isDueHomeDashboard(data)) {
+        setCurrentBaby({
+          id: data.baby.id,
+          name: data.baby.name,
+          gender: data.baby.gender,
+          profileMode: 'due',
+          expectedDate: data.baby.expectedDate,
+          daysUntilDue: data.baby.daysUntilDue,
+          pregnancyWeek: data.baby.pregnancyWeek ?? undefined,
+          dueAgeLabel: data.baby.ageLabel,
+        })
+        setSelectedPregnancyWeek(
+          data.dueNav.find((item) => item.selected)?.pregnancyWeek ??
+            data.baby.pregnancyWeek ??
+            20,
+        )
+        return
+      }
+
+      setCurrentBaby({
+        id: data.baby.id,
+        name: data.baby.name,
+        gender: data.baby.gender,
+        profileMode: 'born',
+        weekNumber: data.baby.weekNumber,
+        dayInWeek: data.baby.dayInWeek,
+        daysSinceBirth: data.baby.daysSinceBirth,
+      })
+      setSelectedWeek(data.baby.weekNumber)
+    },
+    [setCurrentBaby],
+  )
 
   const loadDashboard = useCallback(
     async (weekNumber?: number, silent = false) => {
@@ -65,35 +110,37 @@ export function useHomePage(): UseHomePageResult {
           setCurrentBaby(resolved.state)
         }
 
+        const isDue =
+          resolved.baby.profileMode === 'due' ||
+          (!resolved.baby.birthDate && Boolean(resolved.baby.expectedDate))
+
         const data = await getHomeDashboard({
           babyId: resolved.baby.id,
-          weekNumber,
+          weekNumber: isDue ? undefined : weekNumber,
+          pregnancyWeek: isDue
+            ? (weekNumber ?? selectedPregnancyWeek ?? resolved.baby.pregnancyWeek ?? undefined)
+            : undefined,
         })
         setDashboard(data)
-        setCurrentBaby({
-          id: data.baby.id,
-          name: data.baby.name,
-          gender: data.baby.gender,
-          weekNumber: data.baby.weekNumber,
-          dayInWeek: data.baby.dayInWeek,
-          daysSinceBirth: data.baby.daysSinceBirth,
-        })
-        setSelectedWeek(weekNumber ?? data.baby.weekNumber)
+        syncCurrentBaby(data)
+        if (isBornHomeDashboard(data)) {
+          setSelectedWeek(weekNumber ?? data.baby.weekNumber)
+        }
       } finally {
         if (!silent) {
           setLoading(false)
         }
       }
     },
-    [currentBaby?.id, isGuest, setCurrentBaby],
+    [currentBaby?.id, isGuest, selectedPregnancyWeek, setCurrentBaby, syncCurrentBaby],
   )
 
   useDidShow(() => {
-    void loadDashboard(selectedWeek, true)
+    void loadDashboard(selectedWeek ?? selectedPregnancyWeek, true)
   })
 
   usePullDownRefresh(() => {
-    void loadDashboard(selectedWeek, true).finally(() => {
+    void loadDashboard(selectedWeek ?? selectedPregnancyWeek, true).finally(() => {
       Taro.stopPullDownRefresh()
     })
   })
@@ -110,8 +157,23 @@ export function useHomePage(): UseHomePageResult {
     await loadDashboard(weekNumber)
   }
 
+  async function handleDueWeekClick(
+    pregnancyWeek: number,
+    locked: boolean,
+  ): Promise<void> {
+    if (locked) {
+      void Taro.showToast({
+        title: '该孕周内容尚未解锁',
+        icon: 'none',
+      })
+      return
+    }
+    setSelectedPregnancyWeek(pregnancyWeek)
+    await loadDashboard(pregnancyWeek)
+  }
+
   async function handleMilestoneAchieve(): Promise<void> {
-    if (!dashboard) {
+    if (!dashboard || !isBornHomeDashboard(dashboard)) {
       return
     }
     if (dashboard.milestoneCard.achieved) {
@@ -138,14 +200,14 @@ export function useHomePage(): UseHomePageResult {
   }
 
   function handleMilestoneCardClick(): void {
-    if (!dashboard) {
+    if (!dashboard || !isBornHomeDashboard(dashboard)) {
       return
     }
     navigateToMilestones(dashboard.milestoneCard.id)
   }
 
   function handleFaqActionClick(action: { text: string; type: string }): void {
-    if (!dashboard) {
+    if (!dashboard || !isBornHomeDashboard(dashboard)) {
       return
     }
     navigateFromFaqAction(action, dashboard.faqCard, dashboard.baby.id)
@@ -153,6 +215,10 @@ export function useHomePage(): UseHomePageResult {
 
   function handleTodayActionClick(type: TodayActionType): void {
     navigateFromTodayAction(type, dashboard?.baby.id)
+  }
+
+  function handleDueTodayActionClick(type: DueTodayActionType): void {
+    navigateFromDueTodayAction(type, dashboard?.baby.id)
   }
 
   async function handleRefreshQuote(): Promise<void> {
@@ -165,6 +231,15 @@ export function useHomePage(): UseHomePageResult {
       return
     }
     navigateToBabyEdit(dashboard.baby.id)
+  }
+
+  function navigateHospitalBag(): void {
+    if (!dashboard?.baby.id) {
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/prenatal/hospital-bag/index?babyId=${dashboard.baby.id}`,
+    })
   }
 
   function navigateGame(): void {
@@ -186,12 +261,15 @@ export function useHomePage(): UseHomePageResult {
     milestoneBurst,
     loadDashboard,
     handleWeekClick,
+    handleDueWeekClick,
     handleMilestoneAchieve,
     handleMilestoneCardClick,
     handleFaqActionClick,
     handleTodayActionClick,
+    handleDueTodayActionClick,
     handleRefreshQuote,
     navigateBabyEdit,
+    navigateHospitalBag,
     navigateGame,
     briefingVisible,
     handleOpenBriefing,

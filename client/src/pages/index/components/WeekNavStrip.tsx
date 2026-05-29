@@ -3,13 +3,13 @@
  */
 import { ScrollView, Text, View } from '@tarojs/components'
 import { MediaImage } from '../../../components/base/MediaImage'
-import type { HomeDashboard } from '../../../api/home'
+import type { BornHomeDashboard } from '../../../api/home'
 import { HOME_ASSETS } from '../constants'
 import styles from '../index.module.scss'
 import { resolveWeekDotStyleKey } from '../utils/home-ui'
 
 export interface WeekNavStripProps {
-  weekNav: HomeDashboard['weekNav']
+  weekNav: BornHomeDashboard['weekNav']
   onWeekClick: (weekNumber: number, locked: boolean) => void
 }
 

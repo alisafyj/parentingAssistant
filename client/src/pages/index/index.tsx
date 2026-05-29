@@ -3,10 +3,13 @@
  */
 import { ScrollView, Text, View } from '@tarojs/components'
 import { BabyStatusBar } from '../../components/BabyStatusBar'
+import { DueHomeContentCards } from './components/DueHomeContentCards'
+import { DueWeekNavStrip } from './components/DueWeekNavStrip'
 import { HomeContentCards } from './components/HomeContentCards'
 import { DailyBriefingSheet } from './components/DailyBriefingSheet'
 import { HomeGuestView } from './components/HomeGuestView'
 import { WeekNavStrip } from './components/WeekNavStrip'
+import { isBornHomeDashboard, isDueHomeDashboard } from '../../api/home'
 import { useAppContext } from '../../context/AppContext'
 import {
   CUSTOM_TAB_BAR_INDEX,
@@ -37,6 +40,54 @@ export default function Index() {
 
   const dashboard = page.dashboard
 
+  if (isDueHomeDashboard(dashboard)) {
+    return (
+      <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+        <View className={styles.headerWrap}>
+          <BabyStatusBar
+            name={dashboard.baby.name}
+            ageLabel={dashboard.baby.ageLabel}
+            gender={dashboard.baby.gender}
+            profileMode='due'
+            statusActionLabel='待产包 ›'
+            onStatusActionClick={page.navigateHospitalBag}
+            onBirthDaysClick={page.navigateBabyEdit}
+          />
+        </View>
+
+        <View className={styles.sheet}>
+          <View className={styles.sheetHeader}>
+            <DueWeekNavStrip
+              dueNav={dashboard.dueNav}
+              onWeekClick={(week, locked) => {
+                void page.handleDueWeekClick(week, locked)
+              }}
+            />
+          </View>
+
+          <ScrollView
+            className={styles.contentScroll}
+            scrollY
+            enhanced
+            showScrollbar={false}
+          >
+            <View className={styles.tabContent}>
+              <DueHomeContentCards
+                dashboard={dashboard}
+                onTodayActionClick={page.handleDueTodayActionClick}
+                onRefreshQuote={() => void page.handleRefreshQuote()}
+              />
+            </View>
+          </ScrollView>
+        </View>
+      </View>
+    )
+  }
+
+  if (!isBornHomeDashboard(dashboard)) {
+    return null
+  }
+
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
       <View className={styles.headerWrap}>
@@ -45,6 +96,7 @@ export default function Index() {
           ageLabel={dashboard.baby.ageLabel}
           daysSinceBirth={dashboard.baby.daysSinceBirth}
           gender={dashboard.baby.gender}
+          profileMode='born'
           onBirthDaysClick={page.navigateBabyEdit}
         />
       </View>

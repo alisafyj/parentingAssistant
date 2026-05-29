@@ -8,6 +8,7 @@
  *   npm run media:games:generate
  *   npm run media:games:generate -- --force
  *   npm run media:games:generate -- --code gross_tummy_tracking_w004_w024 --limit 3
+ *   npm run media:games:generate -- --offset 25 --limit 25
  */
 import axios from 'axios';
 import * as crypto from 'crypto';
@@ -38,11 +39,13 @@ type ImageProvider = 'pollinations' | 'dashscope' | 'openai';
 function parseArgs(argv: string[]): {
   force: boolean;
   code?: string;
+  offset: number;
   limit?: number;
   delayMs: number;
 } {
   let force = false;
   let code: string | undefined;
+  let offset = 0;
   let limit: number | undefined;
   let delayMs = 2500;
 
@@ -53,6 +56,9 @@ function parseArgs(argv: string[]): {
     } else if (arg === '--code') {
       code = argv[i + 1];
       i += 1;
+    } else if (arg === '--offset') {
+      offset = Number(argv[i + 1]);
+      i += 1;
     } else if (arg === '--limit') {
       limit = Number(argv[i + 1]);
       i += 1;
@@ -62,11 +68,12 @@ function parseArgs(argv: string[]): {
     }
   }
 
-  return { force, code, limit, delayMs };
+  return { force, code, offset, limit, delayMs };
 }
 
-function seedFromCode(code: string): number {
-  const hash = crypto.createHash('md5').update(code).digest('hex');
+/** 稳定 seed；重生成时附加 salt，避免 --force 仍得到同一张畸变图 */
+function seedFromCode(code: string, extraSalt = ''): number {
+  const hash = crypto.createHash('md5').update(`${code}${extraSalt}`).digest('hex');
   return parseInt(hash.slice(0, 8), 16) % 1_000_000;
 }
 
@@ -203,8 +210,9 @@ async function generateOpenAI(prompt: string): Promise<Buffer> {
 async function generateImage(
   provider: ImageProvider,
   item: PromptItem,
+  seedExtra = '',
 ): Promise<Buffer> {
-  const seed = seedFromCode(item.code);
+  const seed = seedFromCode(item.code, seedExtra);
   if (provider === 'dashscope') {
     return generateDashscope(item.prompt);
   }
@@ -240,12 +248,19 @@ async function main(): Promise<void> {
       throw new Error(`未找到 code=${args.code}`);
     }
   }
+  if (args.offset > 0) {
+    items = items.slice(args.offset);
+  }
   if (args.limit && args.limit > 0) {
     items = items.slice(0, args.limit);
   }
 
+  const seedSalt = args.force
+    ? `:${process.env.IMAGE_GEN_SEED_SALT ?? 'retry1'}`
+    : '';
+
   console.log(
-    `开始生成 ${items.length} 张封面（provider=${provider}, force=${args.force}）`,
+    `开始生成 ${items.length} 张封面（provider=${provider}, offset=${args.offset}, force=${args.force}${seedSalt ? `, seedSalt=${seedSalt}` : ''}）`,
   );
 
   let success = 0;
@@ -267,7 +282,7 @@ async function main(): Promise<void> {
     );
 
     try {
-      const buffer = await generateImage(provider, item);
+      const buffer = await generateImage(provider, item, seedSalt);
       writeAsPng(buffer, targetPath);
       success += 1;
       console.log('ok');

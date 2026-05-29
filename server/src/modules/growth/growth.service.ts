@@ -2,6 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
+import {
+  buildDueAgeLabel,
+  computeDueDateStatus,
+} from '../../common/utils/due-date.util';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { BabyService } from '../baby/baby.service';
 import { Baby } from '../baby/entities/baby.entity';
@@ -122,19 +126,26 @@ interface GrowthChartView {
 }
 
 export interface GrowthDashboardView {
+  mode: 'born' | 'prenatal';
   baby: {
     id: string;
     name: string;
     gender: Baby['gender'];
-    birthDate: string;
+    birthDate?: string | null;
+    expectedDate?: string | null;
+    daysUntilDue?: number | null;
     weekNumber: number;
     dayInWeek: number;
     daysSinceBirth: number;
     ageLabel: string;
   };
-  feeding: FeedingSummaryView;
-  sleep: SleepSummaryView;
-  growth: GrowthChartView;
+  feeding?: FeedingSummaryView;
+  sleep?: SleepSummaryView;
+  growth?: GrowthChartView;
+  emptyState?: {
+    title: string;
+    content: string;
+  };
 }
 
 @Injectable()
@@ -162,7 +173,32 @@ export class GrowthService {
       : await this.babyService.getDefaultBabyForUser(userId);
 
     if (!baby.birthDate) {
-      throw new BusinessException(400, '成长模块第一版暂不支持预产期模式');
+      if (!baby.expectedDate) {
+        throw new BusinessException(
+          400,
+          '宝宝档案缺少预产期，请在「我的」中完善宝宝信息',
+        );
+      }
+      const status = computeDueDateStatus(baby.expectedDate);
+      return {
+        mode: 'prenatal',
+        baby: {
+          id: baby.id,
+          name: baby.name,
+          gender: baby.gender,
+          expectedDate: baby.expectedDate,
+          daysUntilDue: status.daysUntilDue,
+          weekNumber: 0,
+          dayInWeek: 0,
+          daysSinceBirth: 0,
+          ageLabel: buildDueAgeLabel(status),
+        },
+        emptyState: {
+          title: '出生后开始记录成长',
+          content:
+            '宝宝出生后，你可以在这里记录喂养、睡眠，以及身高、体重、头围等成长数据。',
+        },
+      };
     }
 
     const today = startOfLocalDay(new Date());
@@ -176,6 +212,7 @@ export class GrowthService {
     ]);
 
     return {
+      mode: 'born',
       baby: {
         id: baby.id,
         name: baby.name,

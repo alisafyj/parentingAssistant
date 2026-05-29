@@ -53,17 +53,20 @@ export interface GrowthRecordView {
 }
 
 export interface GrowthDashboard {
+  mode?: 'born' | 'prenatal'
   baby: {
     id: string
     name: string
     gender: BabyGender
-    birthDate: string
+    birthDate?: string | null
+    expectedDate?: string | null
+    daysUntilDue?: number | null
     weekNumber: number
     dayInWeek: number
     daysSinceBirth: number
     ageLabel: string
   }
-  feeding: {
+  feeding?: {
     date: string
     totalCount: number
     totalAmountMl: number
@@ -74,7 +77,7 @@ export interface GrowthDashboard {
     solidSummary: string | null
     records: FeedingRecordView[]
   }
-  sleep: {
+  sleep?: {
     date: string
     totalMinutes: number
     nightMinutes: number
@@ -82,7 +85,7 @@ export interface GrowthDashboard {
     napMinutes: number
     records: SleepRecordView[]
   }
-  growth: {
+  growth?: {
     latest: {
       weightKg: number | null
       heightCm: number | null
@@ -102,6 +105,10 @@ export interface GrowthDashboard {
       }
     >
     history: GrowthRecordView[]
+  }
+  emptyState?: {
+    title: string
+    content: string
   }
 }
 

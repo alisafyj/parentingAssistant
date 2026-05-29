@@ -5,7 +5,7 @@ import { Canvas, ScrollView, Text, View } from '@tarojs/components'
 import { MediaImage } from '../../../components/base/MediaImage'
 import Taro from '@tarojs/taro'
 import { useCallback, useMemo, useState } from 'react'
-import type { HomeDashboard } from '../../../api/home'
+import type { BornHomeDashboard } from '../../../api/home'
 import { HOME_ASSETS } from '../constants'
 import { resolveTodayActionIcon } from '../utils/home-ui'
 import {
@@ -17,7 +17,7 @@ import {
 import styles from '../index.module.scss'
 
 export interface DailyBriefingSheetProps {
-  dashboard: HomeDashboard
+  dashboard: BornHomeDashboard
   onClose: () => void
 }
 

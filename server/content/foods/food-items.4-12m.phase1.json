@@ -22,7 +22,8 @@
       "contentVersion": "food-phase1",
       "nutritionNote": "强化铁米粉常作为初期辅食之一。",
       "prepareMethod": "按说明用温水或母乳/配方奶调成细腻糊状。",
-      "firstTryAmount": "1-2 小勺"
+      "firstTryAmount": "1-2 小勺",
+      "imageUrl": "/assets/content/foods/grain/food_iron_rice_cereal.jpg"
     },
     {
       "code": "food_pumpkin_puree",
@@ -43,7 +44,8 @@
       "reviewStatus": "approved",
       "contentVersion": "food-phase1",
       "prepareMethod": "蒸熟后压成细腻泥状。",
-      "firstTryAmount": "1-2 小勺"
+      "firstTryAmount": "1-2 小勺",
+      "imageUrl": "/assets/content/foods/vegetable/food_pumpkin_puree.jpg"
     },
     {
       "code": "food_carrot_puree",
@@ -62,7 +64,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_carrot_puree.jpg"
     },
     {
       "code": "food_apple_puree",
@@ -81,7 +84,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/fruit/food_apple_puree.jpg"
     },
     {
       "code": "food_banana_puree",
@@ -100,7 +104,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/fruit/food_banana_puree.jpg"
     },
     {
       "code": "food_potato_puree",
@@ -119,7 +124,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_potato_puree.jpg"
     },
     {
       "code": "food_broccoli_puree",
@@ -138,7 +144,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_broccoli_puree.jpg"
     },
     {
       "code": "food_chicken_puree",
@@ -157,7 +164,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/protein/food_chicken_puree.jpg"
     },
     {
       "code": "food_egg_yolk_puree",
@@ -179,7 +187,8 @@
       "contentVersion": "food-phase1",
       "avoidWhen": [
         "家族有严重蛋类过敏史时可先咨询医生"
-      ]
+      ],
+      "imageUrl": "/assets/content/foods/protein/food_egg_yolk_puree.jpg"
     },
     {
       "code": "food_soft_noodle",
@@ -198,7 +207,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/grain/food_soft_noodle.jpg"
     },
     {
       "code": "food_avocado_puree",
@@ -217,7 +227,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/fruit/food_avocado_puree.jpg"
     },
     {
       "code": "food_tofu_crumb",
@@ -236,7 +247,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/protein/food_tofu_crumb.jpg"
     },
     {
       "code": "food_pear_puree",
@@ -255,7 +267,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/fruit/food_pear_puree.jpg"
     },
     {
       "code": "food_zucchini_puree",
@@ -274,7 +287,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_zucchini_puree.jpg"
     },
     {
       "code": "food_spinach_puree",
@@ -293,7 +307,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_spinach_puree.jpg"
     },
     {
       "code": "food_oat_porridge",
@@ -312,7 +327,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/grain/food_oat_porridge.jpg"
     },
     {
       "code": "food_blueberry_puree",
@@ -331,7 +347,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/fruit/food_blueberry_puree.jpg"
     },
     {
       "code": "food_salmon_puree",
@@ -350,7 +367,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/protein/food_salmon_puree.jpg"
     },
     {
       "code": "food_yogurt_plain",
@@ -369,7 +387,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/dairy/food_yogurt_plain.jpg"
     },
     {
       "code": "food_cheese_soft",
@@ -388,7 +407,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/dairy/food_cheese_soft.jpg"
     },
     {
       "code": "food_green_pea_puree",
@@ -407,7 +427,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_green_pea_puree.jpg"
     },
     {
       "code": "food_sweet_potato_puree",
@@ -426,7 +447,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_sweet_potato_puree.jpg"
     },
     {
       "code": "food_cauliflower_puree",
@@ -445,7 +467,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_cauliflower_puree.jpg"
     },
     {
       "code": "food_beef_puree",
@@ -464,7 +487,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/protein/food_beef_puree.jpg"
     },
     {
       "code": "food_rice_porridge",
@@ -483,7 +507,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/grain/food_rice_porridge.jpg"
     },
     {
       "code": "food_peach_puree",
@@ -502,7 +527,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/fruit/food_peach_puree.jpg"
     },
     {
       "code": "food_cucumber_stick",
@@ -521,7 +547,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/vegetable/food_cucumber_stick.jpg"
     },
     {
       "code": "food_bread_strip",
@@ -540,7 +567,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/grain/food_bread_strip.jpg"
     },
     {
       "code": "food_lentil_puree",
@@ -559,7 +587,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/protein/food_lentil_puree.jpg"
     },
     {
       "code": "food_prune_puree",
@@ -578,7 +607,8 @@
       ],
       "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
       "reviewStatus": "approved",
-      "contentVersion": "food-phase1"
+      "contentVersion": "food-phase1",
+      "imageUrl": "/assets/content/foods/fruit/food_prune_puree.jpg"
     }
   ]
 }

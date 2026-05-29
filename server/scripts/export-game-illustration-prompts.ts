@@ -15,7 +15,7 @@ import {
   buildGameIllustrationPrompt,
   GAME_MEDIA_WORKSPACE_ROOT,
 } from '../src/content/game-media.util';
-import { GAME_PHASE1_ITEMS } from '../src/content/packs/games-phase1.pack';
+import { GAME_PHASE2_ITEMS } from '../src/content/packs/games-phase2-full.pack';
 
 function csvEscape(value: string): string {
   return `"${value.replace(/"/g, '""')}"`;
@@ -55,7 +55,7 @@ function writeCsv(
 }
 
 function main(): void {
-  const prompts = GAME_PHASE1_ITEMS.map(buildGameIllustrationPrompt);
+  const prompts = GAME_PHASE2_ITEMS.map(buildGameIllustrationPrompt);
   const outputDir = path.join(__dirname, '../content/games');
   const assetRoot = path.join(__dirname, '../..', GAME_MEDIA_WORKSPACE_ROOT);
 
@@ -67,7 +67,7 @@ function main(): void {
 
   fs.writeFileSync(
     path.join(outputDir, 'ai-illustration-prompts.json'),
-    `${JSON.stringify({ version: 'game-phase1', total: prompts.length, prompts }, null, 2)}\n`,
+    `${JSON.stringify({ version: 'game-phase2', total: prompts.length, prompts }, null, 2)}\n`,
   );
   writeCsv(path.join(outputDir, 'ai-illustration-prompts.csv'), prompts);
 

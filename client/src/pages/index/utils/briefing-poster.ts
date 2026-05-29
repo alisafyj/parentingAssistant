@@ -2,7 +2,7 @@
  * 今日育儿简报海报：Canvas 2d 绘制，视觉与预览页 DailyBriefingSheet 对齐。
  */
 import Taro from '@tarojs/taro'
-import type { HomeDashboard } from '../../../api/home'
+import type { BornBornHomeDashboard } from '../../../api/home'
 import { mediaUrl } from '../../../utils/media-url'
 import { HOME_ASSETS } from '../constants'
 import { resolveTodayActionIcon } from './home-ui'
@@ -207,7 +207,7 @@ function loadCanvasImage(
 
 async function loadPosterImages(
   canvas: HTMLCanvasElement,
-  dashboard: HomeDashboard,
+  dashboard: BornHomeDashboard,
 ): Promise<PosterImages> {
   const actionUrls = dashboard.todayActions
     .slice(0, 3)
@@ -283,7 +283,7 @@ function measureSectionHeight(
 
 function measurePosterHeight(
   ctx: CanvasRenderingContext2D,
-  dashboard: HomeDashboard,
+  dashboard: BornHomeDashboard,
 ): number {
   const sections: SectionSpec[] = [
     {
@@ -343,7 +343,7 @@ function drawBackground(ctx: CanvasRenderingContext2D, height: number): void {
   ctx.fill()
 }
 
-function drawHero(ctx: CanvasRenderingContext2D, dashboard: HomeDashboard): number {
+function drawHero(ctx: CanvasRenderingContext2D, dashboard: BornHomeDashboard): number {
   const dateText = todayLabel()
   ctx.font = '12px sans-serif'
   const badgeW = ctx.measureText(dateText).width + 24
@@ -484,7 +484,7 @@ function drawSectionCard(
 function drawActionsCard(
   ctx: CanvasRenderingContext2D,
   y: number,
-  dashboard: HomeDashboard,
+  dashboard: BornHomeDashboard,
   images: PosterImages,
 ): number {
   const actions = dashboard.todayActions.slice(0, 3)
@@ -564,7 +564,7 @@ function drawFooter(ctx: CanvasRenderingContext2D, height: number): void {
 
 function drawPoster(
   ctx: CanvasRenderingContext2D,
-  dashboard: HomeDashboard,
+  dashboard: BornHomeDashboard,
   height: number,
   images: PosterImages,
 ): void {
@@ -612,7 +612,7 @@ export function getBriefingCanvasId(): string {
   return CANVAS_ID
 }
 
-export async function renderBriefingPoster(dashboard: HomeDashboard): Promise<string> {
+export async function renderBriefingPoster(dashboard: BornHomeDashboard): Promise<string> {
   const dpr = Taro.getSystemInfoSync().pixelRatio || 2
 
   return new Promise((resolve, reject) => {

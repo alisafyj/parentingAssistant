@@ -11,6 +11,7 @@ export interface WeeklyPlanTabProps {
   weeklyPlan: WeeklyPlanView | null
   isGuest: boolean
   onRequireLogin: () => void
+  onBrowseLibrary?: () => void
   onOpenPlan: (plan: PlanItemView) => void
   onJoinPlan: (plan: PlanItemView) => void
   onLeavePlan: (plan: PlanItemView) => void
@@ -21,6 +22,7 @@ export function WeeklyPlanTab({
   weeklyPlan,
   isGuest,
   onRequireLogin,
+  onBrowseLibrary,
   onOpenPlan,
   onJoinPlan,
   onLeavePlan,
@@ -44,6 +46,23 @@ export function WeeklyPlanTab({
     return (
       <View className={styles.loadingBox}>
         <Text>正在生成本周计划...</Text>
+      </View>
+    )
+  }
+
+  if (weeklyPlan.mode === 'due' && weeklyPlan.emptyState) {
+    return (
+      <View className={styles.guestPanel}>
+        <Text className={styles.guestTitle}>{weeklyPlan.emptyState.title}</Text>
+        <Text className={styles.guestText}>{weeklyPlan.emptyState.content}</Text>
+        {weeklyPlan.emptyState.actionType === 'browse_library' ? (
+          <View
+            className={styles.guestButton}
+            onClick={onBrowseLibrary ?? onRequireLogin}
+          >
+            <Text>{weeklyPlan.emptyState.actionText}</Text>
+          </View>
+        ) : null}
       </View>
     )
   }

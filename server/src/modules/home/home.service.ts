@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Between, In, Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
+import { computeDueDateStatus } from '../../common/utils/due-date.util';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
@@ -15,8 +16,13 @@ import { Plan } from '../education/entities/plan.entity';
 import { GameStatus } from '../education/enums/game-status.enum';
 import { PlanStatus } from '../education/enums/plan-status.enum';
 import { PlanType } from '../education/enums/plan-type.enum';
+import { PrenatalService } from '../prenatal/prenatal.service';
 import { AchieveMilestoneDto } from './dto/achieve-milestone.dto';
 import { HomeDashboardQueryDto } from './dto/home-dashboard-query.dto';
+import {
+  assembleDueHomeDashboard,
+  type HomeDueDashboardView,
+} from './home-due-dashboard.builder';
 import {
   allQuotes,
   pickQuote,
@@ -33,7 +39,8 @@ export interface WeekNavItem {
   dots: Array<'past' | 'today' | 'future'>;
 }
 
-export interface HomeDashboardView {
+export interface BornHomeDashboardView {
+  mode: 'born';
   baby: {
     id: string;
     name: string;
@@ -75,12 +82,18 @@ export interface HomeDashboardView {
   };
 }
 
+/** @deprecated 使用 BornHomeDashboardView */
+export type HomeDashboardView = BornHomeDashboardView;
+
+export type HomeDashboardResponse = BornHomeDashboardView | HomeDueDashboardView;
+
 @Injectable()
 export class HomeService {
   private static readonly DASHBOARD_CACHE_TTL_SECONDS = 120;
 
   constructor(
     private readonly babyService: BabyService,
+    private readonly prenatalService: PrenatalService,
     private readonly redis: RedisService,
     private readonly milestoneService: MilestoneService,
     @InjectRepository(Game)
@@ -96,13 +109,13 @@ export class HomeService {
   async getDashboard(
     userId: string,
     query: HomeDashboardQueryDto,
-  ): Promise<HomeDashboardView> {
+  ): Promise<HomeDashboardResponse> {
     const baby = query.babyId
       ? await this.babyService.assertUserCanAccessBaby(query.babyId, userId)
       : await this.babyService.getDefaultBabyForUser(userId);
 
     if (!baby.birthDate) {
-      throw new BusinessException(400, '首页第一版暂不支持预产期模式');
+      return this.buildDueDashboard(userId, baby, query);
     }
 
     const current = computeWeekAge(baby.birthDate);
@@ -116,7 +129,7 @@ export class HomeService {
     const cached = await this.redis.get(cacheKey);
     if (cached) {
       try {
-        return JSON.parse(cached) as HomeDashboardView;
+        return JSON.parse(cached) as BornHomeDashboardView;
       } catch {
         await this.redis.del(cacheKey);
       }
@@ -128,7 +141,8 @@ export class HomeService {
       this.buildTodayActions(baby.id, selectedWeek),
     ]);
 
-    const result: HomeDashboardView = {
+    const result: BornHomeDashboardView = {
+      mode: 'born',
       baby: {
         id: baby.id,
         name: baby.name,
@@ -156,6 +170,50 @@ export class HomeService {
         remainingRefreshCount: 3,
       },
     };
+
+    await this.redis.setex(
+      cacheKey,
+      HomeService.DASHBOARD_CACHE_TTL_SECONDS,
+      JSON.stringify(result),
+    );
+
+    return result;
+  }
+
+  private async buildDueDashboard(
+    userId: string,
+    baby: Baby,
+    query: HomeDashboardQueryDto,
+  ): Promise<HomeDueDashboardView> {
+    if (!baby.expectedDate) {
+      throw new BusinessException(400, '预产期模式缺少预产期');
+    }
+
+    const status = computeDueDateStatus(baby.expectedDate);
+    const selectedWeek = Math.min(
+      40,
+      Math.max(
+        1,
+        query.pregnancyWeek ?? status.pregnancyWeek ?? 20,
+      ),
+    );
+    const todayYmd = HomeService.toYmd(HomeService.startOfLocalDay(new Date()));
+    const cacheKey = `baby:${baby.id}:home_due_dashboard:v1:${selectedWeek}:${todayYmd}`;
+    const cached = await this.redis.get(cacheKey);
+    if (cached) {
+      try {
+        return JSON.parse(cached) as HomeDueDashboardView;
+      } catch {
+        await this.redis.del(cacheKey);
+      }
+    }
+
+    const prenatalBundle = await this.prenatalService.buildDueDashboardBundle(
+      baby.id,
+      userId,
+      status.pregnancyWeek,
+    );
+    const result = assembleDueHomeDashboard(baby, selectedWeek, prenatalBundle);
 
     await this.redis.setex(
       cacheKey,

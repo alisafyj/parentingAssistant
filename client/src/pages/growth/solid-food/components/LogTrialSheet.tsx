@@ -112,7 +112,12 @@ export function LogTrialSheet({
 
         <ScrollView scrollY className={styles.logTrialScroll} enhanced showScrollbar={false}>
           <View className={styles.logTrialFoodRow}>
-            <FoodAvatar name={food.name} category={food.category} size='md' />
+            <FoodAvatar
+              name={food.name}
+              category={food.category}
+              imageUrl={food.imageUrl}
+              size='md'
+            />
             <Text className={styles.logTrialFoodName}>{food.name}</Text>
           </View>
 

@@ -64,9 +64,22 @@ export default function GrowthPage() {
     return (
       <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
         <View className={styles.loadingBox}>
-          <Text>
-            {page.loading ? "正在加载成长数据..." : "成长页准备中..."}
-          </Text>
+          {page.loading ? (
+            <Text>正在加载成长数据...</Text>
+          ) : page.loadError ? (
+            <>
+              <Text>成长数据加载失败</Text>
+              <Text className={styles.loadingHint}>{page.loadError}</Text>
+              <View
+                className={styles.loadingRetry}
+                onClick={() => void page.reloadDashboard()}
+              >
+                <Text>点击重试</Text>
+              </View>
+            </>
+          ) : (
+            <Text>正在前往创建宝宝...</Text>
+          )}
         </View>
       </View>
     );
@@ -89,7 +102,13 @@ export default function GrowthPage() {
           ageLabel={view.baby.ageLabel}
           daysSinceBirth={view.baby.daysSinceBirth}
           gender={view.baby.gender}
+          profileMode={view.mode === 'prenatal' ? 'due' : 'born'}
           backgroundSrc={page.headerBg}
+          onBirthDaysClick={() => {
+            void Taro.navigateTo({
+              url: `/pages/mine/baby-edit/index?babyId=${view.baby.id}`,
+            });
+          }}
         />
       </View>
 
@@ -123,7 +142,13 @@ export default function GrowthPage() {
           enhanced
           showScrollbar={false}
         >
-          {page.activeTab === "feeding" ? (
+          {view.mode === 'prenatal' && view.emptyState ? (
+            <View className={styles.guestPanel}>
+              <Text className={styles.guestTitle}>{view.emptyState.title}</Text>
+              <Text className={styles.guestText}>{view.emptyState.content}</Text>
+            </View>
+          ) : null}
+          {view.mode !== 'prenatal' && page.activeTab === "feeding" ? (
             <FeedingTab
               summary={view.feeding}
               onRecordFeeding={() => page.openModal('feeding', { feedingMode: 'now' })}
@@ -131,7 +156,7 @@ export default function GrowthPage() {
               onOpenSolidFood={handleOpenSolidFood}
             />
           ) : null}
-          {page.activeTab === "sleep" ? (
+          {view.mode !== 'prenatal' && page.activeTab === "sleep" ? (
             <SleepTab
               summary={view.sleep}
               onStartSleep={page.handleStartSleep}
@@ -139,7 +164,7 @@ export default function GrowthPage() {
               onOpenSleepPattern={handleOpenSleepPattern}
             />
           ) : null}
-          {page.activeTab === "growth" ? (
+          {view.mode !== 'prenatal' && page.activeTab === "growth" ? (
             <GrowthMetricTab
               growth={view.growth}
               activeMetric={page.activeMetric}

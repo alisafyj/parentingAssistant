@@ -8,6 +8,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
+import {
+  buildDueAgeLabel,
+  computeDueDateStatus,
+} from '../../common/utils/due-date.util';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
@@ -55,6 +59,7 @@ export interface PlanItemView {
 }
 
 export interface WeeklyPlanView {
+  mode: 'born' | 'due';
   baby: {
     id: string;
     name: string;
@@ -87,6 +92,12 @@ export interface WeeklyPlanView {
     items: PlanItemView[];
   };
   plans: PlanItemView[];
+  emptyState?: {
+    title: string;
+    content: string;
+    actionText: string;
+    actionType: 'browse_library' | 'home';
+  };
 }
 
 export interface GameListItemView {
@@ -136,7 +147,7 @@ export class EducationService {
   ): Promise<WeeklyPlanView> {
     const baby = await this.resolveBaby(userId, query.babyId);
     if (!baby.birthDate) {
-      throw new BusinessException(400, '早教计划暂不支持预产期模式');
+      return EducationService.buildDueWeeklyPlanView(baby);
     }
 
     const weekAge = computeWeekAge(baby.birthDate);
@@ -408,6 +419,7 @@ export class EducationService {
     );
 
     return {
+      mode: 'born',
       baby: {
         id: baby.id,
         name: baby.name,
@@ -445,6 +457,56 @@ export class EducationService {
         items: weekendItems,
       },
       plans: items,
+    };
+  }
+
+  private static buildDueWeeklyPlanView(baby: Baby): WeeklyPlanView {
+    const status = computeDueDateStatus(baby.expectedDate!);
+    const today = new Date();
+    const todayYmd = toYmd(today);
+
+    return {
+      mode: 'due',
+      baby: {
+        id: baby.id,
+        name: baby.name,
+        gender: baby.gender,
+        weekNumber: status.pregnancyWeek ?? 0,
+        dayInWeek: status.pregnancyDayInWeek ?? 0,
+        daysSinceBirth: 0,
+        ageLabel: buildDueAgeLabel(status),
+      },
+      week: {
+        weekNumber: status.pregnancyWeek ?? 0,
+        themeTitle: '宝宝出生后开启早教计划',
+        themeDescription:
+          '出生后系统会按周龄为你推荐亲子游戏；现在可先浏览游戏库了解玩法。',
+      },
+      skillProgress: ALL_GAME_MODULES.map((module) => ({
+        module,
+        label: getModuleLabel(module),
+        done: 0,
+        total: 1,
+      })),
+      today: {
+        weekdayLabel: WEEKDAY_LABELS[today.getDay()],
+        date: todayYmd,
+        featured: null,
+        others: [],
+      },
+      weekend: {
+        dates: [],
+        hint: '',
+        items: [],
+      },
+      plans: [],
+      emptyState: {
+        title: '早教计划将在宝宝出生后开启',
+        content:
+          '当前为预产期模式。出生后填写出生日期，即可按周龄生成专属本周计划。',
+        actionText: '浏览游戏库',
+        actionType: 'browse_library',
+      },
     };
   }
 

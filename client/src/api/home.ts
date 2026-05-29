@@ -3,6 +3,11 @@ import type { BabyGender } from './baby'
 
 export type WeekDotState = 'past' | 'today' | 'future'
 export type TodayActionType = 'vaccine' | 'game' | 'sleep' | 'feeding'
+export type DueTodayActionType =
+  | 'hospital_bag'
+  | 'birth_transition'
+  | 'prenatal_tip'
+  | 'overdue_reminder'
 
 export interface WeekNavItem {
   weekNumber: number
@@ -13,7 +18,21 @@ export interface WeekNavItem {
   dots: WeekDotState[]
 }
 
-export interface HomeDashboard {
+export interface DueWeekNavItem {
+  pregnancyWeek: number
+  label: string
+  selected: boolean
+  locked: boolean
+}
+
+export interface PrenatalCard {
+  title: string
+  content: string
+  sourceName: string
+}
+
+export interface BornHomeDashboard {
+  mode: 'born'
   baby: {
     id: string
     name: string
@@ -55,9 +74,70 @@ export interface HomeDashboard {
   }
 }
 
+export interface DueHomeDashboard {
+  mode: 'due'
+  baby: {
+    id: string
+    name: string
+    gender: BabyGender
+    expectedDate: string
+    daysUntilDue: number
+    overdueDays: number
+    pregnancyWeek: number | null
+    pregnancyDayInWeek: number | null
+    ageLabel: string
+    isOverdueWarning: boolean
+  }
+  dueNav: DueWeekNavItem[]
+  prenatalCards: {
+    babyChange: PrenatalCard
+    motherChange: PrenatalCard
+    prepareTask: PrenatalCard
+  }
+  todayActions: Array<{
+    id: string
+    type: DueTodayActionType
+    icon: string
+    text: string
+    actionText: string
+  }>
+  birthTransition?: {
+    title: string
+    content: string
+    actionText: string
+  }
+  hospitalBagSummary: {
+    total: number
+    checked: number
+    progressText: string
+  }
+  quote: {
+    text: string
+    remainingRefreshCount: number
+  }
+}
+
+export type HomeDashboard = BornHomeDashboard | DueHomeDashboard
+
+/** @deprecated 使用 BornHomeDashboard */
+export type HomeDashboardBorn = BornHomeDashboard
+
+export function isDueHomeDashboard(
+  dashboard: HomeDashboard,
+): dashboard is DueHomeDashboard {
+  return dashboard.mode === 'due'
+}
+
+export function isBornHomeDashboard(
+  dashboard: HomeDashboard,
+): dashboard is BornHomeDashboard {
+  return dashboard.mode === 'born'
+}
+
 export interface HomeDashboardParams {
   babyId?: string
   weekNumber?: number
+  pregnancyWeek?: number
 }
 
 export interface QuoteRefreshResult {

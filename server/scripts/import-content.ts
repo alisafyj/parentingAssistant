@@ -11,8 +11,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { DataSource } from 'typeorm';
 import { importFoodContentPack, importGameContentPack, dryRunFoodContentPack, dryRunGameContentPack } from '../src/content/import-content.util';
-import { FOOD_PHASE1_PACK } from '../src/content/packs/foods-phase1.pack';
-import { GAME_PHASE1_PACK } from '../src/content/packs/games-phase1.pack';
+import { FOOD_PHASE2_PACK } from '../src/content/packs/foods-phase2-full.pack';
+import { GAME_PHASE2_PACK } from '../src/content/packs/games-phase2-full.pack';
 import { Game } from '../src/modules/education/entities/game.entity';
 import { FoodItem } from '../src/modules/nutrition/entities/food-item.entity';
 
@@ -89,11 +89,11 @@ function resolvePack(type: 'games' | 'foods', file?: string): unknown {
     const abs = path.isAbsolute(file) ? file : path.join(__dirname, '..', file);
     return JSON.parse(fs.readFileSync(abs, 'utf8'));
   }
-  return type === 'games' ? GAME_PHASE1_PACK : FOOD_PHASE1_PACK;
+  return type === 'games' ? GAME_PHASE2_PACK : FOOD_PHASE2_PACK;
 }
 
 function writeDefaultJson(type: 'games' | 'foods'): void {
-  const pack = type === 'games' ? GAME_PHASE1_PACK : FOOD_PHASE1_PACK;
+  const pack = type === 'games' ? GAME_PHASE2_PACK : FOOD_PHASE2_PACK;
   const dir =
     type === 'games'
       ? path.join(__dirname, '../content/games')
@@ -101,8 +101,8 @@ function writeDefaultJson(type: 'games' | 'foods'): void {
   fs.mkdirSync(dir, { recursive: true });
   const filename =
     type === 'games'
-      ? 'games.0-12m.phase1.json'
-      : 'food-items.4-12m.phase1.json';
+      ? 'games.0-12m.phase2.json'
+      : 'food-items.4-12m.phase2.json';
   fs.writeFileSync(path.join(dir, filename), `${JSON.stringify(pack, null, 2)}\n`);
   console.log(`已写入 ${path.join(dir, filename)}`);
 }

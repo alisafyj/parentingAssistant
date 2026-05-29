@@ -1,0 +1,127 @@
+{
+  "version": "hospital-bag-phase1",
+  "categories": [
+    {
+      "key": "documents",
+      "label": "证件资料"
+    },
+    {
+      "key": "mom",
+      "label": "妈妈用品"
+    },
+    {
+      "key": "baby",
+      "label": "宝宝用品"
+    },
+    {
+      "key": "feeding",
+      "label": "喂养用品"
+    },
+    {
+      "key": "discharge",
+      "label": "出院准备"
+    }
+  ],
+  "items": [
+    {
+      "code": "hospital_bag_id_card",
+      "category": "documents",
+      "title": "身份证 / 医保卡",
+      "description": "放入固定文件袋，产检资料可一并整理。",
+      "recommendedStartWeek": 32,
+      "required": true,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 10
+    },
+    {
+      "code": "hospital_bag_maternity_book",
+      "category": "documents",
+      "title": "母子健康手册 / 产检本",
+      "description": "历次产检记录便于入院查阅。",
+      "recommendedStartWeek": 28,
+      "required": true,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 20
+    },
+    {
+      "code": "hospital_bag_clothes",
+      "category": "mom",
+      "title": "哺乳衣 / 换洗衣物",
+      "description": "准备 2–3 套舒适衣物，便于产后更换。",
+      "recommendedStartWeek": 34,
+      "required": false,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 30
+    },
+    {
+      "code": "hospital_bag_hygiene",
+      "category": "mom",
+      "title": "产妇卫生用品",
+      "description": "按医院清单准备卫生巾、护理垫等。",
+      "recommendedStartWeek": 34,
+      "required": true,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 40
+    },
+    {
+      "code": "hospital_bag_snacks",
+      "category": "mom",
+      "title": "能量零食与温水杯",
+      "description": "分娩过程中补充能量，具体遵医嘱。",
+      "recommendedStartWeek": 36,
+      "required": false,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 50
+    },
+    {
+      "code": "hospital_bag_clothes_baby",
+      "category": "baby",
+      "title": "新生儿衣物与包被",
+      "description": "根据季节准备，避免过厚。",
+      "recommendedStartWeek": 36,
+      "required": true,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 60
+    },
+    {
+      "code": "hospital_bag_diaper",
+      "category": "baby",
+      "title": "纸尿裤 / 湿巾",
+      "description": "少量即可，出院后可再补充。",
+      "recommendedStartWeek": 36,
+      "required": true,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 70
+    },
+    {
+      "code": "hospital_bag_feeding",
+      "category": "feeding",
+      "title": "奶瓶 / 吸奶器（如计划使用）",
+      "description": "是否携带可与产检医生沟通。",
+      "recommendedStartWeek": 36,
+      "required": false,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 80
+    },
+    {
+      "code": "hospital_bag_car_seat",
+      "category": "discharge",
+      "title": "出院交通与婴儿安全座椅",
+      "description": "提前熟悉安装方式，确保安全出行。",
+      "recommendedStartWeek": 38,
+      "required": false,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 90
+    },
+    {
+      "code": "hospital_bag_home",
+      "category": "discharge",
+      "title": "回家用品与联系人",
+      "description": "确认家人接送与回家后照护安排。",
+      "recommendedStartWeek": 38,
+      "required": true,
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "sortOrder": 100
+    }
+  ]
+}

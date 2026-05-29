@@ -16,6 +16,7 @@ export default defineAppConfig({
     'pages/early-edu/index',
     'pages/mine/index',
     'pages/mine/baby-edit/index',
+    'pages/prenatal/hospital-bag/index',
     'pages/mine/reminders/index',
     'pages/mine/reports/detail/index',
     'pages/mine/export/index',

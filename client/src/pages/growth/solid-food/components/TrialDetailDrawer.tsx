@@ -90,7 +90,12 @@ export function TrialDetailDrawer({
           ) : (
             <>
               <View className={styles.trialDetailHero}>
-                <FoodAvatar name={detail.foodName} size='lg' className={styles.trialDetailAvatar} />
+                <FoodAvatar
+                  name={detail.foodName}
+                  imageUrl={detail.coverUrl}
+                  size='lg'
+                  className={styles.trialDetailAvatar}
+                />
                 <View className={styles.trialDetailHeroText}>
                   <View className={styles.trialDetailHeroTop}>
                     <TrialSafetyBadge status={detail.safetyStatus} />

@@ -6,8 +6,14 @@ describe('mediaUrl', () => {
 
   it('仅 /assets/content/ 拼接 CDN 前缀', () => {
     setMediaCdnBaseUrl(cdn)
+    expect(mediaUrl('/assets/content/games/yuyanqimeng/lang_action_word_w024_w052.jpg')).toBe(
+      `${cdn}/assets/content/games/yuyanqimeng/lang_action_word_w024_w052.jpg`,
+    )
     expect(mediaUrl('/assets/content/games/a/cover.png')).toBe(
       `${cdn}/assets/content/games/a/cover.png`,
+    )
+    expect(mediaUrl('/assets/content/foods/dairy/food_cheese_soft.jpg')).toBe(
+      `${cdn}/assets/content/foods/dairy/food_cheese_soft.jpg`,
     )
   })
 

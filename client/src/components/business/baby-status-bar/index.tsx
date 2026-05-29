@@ -24,9 +24,12 @@ function getStatusBarHeight(): number {
 export function BabyStatusBar({
   name,
   ageLabel,
-  daysSinceBirth,
+  daysSinceBirth = 0,
+  profileMode = 'born',
   gender = 'undisclosed',
   backgroundSrc = BABY_STATUS_BAR_DEFAULT_BG,
+  statusActionLabel,
+  onStatusActionClick,
   onBirthDaysClick,
 }: BabyStatusBarProps) {
   const statusBarHeight = useMemo(getStatusBarHeight, [])
@@ -47,14 +50,28 @@ export function BabyStatusBar({
             {name} · {ageLabel}
           </Text>
         </View>
-        <View
-          className={S.birthDays}
-          onClick={onBirthDaysClick}
-          hoverClass={onBirthDaysClick ? S.birthDaysActive : undefined}
-        >
-          <Text className={S.birthDaysText}>出生第{daysSinceBirth}天</Text>
-          <Text className={`${S.birthDaysText} ${S.birthArrow}`}>›</Text>
-        </View>
+        {profileMode === 'due' ? (
+          <View
+            className={S.birthDays}
+            onClick={onStatusActionClick ?? onBirthDaysClick}
+            hoverClass={
+              onStatusActionClick || onBirthDaysClick ? S.birthDaysActive : undefined
+            }
+          >
+            <Text className={S.birthDaysText}>
+              {statusActionLabel ?? '待产包 ›'}
+            </Text>
+          </View>
+        ) : (
+          <View
+            className={S.birthDays}
+            onClick={onBirthDaysClick}
+            hoverClass={onBirthDaysClick ? S.birthDaysActive : undefined}
+          >
+            <Text className={S.birthDaysText}>出生第{daysSinceBirth}天</Text>
+            <Text className={`${S.birthDaysText} ${S.birthArrow}`}>›</Text>
+          </View>
+        )}
       </View>
     </View>
   )

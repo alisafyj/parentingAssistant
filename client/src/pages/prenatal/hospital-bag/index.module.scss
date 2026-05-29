@@ -1,0 +1,91 @@
+.page {
+  min-height: 100vh;
+  background: #fff;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  padding: 80rpx 0 24rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #22242a;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #8a8f99;
+}
+
+.loading {
+  padding: 48rpx;
+  text-align: center;
+  color: #8a8f99;
+}
+
+.scroll {
+  height: calc(100vh - 200rpx);
+}
+
+.section {
+  margin-bottom: 32rpx;
+}
+
+.sectionTitle {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+  color: #22242a;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f1f4;
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border: 2rpx solid #cdd1d9;
+  border-radius: 8rpx;
+  margin-top: 6rpx;
+  flex-shrink: 0;
+}
+
+.checkboxChecked {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.rowBody {
+  flex: 1;
+}
+
+.rowTitle {
+  font-size: 28rpx;
+  color: #22242a;
+}
+
+.rowDesc {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+  line-height: 1.5;
+}
+
+.disclaimer {
+  display: block;
+  margin: 32rpx 0 48rpx;
+  font-size: 22rpx;
+  color: #b0b4be;
+  line-height: 1.5;
+}

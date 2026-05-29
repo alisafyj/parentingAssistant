@@ -11,6 +11,11 @@ import { BabyProfileMode } from './enums/baby-profile-mode.enum';
 import { BabyMember } from './entities/baby-member.entity';
 import { Baby } from './entities/baby.entity';
 import { MAX_BABY_COUNT_PER_USER } from './constants/baby-limit.constant';
+import { findBornActivityRecordTypes } from './baby-born-record.util';
+import {
+  buildBabyDueFields,
+  resolveBabyProfileMode,
+} from './baby-profile.util';
 
 /** GET /baby/:id/week-age 响应体（由全局拦截器再包一层信封） */
 export interface BabyWeekAgeView {
@@ -41,6 +46,12 @@ export interface BabyListItem {
   feedingType?: Baby['feedingType'] | null;
   allergyInfo?: string | null;
   role?: BabyMemberRole;
+  profileMode?: BabyProfileMode;
+  daysUntilDue?: number | null;
+  overdueDays?: number | null;
+  pregnancyWeek?: number | null;
+  isOverdueWarning?: boolean;
+  dueAgeLabel?: string | null;
 }
 
 export interface BabyProfileView extends BabyListItem {
@@ -195,17 +206,9 @@ export class BabyService {
 
     const babies = members
       .filter((member) => Boolean(member.baby))
-      .map((member) => ({
-        id: member.baby!.id,
-        name: member.baby!.name,
-        gender: member.baby!.gender,
-        birthDate: member.baby!.birthDate ?? null,
-        expectedDate: member.baby!.expectedDate ?? null,
-        avatarUrl: member.baby!.avatarUrl ?? null,
-        feedingType: member.baby!.feedingType ?? null,
-        allergyInfo: member.baby!.allergyInfo ?? null,
-        role: member.role,
-      }));
+      .map((member) =>
+        BabyService.toListItem(member.baby!, member.role),
+      );
 
     await this.redis.setex(
       cacheKey,
@@ -240,6 +243,8 @@ export class BabyService {
       throw new BusinessException(403, '仅宝宝档案拥有者可编辑');
     }
 
+    const previousMode = resolveBabyProfileMode(baby);
+
     if (dto.name !== undefined) {
       baby.name = dto.name;
     }
@@ -262,7 +267,10 @@ export class BabyService {
       baby.avatarUrl = BabyService.normalizeNullableString(dto.avatarUrl);
     }
 
-    BabyService.validateProfileDates(baby.birthDate, baby.expectedDate);
+    await this.assertProfileModeTransition(baby, previousMode);
+    BabyService.validateProfileDates(baby.birthDate, baby.expectedDate, {
+      allowPastDueDate: true,
+    });
     const saved = await this.babyRepo.save(baby);
     await this.invalidateUserBabiesCache(userId);
 
@@ -326,10 +334,8 @@ export class BabyService {
     await this.redis.del(BabyService.userBabiesCacheKey(userId));
   }
 
-  private static toProfileView(
-    baby: Baby,
-    role?: BabyMemberRole,
-  ): BabyProfileView {
+  private static toListItem(baby: Baby, role?: BabyMemberRole): BabyListItem {
+    const dueFields = buildBabyDueFields(baby);
     return {
       id: baby.id,
       name: baby.name,
@@ -340,7 +346,49 @@ export class BabyService {
       feedingType: baby.feedingType ?? null,
       allergyInfo: baby.allergyInfo ?? null,
       role,
+      profileMode: dueFields.profileMode,
+      daysUntilDue: dueFields.daysUntilDue,
+      overdueDays: dueFields.overdueDays,
+      pregnancyWeek: dueFields.pregnancyWeek,
+      isOverdueWarning: dueFields.isOverdueWarning,
+      dueAgeLabel: dueFields.dueAgeLabel,
     };
+  }
+
+  private static toProfileView(
+    baby: Baby,
+    role?: BabyMemberRole,
+  ): BabyProfileView {
+    return BabyService.toListItem(baby, role);
+  }
+
+  private async assertProfileModeTransition(
+    baby: Baby,
+    previousMode: BabyProfileMode,
+  ): Promise<void> {
+    const wasBorn = previousMode === BabyProfileMode.BORN;
+    const willBeBorn = Boolean(baby.birthDate);
+    const willBeDue = !willBeBorn && Boolean(baby.expectedDate);
+    const nextBirthDate = baby.birthDate;
+
+    if (wasBorn && willBeDue) {
+      const check = await findBornActivityRecordTypes(this.dataSource, baby.id);
+      if (check.hasRecords) {
+        throw new BusinessException(
+          400,
+          `宝宝已有出生后记录（${check.types.join('、')}），无法切换为预产期模式`,
+        );
+      }
+    }
+
+    if (!wasBorn && willBeBorn && nextBirthDate) {
+      const birthMs = BabyService.parseLocalYmdToStartMs(nextBirthDate);
+      const todayMs = BabyService.startOfLocalTodayMs();
+      if (birthMs > todayMs) {
+        throw new BusinessException(400, '出生日期不能晚于今天');
+      }
+    }
+
   }
 
   /** 校验模式与日期字段一致性（预产期不得早于服务器「今天」） */
@@ -403,16 +451,13 @@ export class BabyService {
   private static validateProfileDates(
     birthDate?: string | null,
     expectedDate?: string | null,
+    options?: { allowPastDueDate?: boolean },
   ): void {
-    if (birthDate && expectedDate) {
-      throw new BusinessException(400, '出生日期和预产期只能填写一个');
-    }
-
     if (!birthDate && !expectedDate) {
       throw new BusinessException(400, '请填写出生日期或预产期');
     }
 
-    if (expectedDate) {
+    if (!birthDate && expectedDate && !options?.allowPastDueDate) {
       const dueMs = BabyService.parseLocalYmdToStartMs(expectedDate);
       const todayMs = BabyService.startOfLocalTodayMs();
       if (dueMs < todayMs) {

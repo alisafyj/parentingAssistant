@@ -5,6 +5,7 @@ import { ContentReviewStatus } from '../../common/enums/content-review-status.en
 import { AllergenLevel } from '../../modules/nutrition/enums/allergen-level.enum';
 import { FoodCategory } from '../../modules/nutrition/enums/food-category.enum';
 import { FoodStage } from '../../modules/nutrition/enums/food-stage.enum';
+import { foodImagePublicUrl } from '../food-media.util';
 import type { FoodContentPackFile, FoodContentPackItem } from '../types/content-pack.types';
 
 const VERSION = 'food-phase1';
@@ -38,6 +39,7 @@ function food(
     allergenLevel,
     introTip,
     sortOrder,
+    imageUrl: foodImagePublicUrl(code, category),
     safetyTips: COMMON_SAFETY,
     sourceName: SOURCE,
     reviewStatus: ContentReviewStatus.APPROVED,

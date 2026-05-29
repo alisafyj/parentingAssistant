@@ -57,6 +57,7 @@ function EarlyEduLoggedInPage() {
             ageLabel={baby.ageLabel}
             daysSinceBirth={baby.daysSinceBirth}
             gender={baby.gender}
+            profileMode={page.weeklyPlan?.mode === 'due' ? 'due' : 'born'}
           />
         </View>
       ) : null}
@@ -70,6 +71,7 @@ function EarlyEduLoggedInPage() {
                 weeklyPlan={page.weeklyPlan}
                 isGuest={false}
                 onRequireLogin={page.requireLogin}
+                onBrowseLibrary={() => page.setActiveTab('library')}
                 onOpenPlan={handleOpenPlan}
                 onJoinPlan={page.joinPlan}
                 onLeavePlan={page.leavePlan}

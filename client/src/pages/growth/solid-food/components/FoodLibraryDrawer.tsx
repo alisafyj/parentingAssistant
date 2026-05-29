@@ -40,7 +40,12 @@ function FoodLibraryCard({
 
   return (
     <View className={styles.foodCard}>
-      <FoodAvatar name={food.name} category={food.category} size='md' />
+      <FoodAvatar
+        name={food.name}
+        category={food.category}
+        imageUrl={food.imageUrl}
+        size='md'
+      />
       <View className={styles.foodCardBody}>
         <View className={styles.foodCardTop}>
           <Text className={styles.foodCardName}>{food.name}</Text>

@@ -2,7 +2,7 @@
  * 首页卡片跳转：FAQ、今日便签等分流到对应 Tab 或子页。
  */
 import Taro from '@tarojs/taro'
-import type { TodayActionType } from '../../../api/home'
+import type { DueTodayActionType, TodayActionType } from '../../../api/home'
 import {
   setAiPendingPrompt,
   setEarlyEduTabIntent,
@@ -70,6 +70,30 @@ export function navigateFromFaqAction(
 
   setEarlyEduTabIntent({ tab: 'weekly' })
   void Taro.switchTab({ url: '/pages/early-edu/index' })
+}
+
+export function navigateFromDueTodayAction(
+  type: DueTodayActionType,
+  babyId?: string,
+): void {
+  switch (type) {
+    case 'hospital_bag':
+      if (babyId) {
+        void Taro.navigateTo({
+          url: `/pages/prenatal/hospital-bag/index?babyId=${babyId}`,
+        })
+      }
+      break
+    case 'birth_transition':
+      if (babyId) {
+        navigateToBabyEdit(babyId)
+      }
+      break
+    case 'overdue_reminder':
+    case 'prenatal_tip':
+    default:
+      break
+  }
 }
 
 export function navigateFromTodayAction(

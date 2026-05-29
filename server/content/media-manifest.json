@@ -1,12 +1,20 @@
 {
-  "version": "game-phase1-ai-cover",
-  "description": "游戏库独立封面图规则。AI 生成后按 code 放入 client/src/assets/content/games/{code}/cover.png，再执行 npm run import:games 批量写入数据库。",
+  "version": "game-phase2-ai-cover-by-ability",
+  "description": "游戏库封面按能力五类分目录：client/src/assets/content/games/{abilityFolder}/{code}.jpg，上传 CDN 后公网路径为 /assets/content/games/{abilityFolder}/{code}.jpg。执行 npm run import:games 写入数据库。",
   "cdnBaseUrl": "https://xiaoyouyuer.tos-cn-beijing.volces.com",
   "gameCoverRule": {
-    "workspacePattern": "client/src/assets/content/games/{code}/cover.png",
-    "publicUrlPattern": "/assets/content/games/{code}/cover.png",
+    "abilityFolders": {
+      "大运动": "dayundong",
+      "精细运动": "jingxiyundong",
+      "社交": "shejiao",
+      "语言启蒙": "yuyanqimeng",
+      "感官认知": "ganguanrenzhi"
+    },
+    "workspacePattern": "client/src/assets/content/games/{abilityFolder}/{code}.jpg",
+    "publicUrlPattern": "/assets/content/games/{abilityFolder}/{code}.jpg",
+    "legacyWorkspacePattern": "client/src/assets/content/games/{code}/cover.png",
     "promptJson": "server/content/games/ai-illustration-prompts.json",
-    "promptCsv": "server/content/games/ai-illustration-prompts.csv"
+    "byAbilityTagsJson": "server/content/games/games-by-ability-tags.json"
   },
   "items": []
 }

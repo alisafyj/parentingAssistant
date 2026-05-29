@@ -1,0 +1,1641 @@
+{
+  "version": "2",
+  "contentVersion": "food-phase2",
+  "items": [
+    {
+      "code": "food_iron_rice_cereal",
+      "name": "强化铁米粉",
+      "category": "grain",
+      "minAgeMonth": 4,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "从稀糊开始，少量尝试，连续观察 2-3 天。",
+      "sortOrder": 10,
+      "imageUrl": "/assets/content/foods/grain/food_iron_rice_cereal.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1",
+      "nutritionNote": "强化铁米粉常作为初期辅食之一。",
+      "prepareMethod": "按说明用温水或母乳/配方奶调成细腻糊状。",
+      "firstTryAmount": "1-2 小勺"
+    },
+    {
+      "code": "food_pumpkin_puree",
+      "name": "南瓜泥",
+      "category": "vegetable",
+      "minAgeMonth": 5,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸熟压泥，可与米粉混合。",
+      "sortOrder": 20,
+      "imageUrl": "/assets/content/foods/vegetable/food_pumpkin_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1",
+      "prepareMethod": "蒸熟后压成细腻泥状。",
+      "firstTryAmount": "1-2 小勺"
+    },
+    {
+      "code": "food_carrot_puree",
+      "name": "胡萝卜泥",
+      "category": "vegetable",
+      "minAgeMonth": 5,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸软后打泥，初次 1-2 勺。",
+      "sortOrder": 30,
+      "imageUrl": "/assets/content/foods/vegetable/food_carrot_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_apple_puree",
+      "name": "苹果泥",
+      "category": "fruit",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸软后压泥，避免额外加糖。",
+      "sortOrder": 40,
+      "imageUrl": "/assets/content/foods/fruit/food_apple_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_banana_puree",
+      "name": "香蕉泥",
+      "category": "fruit",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "熟香蕉压泥，观察便便变化。",
+      "sortOrder": 50,
+      "imageUrl": "/assets/content/foods/fruit/food_banana_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_potato_puree",
+      "name": "土豆泥",
+      "category": "vegetable",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸熟压泥后加温水调稀。",
+      "sortOrder": 60,
+      "imageUrl": "/assets/content/foods/vegetable/food_potato_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_broccoli_puree",
+      "name": "西兰花泥",
+      "category": "vegetable",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "low",
+      "introTip": "取花冠蒸软打泥，观察胀气。",
+      "sortOrder": 70,
+      "imageUrl": "/assets/content/foods/vegetable/food_broccoli_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_chicken_puree",
+      "name": "鸡肉泥",
+      "category": "protein",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "充分煮熟后打泥。",
+      "sortOrder": 80,
+      "imageUrl": "/assets/content/foods/protein/food_chicken_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_egg_yolk_puree",
+      "name": "蛋黄泥",
+      "category": "protein",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "从少量开始，单独观察。",
+      "sortOrder": 90,
+      "imageUrl": "/assets/content/foods/protein/food_egg_yolk_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1",
+      "avoidWhen": [
+        "家族有严重蛋类过敏史时可先咨询医生"
+      ]
+    },
+    {
+      "code": "food_soft_noodle",
+      "name": "软烂面条",
+      "category": "grain",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "medium",
+      "introTip": "煮软剪碎后再喂。",
+      "sortOrder": 100,
+      "imageUrl": "/assets/content/foods/grain/food_soft_noodle.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_avocado_puree",
+      "name": "牛油果泥",
+      "category": "fruit",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "熟软牛油果压泥，少量尝试。",
+      "sortOrder": 110,
+      "imageUrl": "/assets/content/foods/fruit/food_avocado_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_tofu_crumb",
+      "name": "豆腐碎",
+      "category": "protein",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "medium",
+      "introTip": "充分加热后压碎。",
+      "sortOrder": 120,
+      "imageUrl": "/assets/content/foods/protein/food_tofu_crumb.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_pear_puree",
+      "name": "梨泥",
+      "category": "fruit",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸软后打泥，适合便秘时少量尝试。",
+      "sortOrder": 130,
+      "imageUrl": "/assets/content/foods/fruit/food_pear_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_zucchini_puree",
+      "name": "西葫芦泥",
+      "category": "vegetable",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸软打泥，质地细腻。",
+      "sortOrder": 140,
+      "imageUrl": "/assets/content/foods/vegetable/food_zucchini_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_spinach_puree",
+      "name": "菠菜泥",
+      "category": "vegetable",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "焯水后打泥，少量添加。",
+      "sortOrder": 150,
+      "imageUrl": "/assets/content/foods/vegetable/food_spinach_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_oat_porridge",
+      "name": "燕麦糊",
+      "category": "grain",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮软打糊，可与水果泥混合。",
+      "sortOrder": 160,
+      "imageUrl": "/assets/content/foods/grain/food_oat_porridge.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_blueberry_puree",
+      "name": "蓝莓泥",
+      "category": "fruit",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "压泥或整颗压碎，注意染色。",
+      "sortOrder": 170,
+      "imageUrl": "/assets/content/foods/fruit/food_blueberry_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_salmon_puree",
+      "name": "三文鱼泥",
+      "category": "protein",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "蒸熟去刺打泥，首次少量。",
+      "sortOrder": 180,
+      "imageUrl": "/assets/content/foods/protein/food_salmon_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_yogurt_plain",
+      "name": "原味酸奶",
+      "category": "dairy",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "medium",
+      "introTip": "选择无添加糖原味酸奶，首次少量。",
+      "sortOrder": 190,
+      "imageUrl": "/assets/content/foods/dairy/food_yogurt_plain.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_cheese_soft",
+      "name": "软奶酪碎",
+      "category": "dairy",
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "medium",
+      "introTip": "压碎后与熟悉食物混合。",
+      "sortOrder": 200,
+      "imageUrl": "/assets/content/foods/dairy/food_cheese_soft.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_green_pea_puree",
+      "name": "豌豆泥",
+      "category": "vegetable",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮熟去皮打泥。",
+      "sortOrder": 210,
+      "imageUrl": "/assets/content/foods/vegetable/food_green_pea_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_sweet_potato_puree",
+      "name": "红薯泥",
+      "category": "vegetable",
+      "minAgeMonth": 5,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸熟压泥，自然甜味。",
+      "sortOrder": 220,
+      "imageUrl": "/assets/content/foods/vegetable/food_sweet_potato_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_cauliflower_puree",
+      "name": "花椰菜泥",
+      "category": "vegetable",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸软打泥，可与土豆混合。",
+      "sortOrder": 230,
+      "imageUrl": "/assets/content/foods/vegetable/food_cauliflower_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_beef_puree",
+      "name": "牛肉泥",
+      "category": "protein",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "充分煮熟打泥，补铁来源之一。",
+      "sortOrder": 240,
+      "imageUrl": "/assets/content/foods/protein/food_beef_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_rice_porridge",
+      "name": "米粥",
+      "category": "grain",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "low",
+      "introTip": "煮烂成粥，可搭配蔬菜泥。",
+      "sortOrder": 250,
+      "imageUrl": "/assets/content/foods/grain/food_rice_porridge.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_peach_puree",
+      "name": "桃子泥",
+      "category": "fruit",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "去皮蒸软打泥。",
+      "sortOrder": 260,
+      "imageUrl": "/assets/content/foods/fruit/food_peach_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_cucumber_stick",
+      "name": "黄瓜条",
+      "category": "vegetable",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "finger_food",
+      "allergenLevel": "low",
+      "introTip": "去皮切软条，需全程看护。",
+      "sortOrder": 270,
+      "imageUrl": "/assets/content/foods/vegetable/food_cucumber_stick.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_bread_strip",
+      "name": "软面包条",
+      "category": "grain",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "finger_food",
+      "allergenLevel": "medium",
+      "introTip": "烤至软，撕成合适大小。",
+      "sortOrder": 280,
+      "imageUrl": "/assets/content/foods/grain/food_bread_strip.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_lentil_puree",
+      "name": "扁豆泥",
+      "category": "protein",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮烂打泥，观察消化。",
+      "sortOrder": 290,
+      "imageUrl": "/assets/content/foods/protein/food_lentil_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_prune_puree",
+      "name": "西梅泥",
+      "category": "fruit",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "少量尝试，观察排便。",
+      "sortOrder": 300,
+      "imageUrl": "/assets/content/foods/fruit/food_prune_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase1"
+    },
+    {
+      "code": "food_winter_melon_puree",
+      "name": "冬瓜泥",
+      "category": "vegetable",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "去皮蒸软打泥，清淡易消化。",
+      "sortOrder": 310,
+      "imageUrl": "/assets/content/foods/vegetable/food_winter_melon_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "prepareMethod": "去皮去籽蒸熟打泥。",
+      "firstTryAmount": "1-2 小勺"
+    },
+    {
+      "code": "food_cabbage_puree",
+      "name": "包菜泥",
+      "category": "vegetable",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "焯水后打泥，观察胀气。",
+      "sortOrder": 320,
+      "imageUrl": "/assets/content/foods/vegetable/food_cabbage_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_tomato_puree",
+      "name": "番茄泥",
+      "category": "vegetable",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "去皮去籽打泥，酸性可能刺激，少量尝试。",
+      "sortOrder": 330,
+      "imageUrl": "/assets/content/foods/vegetable/food_tomato_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_millet_porridge",
+      "name": "小米粥",
+      "category": "grain",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮烂成细腻粥糊。",
+      "sortOrder": 340,
+      "imageUrl": "/assets/content/foods/grain/food_millet_porridge.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "nutritionNote": "小米易煮烂，可作谷物补充。"
+    },
+    {
+      "code": "food_corn_puree",
+      "name": "玉米泥",
+      "category": "grain",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "取玉米粒打泥并过筛。",
+      "sortOrder": 350,
+      "imageUrl": "/assets/content/foods/grain/food_corn_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "prepareMethod": "打泥后过筛去除皮渣。"
+    },
+    {
+      "code": "food_cod_puree",
+      "name": "鳕鱼泥",
+      "category": "protein",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "蒸熟去刺打泥，富含优质蛋白。",
+      "sortOrder": 360,
+      "imageUrl": "/assets/content/foods/protein/food_cod_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_pork_puree",
+      "name": "猪肉泥",
+      "category": "protein",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "充分煮熟打泥。",
+      "sortOrder": 370,
+      "imageUrl": "/assets/content/foods/protein/food_pork_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_turkey_puree",
+      "name": "火鸡肉泥",
+      "category": "protein",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "煮烂打泥，首次少量。",
+      "sortOrder": 380,
+      "imageUrl": "/assets/content/foods/protein/food_turkey_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_lamb_puree",
+      "name": "羊肉泥",
+      "category": "protein",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "充分煮熟打泥，气味较重可混合熟悉食物。",
+      "sortOrder": 390,
+      "imageUrl": "/assets/content/foods/protein/food_lamb_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_mushroom_puree",
+      "name": "蘑菇泥",
+      "category": "vegetable",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "充分煮熟打泥，首次少量。",
+      "sortOrder": 400,
+      "imageUrl": "/assets/content/foods/vegetable/food_mushroom_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_celery_puree",
+      "name": "芹菜泥",
+      "category": "vegetable",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "焯水后打泥，纤维需过筛。",
+      "sortOrder": 410,
+      "imageUrl": "/assets/content/foods/vegetable/food_celery_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "prepareMethod": "打泥后过筛更细腻。"
+    },
+    {
+      "code": "food_asparagus_puree",
+      "name": "芦笋泥",
+      "category": "vegetable",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "取嫩尖蒸熟打泥。",
+      "sortOrder": 420,
+      "imageUrl": "/assets/content/foods/vegetable/food_asparagus_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_eggplant_puree",
+      "name": "茄子泥",
+      "category": "vegetable",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸熟打泥，少量尝试。",
+      "sortOrder": 430,
+      "imageUrl": "/assets/content/foods/vegetable/food_eggplant_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_strawberry_puree",
+      "name": "草莓泥",
+      "category": "fruit",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "压泥或打泥，首次单独观察。",
+      "sortOrder": 440,
+      "imageUrl": "/assets/content/foods/fruit/food_strawberry_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_mango_puree",
+      "name": "芒果泥",
+      "category": "fruit",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "熟芒果压泥，注意过敏。",
+      "sortOrder": 450,
+      "imageUrl": "/assets/content/foods/fruit/food_mango_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_kiwi_puree",
+      "name": "猕猴桃泥",
+      "category": "fruit",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "压泥后少量尝试。",
+      "sortOrder": 460,
+      "imageUrl": "/assets/content/foods/fruit/food_kiwi_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_watermelon_puree",
+      "name": "西瓜泥",
+      "category": "fruit",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "去籽打泥，夏季适量。",
+      "sortOrder": 470,
+      "imageUrl": "/assets/content/foods/fruit/food_watermelon_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_papaya_puree",
+      "name": "木瓜泥",
+      "category": "fruit",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "熟木瓜压泥。",
+      "sortOrder": 480,
+      "imageUrl": "/assets/content/foods/fruit/food_papaya_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_plum_puree",
+      "name": "李子泥",
+      "category": "fruit",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸软去核打泥，观察便便。",
+      "sortOrder": 490,
+      "imageUrl": "/assets/content/foods/fruit/food_plum_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_orange_puree",
+      "name": "橙子泥",
+      "category": "fruit",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "取汁或细泥，酸性，少量。",
+      "sortOrder": 500,
+      "imageUrl": "/assets/content/foods/fruit/food_orange_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_black_rice_porridge",
+      "name": "黑米粥",
+      "category": "grain",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "low",
+      "introTip": "煮烂成粥，颗粒需足够软。",
+      "sortOrder": 510,
+      "imageUrl": "/assets/content/foods/grain/food_black_rice_porridge.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_buckwheat_porridge",
+      "name": "荞麦粥",
+      "category": "grain",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "medium",
+      "introTip": "煮软，首次单独观察。",
+      "sortOrder": 520,
+      "imageUrl": "/assets/content/foods/grain/food_buckwheat_porridge.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_quinoa_porridge",
+      "name": "藜麦糊",
+      "category": "grain",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮烂打糊，冲洗去皂苷。",
+      "sortOrder": 530,
+      "imageUrl": "/assets/content/foods/grain/food_quinoa_porridge.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_pasta_soft",
+      "name": "软意面碎",
+      "category": "grain",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "medium",
+      "introTip": "煮软剪碎，含小麦蛋白。",
+      "sortOrder": 540,
+      "imageUrl": "/assets/content/foods/grain/food_pasta_soft.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_rice_ball_soft",
+      "name": "软饭团",
+      "category": "grain",
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "stage": "finger_food",
+      "allergenLevel": "low",
+      "introTip": "软饭捏小团，需全程看护。",
+      "sortOrder": 550,
+      "imageUrl": "/assets/content/foods/grain/food_rice_ball_soft.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_baby_biscuit",
+      "name": "婴儿磨牙饼干",
+      "category": "grain",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "finger_food",
+      "allergenLevel": "medium",
+      "introTip": "选择适龄饼干，坐着喂食。",
+      "sortOrder": 560,
+      "imageUrl": "/assets/content/foods/grain/food_baby_biscuit.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生",
+        "避免躺着吃"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_puff_snack",
+      "name": "婴儿泡芙",
+      "category": "grain",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "finger_food",
+      "allergenLevel": "medium",
+      "introTip": "入口即化型，每次少量。",
+      "sortOrder": 570,
+      "imageUrl": "/assets/content/foods/grain/food_puff_snack.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_pork_liver_puree",
+      "name": "猪肝泥",
+      "category": "protein",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "充分煮熟打泥，每周不宜过多。",
+      "sortOrder": 580,
+      "imageUrl": "/assets/content/foods/protein/food_pork_liver_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "nutritionNote": "肝类含铁丰富，建议少量搭配。"
+    },
+    {
+      "code": "food_chicken_liver_puree",
+      "name": "鸡肝泥",
+      "category": "protein",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "煮熟打泥，首次少量。",
+      "sortOrder": 590,
+      "imageUrl": "/assets/content/foods/protein/food_chicken_liver_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_shrimp_puree",
+      "name": "虾泥",
+      "category": "protein",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "high",
+      "introTip": "蒸熟去壳打泥，高敏需单独观察。",
+      "sortOrder": 600,
+      "imageUrl": "/assets/content/foods/protein/food_shrimp_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "avoidWhen": [
+        "家族海鲜过敏史",
+        "既往海鲜相关严重反应"
+      ],
+      "nutritionNote": "甲壳类过敏风险较高，建议在医生指导下添加。"
+    },
+    {
+      "code": "food_scallop_puree",
+      "name": "扇贝泥",
+      "category": "protein",
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "high",
+      "introTip": "蒸熟打泥，首次极少量。",
+      "sortOrder": 610,
+      "imageUrl": "/assets/content/foods/protein/food_scallop_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "avoidWhen": [
+        "海鲜过敏史或未尝试过虾蟹类"
+      ]
+    },
+    {
+      "code": "food_edamame_puree",
+      "name": "毛豆泥",
+      "category": "vegetable",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "煮熟去皮打泥，大豆蛋白需观察。",
+      "sortOrder": 620,
+      "imageUrl": "/assets/content/foods/vegetable/food_edamame_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_okra_puree",
+      "name": "秋葵泥",
+      "category": "vegetable",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸熟打泥，质地偏黏。",
+      "sortOrder": 630,
+      "imageUrl": "/assets/content/foods/vegetable/food_okra_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_beet_puree",
+      "name": "甜菜泥",
+      "category": "vegetable",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸熟打泥，可能染色便便。",
+      "sortOrder": 640,
+      "imageUrl": "/assets/content/foods/vegetable/food_beet_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_radish_puree",
+      "name": "白萝卜泥",
+      "category": "vegetable",
+      "minAgeMonth": 7,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮软打泥，辛辣需煮透。",
+      "sortOrder": 650,
+      "imageUrl": "/assets/content/foods/vegetable/food_radish_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_coconut_puree",
+      "name": "椰子泥",
+      "category": "fruit",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "少量椰肉打泥，观察消化。",
+      "sortOrder": 660,
+      "imageUrl": "/assets/content/foods/fruit/food_coconut_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_date_puree",
+      "name": "红枣泥",
+      "category": "fruit",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "去核蒸软打泥，天然甜味。",
+      "sortOrder": 670,
+      "imageUrl": "/assets/content/foods/fruit/food_date_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "prepareMethod": "去核蒸熟，避免整颗。"
+    },
+    {
+      "code": "food_sesame_paste_thin",
+      "name": "稀释芝麻酱",
+      "category": "grain",
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "high",
+      "introTip": "芝麻酱用温水调稀，花生芝麻过敏需谨慎。",
+      "sortOrder": 680,
+      "imageUrl": "/assets/content/foods/grain/food_sesame_paste_thin.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "avoidWhen": [
+        "坚果或芝麻过敏史"
+      ],
+      "firstTryAmount": "半小勺"
+    },
+    {
+      "code": "food_walnut_paste_thin",
+      "name": "核桃糊",
+      "category": "grain",
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "high",
+      "introTip": "核桃粉调糊，坚果高敏。",
+      "sortOrder": 690,
+      "imageUrl": "/assets/content/foods/grain/food_walnut_paste_thin.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "avoidWhen": [
+        "坚果过敏史"
+      ]
+    },
+    {
+      "code": "food_tofu_skin_soft",
+      "name": "软腐皮",
+      "category": "protein",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "medium",
+      "introTip": "煮软剪碎。",
+      "sortOrder": 700,
+      "imageUrl": "/assets/content/foods/protein/food_tofu_skin_soft.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_seaweed_soft",
+      "name": "软紫菜",
+      "category": "vegetable",
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "low",
+      "introTip": "选择低钠婴儿适用紫菜，少量。",
+      "sortOrder": 710,
+      "imageUrl": "/assets/content/foods/vegetable/food_seaweed_soft.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_yam_puree",
+      "name": "山药泥",
+      "category": "vegetable",
+      "minAgeMonth": 6,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "蒸熟打泥，黏液可能致痒，处理时戴手套。",
+      "sortOrder": 720,
+      "imageUrl": "/assets/content/foods/vegetable/food_yam_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_lotus_root_puree",
+      "name": "莲藕泥",
+      "category": "vegetable",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮软打泥，纤维需过筛。",
+      "sortOrder": 730,
+      "imageUrl": "/assets/content/foods/vegetable/food_lotus_root_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_green_bean_puree",
+      "name": "绿豆泥",
+      "category": "grain",
+      "minAgeMonth": 8,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮烂打泥，适量。",
+      "sortOrder": 740,
+      "imageUrl": "/assets/content/foods/grain/food_green_bean_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_mixed_veggie_pot",
+      "name": "杂蔬锅泥",
+      "category": "vegetable",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "仅混合宝宝已分别尝试过且耐受的蔬菜。",
+      "sortOrder": 750,
+      "imageUrl": "/assets/content/foods/vegetable/food_mixed_veggie_pot.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_soft_tofu_cube",
+      "name": "软豆腐块",
+      "category": "protein",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "finger_food",
+      "allergenLevel": "medium",
+      "introTip": "切小指节大小软块，坐着喂食。",
+      "sortOrder": 760,
+      "imageUrl": "/assets/content/foods/protein/food_soft_tofu_cube.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_grape_mash",
+      "name": "葡萄泥",
+      "category": "fruit",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "去皮去籽打泥，禁止整颗。",
+      "sortOrder": 770,
+      "imageUrl": "/assets/content/foods/fruit/food_grape_mash.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生",
+        "禁止整颗葡萄，避免窒息"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_cranberry_puree",
+      "name": "蔓越莓泥",
+      "category": "fruit",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "low",
+      "introTip": "煮软打泥，酸味重，少量。",
+      "sortOrder": 780,
+      "imageUrl": "/assets/content/foods/fruit/food_cranberry_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_chickpea_puree",
+      "name": "鹰嘴豆泥",
+      "category": "protein",
+      "minAgeMonth": 9,
+      "maxAgeMonth": 12,
+      "stage": "puree",
+      "allergenLevel": "medium",
+      "introTip": "煮烂打泥，观察胀气。",
+      "sortOrder": 790,
+      "imageUrl": "/assets/content/foods/protein/food_chickpea_puree.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2"
+    },
+    {
+      "code": "food_soft_boiled_egg",
+      "name": "软嫩蛋羹",
+      "category": "protein",
+      "minAgeMonth": 10,
+      "maxAgeMonth": 12,
+      "stage": "soft_lumpy",
+      "allergenLevel": "medium",
+      "introTip": "若已耐受蛋黄，可在医生指导下尝试全蛋。",
+      "sortOrder": 800,
+      "imageUrl": "/assets/content/foods/protein/food_soft_boiled_egg.jpg",
+      "safetyTips": [
+        "不要强迫进食",
+        "首次添加只尝试一种新食材",
+        "出现皮疹、呕吐、腹泻等异常应暂停并咨询医生"
+      ],
+      "sourceName": "中国居民膳食指南 / WHO Complementary Feeding",
+      "reviewStatus": "approved",
+      "contentVersion": "food-phase2",
+      "avoidWhen": [
+        "蛋类严重过敏史"
+      ]
+    }
+  ]
+}

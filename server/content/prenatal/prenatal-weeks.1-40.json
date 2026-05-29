@@ -1,0 +1,406 @@
+{
+  "version": "prenatal-phase1",
+  "contentVersion": "prenatal-1-40",
+  "items": [
+    {
+      "pregnancyWeek": 1,
+      "babyChange": "第 1 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 10
+    },
+    {
+      "pregnancyWeek": 2,
+      "babyChange": "第 2 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 20
+    },
+    {
+      "pregnancyWeek": 3,
+      "babyChange": "第 3 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 30
+    },
+    {
+      "pregnancyWeek": 4,
+      "babyChange": "第 4 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 40
+    },
+    {
+      "pregnancyWeek": 5,
+      "babyChange": "第 5 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 50
+    },
+    {
+      "pregnancyWeek": 6,
+      "babyChange": "第 6 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 60
+    },
+    {
+      "pregnancyWeek": 7,
+      "babyChange": "第 7 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 70
+    },
+    {
+      "pregnancyWeek": 8,
+      "babyChange": "第 8 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 80
+    },
+    {
+      "pregnancyWeek": 9,
+      "babyChange": "第 9 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 90
+    },
+    {
+      "pregnancyWeek": 10,
+      "babyChange": "第 10 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 100
+    },
+    {
+      "pregnancyWeek": 11,
+      "babyChange": "第 11 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 110
+    },
+    {
+      "pregnancyWeek": 12,
+      "babyChange": "第 12 周宝宝仍在快速发育中，器官与身体结构持续分化，变化多在体内进行。",
+      "motherChange": "你可能出现疲倦、恶心或乳房胀痛等早孕反应，注意休息与少量多餐。",
+      "prepareTask": "记录末次月经与产检安排，保持均衡饮食与充足睡眠。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 120
+    },
+    {
+      "pregnancyWeek": 13,
+      "babyChange": "第 13 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 130
+    },
+    {
+      "pregnancyWeek": 14,
+      "babyChange": "第 14 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 140
+    },
+    {
+      "pregnancyWeek": 15,
+      "babyChange": "第 15 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 150
+    },
+    {
+      "pregnancyWeek": 16,
+      "babyChange": "第 16 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 160
+    },
+    {
+      "pregnancyWeek": 17,
+      "babyChange": "第 17 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 170
+    },
+    {
+      "pregnancyWeek": 18,
+      "babyChange": "第 18 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 180
+    },
+    {
+      "pregnancyWeek": 19,
+      "babyChange": "第 19 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 190
+    },
+    {
+      "pregnancyWeek": 20,
+      "babyChange": "第 20 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 200
+    },
+    {
+      "pregnancyWeek": 21,
+      "babyChange": "第 21 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 210
+    },
+    {
+      "pregnancyWeek": 22,
+      "babyChange": "第 22 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 220
+    },
+    {
+      "pregnancyWeek": 23,
+      "babyChange": "第 23 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 230
+    },
+    {
+      "pregnancyWeek": 24,
+      "babyChange": "第 24 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 240
+    },
+    {
+      "pregnancyWeek": 25,
+      "babyChange": "第 25 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 250
+    },
+    {
+      "pregnancyWeek": 26,
+      "babyChange": "第 26 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 260
+    },
+    {
+      "pregnancyWeek": 27,
+      "babyChange": "第 27 周宝宝活动增多，感官与运动系统继续成熟，你可能开始更明显地感受到胎动。",
+      "motherChange": "腹部逐渐增大，注意姿势与适度活动，按时完成产检项目。",
+      "prepareTask": "了解待产医院流程，可与家人讨论分娩与产后支持计划。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 270
+    },
+    {
+      "pregnancyWeek": 28,
+      "babyChange": "第 28 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "开始了解分娩准备与产后照护要点，按周完成待产包清单。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 280
+    },
+    {
+      "pregnancyWeek": 29,
+      "babyChange": "第 29 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "开始了解分娩准备与产后照护要点，按周完成待产包清单。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 290
+    },
+    {
+      "pregnancyWeek": 30,
+      "babyChange": "第 30 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "开始了解分娩准备与产后照护要点，按周完成待产包清单。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 300
+    },
+    {
+      "pregnancyWeek": 31,
+      "babyChange": "第 31 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "开始了解分娩准备与产后照护要点，按周完成待产包清单。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 310
+    },
+    {
+      "pregnancyWeek": 32,
+      "babyChange": "第 32 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 320
+    },
+    {
+      "pregnancyWeek": 33,
+      "babyChange": "第 33 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 330
+    },
+    {
+      "pregnancyWeek": 34,
+      "babyChange": "第 34 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 340
+    },
+    {
+      "pregnancyWeek": 35,
+      "babyChange": "第 35 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 350
+    },
+    {
+      "pregnancyWeek": 36,
+      "babyChange": "第 36 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 360
+    },
+    {
+      "pregnancyWeek": 37,
+      "babyChange": "第 37 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 370
+    },
+    {
+      "pregnancyWeek": 38,
+      "babyChange": "第 38 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 380
+    },
+    {
+      "pregnancyWeek": 39,
+      "babyChange": "第 39 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 390
+    },
+    {
+      "pregnancyWeek": 40,
+      "babyChange": "第 40 周宝宝体重增加、为出生做准备，胎位与入盆情况可结合产检与医生沟通。",
+      "motherChange": "临近预产期，留意规律宫缩、破水与胎动变化，有异常及时联系产检医生。",
+      "prepareTask": "整理待产包与证件资料，确认入院路线与紧急联系人。",
+      "safetyTip": "如出现剧烈腹痛、阴道大量出血、破水、胎动明显减少或胸闷气短等，请及时就医或联系产检医生。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写",
+      "reviewStatus": "approved",
+      "sortOrder": 400
+    }
+  ]
+}

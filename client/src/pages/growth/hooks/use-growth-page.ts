@@ -47,6 +47,7 @@ export function useGrowthPage() {
   const [activeMetric, setActiveMetric] = useState<GrowthMetric>('weightKg')
   const [dashboard, setDashboard] = useState<GrowthDashboard | null>(null)
   const [loading, setLoading] = useState(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [modal, setModal] = useState<GrowthModalKey>(null)
   const [feedingModalMode, setFeedingModalMode] = useState<FeedingModalMode>('now')
   const [feedingForm, setFeedingForm] = useState(createEmptyFeedingForm)
@@ -64,12 +65,15 @@ export function useGrowthPage() {
     async (silent = false) => {
       if (isGuest) {
         setDashboard(createGuestGrowthDashboard())
+        setLoadError(null)
         return
       }
-      if (!silent) {
+      const showLoading = !silent || dashboard === null
+      if (showLoading) {
         setLoading(true)
       }
       try {
+        setLoadError(null)
         const resolved = await resolveCurrentBaby(currentBaby)
         if (!resolved) {
           void Taro.reLaunch({ url: '/pages/baby/create/index' })
@@ -88,13 +92,24 @@ export function useGrowthPage() {
           dayInWeek: data.baby.dayInWeek,
           daysSinceBirth: data.baby.daysSinceBirth,
         })
+      } catch (err) {
+        const message =
+          err instanceof ApiBusinessError
+            ? err.message
+            : err instanceof Error
+              ? err.message
+              : '请检查网络后重试'
+        setLoadError(message)
+        if (!dashboard) {
+          void Taro.showToast({ title: '成长数据加载失败', icon: 'none' })
+        }
       } finally {
-        if (!silent) {
+        if (showLoading) {
           setLoading(false)
         }
       }
     },
-    [currentBaby?.id, isGuest, setCurrentBaby],
+    [currentBaby?.id, dashboard, isGuest, setCurrentBaby],
   )
 
   const syncOfflineQueue = useCallback(async () => {
@@ -115,7 +130,7 @@ export function useGrowthPage() {
       setActiveTab(intent.tab)
     }
     void syncOfflineQueue().finally(() => {
-      void loadDashboard(true)
+      void loadDashboard(Boolean(dashboard))
     })
     if (intent?.openModal) {
       setTimeout(() => {
@@ -335,6 +350,8 @@ export function useGrowthPage() {
 
   return {
     loading,
+    loadError,
+    reloadDashboard: () => loadDashboard(false),
     activeTab,
     setActiveTab,
     activeMetric,

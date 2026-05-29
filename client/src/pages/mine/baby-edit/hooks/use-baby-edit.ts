@@ -41,7 +41,7 @@ export function useBabyEdit(babyId: string | undefined) {
         setBaby(profile)
         setName(profile.name)
         setGender(profile.gender)
-        setMode(profile.expectedDate ? 'due' : 'born')
+        setMode(profile.birthDate ? 'born' : 'due')
         setBirthDate(profile.birthDate ?? todayYmd())
         setExpectedDate(profile.expectedDate ?? todayYmd())
         setFeedingType(profile.feedingType ?? 'breast')
@@ -67,7 +67,8 @@ export function useBabyEdit(babyId: string | undefined) {
         name: name.trim(),
         gender,
         birthDate: mode === 'born' ? birthDate : null,
-        expectedDate: mode === 'due' ? expectedDate : null,
+        expectedDate:
+          mode === 'due' ? expectedDate : baby?.expectedDate ?? null,
         feedingType,
         allergyInfo: allergyInfo.trim() || null,
         avatarUrl,
@@ -76,6 +77,11 @@ export function useBabyEdit(babyId: string | undefined) {
         id: updated.id,
         name: updated.name,
         gender: updated.gender,
+        profileMode: updated.profileMode ?? (mode === 'born' ? 'born' : 'due'),
+        expectedDate: updated.expectedDate ?? null,
+        daysUntilDue: updated.daysUntilDue ?? null,
+        pregnancyWeek: updated.pregnancyWeek ?? null,
+        dueAgeLabel: updated.dueAgeLabel ?? null,
       })
       void Taro.showToast({ title: '已保存', icon: 'success' })
       setTimeout(() => {

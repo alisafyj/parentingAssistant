@@ -206,6 +206,13 @@
   line-height: 1;
 }
 
+.foodAvatarImage {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  display: block;
+}
+
 .foodAvatarNewBadge {
   position: absolute;
   right: -10rpx;

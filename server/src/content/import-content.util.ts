@@ -8,7 +8,8 @@ import { Game } from '../modules/education/entities/game.entity';
 import { GameStatus } from '../modules/education/enums/game-status.enum';
 import { FoodItem } from '../modules/nutrition/entities/food-item.entity';
 import { FoodItemStatus } from '../modules/nutrition/enums/food-item-status.enum';
-import { resolveGameCoverForImport } from './game-media.util';
+import { resolveFoodImageForImport } from './food-media.util';
+import { resolveGameCoverImageForImport } from './game-media.util';
 import type {
   ContentImportReport,
   FoodContentPackFile,
@@ -21,23 +22,6 @@ import {
 } from './validate-content-pack.util';
 
 const REPO_ROOT = path.join(__dirname, '../../..');
-
-function resolveGameCoverImage(
-  item: GameContentPackItem,
-  repoRoot: string,
-): string | null {
-  const localCover = resolveGameCoverForImport(item.code, repoRoot);
-  if (localCover) {
-    return localCover;
-  }
-  if (
-    item.coverImage?.startsWith('http://') ||
-    item.coverImage?.startsWith('https://')
-  ) {
-    return item.coverImage;
-  }
-  return null;
-}
 
 function mergeReport(
   base: ContentImportReport,
@@ -87,7 +71,7 @@ export async function importGameContentPack(
         tips: item.tips ?? null,
         safetyTips: item.safetyTips ?? null,
         abilityTags: item.abilityTags ?? null,
-        coverImage: resolveGameCoverImage(item, REPO_ROOT),
+        coverImage: resolveGameCoverImageForImport(item, REPO_ROOT),
         videoUrl: item.videoUrl ?? null,
         galleryImages: item.galleryImages ?? null,
         source: item.source ?? item.sourceName ?? null,
@@ -202,7 +186,10 @@ export async function importFoodContentPack(
         avoidWhen: item.avoidWhen ?? null,
         safetyTips: item.safetyTips ?? null,
         sortOrder: item.sortOrder,
-        imageUrl: item.imageUrl ?? null,
+        imageUrl:
+          resolveFoodImageForImport(item, REPO_ROOT) ??
+          item.imageUrl ??
+          null,
         sourceName: item.sourceName ?? null,
         sourceUrl: item.sourceUrl ?? null,
         reviewStatus: item.reviewStatus,

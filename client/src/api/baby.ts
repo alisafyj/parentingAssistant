@@ -33,6 +33,12 @@ export interface BabyListItem {
   feedingType?: BabyFeedingType | null
   allergyInfo?: string | null
   role?: string
+  profileMode?: BabyProfileMode
+  daysUntilDue?: number | null
+  overdueDays?: number | null
+  pregnancyWeek?: number | null
+  isOverdueWarning?: boolean
+  dueAgeLabel?: string | null
 }
 
 export interface UpdateBabyPayload {

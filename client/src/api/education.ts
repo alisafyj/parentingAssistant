@@ -30,6 +30,7 @@ export interface PlanItemView {
 }
 
 export interface WeeklyPlanView {
+  mode?: 'born' | 'due'
   baby: {
     id: string
     name: string
@@ -62,6 +63,12 @@ export interface WeeklyPlanView {
     items: PlanItemView[]
   }
   plans: PlanItemView[]
+  emptyState?: {
+    title: string
+    content: string
+    actionText: string
+    actionType: 'browse_library' | 'home'
+  }
 }
 
 export interface GameListItemView {

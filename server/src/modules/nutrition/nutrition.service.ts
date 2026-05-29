@@ -10,6 +10,10 @@ import { Between, In, Repository, DataSource } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
 import { TosStorageService } from '../../common/media/tos-storage.service';
+import {
+  buildDueAgeLabel,
+  computeDueDateStatus,
+} from '../../common/utils/due-date.util';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
@@ -97,6 +101,7 @@ export interface MealPlanItemView {
 }
 
 export interface SolidFoodWeeklyPlanView {
+  mode: 'born' | 'prenatal';
   baby: {
     id: string;
     name: string;
@@ -132,6 +137,10 @@ export interface SolidFoodWeeklyPlanView {
   tips: string[];
   todayPlan: MealPlanItemView | null;
   plans: MealPlanItemView[];
+  emptyState?: {
+    title: string;
+    content: string;
+  };
 }
 
 export type SolidFoodTrialSafetyStatus = 'safe' | 'observing' | 'paused';
@@ -237,6 +246,9 @@ export class NutritionService {
     query: SolidFoodWeeklyPlanQueryDto,
   ): Promise<SolidFoodWeeklyPlanView> {
     const baby = await this.resolveBaby(userId, query.babyId);
+    if (!baby.birthDate) {
+      return NutritionService.buildPrenatalWeeklyPlanView(baby);
+    }
     const ageMonth = this.assertSolidFoodReady(baby);
     const weekStart = startOfWeekMonday();
     const weekEnd = addDays(weekStart, 6);
@@ -747,6 +759,48 @@ export class NutritionService {
       : this.babyService.getDefaultBabyForUser(userId);
   }
 
+  private static buildPrenatalWeeklyPlanView(baby: Baby): SolidFoodWeeklyPlanView {
+    const status = computeDueDateStatus(baby.expectedDate!);
+    const weekStart = startOfWeekMonday();
+    const weekEnd = addDays(weekStart, 6);
+
+    return {
+      mode: 'prenatal',
+      baby: {
+        id: baby.id,
+        name: baby.name,
+        gender: baby.gender,
+        ageMonth: 0,
+        weekNumber: 0,
+        dayInWeek: 0,
+        daysSinceBirth: 0,
+        ageLabel: buildDueAgeLabel(status),
+      },
+      week: {
+        startDate: toYmd(weekStart),
+        endDate: toYmd(weekEnd),
+        title: '辅食计划出生后再开启',
+        description: '宝宝出生后满 4 个月，再开始制定排敏计划更合适。',
+      },
+      days: [],
+      progress: {
+        plannedCount: 0,
+        eatenCount: 0,
+        newFoodCount: 0,
+        triedFoodCount: 0,
+        pausedCount: 0,
+        abnormalCount: 0,
+      },
+      tips: [],
+      todayPlan: null,
+      plans: [],
+      emptyState: {
+        title: '辅食计划出生后再开启',
+        content: '宝宝出生后满 4 个月，再开始制定排敏计划更合适。',
+      },
+    };
+  }
+
   private assertSolidFoodReady(baby: Baby): number {
     if (!baby.birthDate) {
       throw new BusinessException(400, '预产期模式暂不支持辅食计划');
@@ -873,6 +927,7 @@ export class NutritionService {
     const weekAge = computeWeekAge(baby.birthDate!);
     const trialSummary = await this.buildTrialSummary(baby.id);
     return {
+      mode: 'born',
       baby: {
         id: baby.id,
         name: baby.name,

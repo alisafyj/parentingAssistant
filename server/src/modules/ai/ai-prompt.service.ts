@@ -1,5 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import {
+  buildDueAgeLabel,
+  computeDueDateStatus,
+} from '../../common/utils/due-date.util';
 import { Baby } from '../baby/entities/baby.entity';
+import { resolveBabyProfileMode } from '../baby/baby-profile.util';
+import { BabyProfileMode } from '../baby/enums/baby-profile-mode.enum';
 import { AiMessageRole } from './enums/ai-message-role.enum';
 import { AiMessage } from './entities/ai-message.entity';
 import { DeepSeekChatMessage } from './interfaces/deepseek-message.interface';
@@ -32,7 +38,7 @@ export class AiPromptService {
       '所有涉及用药、疾病处理的建议，必须以“AAP 建议”或“循证医学认为”等归因式表述开头。',
       '风险/危险信号/何时咨询医生分段必须将 level 设为 warning，并提醒及时就医或咨询医生，但不要替用户做诊断。',
       'followUps 给出 1-2 个简短追问按钮文本。',
-      `宝宝信息：小名 ${baby.name}；出生日期 ${baby.birthDate ?? '未填写'}；预产期 ${baby.expectedDate ?? '未填写'}。`,
+      AiPromptService.buildBabyContextLine(baby),
       contextExpired
         ? '本次会话上下文已超过 24 小时，回答时不要依赖旧消息。'
         : '可结合最近对话上下文回答，但不能编造未提供的信息。',
@@ -51,6 +57,23 @@ export class AiPromptService {
       })),
       { role: 'user', content: question },
     ];
+  }
+
+  private static buildBabyContextLine(baby: Baby): string {
+    const mode = resolveBabyProfileMode(baby);
+    if (mode === BabyProfileMode.DUE && baby.expectedDate) {
+      const status = computeDueDateStatus(baby.expectedDate);
+      return [
+        `用户处于预产期模式（未出生）。`,
+        `宝宝小名 ${baby.name}；预产期 ${baby.expectedDate}；${buildDueAgeLabel(status)}；`,
+        status.pregnancyWeek
+          ? `推算孕周约第 ${status.pregnancyWeek} 周。`
+          : '当前推算孕周超出常规展示范围。',
+        `回答须以孕期科普为主，不涉及出生后周龄喂养细则；若问出生后事项，可说明出生后再记录。`,
+      ].join('');
+    }
+
+    return `宝宝信息：小名 ${baby.name}；出生日期 ${baby.birthDate ?? '未填写'}；${baby.expectedDate ? `历史预产期 ${baby.expectedDate}；` : ''}`;
   }
 }
 

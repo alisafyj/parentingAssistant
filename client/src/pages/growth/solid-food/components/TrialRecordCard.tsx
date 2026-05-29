@@ -30,6 +30,7 @@ export function TrialRecordCard({ item, onClick }: TrialRecordCardProps) {
         <FoodAvatar
           name={item.foodName}
           category={item.category ?? undefined}
+          imageUrl={item.coverUrl}
           size='md'
           className={styles.trialRecordAvatar}
         />
