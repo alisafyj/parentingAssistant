@@ -69,6 +69,18 @@ export interface WeeklyPlanView {
     actionText: string
     actionType: 'browse_library' | 'home'
   }
+  prenatalPlan?: {
+    pregnancyWeek: number
+    theme: string
+    activities: Array<{
+      code: string
+      title: string
+      durationMin: number
+      steps: string[]
+      safetyNote: string
+      sourceName: string
+    }>
+  }
 }
 
 export interface GameListItemView {

@@ -156,8 +156,13 @@ export function getHomeDashboard(
   return get<HomeDashboard>('/home/dashboard', params)
 }
 
-export function refreshHomeQuote(): Promise<QuoteRefreshResult> {
-  return get<QuoteRefreshResult>('/home/quote/refresh')
+export function refreshHomeQuote(
+  profileMode?: 'due' | 'born',
+): Promise<QuoteRefreshResult> {
+  return get<QuoteRefreshResult>(
+    '/home/quote/refresh',
+    profileMode ? { profileMode } : undefined,
+  )
 }
 
 export function achieveMilestone(

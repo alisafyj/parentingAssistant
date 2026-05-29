@@ -7,15 +7,18 @@ import {
   AiMessageRole,
   AiSafetyFlag,
   createAiSession,
+  getAiPresetQuestions,
   getAiSession,
   sendAiMessageStream,
   type AiMessageView,
   type EmergencyResponse,
   type SendAiMessageResult,
 } from '../../../api/ai'
+import type { AiPresetQuestionCategory } from '../types'
 import { useAppContext } from '../../../context/AppContext'
 import type { AiPresetCategoryKey } from '../types'
 import { checkEmergencyKeyword } from '../utils/emergency-keyword'
+import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
 import { consumeAiPendingPrompt } from '../../../utils/tab-navigation-intent'
 import { useVoiceInput } from './use-voice-input'
 
@@ -30,6 +33,8 @@ export interface UseAiAssistantPageResult {
   generating: boolean
   isGuest: boolean
   babyLabel: string
+  inputPlaceholder: string
+  presetCategories: AiPresetQuestionCategory[]
   setInputValue: (value: string) => void
   setActiveCategory: (key: AiPresetCategoryKey) => void
   togglePresetExpanded: () => void
@@ -68,6 +73,9 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
   const { currentBaby, isGuest, refreshCurrentBabyWeekAge } = useAppContext()
   const [sessionId, setSessionId] = useState('')
   const [activeCategory, setActiveCategory] = useState<AiPresetCategoryKey>('feeding')
+  const [presetCategories, setPresetCategories] = useState<AiPresetQuestionCategory[]>([])
+  const [babyLabel, setBabyLabel] = useState('欢迎来到 AI 助手。')
+  const [profileMode, setProfileMode] = useState<'born' | 'due'>('born')
   const [presetExpanded, setPresetExpanded] = useState(false)
   const [presetCollapsed, setPresetCollapsed] = useState(false)
   const [inputValue, setInputValue] = useState('')
@@ -82,12 +90,39 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
   const generatingRef = useRef(false)
   const sendQuestionRef = useRef<(question?: string) => Promise<void>>(async () => {})
 
-  const babyLabel = useMemo(() => {
-    if (!currentBaby?.weekNumber && currentBaby?.weekNumber !== 0) {
-      return '欢迎来到 AI 助手。'
+  const inputPlaceholder = useMemo(
+    () =>
+      profileMode === 'due'
+        ? '可以问孕期准备、产检、胎动、待产包、新生儿照护等问题'
+        : '输入您的问题...',
+    [profileMode],
+  )
+
+  const loadPresetQuestions = useCallback(async () => {
+    if (isGuest || !currentBaby?.id) {
+      return
     }
-    return `宝宝第 ${currentBaby.weekNumber} 周啦！`
-  }, [currentBaby?.weekNumber])
+    try {
+      const data = await getAiPresetQuestions(currentBaby.id)
+      setProfileMode(data.profileMode)
+      setBabyLabel(data.babyLabel)
+      const categories: AiPresetQuestionCategory[] = data.categories.map((item) => ({
+        key: item.key,
+        label: item.label,
+        icon: item.icon ?? '💬',
+        questions: item.questions,
+      }))
+      setPresetCategories(categories)
+      setActiveCategory((prev) => {
+        if (categories.some((c) => c.key === prev)) {
+          return prev
+        }
+        return categories[0]?.key ?? prev
+      })
+    } catch {
+      /* 保留上次预设或本地兜底 */
+    }
+  }, [currentBaby?.id, isGuest])
 
   const requireLogin = useCallback(() => {
     void Taro.showModal({
@@ -339,9 +374,19 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
 
   sendQuestionRef.current = sendQuestion
 
+  useEffect(() => {
+    void loadPresetQuestions()
+  }, [loadPresetQuestions])
+
   useDidShow(() => {
+    if (consumeBabyProfileChanged()) {
+      setSessionId('')
+      setMessages([])
+      setPresetCollapsed(false)
+    }
     if (!isGuest) {
       void refreshCurrentBabyWeekAge()
+      void loadPresetQuestions()
     }
     const prompt = consumeAiPendingPrompt()
     if (!prompt || isGuest || generatingRef.current) {
@@ -361,6 +406,8 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     generating,
     isGuest,
     babyLabel,
+    inputPlaceholder,
+    presetCategories,
     setInputValue,
     setActiveCategory,
     togglePresetExpanded,

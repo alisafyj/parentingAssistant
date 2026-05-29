@@ -1,5 +1,5 @@
 /**
- * 预产期模式首页：孕周横向导航
+ * 预产期模式首页：孕周横向导航（温馨样式）
  */
 import { ScrollView, Text, View } from '@tarojs/components'
 import type { DueHomeDashboard } from '../../../api/home'
@@ -18,14 +18,16 @@ export function DueWeekNavStrip({ dueNav, onWeekClick }: DueWeekNavStripProps) {
           <View
             key={week.pregnancyWeek}
             className={[
-              styles.weekCard,
-              styles.weekCardTodo,
-              week.selected ? styles.weekCardActive : '',
-              week.locked ? styles.weekCardLocked : '',
+              styles.dueWeekCard,
+              week.selected ? styles.dueWeekCardActive : '',
+              week.locked ? styles.dueWeekCardLocked : '',
             ].join(' ')}
             onClick={() => onWeekClick(week.pregnancyWeek, week.locked)}
           >
-            <Text className={styles.weekTitle}>{week.label}</Text>
+            <Text className={styles.dueWeekTitle}>{week.label}</Text>
+            {week.locked ? (
+              <Text className={styles.dueWeekLockHint}>未解锁</Text>
+            ) : null}
           </View>
         ))}
       </View>

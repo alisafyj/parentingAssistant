@@ -12,6 +12,7 @@ import {
   type BabyProfileView,
 } from '../../../../api/baby'
 import { useAppContext } from '../../../../context/AppContext'
+import { emitBabyProfileChanged } from '../../../../utils/baby-profile-changed'
 import { todayYmd } from '../constants'
 
 export function useBabyEdit(babyId: string | undefined) {
@@ -73,16 +74,20 @@ export function useBabyEdit(babyId: string | undefined) {
         allergyInfo: allergyInfo.trim() || null,
         avatarUrl,
       })
+      const nextMode = updated.profileMode ?? (mode === 'born' ? 'born' : 'due')
       setCurrentBaby({
         id: updated.id,
         name: updated.name,
         gender: updated.gender,
-        profileMode: updated.profileMode ?? (mode === 'born' ? 'born' : 'due'),
+        profileMode: nextMode,
         expectedDate: updated.expectedDate ?? null,
         daysUntilDue: updated.daysUntilDue ?? null,
         pregnancyWeek: updated.pregnancyWeek ?? null,
         dueAgeLabel: updated.dueAgeLabel ?? null,
+        weekNumber: updated.birthDate ? 0 : undefined,
+        daysSinceBirth: updated.birthDate ? 0 : undefined,
       })
+      emitBabyProfileChanged({ babyId: updated.id, profileMode: nextMode })
       void Taro.showToast({ title: '已保存', icon: 'success' })
       setTimeout(() => {
         void Taro.navigateBack()

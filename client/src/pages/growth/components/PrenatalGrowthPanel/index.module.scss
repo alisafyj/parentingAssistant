@@ -1,0 +1,75 @@
+.wrap {
+  padding: 24rpx 28rpx 48rpx;
+}
+
+.card {
+  margin-bottom: 24rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(34, 39, 51, 0.06);
+}
+
+.cardTitle {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222733;
+}
+
+.cardBody {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #5c6478;
+}
+
+.aiLink {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #eef1f6;
+}
+
+.aiLink Text {
+  font-size: 28rpx;
+  color: #ff6b6b;
+}
+
+.footer {
+  margin-top: 16rpx;
+  padding: 32rpx 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(180deg, #fff5f5 0%, #fff 100%);
+  text-align: center;
+}
+
+.footerTitle {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222733;
+}
+
+.footerText {
+  display: block;
+  margin-bottom: 24rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: #7a8194;
+}
+
+.footerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 48rpx;
+  border-radius: 999rpx;
+  background: #ff6b6b;
+}
+
+.footerButton Text {
+  font-size: 28rpx;
+  color: #fff;
+}

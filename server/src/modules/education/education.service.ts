@@ -15,6 +15,7 @@ import {
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
+import { PrenatalContentService } from '../prenatal/prenatal-content.service';
 import { RedisService } from '../redis/redis.service';
 import { resolveWeekTheme } from './config/week-theme.config';
 import { GameListQueryDto } from './dto/game-list-query.dto';
@@ -98,6 +99,18 @@ export interface WeeklyPlanView {
     actionText: string;
     actionType: 'browse_library' | 'home';
   };
+  prenatalPlan?: {
+    pregnancyWeek: number;
+    theme: string;
+    activities: Array<{
+      code: string;
+      title: string;
+      durationMin: number;
+      steps: string[];
+      safetyNote: string;
+      sourceName: string;
+    }>;
+  };
 }
 
 export interface GameListItemView {
@@ -132,6 +145,7 @@ const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周�
 export class EducationService {
   constructor(
     private readonly babyService: BabyService,
+    private readonly prenatalContent: PrenatalContentService,
     private readonly redis: RedisService,
     @InjectRepository(Game)
     private readonly gameRepo: Repository<Game>,
@@ -147,7 +161,7 @@ export class EducationService {
   ): Promise<WeeklyPlanView> {
     const baby = await this.resolveBaby(userId, query.babyId);
     if (!baby.birthDate) {
-      return EducationService.buildDueWeeklyPlanView(baby);
+      return this.buildDueWeeklyPlanView(baby);
     }
 
     const weekAge = computeWeekAge(baby.birthDate);
@@ -460,8 +474,10 @@ export class EducationService {
     };
   }
 
-  private static buildDueWeeklyPlanView(baby: Baby): WeeklyPlanView {
+  private buildDueWeeklyPlanView(baby: Baby): WeeklyPlanView {
     const status = computeDueDateStatus(baby.expectedDate!);
+    const pregnancyWeek = status.pregnancyWeek ?? 20;
+    const prenatalPlan = this.prenatalContent.getPrenatalEduPlan(pregnancyWeek);
     const today = new Date();
     const todayYmd = toYmd(today);
 
@@ -471,16 +487,16 @@ export class EducationService {
         id: baby.id,
         name: baby.name,
         gender: baby.gender,
-        weekNumber: status.pregnancyWeek ?? 0,
+        weekNumber: pregnancyWeek,
         dayInWeek: status.pregnancyDayInWeek ?? 0,
         daysSinceBirth: 0,
         ageLabel: buildDueAgeLabel(status),
       },
       week: {
-        weekNumber: status.pregnancyWeek ?? 0,
-        themeTitle: '宝宝出生后开启早教计划',
+        weekNumber: pregnancyWeek,
+        themeTitle: prenatalPlan.theme,
         themeDescription:
-          '出生后系统会按周龄为你推荐亲子游戏；现在可先浏览游戏库了解玩法。',
+          '以下为胎教阅读建议，无需打卡；如有不适请立即停止并咨询医生。',
       },
       skillProgress: ALL_GAME_MODULES.map((module) => ({
         module,
@@ -500,13 +516,7 @@ export class EducationService {
         items: [],
       },
       plans: [],
-      emptyState: {
-        title: '早教计划将在宝宝出生后开启',
-        content:
-          '当前为预产期模式。出生后填写出生日期，即可按周龄生成专属本周计划。',
-        actionText: '浏览游戏库',
-        actionType: 'browse_library',
-      },
+      prenatalPlan,
     };
   }
 

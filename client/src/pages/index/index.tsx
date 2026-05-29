@@ -42,7 +42,7 @@ export default function Index() {
 
   if (isDueHomeDashboard(dashboard)) {
     return (
-      <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+      <View className={`${styles.page} ${styles.pageDue} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
         <View className={styles.headerWrap}>
           <BabyStatusBar
             name={dashboard.baby.name}
@@ -55,7 +55,7 @@ export default function Index() {
           />
         </View>
 
-        <View className={styles.sheet}>
+        <View className={`${styles.sheet} ${styles.dueSheet}`}>
           <View className={styles.sheetHeader}>
             <DueWeekNavStrip
               dueNav={dashboard.dueNav}
@@ -76,6 +76,7 @@ export default function Index() {
                 dashboard={dashboard}
                 onTodayActionClick={page.handleDueTodayActionClick}
                 onRefreshQuote={() => void page.handleRefreshQuote()}
+                onOpenWeekDetail={page.navigateWeekDetail}
               />
             </View>
           </ScrollView>

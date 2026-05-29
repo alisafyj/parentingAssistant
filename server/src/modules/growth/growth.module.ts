@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BabyModule } from '../baby/baby.module';
+import { PrenatalModule } from '../prenatal/prenatal.module';
 import { BabyMilestone } from '../education/entities/baby-milestone.entity';
 import { MilestoneEvent } from '../education/entities/milestone-event.entity';
 import { FeedingRecord } from '../feeding/entities/feeding-record.entity';
@@ -14,6 +15,7 @@ import { MilestoneService } from './milestone.service';
 @Module({
   imports: [
     BabyModule,
+    PrenatalModule,
     TypeOrmModule.forFeature([
       FeedingRecord,
       SleepRecord,

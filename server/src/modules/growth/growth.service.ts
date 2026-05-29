@@ -8,6 +8,7 @@ import {
 } from '../../common/utils/due-date.util';
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { BabyService } from '../baby/baby.service';
+import { PrenatalContentService } from '../prenatal/prenatal-content.service';
 import { Baby } from '../baby/entities/baby.entity';
 import { FeedingRecord } from '../feeding/entities/feeding-record.entity';
 import { FeedingRecordType } from '../feeding/enums/feeding-record-type.enum';
@@ -125,6 +126,12 @@ interface GrowthChartView {
   history: GrowthRecordView[];
 }
 
+export interface PrenatalConcernCard {
+  title: string;
+  body: string;
+  aiPrompt?: string;
+}
+
 export interface GrowthDashboardView {
   mode: 'born' | 'prenatal';
   baby: {
@@ -142,6 +149,12 @@ export interface GrowthDashboardView {
   feeding?: FeedingSummaryView;
   sleep?: SleepSummaryView;
   growth?: GrowthChartView;
+  prenatalConcerns?: {
+    pregnancyWeek: number;
+    feeding: PrenatalConcernCard[];
+    sleep: PrenatalConcernCard[];
+    growth: PrenatalConcernCard[];
+  };
   emptyState?: {
     title: string;
     content: string;
@@ -155,6 +168,7 @@ export class GrowthService {
 
   constructor(
     private readonly babyService: BabyService,
+    private readonly prenatalContent: PrenatalContentService,
     private readonly redis: RedisService,
     @InjectRepository(FeedingRecord)
     private readonly feedingRepo: Repository<FeedingRecord>,
@@ -180,6 +194,9 @@ export class GrowthService {
         );
       }
       const status = computeDueDateStatus(baby.expectedDate);
+      const pregnancyWeek = status.pregnancyWeek ?? 20;
+      const prenatalConcerns =
+        this.prenatalContent.getWeekConcerns(pregnancyWeek);
       return {
         mode: 'prenatal',
         baby: {
@@ -188,16 +205,12 @@ export class GrowthService {
           gender: baby.gender,
           expectedDate: baby.expectedDate,
           daysUntilDue: status.daysUntilDue,
-          weekNumber: 0,
-          dayInWeek: 0,
+          weekNumber: pregnancyWeek,
+          dayInWeek: status.pregnancyDayInWeek ?? 0,
           daysSinceBirth: 0,
           ageLabel: buildDueAgeLabel(status),
         },
-        emptyState: {
-          title: '出生后开始记录成长',
-          content:
-            '宝宝出生后，你可以在这里记录喂养、睡眠，以及身高、体重、头围等成长数据。',
-        },
+        prenatalConcerns,
       };
     }
 

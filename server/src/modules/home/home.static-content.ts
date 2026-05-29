@@ -79,11 +79,24 @@ const GAMES: StaticGameContent[] = [
   },
 ];
 
+/** 出生后首页心语（偏育儿陪伴与安抚） */
 const QUOTES = [
   '「黄昏哭闹」不是你的错，也不是奶的问题。你做得很好，再坚持一下。',
   '宝宝慢慢长大，你也在慢慢成为更懂他的爸爸妈妈。',
   '今天不必做到完美，稳定的拥抱和回应已经很珍贵。',
   '那些看似重复的喂奶、安抚和陪玩，都是宝宝安全感的来源。',
+];
+
+/** 预产期模式心语（偏孕期自我关怀与期待） */
+const DUE_QUOTES = [
+  '你正在认真准备与宝宝见面，这份用心本身就很了不起。',
+  '孕期有起伏很正常，请也给自己留一点休息和温柔。',
+  '不必一次做对所有事，边走边学、边问边准备就很好。',
+  '今天若有点累，允许自己慢下来，身体和情绪都值得被照顾。',
+  '每一次产检与整理待产包，都是在为宝宝搭一座安心的桥。',
+  '成为妈妈没有标准答案，你的陪伴方式就是最好的开始。',
+  '若感到焦虑，可以和信任的人聊聊，也可以随时向医生求证。',
+  '距离见面又近了一点，请相信自己和宝宝都在努力。',
 ];
 
 export function pickStaticMilestone(
@@ -104,6 +117,14 @@ export function pickQuote(seed: number): string {
   return QUOTES[Math.abs(seed) % QUOTES.length];
 }
 
+export function pickDueQuote(seed: number): string {
+  return DUE_QUOTES[Math.abs(seed) % DUE_QUOTES.length];
+}
+
 export function allQuotes(): string[] {
   return QUOTES;
+}
+
+export function allDueQuotes(): string[] {
+  return DUE_QUOTES;
 }

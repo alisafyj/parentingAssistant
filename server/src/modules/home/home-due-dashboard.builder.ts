@@ -8,7 +8,7 @@ import {
   type DueDateStatus,
 } from '../../common/utils/due-date.util';
 import type { DueDashboardPrenatalBundle } from '../prenatal/prenatal.service';
-import { pickQuote } from './home.static-content';
+import { pickDueQuote } from './home.static-content';
 
 export interface DueWeekNavItem {
   pregnancyWeek: number;
@@ -179,7 +179,7 @@ export function assembleDueHomeDashboard(
     birthTransition: buildBirthTransitionCard(status),
     hospitalBagSummary: prenatalBundle.hospitalBagSummary,
     quote: {
-      text: pickQuote(weekForContent + status.daysUntilDue),
+      text: pickDueQuote(weekForContent + status.daysUntilDue),
       remainingRefreshCount: 3,
     },
   };

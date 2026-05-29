@@ -1,7 +1,8 @@
 /**
- * Tab1：本周计划。
+ * Tab1：本周计划（出生后）或胎教阅读（预产期）。
  */
 import { Text, View } from '@tarojs/components'
+import Taro from '@tarojs/taro'
 import type { PlanItemView, WeeklyPlanView } from '../../../../api/education'
 import { MODULE_EMOJI } from '../../constants'
 import styles from '../../index.module.scss'
@@ -46,6 +47,46 @@ export function WeeklyPlanTab({
     return (
       <View className={styles.loadingBox}>
         <Text>正在生成本周计划...</Text>
+      </View>
+    )
+  }
+
+  if (weeklyPlan.mode === 'due' && weeklyPlan.prenatalPlan) {
+    const plan = weeklyPlan.prenatalPlan
+    return (
+      <View>
+        <View className={styles.weekThemeCard}>
+          <Text className={styles.balloon}>🤰</Text>
+          <View className={styles.themeCopy}>
+            <Text className={styles.themeTitle}>
+              孕 {plan.pregnancyWeek} 周 · {plan.theme}
+            </Text>
+            <Text className={styles.themeDesc}>{weeklyPlan.week.themeDescription}</Text>
+          </View>
+        </View>
+        <Text className={styles.sectionTitle}>本周胎教（仅阅读，无需打卡）</Text>
+        {plan.activities.map((activity) => (
+          <View
+            key={activity.code}
+            className={styles.prenatalEduCard}
+            onClick={() => {
+              const steps = encodeURIComponent(JSON.stringify(activity.steps))
+              void Taro.navigateTo({
+                url:
+                  `/pages/prenatal/prenatal-edu-detail/index?title=${encodeURIComponent(activity.title)}` +
+                  `&durationMin=${activity.durationMin}` +
+                  `&safetyNote=${encodeURIComponent(activity.safetyNote)}` +
+                  `&sourceName=${encodeURIComponent(activity.sourceName)}` +
+                  `&steps=${steps}`,
+              })
+            }}
+          >
+            <Text className={styles.prenatalEduTitle}>{activity.title}</Text>
+            <Text className={styles.prenatalEduMeta}>
+              约 {activity.durationMin} 分钟 · 点击查看步骤
+            </Text>
+          </View>
+        ))}
       </View>
     )
   }

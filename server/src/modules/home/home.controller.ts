@@ -36,8 +36,11 @@ export class HomeController {
    * GET /api/home/quote/refresh
    */
   @Get('quote/refresh')
-  async refreshQuote() {
-    return this.homeService.refreshQuote();
+  async refreshQuote(@Query('profileMode') profileMode?: 'due' | 'born') {
+    return this.homeService.refreshQuote(
+      Date.now(),
+      profileMode === 'due' ? 'due' : 'born',
+    );
   }
 
   /**

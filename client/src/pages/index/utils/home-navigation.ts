@@ -86,7 +86,9 @@ export function navigateFromDueTodayAction(
       break
     case 'birth_transition':
       if (babyId) {
-        navigateToBabyEdit(babyId)
+        void Taro.navigateTo({
+          url: `/pages/prenatal/birth-transition/index?babyId=${babyId}`,
+        })
       }
       break
     case 'overdue_reminder':

@@ -14,6 +14,7 @@ import { resolveBabyProfileMode } from '../baby/baby-profile.util';
 import { BabyProfileMode } from '../baby/enums/baby-profile-mode.enum';
 import { PatchHospitalBagDto } from './dto/patch-hospital-bag.dto';
 import {
+  HospitalBagIntro,
   HospitalBagItem,
   PrenatalContentService,
   PrenatalWeekItem,
@@ -28,11 +29,19 @@ export interface HospitalBagItemView extends HospitalBagItem {
 
 export interface HospitalBagView {
   babyId: string;
-  categories: Array<{ key: string; label: string }>;
+  intro: HospitalBagIntro;
+  categories: Array<{
+    key: string;
+    label: string;
+    description?: string;
+    icon?: string;
+  }>;
   items: HospitalBagItemView[];
   summary: {
     total: number;
     checked: number;
+    requiredTotal: number;
+    requiredChecked: number;
     progressText: string;
   };
 }
@@ -69,13 +78,12 @@ export class PrenatalService {
     userId: string,
     week: number,
     babyId?: string,
-  ): Promise<PrenatalWeekItem & { babyId: string }> {
+  ) {
     const baby = babyId
       ? await this.babyService.assertUserCanAccessBaby(babyId, userId)
       : await this.babyService.getDefaultBabyForUser(userId);
     this.assertDueBaby(baby);
-    const item = this.content.getWeekContent(week);
-    return { ...item, babyId: baby.id };
+    return this.content.getWeekDetail(baby.id, week);
   }
 
   async getHospitalBag(
@@ -167,18 +175,23 @@ export class PrenatalService {
 
     const checked = items.filter((item) => item.checked).length;
     const total = items.length;
+    const requiredItems = items.filter((item) => item.required);
+    const requiredChecked = requiredItems.filter((item) => item.checked).length;
 
     return {
       babyId,
+      intro: this.content.getHospitalBagIntro(),
       categories: this.content.getHospitalBagCategories(),
       items,
       summary: {
         total,
         checked,
+        requiredTotal: requiredItems.length,
+        requiredChecked,
         progressText:
           total === 0
             ? '待产包清单准备中'
-            : `已准备 ${checked}/${total} 项`,
+            : `已准备 ${checked}/${total} 项 · 必带 ${requiredChecked}/${requiredItems.length}`,
       },
     };
   }

@@ -106,6 +106,12 @@ export interface GrowthDashboard {
     >
     history: GrowthRecordView[]
   }
+  prenatalConcerns?: {
+    pregnancyWeek: number
+    feeding: Array<{ title: string; body: string; aiPrompt?: string }>
+    sleep: Array<{ title: string; body: string; aiPrompt?: string }>
+    growth: Array<{ title: string; body: string; aiPrompt?: string }>
+  }
   emptyState?: {
     title: string
     content: string

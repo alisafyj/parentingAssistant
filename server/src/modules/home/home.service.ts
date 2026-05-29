@@ -24,6 +24,7 @@ import {
   type HomeDueDashboardView,
 } from './home-due-dashboard.builder';
 import {
+  allDueQuotes,
   allQuotes,
   pickQuote,
   pickStaticFaq,
@@ -224,11 +225,14 @@ export class HomeService {
     return result;
   }
 
-  async refreshQuote(seed = Date.now()): Promise<{
+  async refreshQuote(
+    seed = Date.now(),
+    profileMode: 'born' | 'due' = 'born',
+  ): Promise<{
     text: string;
     remainingRefreshCount: number;
   }> {
-    const quotes = allQuotes();
+    const quotes = profileMode === 'due' ? allDueQuotes() : allQuotes();
     return {
       text: quotes[Math.abs(seed) % quotes.length],
       remainingRefreshCount: 3,

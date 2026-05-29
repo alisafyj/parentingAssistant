@@ -10,6 +10,7 @@ export interface ChatInputBarProps {
   value: string
   disabled: boolean
   isGuest: boolean
+  placeholder?: string
   voicePhase: VoiceInputPhase
   onChange: (value: string) => void
   onSubmit: () => void
@@ -24,6 +25,7 @@ export function ChatInputBar({
   value,
   disabled,
   isGuest,
+  placeholder = '输入您的问题...',
   voicePhase,
   onChange,
   onSubmit,
@@ -43,7 +45,7 @@ export function ChatInputBar({
           className={styles.input}
           value={value}
           disabled={isGuest || disabled || voiceBusy}
-          placeholder={isGuest ? '登录后提问，AI 为您解答' : '输入您的问题...'}
+          placeholder={isGuest ? '登录后提问，AI 为您解答' : placeholder}
           onInput={(event) => onChange(event.detail.value)}
           onConfirm={onSubmit}
         />

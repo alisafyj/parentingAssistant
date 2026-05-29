@@ -1,25 +1,142 @@
 .page {
-  min-height: 100vh;
-  background: #fff;
-  padding: 24rpx;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff5f2 0%, #f7f8fb 28%, #f7f8fb 100%);
+  box-sizing: border-box;
+}
+
+.scroll {
+  height: 100%;
+}
+
+.scrollInner {
+  min-height: 100%;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 24rpx);
   box-sizing: border-box;
 }
 
 .header {
-  padding: 80rpx 0 24rpx;
+  padding: 24rpx 28rpx 16rpx;
+  padding-top: calc(env(safe-area-inset-top) + 84rpx);
+}
+
+.backRow {
+  margin-bottom: 12rpx;
+}
+
+.backText {
+  font-size: 30rpx;
+  color: #ff6b6b;
 }
 
 .title {
   font-size: 40rpx;
-  font-weight: 600;
+  font-weight: 700;
   color: #22242a;
 }
 
-.subtitle {
+.hero {
+  margin: 8rpx 28rpx 20rpx;
+  box-sizing: border-box;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 36rpx rgba(255, 107, 107, 0.1);
+}
+
+.heroSubtitle {
   display: block;
-  margin-top: 12rpx;
+  margin-top: 8rpx;
   font-size: 26rpx;
+  line-height: 1.55;
+  color: #5c6478;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-top: 24rpx;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: #f0f1f4;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #ff9a8b, #ff6b6b);
+}
+
+.progressMeta {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.progressPercent {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ff6b6b;
+}
+
+.progressText {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
   color: #8a8f99;
+}
+
+.heroTips {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f1f4;
+}
+
+.heroTipRow {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.heroTipDot {
+  color: #ff6b6b;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.heroTipText {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.filters {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 28rpx 16rpx;
+}
+
+.filterChip {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  border: 1rpx solid #e8eaef;
+  font-size: 24rpx;
+  color: #5c6478;
+}
+
+.filterChipActive {
+  background: #fff0ee;
+  border-color: #ffb4a8;
+  color: #ff6b6b;
+  font-weight: 600;
 }
 
 .loading {
@@ -28,36 +145,79 @@
   color: #8a8f99;
 }
 
-.scroll {
-  height: calc(100vh - 200rpx);
+.section {
+  margin-left: 28rpx;
+  margin-right: 28rpx;
+  margin-bottom: 28rpx;
 }
 
-.section {
-  margin-bottom: 32rpx;
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.sectionIcon {
+  font-size: 44rpx;
+  line-height: 1;
+}
+
+.sectionHeadBody {
+  flex: 1;
 }
 
 .sectionTitle {
-  font-size: 30rpx;
-  font-weight: 600;
-  margin-bottom: 16rpx;
+  font-size: 32rpx;
+  font-weight: 700;
   color: #22242a;
 }
 
-.row {
+.sectionDesc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  line-height: 1.45;
+  color: #8a8f99;
+}
+
+.sectionCount {
+  flex-shrink: 0;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  font-size: 22rpx;
+  color: #ff6b6b;
+}
+
+.card {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  border-radius: 22rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(34, 39, 51, 0.05);
+}
+
+.cardChecked {
+  opacity: 0.72;
+}
+
+.cardTop {
   display: flex;
   align-items: flex-start;
-  gap: 20rpx;
-  padding: 20rpx 0;
-  border-bottom: 1rpx solid #f0f1f4;
+  gap: 18rpx;
 }
 
 .checkbox {
-  width: 36rpx;
-  height: 36rpx;
+  width: 40rpx;
+  height: 40rpx;
   border: 2rpx solid #cdd1d9;
-  border-radius: 8rpx;
-  margin-top: 6rpx;
+  border-radius: 10rpx;
+  margin-top: 4rpx;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .checkboxChecked {
@@ -65,27 +225,104 @@
   border-color: #ff6b6b;
 }
 
-.rowBody {
+.checkMark {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 700;
+}
+
+.cardMain {
   flex: 1;
 }
 
-.rowTitle {
-  font-size: 28rpx;
+.cardTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.cardTitle {
+  font-size: 30rpx;
+  font-weight: 600;
   color: #22242a;
 }
 
-.rowDesc {
+.cardTitleDone {
+  text-decoration: line-through;
+  color: #9aa3b5;
+}
+
+.badgeRequired {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: #fff0ee;
+  font-size: 20rpx;
+  color: #ff6b6b;
+}
+
+.badgeWeek {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: #f3f5f9;
+  font-size: 20rpx;
+  color: #6b7280;
+}
+
+.cardDesc {
   display: block;
-  margin-top: 8rpx;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  line-height: 1.55;
+  color: #5c6478;
+}
+
+.quantity {
+  display: block;
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 12rpx;
+  background: #f8f9fc;
   font-size: 24rpx;
-  color: #8a8f99;
+  color: #444b5c;
+}
+
+.tipsBox {
+  margin-top: 14rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 14rpx;
+  background: #fffbf7;
+  border: 1rpx solid #ffe8d6;
+}
+
+.tipsTitle {
+  display: block;
+  margin-bottom: 8rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #b86b00;
+}
+
+.tipLine {
+  display: block;
+  font-size: 24rpx;
   line-height: 1.5;
+  color: #6b5630;
+  margin-bottom: 4rpx;
+}
+
+.emptyFilter {
+  padding: 48rpx 28rpx;
+  text-align: center;
+  color: #8a8f99;
+  font-size: 26rpx;
 }
 
 .disclaimer {
   display: block;
-  margin: 32rpx 0 48rpx;
+  margin: 16rpx 28rpx 0;
   font-size: 22rpx;
   color: #b0b4be;
   line-height: 1.5;
+  text-align: center;
 }

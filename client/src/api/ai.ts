@@ -89,6 +89,21 @@ export interface SendAiMessageResult {
   emergency?: EmergencyResponse
 }
 
+export interface AiPresetQuestionsView {
+  profileMode: 'born' | 'due'
+  babyLabel: string
+  categories: Array<{
+    key: string
+    label: string
+    icon?: string
+    questions: string[]
+  }>
+}
+
+export function getAiPresetQuestions(babyId?: string): Promise<AiPresetQuestionsView> {
+  return get<AiPresetQuestionsView>('/ai/preset-questions', babyId ? { babyId } : undefined)
+}
+
 export function createAiSession(babyId?: string): Promise<AiSessionDetailView> {
   return post<AiSessionDetailView>('/ai/sessions', { babyId })
 }

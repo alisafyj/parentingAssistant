@@ -273,6 +273,10 @@ export class BabyService {
     });
     const saved = await this.babyRepo.save(baby);
     await this.invalidateUserBabiesCache(userId);
+    const nextMode = resolveBabyProfileMode(saved);
+    if (previousMode !== nextMode) {
+      await this.invalidateBabyContentCaches(saved.id);
+    }
 
     return BabyService.toProfileView(saved, BabyMemberRole.OWNER);
   }
@@ -328,6 +332,22 @@ export class BabyService {
       throw new BusinessException(404, '请先创建宝宝档案');
     }
     return this.assertUserCanAccessBaby(first.id, userId);
+  }
+
+  /** 宝宝模式切换后清理各模块 Redis 缓存 */
+  async invalidateBabyContentCaches(babyId: string): Promise<void> {
+    const patterns = [
+      `baby:${babyId}:home_dashboard:*`,
+      `baby:${babyId}:weekly_plan:*`,
+      `baby:${babyId}:solid_food_weekly_plan:*`,
+      `baby:${babyId}:feed_summary:*`,
+    ];
+    for (const pattern of patterns) {
+      const keys = await this.redis.raw().keys(pattern);
+      if (keys.length > 0) {
+        await this.redis.raw().del(...keys);
+      }
+    }
   }
 
   private async invalidateUserBabiesCache(userId: string): Promise<void> {

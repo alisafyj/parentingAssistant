@@ -1,5 +1,5 @@
 /**
- * 预产期模式：待产包与孕期周内容 API。
+ * 预产期模式：待产包、孕周详情与孕期内容 API。
  */
 import { get, patch } from '../utils/request'
 
@@ -8,6 +8,8 @@ export interface HospitalBagItemView {
   category: string
   title: string
   description: string
+  quantityHint?: string
+  tips?: string[]
   recommendedStartWeek: number
   required: boolean
   sourceName: string
@@ -17,19 +19,72 @@ export interface HospitalBagItemView {
   note: string | null
 }
 
+export interface HospitalBagIntro {
+  title: string
+  subtitle: string
+  tips: string[]
+}
+
 export interface HospitalBagView {
   babyId: string
-  categories: Array<{ key: string; label: string }>
+  intro: HospitalBagIntro
+  categories: Array<{
+    key: string
+    label: string
+    description?: string
+    icon?: string
+  }>
   items: HospitalBagItemView[]
   summary: {
     total: number
     checked: number
+    requiredTotal: number
+    requiredChecked: number
     progressText: string
   }
 }
 
+export interface PrenatalWeekSection {
+  key: string
+  title: string
+  body: string
+}
+
+export type PrenatalWeekRelatedActionType =
+  | 'hospital_bag'
+  | 'ai'
+  | 'birth_transition'
+
+export interface PrenatalWeekRelatedAction {
+  type: PrenatalWeekRelatedActionType
+  label: string
+  prompt?: string
+}
+
+export interface PrenatalWeekDetailView {
+  babyId: string
+  pregnancyWeek: number
+  title: string
+  visualHint: string | null
+  babyChange: string
+  motherChange: string
+  prepareTask: string
+  safetyTip: string
+  sections: PrenatalWeekSection[]
+  relatedActions: PrenatalWeekRelatedAction[]
+  sourceName: string
+  sourceUrl: string | null
+}
+
 export function getHospitalBag(babyId?: string): Promise<HospitalBagView> {
   return get<HospitalBagView>('/prenatal/hospital-bag', { babyId })
+}
+
+export function getPrenatalWeekDetail(
+  week: number,
+  babyId?: string,
+): Promise<PrenatalWeekDetailView> {
+  return get<PrenatalWeekDetailView>(`/prenatal/weeks/${week}`, { babyId })
 }
 
 export function patchHospitalBagItem(

@@ -10,6 +10,7 @@ import { BabyModule } from '../baby/baby.module';
 import { AiController } from './ai.controller';
 import { AiPromptService } from './ai-prompt.service';
 import { AiSafetyService } from './ai-safety.service';
+import { AiPresetContentService } from './ai-preset-content.service';
 import { AiService } from './ai.service';
 import { AiMessage } from './entities/ai-message.entity';
 import { AiSession } from './entities/ai-session.entity';
@@ -19,7 +20,14 @@ import { SpeechToTextService } from './speech-to-text.service';
 @Module({
   imports: [BabyModule, HttpModule, TypeOrmModule.forFeature([AiSession, AiMessage])],
   controllers: [AiController],
-  providers: [AiService, AiSafetyService, AiPromptService, DeepSeekProvider, SpeechToTextService],
+  providers: [
+    AiService,
+    AiPresetContentService,
+    AiSafetyService,
+    AiPromptService,
+    DeepSeekProvider,
+    SpeechToTextService,
+  ],
   exports: [AiService],
 })
 export class AiModule {}

@@ -15,6 +15,7 @@ import { FONT_SCALE_CLASS_MAP } from "../../utils/font-scale";
 import { FeedingTab } from "./components/FeedingTab";
 import { GrowthMetricTab } from "./components/GrowthMetricTab";
 import { GrowthRecordModal } from "./components/GrowthRecordModal";
+import { PrenatalGrowthPanel } from "./components/PrenatalGrowthPanel";
 import { SleepTab } from "./components/SleepTab";
 import { SleepTimerOverlay } from "./components/SleepTimerOverlay";
 import { GROWTH_TAB_LIST } from "./constants";
@@ -142,11 +143,12 @@ export default function GrowthPage() {
           enhanced
           showScrollbar={false}
         >
-          {view.mode === 'prenatal' && view.emptyState ? (
-            <View className={styles.guestPanel}>
-              <Text className={styles.guestTitle}>{view.emptyState.title}</Text>
-              <Text className={styles.guestText}>{view.emptyState.content}</Text>
-            </View>
+          {view.mode === 'prenatal' && view.prenatalConcerns ? (
+            <PrenatalGrowthPanel
+              activeTab={page.activeTab}
+              babyId={view.baby.id}
+              concerns={view.prenatalConcerns}
+            />
           ) : null}
           {view.mode !== 'prenatal' && page.activeTab === "feeding" ? (
             <FeedingTab

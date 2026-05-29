@@ -17,6 +17,7 @@ import {
 import { useAppContext } from '../../../context/AppContext'
 import { ApiBusinessError } from '../../../types/api'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
+import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
 import { consumeGrowthTabIntent } from '../../../utils/tab-navigation-intent'
 import {
   enqueueGrowthOfflineRecord,
@@ -125,12 +126,13 @@ export function useGrowthPage() {
   }, [isGuest, loadDashboard])
 
   useDidShow(() => {
+    const profileChanged = consumeBabyProfileChanged()
     const intent = consumeGrowthTabIntent()
     if (intent?.tab) {
       setActiveTab(intent.tab)
     }
     void syncOfflineQueue().finally(() => {
-      void loadDashboard(Boolean(dashboard))
+      void loadDashboard(profileChanged ? false : Boolean(dashboard))
     })
     if (intent?.openModal) {
       setTimeout(() => {

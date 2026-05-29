@@ -1,72 +1,112 @@
 /**
- * 预产期模式首页内容区：孕期卡片、今日提示、语录
+ * 预产期模式首页内容区：温馨卡片、今日提示、孕期心语与陪伴语
  */
 import { Text, View } from '@tarojs/components'
+import { useMemo } from 'react'
 import type { DueHomeDashboard, DueTodayActionType } from '../../../api/home'
 import styles from '../index.module.scss'
+import { resolveDueComfortLine, resolvePrenatalCardIcon } from '../utils/due-home-ui'
 
 export interface DueHomeContentCardsProps {
   dashboard: DueHomeDashboard
   onTodayActionClick: (type: DueTodayActionType) => void
   onRefreshQuote: () => void
+  onOpenWeekDetail: () => void
 }
 
 export function DueHomeContentCards({
   dashboard,
   onTodayActionClick,
   onRefreshQuote,
+  onOpenWeekDetail,
 }: DueHomeContentCardsProps) {
+  const comfortLine = useMemo(
+    () => resolveDueComfortLine(dashboard),
+    [dashboard],
+  )
+
   const cards = [
     dashboard.prenatalCards.babyChange,
     dashboard.prenatalCards.motherChange,
     dashboard.prenatalCards.prepareTask,
   ]
 
+  const weekLabel =
+    dashboard.baby.pregnancyWeek != null
+      ? `当前浏览 · 孕 ${dashboard.baby.pregnancyWeek} 周`
+      : '孕期科普参考'
+
   return (
-    <>
+    <View className={styles.dueContent}>
+      <View className={styles.dueIntroChip}>
+        <Text className={styles.dueIntroEmoji}>🌸</Text>
+        <Text className={styles.dueIntroText}>{weekLabel}</Text>
+      </View>
+
       {dashboard.birthTransition ? (
-        <View className={styles.mainCard}>
-          <View className={styles.cardBodyWide}>
-            <Text className={styles.cardTitle}>{dashboard.birthTransition.title}</Text>
-            <Text className={styles.cardText}>{dashboard.birthTransition.content}</Text>
+        <View className={styles.dueHighlightCard}>
+          <Text className={styles.dueHighlightKicker}>温馨提示</Text>
+          <Text className={styles.dueHighlightTitle}>
+            {dashboard.birthTransition.title}
+          </Text>
+          <Text className={styles.dueHighlightText}>
+            {dashboard.birthTransition.content}
+          </Text>
+          <View
+            className={styles.duePillButton}
+            onClick={() => onTodayActionClick('birth_transition')}
+          >
+            <Text>{dashboard.birthTransition.actionText}</Text>
           </View>
         </View>
       ) : null}
 
-      {cards.map((card) => (
-        <View key={card.title} className={styles.mainCard}>
-          <View className={styles.cardBodyWide}>
-            <Text className={styles.cardTitle}>{card.title}</Text>
-            <Text className={styles.cardText}>{card.content}</Text>
-            <Text className={styles.cardMeta}>来源：{card.sourceName}</Text>
+      {cards.map((card, index) => (
+        <View key={card.title} className={styles.dueMainCard}>
+          <View className={styles.dueCardIconWrap}>
+            <Text className={styles.dueCardIcon}>{resolvePrenatalCardIcon(index)}</Text>
+          </View>
+          <View className={styles.dueCardBody}>
+            <Text className={styles.dueCardTitle}>{card.title}</Text>
+            <Text className={styles.dueCardText}>{card.content}</Text>
+            <Text className={styles.dueCardMeta}>参考：{card.sourceName}</Text>
+            {index === 0 ? (
+              <Text className={styles.dueActionLink} onClick={onOpenWeekDetail}>
+                查看本周详情 ›
+              </Text>
+            ) : null}
           </View>
         </View>
       ))}
 
-      <View className={styles.mainCard}>
-        <View className={styles.cardBodyWide}>
-          <Text className={styles.cardTitle}>待产包</Text>
-          <Text className={styles.cardText}>
+      <View className={styles.dueMainCard}>
+        <View className={styles.dueCardIconWrap}>
+          <Text className={styles.dueCardIcon}>🎒</Text>
+        </View>
+        <View className={styles.dueCardBody}>
+          <Text className={styles.dueCardTitle}>待产包进度</Text>
+          <Text className={styles.dueCardText}>
             {dashboard.hospitalBagSummary.progressText}
           </Text>
+          <Text className={styles.dueCardHint}>提前分批整理，入院前与医院清单核对</Text>
         </View>
         <View
-          className={styles.pillButton}
+          className={styles.duePillButton}
           onClick={() => onTodayActionClick('hospital_bag')}
         >
           <Text>去整理</Text>
         </View>
       </View>
 
-      <View className={styles.noteCard}>
-        <View className={styles.todayTag}>
+      <View className={styles.dueNoteCard}>
+        <View className={styles.dueTodayTag}>
           <Text>今日提示</Text>
         </View>
         {dashboard.todayActions.map((action) => (
-          <View key={action.id} className={styles.actionRow}>
-            <Text className={styles.actionText}>{action.text}</Text>
+          <View key={action.id} className={styles.dueActionRow}>
+            <Text className={styles.dueActionText}>{action.text}</Text>
             <Text
-              className={styles.actionLink}
+              className={styles.dueActionLink}
               onClick={() => onTodayActionClick(action.type)}
             >
               {action.actionText} ›
@@ -75,16 +115,22 @@ export function DueHomeContentCards({
         ))}
       </View>
 
-      <View className={styles.quoteCard}>
-        <Text className={styles.quoteText}>{dashboard.quote.text}</Text>
-        <View className={styles.quoteRefresh} onClick={() => void onRefreshQuote()}>
-          <Text>换一句</Text>
+      <View className={styles.dueQuoteCard}>
+        <Text className={styles.dueQuoteLabel}>今日心语</Text>
+        <Text className={styles.dueQuoteText}>{dashboard.quote.text}</Text>
+        <View className={styles.dueQuoteRefresh} onClick={() => void onRefreshQuote()}>
+          <Text>换一句心语</Text>
         </View>
       </View>
 
-      <Text className={styles.disclaimer}>
-        本工具仅提供健康科普信息，不构成医疗建议或诊断。
+      <View className={styles.dueComfortFooter}>
+        <Text className={styles.dueComfortEmoji}>💛</Text>
+        <Text className={styles.dueComfortText}>{comfortLine}</Text>
+      </View>
+
+      <Text className={styles.dueLegalNote}>
+        本工具仅提供健康科普信息，不构成医疗建议或诊断。如有不适请及时就医。
       </Text>
-    </>
+    </View>
   )
 }

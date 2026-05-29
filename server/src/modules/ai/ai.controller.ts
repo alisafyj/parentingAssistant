@@ -24,7 +24,9 @@ import {
   AuthUser,
   CurrentUser,
 } from '../../common/decorators/current-user.decorator';
+import { AiPresetContentService } from './ai-preset-content.service';
 import { AiService } from './ai.service';
+import { PresetQuestionsQueryDto } from './dto/preset-questions-query.dto';
 import { SpeechToTextService } from './speech-to-text.service';
 import { CreateAiSessionDto } from './dto/create-ai-session.dto';
 import { ListAiSessionsQueryDto } from './dto/list-ai-sessions-query.dto';
@@ -44,8 +46,21 @@ function writeSseEvent(
 export class AiController {
   constructor(
     private readonly aiService: AiService,
+    private readonly aiPresetContentService: AiPresetContentService,
     private readonly speechToTextService: SpeechToTextService,
   ) {}
+
+  /** 按宝宝模式返回 AI 预设问题分类。 */
+  @Get('preset-questions')
+  getPresetQuestions(
+    @CurrentUser() user: AuthUser,
+    @Query() query: PresetQuestionsQueryDto,
+  ) {
+    return this.aiPresetContentService.getPresetQuestionsForUser(
+      user.userId,
+      query.babyId,
+    );
+  }
 
   /** 新建独立 AI 会话。 */
   @Post('sessions')

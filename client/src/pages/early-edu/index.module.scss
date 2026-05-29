@@ -163,6 +163,28 @@
   font-size: 24rpx;
 }
 
+.prenatalEduCard {
+  margin: 0 4rpx 20rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(31, 35, 45, 0.06);
+}
+
+.prenatalEduTitle {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2a2f3a;
+}
+
+.prenatalEduMeta {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8a7f7a;
+}
+
 .progressCard {
   margin: 0 4rpx 30rpx;
   padding: 18rpx 22rpx;

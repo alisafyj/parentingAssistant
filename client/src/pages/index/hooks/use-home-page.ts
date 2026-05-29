@@ -14,6 +14,7 @@ import {
   type TodayActionType,
 } from '../../../api/home'
 import { useAppContext } from '../../../context/AppContext'
+import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
 import {
   navigateFromDueTodayAction,
@@ -30,7 +31,8 @@ export interface UseHomePageResult {
   milestoneBurst: boolean
   loadDashboard: (weekNumber?: number, silent?: boolean) => Promise<void>
   handleWeekClick: (weekNumber: number, locked: boolean) => Promise<void>
-  handleDueWeekClick: (pregnancyWeek: number, locked: boolean) => Promise<void>
+  handleDueWeekClick: (pregnancyWeek: number, locked: boolean) => void
+  navigateWeekDetail: () => void
   handleMilestoneAchieve: () => Promise<void>
   handleMilestoneCardClick: () => void
   handleFaqActionClick: (action: { text: string; type: string }) => void
@@ -136,6 +138,13 @@ export function useHomePage(): UseHomePageResult {
   )
 
   useDidShow(() => {
+    const profileChanged = consumeBabyProfileChanged()
+    if (profileChanged) {
+      setSelectedWeek(undefined)
+      setSelectedPregnancyWeek(undefined)
+      void loadDashboard(undefined, false)
+      return
+    }
     void loadDashboard(selectedWeek ?? selectedPregnancyWeek, true)
   })
 
@@ -157,10 +166,7 @@ export function useHomePage(): UseHomePageResult {
     await loadDashboard(weekNumber)
   }
 
-  async function handleDueWeekClick(
-    pregnancyWeek: number,
-    locked: boolean,
-  ): Promise<void> {
+  function handleDueWeekClick(pregnancyWeek: number, locked: boolean): void {
     if (locked) {
       void Taro.showToast({
         title: '该孕周内容尚未解锁',
@@ -168,8 +174,27 @@ export function useHomePage(): UseHomePageResult {
       })
       return
     }
-    setSelectedPregnancyWeek(pregnancyWeek)
-    await loadDashboard(pregnancyWeek)
+    const id = dashboard?.baby.id
+    if (!id) {
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/prenatal/week-detail/index?babyId=${id}&week=${pregnancyWeek}`,
+    })
+  }
+
+  function navigateWeekDetail(): void {
+    const id = dashboard?.baby.id
+    const week =
+      (dashboard && isDueHomeDashboard(dashboard)
+        ? dashboard.baby.pregnancyWeek
+        : null) ?? selectedPregnancyWeek
+    if (!id || !week) {
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/prenatal/week-detail/index?babyId=${id}&week=${week}`,
+    })
   }
 
   async function handleMilestoneAchieve(): Promise<void> {
@@ -222,7 +247,9 @@ export function useHomePage(): UseHomePageResult {
   }
 
   async function handleRefreshQuote(): Promise<void> {
-    const quote = await refreshHomeQuote()
+    const mode =
+      dashboard && isDueHomeDashboard(dashboard) ? 'due' : 'born'
+    const quote = await refreshHomeQuote(mode)
     setDashboard((prev) => (prev ? { ...prev, quote } : prev))
   }
 
@@ -262,6 +289,7 @@ export function useHomePage(): UseHomePageResult {
     loadDashboard,
     handleWeekClick,
     handleDueWeekClick,
+    navigateWeekDetail,
     handleMilestoneAchieve,
     handleMilestoneCardClick,
     handleFaqActionClick,

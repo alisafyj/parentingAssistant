@@ -3,10 +3,12 @@
  */
 import { ScrollView, Text, View } from '@tarojs/components'
 import { AI_PRESET_CATEGORIES } from '../constants'
+import type { AiPresetQuestionCategory } from '../types'
 import type { AiPresetCategoryKey } from '../types'
 import styles from '../index.module.scss'
 
 export interface PresetQuestionPanelProps {
+  categories?: AiPresetQuestionCategory[]
   activeCategory: AiPresetCategoryKey
   expanded: boolean
   collapsed: boolean
@@ -17,6 +19,7 @@ export interface PresetQuestionPanelProps {
 }
 
 export function PresetQuestionPanel({
+  categories,
   activeCategory,
   expanded,
   collapsed,
@@ -25,7 +28,8 @@ export function PresetQuestionPanel({
   onToggleExpanded,
   onExpandCollapsed,
 }: PresetQuestionPanelProps) {
-  const active = AI_PRESET_CATEGORIES.find((item) => item.key === activeCategory)
+  const list = categories?.length ? categories : AI_PRESET_CATEGORIES
+  const active = list.find((item) => item.key === activeCategory) ?? list[0]
   const questions = (active?.questions ?? []).slice(0, expanded ? 6 : 3)
 
   if (collapsed) {
@@ -40,7 +44,7 @@ export function PresetQuestionPanel({
     <View className={styles.presetPanel}>
       <ScrollView className={styles.categoryScroll} scrollX enhanced showScrollbar={false}>
         <View className={styles.categoryList}>
-          {AI_PRESET_CATEGORIES.map((item) => (
+          {list.map((item) => (
             <View
               key={item.key}
               className={`${styles.categoryItem} ${

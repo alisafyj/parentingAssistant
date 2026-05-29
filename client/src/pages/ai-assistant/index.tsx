@@ -57,6 +57,7 @@ export default function AiAssistantPage() {
             onFollowUpClick={page.sendQuestion}
           />
           <PresetQuestionPanel
+            categories={page.presetCategories}
             activeCategory={page.activeCategory}
             expanded={page.presetExpanded}
             collapsed={page.presetCollapsed}
@@ -72,6 +73,7 @@ export default function AiAssistantPage() {
         value={page.inputValue}
         disabled={page.generating}
         isGuest={page.isGuest}
+        placeholder={page.inputPlaceholder}
         voicePhase={page.voicePhase}
         onChange={page.setInputValue}
         onSubmit={() => void page.sendQuestion()}
