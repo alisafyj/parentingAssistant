@@ -187,12 +187,19 @@ export function AppProvider({ children }: PropsWithChildren) {
       return
     }
     const data = await AuthApi.getBabyWeekAge(babyId)
+    const profileMode = data.profileMode ?? 'born'
     const next: CurrentBabyState = {
       ...(snap.currentBaby ?? { id: babyId }),
       id: data.babyId,
+      profileMode,
       weekNumber: data.weekNumber,
       dayInWeek: data.dayInWeek,
       daysSinceBirth: data.daysSinceBirth,
+      daysUntilDue: data.daysUntilDue ?? snap.currentBaby?.daysUntilDue,
+      pregnancyWeek:
+        data.pregnancyWeek ??
+        (profileMode === 'due' ? data.weekNumber : snap.currentBaby?.pregnancyWeek),
+      dueAgeLabel: data.dueAgeLabel ?? snap.currentBaby?.dueAgeLabel,
     }
     setCurrentBaby(next)
   }, [setCurrentBaby])

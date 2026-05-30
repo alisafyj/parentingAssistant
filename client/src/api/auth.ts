@@ -23,9 +23,13 @@ export interface RefreshTokenResult {
 
 export interface BabyWeekAgeData {
   babyId: string
+  profileMode?: 'born' | 'due'
   weekNumber: number
   dayInWeek: number
   daysSinceBirth: number
+  daysUntilDue?: number | null
+  pregnancyWeek?: number | null
+  dueAgeLabel?: string | null
 }
 
 export async function wxLogin(

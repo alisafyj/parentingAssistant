@@ -1,6 +1,7 @@
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { BabyService } from './baby.service';
 import { BabyMemberRole } from './enums/baby-member-role.enum';
+import { BabyProfileMode } from './enums/baby-profile-mode.enum';
 import { Gender } from './enums/gender.enum';
 
 describe('BabyService', () => {
@@ -86,6 +87,29 @@ describe('BabyService', () => {
       }),
     );
     expect(redis.del).toHaveBeenCalledWith('user:user-id:babies:v2');
+  });
+
+  it('预产期宝宝 week-age 返回孕周而非报错', async () => {
+    const { service, babyRepo, memberRepo } = createService();
+    const futureDue = new Date();
+    futureDue.setDate(futureDue.getDate() + 56);
+    const ymd = futureDue.toISOString().slice(0, 10);
+
+    babyRepo.findOne.mockResolvedValue({
+      id: 'due-baby',
+      createdBy: 'user-id',
+      birthDate: null,
+      expectedDate: ymd,
+    });
+    memberRepo.exist.mockResolvedValue(true);
+
+    const result = await service.getWeekAgeForUser('due-baby', 'user-id');
+
+    expect(result.profileMode).toBe(BabyProfileMode.DUE);
+    expect(result.daysSinceBirth).toBe(0);
+    expect(result.weekNumber).toBeGreaterThanOrEqual(0);
+    expect(result.pregnancyWeek).toBe(result.weekNumber);
+    expect(result.dueAgeLabel).toBeTruthy();
   });
 
   it('非 Owner 不能编辑宝宝档案', async () => {

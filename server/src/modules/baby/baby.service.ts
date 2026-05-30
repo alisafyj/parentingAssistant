@@ -16,13 +16,20 @@ import {
   buildBabyDueFields,
   resolveBabyProfileMode,
 } from './baby-profile.util';
+import { computeDueDateStatus } from '../../common/utils/due-date.util';
 
 /** GET /baby/:id/week-age 响应体（由全局拦截器再包一层信封） */
 export interface BabyWeekAgeView {
   babyId: string;
+  profileMode: BabyProfileMode;
+  /** 已出生：出生后周龄；预产期：当前孕周 */
   weekNumber: number;
+  /** 已出生：周内第几天；预产期：孕周内第几天 */
   dayInWeek: number;
   daysSinceBirth: number;
+  daysUntilDue?: number | null;
+  pregnancyWeek?: number | null;
+  dueAgeLabel?: string | null;
 }
 
 /** POST /baby 单条结果的精简视图 */
@@ -96,10 +103,25 @@ export class BabyService {
     }
 
     if (!baby.birthDate) {
-      throw new BusinessException(
-        400,
-        '宝宝尚未出生或未录入出生日期，无法计算周龄',
-      );
+      if (!baby.expectedDate) {
+        throw new BusinessException(
+          400,
+          '宝宝档案缺少出生日期或预产期，无法计算周龄',
+        );
+      }
+      const dueFields = buildBabyDueFields(baby);
+      const status = computeDueDateStatus(baby.expectedDate);
+      const pregnancyWeek = status.pregnancyWeek ?? 0;
+      return {
+        babyId: baby.id,
+        profileMode: BabyProfileMode.DUE,
+        weekNumber: pregnancyWeek,
+        dayInWeek: status.pregnancyDayInWeek ?? 0,
+        daysSinceBirth: 0,
+        daysUntilDue: dueFields.daysUntilDue,
+        pregnancyWeek,
+        dueAgeLabel: dueFields.dueAgeLabel,
+      };
     }
 
     const { weekNumber, dayInWeek, daysSinceBirth } = computeWeekAge(
@@ -108,6 +130,7 @@ export class BabyService {
 
     return {
       babyId: baby.id,
+      profileMode: BabyProfileMode.BORN,
       weekNumber,
       dayInWeek,
       daysSinceBirth,
