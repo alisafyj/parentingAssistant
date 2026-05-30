@@ -119,6 +119,12 @@ export default function MinePage() {
         id: nextBaby.id,
         name: nextBaby.name,
         gender: nextBaby.gender,
+        profileMode:
+          nextBaby.profileMode ?? (nextBaby.birthDate ? 'born' : 'due'),
+        expectedDate: nextBaby.expectedDate ?? null,
+        daysUntilDue: nextBaby.daysUntilDue ?? null,
+        pregnancyWeek: nextBaby.pregnancyWeek ?? null,
+        dueAgeLabel: nextBaby.dueAgeLabel ?? null,
       })
     }
   }, [currentBaby?.id, isGuest, setCurrentBaby])
@@ -159,6 +165,11 @@ export default function MinePage() {
         id: baby.id,
         name: baby.name,
         gender: baby.gender,
+        profileMode: baby.profileMode ?? (baby.birthDate ? 'born' : 'due'),
+        expectedDate: baby.expectedDate ?? null,
+        daysUntilDue: baby.daysUntilDue ?? null,
+        pregnancyWeek: baby.pregnancyWeek ?? null,
+        dueAgeLabel: baby.dueAgeLabel ?? null,
       })
     },
     [setCurrentBaby],

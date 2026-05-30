@@ -2,19 +2,26 @@
  * 早教页顶部 Tab。
  */
 import { Text, View } from '@tarojs/components'
-import { EARLY_EDU_TABS } from '../constants'
+import { getEarlyEduTabs } from '../constants'
+import type { BabyProfileMode } from '../../../types/user'
 import type { EarlyEduTabKey } from '../types'
 import styles from '../index.module.scss'
 
 export interface EarlyEduTabsProps {
+  profileMode?: BabyProfileMode
   activeTab: EarlyEduTabKey
   onTabChange: (tab: EarlyEduTabKey) => void
 }
 
-export function EarlyEduTabs({ activeTab, onTabChange }: EarlyEduTabsProps) {
+export function EarlyEduTabs({
+  profileMode,
+  activeTab,
+  onTabChange,
+}: EarlyEduTabsProps) {
+  const tabs = getEarlyEduTabs(profileMode)
   return (
     <View className={styles.tabs}>
-      {EARLY_EDU_TABS.map((item) => (
+      {tabs.map((item) => (
         <View
           key={item.key}
           className={`${styles.tabItem} ${

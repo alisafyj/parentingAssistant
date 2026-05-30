@@ -124,6 +124,27 @@ export interface GameListItemView {
   minAgeMonth: number;
   maxAgeMonth: number;
   isBookmarked: boolean;
+  /** 预产期模式下为 true：仅浏览，不可加入计划 */
+  previewOnly?: boolean;
+}
+
+export interface GameListResult {
+  mode: 'born' | 'due';
+  list: GameListItemView[];
+  total: number;
+  page: number;
+  previewNotice?: string;
+}
+
+export interface MyPlanView {
+  mode: 'born' | 'due';
+  date: string;
+  items: PlanItemView[];
+  emptyState?: {
+    title: string;
+    content: string;
+    actionText: string;
+  };
 }
 
 export interface GameDetailView extends GameListItemView {
@@ -190,11 +211,29 @@ export class EducationService {
 
   async listGames(
     query: GameListQueryDto,
-  ): Promise<{ list: GameListItemView[]; total: number; page: number }> {
+    userId?: string,
+  ): Promise<GameListResult> {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 20;
-    const minMonth = query.minAgeMonth ?? 0;
-    const maxMonth = query.maxAgeMonth ?? 36;
+    let mode: 'born' | 'due' = 'born';
+    let previewNotice: string | undefined;
+
+    if (query.babyId && userId) {
+      const baby = await this.babyService.assertUserCanAccessBaby(
+        query.babyId,
+        userId,
+      );
+      if (!baby.birthDate && baby.expectedDate) {
+        mode = 'due';
+        previewNotice =
+          '以下为出生后亲子游戏预习，仅可浏览；加入计划与打卡需在宝宝出生后开启。';
+      }
+    }
+
+    const minMonth =
+      query.minAgeMonth ?? (mode === 'due' ? 0 : 0);
+    const maxMonth =
+      query.maxAgeMonth ?? (mode === 'due' ? 3 : 36);
 
     const qb = this.gameRepo
       .createQueryBuilder('game')
@@ -221,9 +260,13 @@ export class EducationService {
       .getManyAndCount();
 
     return {
-      list: games.map((game) => this.toGameListItem(game, false)),
+      mode,
+      list: games.map((game) =>
+        this.toGameListItem(game, false, mode === 'due'),
+      ),
       total,
       page,
+      previewNotice,
     };
   }
 
@@ -244,9 +287,24 @@ export class EducationService {
   async getMyPlan(
     userId: string,
     query: MyPlanQueryDto,
-  ): Promise<{ date: string; items: PlanItemView[] }> {
+  ): Promise<MyPlanView> {
     const baby = await this.resolveBaby(userId, query.babyId);
     const date = query.date ?? toYmd(new Date());
+
+    if (!baby.birthDate && baby.expectedDate) {
+      return {
+        mode: 'due',
+        date,
+        items: [],
+        emptyState: {
+          title: '出生后再制定游戏计划',
+          content:
+            '预产期模式下仅提供胎教阅读与出生后游戏预习；填写宝宝生日后，可生成本周计划并加入「我的计划」。',
+          actionText: '去看本周胎教',
+        },
+      };
+    }
+
     const plans = await this.planRepo.find({
       where: { babyId: baby.id, scheduledDate: date },
       relations: ['game'],
@@ -254,6 +312,7 @@ export class EducationService {
     });
 
     return {
+      mode: 'born',
       date,
       items: plans
         .filter(
@@ -267,6 +326,7 @@ export class EducationService {
 
   async joinPlan(userId: string, planId: string): Promise<PlanItemView> {
     const plan = await this.loadPlanForUser(planId, userId);
+    await this.assertBornBabyForEducationWrites(plan.babyId, userId);
     if (!canJoinPlan(plan.status)) {
       throw new BusinessException(400, '该计划已加入或不可重复加入');
     }
@@ -280,6 +340,7 @@ export class EducationService {
 
   async leavePlan(userId: string, planId: string): Promise<PlanItemView> {
     const plan = await this.loadPlanForUser(planId, userId);
+    await this.assertBornBabyForEducationWrites(plan.babyId, userId);
     if (!canLeavePlan(plan.status)) {
       throw new BusinessException(400, '该计划未加入或不可取消');
     }
@@ -297,6 +358,7 @@ export class EducationService {
     dto: InteractPlanDto,
   ): Promise<PlanItemView> {
     const plan = await this.loadPlanForUser(planId, userId);
+    await this.assertBornBabyForEducationWrites(plan.babyId, userId);
     if (!canInteractPlan(plan.status)) {
       throw new BusinessException(400, '该计划已完成或不可记录');
     }
@@ -526,6 +588,20 @@ export class EducationService {
       : this.babyService.getDefaultBabyForUser(userId);
   }
 
+  /** 预产期宝宝禁止加入计划、玩过啦等写入 */
+  private async assertBornBabyForEducationWrites(
+    babyId: string,
+    userId: string,
+  ): Promise<void> {
+    const baby = await this.babyService.assertUserCanAccessBaby(babyId, userId);
+    if (!baby.birthDate && baby.expectedDate) {
+      throw new BusinessException(
+        400,
+        '预产期模式下仅可浏览胎教与游戏预习，请在宝宝出生后加入计划',
+      );
+    }
+  }
+
   private async loadPlanForUser(planId: string, userId: string): Promise<Plan> {
     const plan = await this.planRepo.findOne({
       where: { id: planId },
@@ -559,7 +635,11 @@ export class EducationService {
     };
   }
 
-  private toGameListItem(game: Game, isBookmarked: boolean): GameListItemView {
+  private toGameListItem(
+    game: Game,
+    isBookmarked: boolean,
+    previewOnly = false,
+  ): GameListItemView {
     return {
       id: game.id,
       title: game.title,
@@ -570,7 +650,8 @@ export class EducationService {
       coverImage: game.coverImage ?? null,
       minAgeMonth: game.minAgeMonth,
       maxAgeMonth: game.maxAgeMonth,
-      isBookmarked,
+      isBookmarked: previewOnly ? false : isBookmarked,
+      previewOnly: previewOnly || undefined,
     };
   }
 

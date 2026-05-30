@@ -10,10 +10,15 @@ import styles from '../../index.module.scss'
 
 export interface GameDetailSheetProps {
   detail: GameDetailView
+  previewMode?: boolean
   onClose: () => void
 }
 
-export function GameDetailSheet({ detail, onClose }: GameDetailSheetProps) {
+export function GameDetailSheet({
+  detail,
+  previewMode = false,
+  onClose,
+}: GameDetailSheetProps) {
   return (
     <View className={styles.sheetOverlay} catchMove>
       <View className={styles.sheetMask} onClick={onClose} catchMove />
@@ -34,6 +39,13 @@ export function GameDetailSheet({ detail, onClose }: GameDetailSheetProps) {
           </View>
         </View>
         <ScrollView className={styles.detailScroll} scrollY enhanced showScrollbar={false}>
+          {previewMode ? (
+            <View className={styles.previewBanner}>
+              <Text className={styles.previewBannerText}>
+                预习内容，宝宝出生并满周龄后可加入「我的计划」。
+              </Text>
+            </View>
+          ) : null}
           <View className={styles.detailHeader}>
             <Text className={styles.detailTitle}>{detail.title}</Text>
             <Text className={styles.modulePill}>{detail.moduleLabel}</Text>

@@ -35,10 +35,14 @@ export class EducationController {
   }
 
   /** 游戏库：游客可浏览。 */
+  /** 游戏库：游客可浏览；登录且传 babyId 时区分预产期预习态 */
   @Public()
   @Get('games')
-  listGames(@Query() query: GameListQueryDto) {
-    return this.educationService.listGames(query);
+  listGames(
+    @Query() query: GameListQueryDto,
+    @CurrentUser() user?: AuthUser,
+  ) {
+    return this.educationService.listGames(query, user?.userId);
   }
 
   /** 游戏详情：游客可浏览，写操作在前端登录拦截。 */

@@ -16,5 +16,9 @@
 
 - `server/content/prenatal/prenatal-weeks.1-40.json`
 - `server/content/prenatal/hospital-bag-checklist.json`
+- `server/content/prenatal/prenatal-early-edu.by-week.json`（孕 **28–40** 周胎教，`reviewStatus=approved` 后由 `getPrenatalEduPlan` 下发）
 
-生成脚本：`node server/scripts/generate-prenatal-content.mjs`
+生成脚本：
+
+- `node server/scripts/generate-prenatal-content.mjs`（孕周科普 + 待产包）
+- `node server/scripts/generate-prenatal-early-edu.mjs`（胎教 28–40 周，可编辑脚本内 `WEEK_PLANS` 后重新生成）

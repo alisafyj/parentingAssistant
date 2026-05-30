@@ -12,6 +12,8 @@ export interface GameLibraryTabProps {
   selectedAgeKey: string
   selectedModule?: GameModule
   keyword: string
+  previewMode?: boolean
+  previewNotice?: string | null
   onAgeChange: (key: string) => void
   onModuleChange: (module?: GameModule) => void
   onKeywordChange: (value: string) => void
@@ -23,6 +25,8 @@ export function GameLibraryTab({
   selectedAgeKey,
   selectedModule,
   keyword,
+  previewMode = false,
+  previewNotice,
   onAgeChange,
   onModuleChange,
   onKeywordChange,
@@ -30,12 +34,23 @@ export function GameLibraryTab({
 }: GameLibraryTabProps) {
   return (
     <View>
+      {previewMode && previewNotice ? (
+        <View className={styles.previewBanner}>
+          <Text className={styles.previewBannerText}>{previewNotice}</Text>
+        </View>
+      ) : null}
       <View className={styles.libraryHero}>
         <View>
-          <Text className={styles.libraryTitle}>游戏库</Text>
-          <Text className={styles.librarySub}>科学游戏 · 快乐成长</Text>
+          <Text className={styles.libraryTitle}>
+            {previewMode ? '出生后预习' : '游戏库'}
+          </Text>
+          <Text className={styles.librarySub}>
+            {previewMode
+              ? '提前了解 0–3 个月亲子游戏 · 出生后再加入计划'
+              : '科学游戏 · 快乐成长'}
+          </Text>
         </View>
-        <Text className={styles.libraryBaby}>👶</Text>
+        <Text className={styles.libraryBaby}>{previewMode ? '🤰' : '👶'}</Text>
       </View>
 
       <View className={styles.searchBox}>
@@ -100,7 +115,13 @@ export function GameLibraryTab({
               <View className={styles.gameTag}>
                 <Text>{MODULE_EMOJI[game.module]} {game.moduleLabel}</Text>
               </View>
-              <Text className={styles.bookmark}>{game.isBookmarked ? '🔖' : '♡'}</Text>
+              {!previewMode ? (
+                <Text className={styles.bookmark}>
+                  {game.isBookmarked ? '🔖' : '♡'}
+                </Text>
+              ) : (
+                <Text className={styles.previewTag}>预习</Text>
+              )}
             </View>
           </View>
         ))}

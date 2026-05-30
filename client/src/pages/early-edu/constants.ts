@@ -1,13 +1,30 @@
 /**
  * 早教页常量：Tab、筛选项与视觉文案。
  */
+import type { BabyProfileMode } from '../../types/user'
 import type { EarlyEduTabItem, AgeRangeOption, ModuleFilterOption } from './types'
 
-export const EARLY_EDU_TABS: EarlyEduTabItem[] = [
+export const EARLY_EDU_TABS_BORN: EarlyEduTabItem[] = [
   { key: 'weekly', label: '本周计划' },
   { key: 'library', label: '游戏库' },
   { key: 'mine', label: '我的计划' },
 ]
+
+/** 预产期模式 Tab 文案（与出生后能力区分） */
+export const EARLY_EDU_TABS_DUE: EarlyEduTabItem[] = [
+  { key: 'weekly', label: '本周胎教' },
+  { key: 'library', label: '出生后预习' },
+  { key: 'mine', label: '我的计划' },
+]
+
+/** @deprecated 使用 getEarlyEduTabs */
+export const EARLY_EDU_TABS = EARLY_EDU_TABS_BORN
+
+export function getEarlyEduTabs(
+  profileMode: BabyProfileMode | undefined,
+): EarlyEduTabItem[] {
+  return profileMode === 'due' ? EARLY_EDU_TABS_DUE : EARLY_EDU_TABS_BORN
+}
 
 export const AGE_RANGE_OPTIONS: AgeRangeOption[] = [
   { key: '0-3', label: '0-3个月', minAgeMonth: 0, maxAgeMonth: 3 },

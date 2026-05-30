@@ -94,6 +94,7 @@ export interface GameListItemView {
   minAgeMonth: number
   maxAgeMonth: number
   isBookmarked: boolean
+  previewOnly?: boolean
 }
 
 export interface GameDetailView extends GameListItemView {
@@ -110,9 +111,22 @@ export interface GameDetailView extends GameListItemView {
 }
 
 export interface GameListResult {
+  mode?: 'born' | 'due'
   list: GameListItemView[]
   total: number
   page: number
+  previewNotice?: string
+}
+
+export interface MyPlanView {
+  mode?: 'born' | 'due'
+  date: string
+  items: PlanItemView[]
+  emptyState?: {
+    title: string
+    content: string
+    actionText: string
+  }
 }
 
 export interface GameListParams {
@@ -132,7 +146,9 @@ export function getWeeklyPlan(babyId?: string): Promise<WeeklyPlanView> {
 export function listEducationGames(
   params: GameListParams,
 ): Promise<GameListResult> {
-  return get<GameListResult>('/education/games', params, { skipAuth: true })
+  return get<GameListResult>('/education/games', params, {
+    skipAuth: !params.babyId,
+  })
 }
 
 export function getEducationGameDetail(
@@ -145,8 +161,8 @@ export function getEducationGameDetail(
 
 export function getMyPlan(
   params: { babyId?: string; date?: string },
-): Promise<{ date: string; items: PlanItemView[] }> {
-  return get('/education/my-plan', params)
+): Promise<MyPlanView> {
+  return get<MyPlanView>('/education/my-plan', params)
 }
 
 export function joinEducationPlan(planId: string): Promise<PlanItemView> {

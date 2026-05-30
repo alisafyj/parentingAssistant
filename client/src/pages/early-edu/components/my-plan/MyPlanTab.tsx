@@ -7,10 +7,18 @@ import type { WeekCalendarDay } from '../../utils/week-calendar'
 import styles from '../../index.module.scss'
 import { GamePlanCard } from '../shared/GamePlanCard'
 
+export interface MyPlanDueEmptyState {
+  title: string
+  content: string
+  actionText: string
+}
+
 export interface MyPlanTabProps {
   items: PlanItemView[]
   calendarDays: WeekCalendarDay[]
   isGuest: boolean
+  profileMode?: 'born' | 'due'
+  dueEmpty?: MyPlanDueEmptyState | null
   onRequireLogin: () => void
   onSelectDate: (ymd: string) => void
   onGoWeekly: () => void
@@ -23,6 +31,8 @@ export function MyPlanTab({
   items,
   calendarDays,
   isGuest,
+  profileMode = 'born',
+  dueEmpty,
   onRequireLogin,
   onSelectDate,
   onGoWeekly,
@@ -30,6 +40,18 @@ export function MyPlanTab({
   onLeavePlan,
   onInteractPlan,
 }: MyPlanTabProps) {
+  if (profileMode === 'due' && dueEmpty) {
+    return (
+      <View className={styles.guestPanel}>
+        <Text className={styles.guestTitle}>{dueEmpty.title}</Text>
+        <Text className={styles.guestText}>{dueEmpty.content}</Text>
+        <View className={styles.guestButton} onClick={onGoWeekly}>
+          <Text>{dueEmpty.actionText}</Text>
+        </View>
+      </View>
+    )
+  }
+
   if (isGuest) {
     return (
       <View className={styles.guestPanel}>

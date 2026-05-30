@@ -57,13 +57,17 @@ function EarlyEduLoggedInPage() {
             ageLabel={baby.ageLabel}
             daysSinceBirth={baby.daysSinceBirth}
             gender={baby.gender}
-            profileMode={page.weeklyPlan?.mode === 'due' ? 'due' : 'born'}
+            profileMode={page.profileMode}
           />
         </View>
       ) : null}
 
       <View className={styles.sheet}>
-        <EarlyEduTabs activeTab={page.activeTab} onTabChange={page.setActiveTab} />
+        <EarlyEduTabs
+          profileMode={page.profileMode}
+          activeTab={page.activeTab}
+          onTabChange={page.setActiveTab}
+        />
         <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
           <View className={styles.tabContent}>
             {page.activeTab === 'weekly' ? (
@@ -84,6 +88,8 @@ function EarlyEduLoggedInPage() {
                 selectedAgeKey={page.selectedAgeKey}
                 selectedModule={page.selectedModule}
                 keyword={page.keyword}
+                previewMode={page.profileMode === 'due'}
+                previewNotice={page.libraryPreviewNotice}
                 onAgeChange={page.setSelectedAgeKey}
                 onModuleChange={page.setSelectedModule}
                 onKeywordChange={page.setKeyword}
@@ -95,6 +101,8 @@ function EarlyEduLoggedInPage() {
                 items={page.myPlanItems}
                 calendarDays={page.myPlanCalendarDays}
                 isGuest={false}
+                profileMode={page.profileMode}
+                dueEmpty={page.myPlanDueEmpty}
                 onRequireLogin={page.requireLogin}
                 onSelectDate={page.selectMyPlanDate}
                 onGoWeekly={handleGoWeekly}
@@ -108,7 +116,11 @@ function EarlyEduLoggedInPage() {
       </View>
 
       {page.detail ? (
-        <GameDetailSheet detail={page.detail} onClose={page.closeDetail} />
+        <GameDetailSheet
+          detail={page.detail}
+          previewMode={page.profileMode === 'due'}
+          onClose={page.closeDetail}
+        />
       ) : null}
       {page.feedbackPlan ? (
         <PlayedFeedbackModal
