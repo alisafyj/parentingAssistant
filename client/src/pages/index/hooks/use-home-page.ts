@@ -15,6 +15,7 @@ import {
 } from '../../../api/home'
 import { useAppContext } from '../../../context/AppContext'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
+import { setEarlyEduTabIntent } from '../../../utils/tab-navigation-intent'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
 import {
   navigateFromDueTodayAction,
@@ -273,6 +274,11 @@ export function useHomePage(): UseHomePageResult {
     void Taro.switchTab({ url: '/pages/early-edu/index' })
   }
 
+  function navigatePrenatalEdu(): void {
+    setEarlyEduTabIntent({ tab: 'weekly' })
+    void Taro.switchTab({ url: '/pages/early-edu/index' })
+  }
+
   function handleOpenBriefing(): void {
     setBriefingVisible(true)
   }
@@ -299,6 +305,7 @@ export function useHomePage(): UseHomePageResult {
     navigateBabyEdit,
     navigateHospitalBag,
     navigateGame,
+    navigatePrenatalEdu,
     briefingVisible,
     handleOpenBriefing,
     handleCloseBriefing,

@@ -212,7 +212,7 @@ export class HomeService {
     const prenatalBundle = await this.prenatalService.buildDueDashboardBundle(
       baby.id,
       userId,
-      status.pregnancyWeek,
+      selectedWeek,
     );
     const result = assembleDueHomeDashboard(baby, selectedWeek, prenatalBundle);
 

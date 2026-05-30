@@ -3,6 +3,7 @@
  */
 import {
   assertApprovedEduWeekItem,
+  inferPrenatalEduActivityType,
   toPrenatalEduPlanView,
 } from './prenatal-early-edu.util';
 import type { PrenatalEduWeekItemRaw } from './prenatal-early-edu.types';
@@ -31,6 +32,17 @@ describe('prenatal-early-edu.util', () => {
     expect(view.theme).toBe('建立温和的声音节奏');
     expect(view.activities[0].sourceName).toBe('测试来源');
     expect(view.activities[0].code).toBe('prenatal_edu_w28_music');
+    expect(view.activities[0].type).toBe('music');
+    expect(view.themeDescription).toContain('建立温和的声音节奏');
+  });
+
+  it('可按 code 推断活动类型', () => {
+    expect(
+      inferPrenatalEduActivityType({
+        code: 'prenatal_edu_w30_partner',
+        title: '家人低声说话',
+      }),
+    ).toBe('partner');
   });
 
   it('未审核项抛出错误', () => {

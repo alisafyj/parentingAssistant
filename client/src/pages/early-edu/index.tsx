@@ -1,10 +1,12 @@
 /**
  * 早教页入口：游客态与登录态分流，登录态三 Tab 容器。
  */
-import { ScrollView, View } from '@tarojs/components'
-import { useCallback } from 'react'
+import { ScrollView, Text, View } from '@tarojs/components'
+import Taro from '@tarojs/taro'
+import { useCallback, useMemo } from 'react'
 import type { PlanItemView } from '../../api/education'
-import { BabyStatusBar } from '../../components/business/baby-status-bar'
+import { BabyStatusBar } from '../../components/BabyStatusBar'
+import { MediaImage } from '../../components/base/MediaImage'
 import { useAppContext } from '../../context/AppContext'
 import {
   CUSTOM_TAB_BAR_INDEX,
@@ -18,12 +20,39 @@ import { MyPlanTab } from './components/my-plan/MyPlanTab'
 import { GameDetailSheet } from './components/shared/GameDetailSheet'
 import { PlayedFeedbackModal } from './components/shared/PlayedFeedbackModal'
 import { WeeklyPlanTab } from './components/weekly-plan/WeeklyPlanTab'
+import { EARLY_EDU_HEADER_BG } from './constants'
 import { useEarlyEduPage } from './hooks/use-early-edu-page'
+import { resolveEarlyEduStatusBarBaby } from './utils/resolve-status-bar-baby'
 import styles from './index.module.scss'
 
 function EarlyEduLoggedInPage() {
   const page = useEarlyEduPage()
-  const { fontScale } = useAppContext()
+  const { fontScale, currentBaby } = useAppContext()
+
+  const statusBarBaby = useMemo(
+    () => resolveEarlyEduStatusBarBaby(page.weeklyPlan, currentBaby),
+    [page.weeklyPlan, currentBaby],
+  )
+
+  const handleNavigateHospitalBag = useCallback(() => {
+    const babyId = statusBarBaby?.id
+    if (!babyId) {
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/prenatal/hospital-bag/index?babyId=${babyId}`,
+    })
+  }, [statusBarBaby?.id])
+
+  const handleNavigateBabyEdit = useCallback(() => {
+    const babyId = statusBarBaby?.id
+    if (!babyId) {
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/mine/baby-edit/index?babyId=${babyId}`,
+    })
+  }, [statusBarBaby?.id])
 
   const handleOpenPlan = useCallback(
     (plan: PlanItemView) => {
@@ -46,18 +75,29 @@ function EarlyEduLoggedInPage() {
     [page],
   )
 
-  const baby = page.weeklyPlan?.baby
-
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
-      {baby ? (
-        <View className={styles.headerWrap}>
+      {statusBarBaby ? (
+        <View className={styles.heroWrap}>
+          <MediaImage
+            className={styles.tabHeroBg}
+            src={EARLY_EDU_HEADER_BG}
+            mode='aspectFill'
+          />
           <BabyStatusBar
-            name={baby.name}
-            ageLabel={baby.ageLabel}
-            daysSinceBirth={baby.daysSinceBirth}
-            gender={baby.gender}
+            name={statusBarBaby.name}
+            ageLabel={statusBarBaby.ageLabel}
+            daysSinceBirth={statusBarBaby.daysSinceBirth}
+            gender={statusBarBaby.gender}
             profileMode={page.profileMode}
+            backgroundSrc={EARLY_EDU_HEADER_BG}
+            statusActionLabel={
+              page.profileMode === 'due' ? '待产包 ›' : undefined
+            }
+            onStatusActionClick={
+              page.profileMode === 'due' ? handleNavigateHospitalBag : undefined
+            }
+            onBirthDaysClick={handleNavigateBabyEdit}
           />
         </View>
       ) : null}
@@ -70,9 +110,15 @@ function EarlyEduLoggedInPage() {
         />
         <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
           <View className={styles.tabContent}>
-            {page.activeTab === 'weekly' ? (
+            <View
+              className={`${styles.tabPane} ${
+                page.activeTab !== 'weekly' ? styles.tabPaneHidden : ''
+              }`}
+            >
               <WeeklyPlanTab
                 weeklyPlan={page.weeklyPlan}
+                profileMode={page.profileMode}
+                loading={page.loading}
                 isGuest={false}
                 onRequireLogin={page.requireLogin}
                 onBrowseLibrary={() => page.setActiveTab('library')}
@@ -81,8 +127,12 @@ function EarlyEduLoggedInPage() {
                 onLeavePlan={page.leavePlan}
                 onInteractPlan={page.openFeedback}
               />
-            ) : null}
-            {page.activeTab === 'library' ? (
+            </View>
+            <View
+              className={`${styles.tabPane} ${
+                page.activeTab !== 'library' ? styles.tabPaneHidden : ''
+              }`}
+            >
               <GameLibraryTab
                 games={page.libraryGames}
                 selectedAgeKey={page.selectedAgeKey}
@@ -95,8 +145,8 @@ function EarlyEduLoggedInPage() {
                 onKeywordChange={page.setKeyword}
                 onOpenGame={(gameId) => void page.openDetail(gameId)}
               />
-            ) : null}
-            {page.activeTab === 'mine' ? (
+            </View>
+            {page.activeTab === 'mine' && page.profileMode !== 'due' ? (
               <MyPlanTab
                 items={page.myPlanItems}
                 calendarDays={page.myPlanCalendarDays}
@@ -111,6 +161,9 @@ function EarlyEduLoggedInPage() {
                 onInteractPlan={page.openFeedback}
               />
             ) : null}
+            <Text className={styles.legalNote}>
+              本工具仅提供健康科普信息，不构成医疗建议或诊断。
+            </Text>
           </View>
         </ScrollView>
       </View>

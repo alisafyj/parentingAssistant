@@ -72,13 +72,18 @@ export interface WeeklyPlanView {
   prenatalPlan?: {
     pregnancyWeek: number
     theme: string
+    themeDescription: string
     activities: Array<{
       code: string
+      type: string
       title: string
       durationMin: number
       steps: string[]
       safetyNote: string
       sourceName: string
+      aiPrompt: string
+      partnerFriendly: boolean
+      coverImage?: string
     }>
   }
 }

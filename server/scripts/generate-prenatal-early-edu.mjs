@@ -1,17 +1,75 @@
 /**
- * 生成孕 28–40 周胎教内容包 JSON（运营可在此基础上润色后 reviewStatus=approved）。
+ * 生成孕 1–40 周胎教内容包 JSON（运营可在此基础上润色后 reviewStatus=approved）。
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EARLY_WEEK_PLANS } from './prenatal-early-edu-weeks-1-27.mjs';
+import { coverImageForCode } from './prenatal-edu-cover-utils.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outPath = join(__dirname, '../content/prenatal/prenatal-early-edu.by-week.json');
 
 const SOURCE = 'ACOG / NHS / WHO 公开资料改写 · 胎教科普';
 
-/** 每周 2–3 条活动，主题与步骤按孕周差异化 */
-const WEEK_PLANS = [
+function inferType(activity) {
+  const hay = `${activity.code} ${activity.title}`.toLowerCase();
+  if (
+    hay.includes('partner') ||
+    hay.includes('伴侣') ||
+    hay.includes('家人') ||
+    hay.includes('爸爸')
+  ) {
+    return 'partner';
+  }
+  if (
+    hay.includes('bag') ||
+    hay.includes('ready') ||
+    hay.includes('待产') ||
+    hay.includes('整理') ||
+    hay.includes('入院')
+  ) {
+    return 'prepare';
+  }
+  if (
+    hay.includes('breath') ||
+    hay.includes('呼吸') ||
+    hay.includes('放松') ||
+    hay.includes('journal')
+  ) {
+    return 'mindfulness';
+  }
+  if (
+    hay.includes('music') ||
+    hay.includes('音乐') ||
+    hay.includes('哼唱') ||
+    hay.includes('摇篮')
+  ) {
+    return 'music';
+  }
+  if (
+    hay.includes('read') ||
+    hay.includes('talk') ||
+    hay.includes('words') ||
+    hay.includes('朗读') ||
+    hay.includes('说话') ||
+    hay.includes('问候')
+  ) {
+    return 'language';
+  }
+  return 'interaction';
+}
+
+function buildAiPrompt(pregnancyWeek, title) {
+  return `我想了解孕 ${pregnancyWeek} 周胎教活动「${title}」的做法与安全注意事项，请给科普参考。`;
+}
+
+function coverImageForType(type) {
+  return `/assets/content/prenatal/edu/cover-${type}.png`;
+}
+
+/** 孕 28–40 周：每周 2–4 条活动 */
+const LATE_WEEK_PLANS = [
   {
     pregnancyWeek: 28,
     theme: '建立温和的声音节奏',
@@ -400,14 +458,36 @@ const WEEK_PLANS = [
   },
 ];
 
+const ALL_WEEK_PLANS = [...EARLY_WEEK_PLANS, ...LATE_WEEK_PLANS].sort(
+  (a, b) => a.pregnancyWeek - b.pregnancyWeek,
+);
+
+if (ALL_WEEK_PLANS.length !== 40) {
+  throw new Error(
+    `期望 40 周内容，当前 ${ALL_WEEK_PLANS.length} 周（请检查 1–27 与 28–40 是否重复/缺失）`,
+  );
+}
+
 const payload = {
   version: 'prenatal-early-edu-v1',
-  contentVersion: 'edu-28-40',
+  contentVersion: 'edu-1-40',
   defaultSourceName: SOURCE,
-  items: WEEK_PLANS.map((week) => ({
-    ...week,
+  items: ALL_WEEK_PLANS.map((week) => ({
+    pregnancyWeek: week.pregnancyWeek,
+    theme: week.theme,
+    themeDescription: `本周主题：${week.theme}。用几分钟完成一条即可，舒适为先、无需打卡。`,
     sourceName: SOURCE,
     reviewStatus: 'approved',
+    activities: week.activities.map((activity) => {
+      const type = inferType(activity);
+      return {
+        ...activity,
+        type,
+        coverImage: coverImageForCode(activity.code),
+        aiPrompt: buildAiPrompt(week.pregnancyWeek, activity.title),
+        partnerFriendly: type === 'partner',
+      };
+    }),
   })),
 };
 

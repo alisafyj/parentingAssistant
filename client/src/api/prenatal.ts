@@ -54,6 +54,7 @@ export type PrenatalWeekRelatedActionType =
   | 'hospital_bag'
   | 'ai'
   | 'birth_transition'
+  | 'prenatal_edu'
 
 export interface PrenatalWeekRelatedAction {
   type: PrenatalWeekRelatedActionType
@@ -78,6 +79,39 @@ export interface PrenatalWeekDetailView {
 
 export function getHospitalBag(babyId?: string): Promise<HospitalBagView> {
   return get<HospitalBagView>('/prenatal/hospital-bag', { babyId })
+}
+
+export type PrenatalEduActivityType =
+  | 'music'
+  | 'language'
+  | 'interaction'
+  | 'mindfulness'
+  | 'prepare'
+  | 'partner'
+
+export interface PrenatalEduActivityDetailView {
+  code: string
+  type: PrenatalEduActivityType
+  title: string
+  durationMin: number
+  steps: string[]
+  safetyNote: string
+  sourceName: string
+  coverImage?: string
+  aiPrompt: string
+  partnerFriendly: boolean
+  pregnancyWeek: number
+  theme: string
+  themeDescription: string
+  sourceUrl?: string
+}
+
+export function getPrenatalEduActivity(
+  code: string,
+): Promise<PrenatalEduActivityDetailView> {
+  return get<PrenatalEduActivityDetailView>(
+    `/prenatal/edu-activities/${encodeURIComponent(code)}`,
+  )
 }
 
 export function getPrenatalWeekDetail(

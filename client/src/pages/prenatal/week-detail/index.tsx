@@ -11,7 +11,10 @@ import {
 } from '../../../api/prenatal'
 import { useAppContext } from '../../../context/AppContext'
 import { FONT_SCALE_CLASS_MAP } from '../../../utils/font-scale'
-import { setAiPendingPrompt } from '../../../utils/tab-navigation-intent'
+import {
+  setAiPendingPrompt,
+  setEarlyEduTabIntent,
+} from '../../../utils/tab-navigation-intent'
 import styles from './index.module.scss'
 
 export default function PrenatalWeekDetailPage() {
@@ -63,6 +66,11 @@ export default function PrenatalWeekDetailPage() {
         void Taro.navigateTo({
           url: `/pages/prenatal/birth-transition/index?babyId=${id}`,
         })
+        return
+      }
+      if (action.type === 'prenatal_edu') {
+        setEarlyEduTabIntent({ tab: 'weekly' })
+        void Taro.switchTab({ url: '/pages/early-edu/index' })
       }
     },
     [babyId, detail?.babyId],

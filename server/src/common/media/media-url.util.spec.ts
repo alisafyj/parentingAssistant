@@ -7,13 +7,24 @@ import {
 describe('media-url.util', () => {
   const base = 'https://xiaoyouyuer.tos-cn-beijing.volces.com';
 
-  it('仅 /assets/content/ 拼接 CDN', () => {
+  it('games/foods 拼接 CDN', () => {
     expect(resolveMediaUrl('/assets/content/games/a/cover.png', base)).toBe(
       `${base}/assets/content/games/a/cover.png`,
     );
     expect(shouldResolveMediaPath('/assets/content/games/a/cover.png')).toBe(
       true,
     );
+    expect(
+      resolveMediaUrl(
+        '/assets/content/prenatal/edu/prenatal_edu_w28_music.png',
+        base,
+      ),
+    ).toBe('/assets/content/prenatal/edu/prenatal_edu_w28_music.png');
+    expect(
+      shouldResolveMediaPath(
+        '/assets/content/prenatal/edu/prenatal_edu_w28_music.png',
+      ),
+    ).toBe(false);
   });
 
   it('UI 静态图保持本地路径', () => {

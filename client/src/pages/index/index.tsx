@@ -77,6 +77,7 @@ export default function Index() {
                 onTodayActionClick={page.handleDueTodayActionClick}
                 onRefreshQuote={() => void page.handleRefreshQuote()}
                 onOpenWeekDetail={page.navigateWeekDetail}
+                onOpenPrenatalEdu={page.navigatePrenatalEdu}
               />
             </View>
           </ScrollView>

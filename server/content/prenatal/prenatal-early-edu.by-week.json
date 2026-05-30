@@ -1,11 +1,752 @@
 {
   "version": "prenatal-early-edu-v1",
-  "contentVersion": "edu-28-40",
+  "contentVersion": "edu-1-40",
   "defaultSourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
   "items": [
     {
+      "pregnancyWeek": 1,
+      "theme": "照顾好自己的身心",
+      "themeDescription": "本周主题：照顾好自己的身心。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w01_rest",
+          "title": "早孕期休息仪式 5 分钟",
+          "durationMin": 5,
+          "steps": [
+            "找安静角落坐下或侧卧，关闭刺眼屏幕",
+            "做三次缓慢深呼吸，呼气略长于吸气",
+            "告诉自己：此刻休息同样重要，不必赶进度"
+          ],
+          "safetyNote": "若剧烈腹痛、阴道出血等，请立即就医，勿仅依赖休息。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w01_rest.png",
+          "aiPrompt": "我想了解孕 1 周胎教活动「早孕期休息仪式 5 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 2,
+      "theme": "建立温和的孕期节奏",
+      "themeDescription": "本周主题：建立温和的孕期节奏。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w02_rhythm",
+          "title": "固定一件每日小仪式",
+          "durationMin": 4,
+          "steps": [
+            "选一件可重复的小事：喝一杯温水、伸展 2 分钟、听一首短曲",
+            "每天在同一时段完成即可，不必拉长",
+            "记录今天身体感受一个词（可选）"
+          ],
+          "safetyNote": "仪式以舒适为度；恶心、乏力严重时以减少负担为先。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w02_rhythm.png",
+          "aiPrompt": "我想了解孕 2 周胎教活动「固定一件每日小仪式」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 3,
+      "theme": "与伴侣保持温暖沟通",
+      "themeDescription": "本周主题：与伴侣保持温暖沟通。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w03_partner",
+          "title": "与伴侣分享今日感受",
+          "durationMin": 5,
+          "steps": [
+            "用 3 分钟告诉对方：今天身体或情绪上的一件事",
+            "可提出一个小需求，如「今晚我想早点睡」",
+            "对方只需倾听，不必给解决方案"
+          ],
+          "safetyNote": "沟通冲突时暂停，优先保证妈妈情绪稳定与休息。",
+          "type": "partner",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w03_partner.png",
+          "aiPrompt": "我想了解孕 3 周胎教活动「与伴侣分享今日感受」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": true
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 4,
+      "theme": "记录心情，不必完美",
+      "themeDescription": "本周主题：记录心情，不必完美。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w04_journal",
+          "title": "写三行心情笔记",
+          "durationMin": 5,
+          "steps": [
+            "笔记本写：今天身体感受 / 一件小事 / 一句想对自己说的话",
+            "写不完也没关系，一行也可以",
+            "写完后合上本子，做两次深呼吸"
+          ],
+          "safetyNote": "情绪持续低落或失眠加重，建议与产检医生沟通。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w04_journal.png",
+          "aiPrompt": "我想了解孕 4 周胎教活动「写三行心情笔记」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 5,
+      "theme": "用鼓励的话语陪伴自己",
+      "themeDescription": "本周主题：用鼓励的话语陪伴自己。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w05_affirm",
+          "title": "轻声对自己说鼓励话",
+          "durationMin": 3,
+          "steps": [
+            "选一句简短肯定语，如「我正在好好照顾自己」",
+            "用平常音量对自己重复 3 遍，不必大声",
+            "说完后休息片刻，喝几口温水"
+          ],
+          "safetyNote": "无需贴腹或刻意「对宝宝说」，以妈妈放松为主。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w05_affirm.png",
+          "aiPrompt": "我想了解孕 5 周胎教活动「轻声对自己说鼓励话」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 6,
+      "theme": "在休息中恢复精力",
+      "themeDescription": "本周主题：在休息中恢复精力。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w06_nap",
+          "title": "短时闭目养神",
+          "durationMin": 10,
+          "steps": [
+            "侧卧或半躺，设温和闹钟 10–15 分钟",
+            "闭眼放松肩颈，不必强迫自己入睡",
+            "醒来先缓慢坐起，再活动"
+          ],
+          "safetyNote": "头晕、心悸时先坐下休息，必要时咨询医生。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w06_nap.png",
+          "aiPrompt": "我想了解孕 6 周胎教活动「短时闭目养神」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 7,
+      "theme": "短时舒缓音乐",
+      "themeDescription": "本周主题：短时舒缓音乐。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w07_music",
+          "title": "听 3 分钟舒缓音乐",
+          "durationMin": 3,
+          "steps": [
+            "选择无突然强音的轻柔曲目",
+            "音量与日常说话相当，不必贴近腹部",
+            "专注呼吸，感到疲倦即可停止"
+          ],
+          "safetyNote": "避免戴耳机长时间高分贝；恶心时可暂停。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w07_music.png",
+          "aiPrompt": "我想了解孕 7 周胎教活动「听 3 分钟舒缓音乐」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 8,
+      "theme": "应对早孕不适，放慢脚步",
+      "themeDescription": "本周主题：应对早孕不适，放慢脚步。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w08_slow",
+          "title": "放慢进食与起身节奏",
+          "durationMin": 5,
+          "steps": [
+            "起床先在床边坐 30 秒再站立",
+            "少量多餐，避免空腹过久",
+            "今日减少一项非必要家务，把时间留给休息"
+          ],
+          "safetyNote": "频繁呕吐、无法进食进水，请按医嘱处理脱水风险。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w08_slow.png",
+          "aiPrompt": "我想了解孕 8 周胎教活动「放慢进食与起身节奏」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 9,
+      "theme": "午间补充精力",
+      "themeDescription": "本周主题：午间补充精力。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w09_midday",
+          "title": "午间放松 8 分钟",
+          "durationMin": 8,
+          "steps": [
+            "午饭后 30 分钟再躺下，避免立即平躺",
+            "闭眼听轻音乐或自然白噪音",
+            "双脚垫高更舒适，醒来缓慢活动"
+          ],
+          "safetyNote": "胃灼热明显时可半坐休息，遵医嘱用药。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w09_midday.png",
+          "aiPrompt": "我想了解孕 9 周胎教活动「午间放松 8 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 10,
+      "theme": "轻声朗读，安定情绪",
+      "themeDescription": "本周主题：轻声朗读，安定情绪。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w10_read",
+          "title": "朗读一页喜欢的文字",
+          "durationMin": 5,
+          "steps": [
+            "选诗歌、散文或育儿科普中的一小段",
+            "语速放慢，在安静环境朗读即可",
+            "读不完一页可只读两段"
+          ],
+          "safetyNote": "以妈妈眼睛舒适为前提，避免疲劳用眼。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w10_read.png",
+          "aiPrompt": "我想了解孕 10 周胎教活动「朗读一页喜欢的文字」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 11,
+      "theme": "家庭小事里的安全感",
+      "themeDescription": "本周主题：家庭小事里的安全感。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w11_family",
+          "title": "与家人分享一件小事",
+          "durationMin": 4,
+          "steps": [
+            "告诉伴侣或家人：今天想吃/想休息/需要陪伴的一项",
+            "也可一起整理一个角落，营造温馨环境",
+            "结束后互相道谢一句即可"
+          ],
+          "safetyNote": "避免争吵与尖锐噪音环境，情绪刺激过大时暂停。",
+          "type": "partner",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w11_family.png",
+          "aiPrompt": "我想了解孕 11 周胎教活动「与家人分享一件小事」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": true
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 12,
+      "theme": "肩颈与腰背放松",
+      "themeDescription": "本周主题：肩颈与腰背放松。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w12_stretch",
+          "title": "温和肩颈拉伸 4 分钟",
+          "durationMin": 4,
+          "steps": [
+            "坐姿，肩峰向后绕环 5 次，动作缓慢",
+            "颈部左右侧屈各停留 10 秒，不强行后仰",
+            "配合深呼吸，感到牵拉即可停止"
+          ],
+          "safetyNote": "禁止猛力扭转、倒立或压迫腹部动作。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w12_stretch.png",
+          "aiPrompt": "我想了解孕 12 周胎教活动「温和肩颈拉伸 4 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 13,
+      "theme": "哼唱熟悉的旋律",
+      "themeDescription": "本周主题：哼唱熟悉的旋律。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w13_hum",
+          "title": "哼唱熟悉小调 4 分钟",
+          "durationMin": 4,
+          "steps": [
+            "选一首你熟悉的儿歌或老歌哼唱",
+            "音量轻柔，节奏稳定即可",
+            "哼完休息，喝几口温水"
+          ],
+          "safetyNote": "不必刻意贴腹；喉咙不适时改做安静休息。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w13_hum.png",
+          "aiPrompt": "我想了解孕 13 周胎教活动「哼唱熟悉小调 4 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 14,
+      "theme": "写下期待，放下焦虑",
+      "themeDescription": "本周主题：写下期待，放下焦虑。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w14_hope",
+          "title": "写一句对未来的期待",
+          "durationMin": 5,
+          "steps": [
+            "写下希望宝宝出生后家庭里的一件小事",
+            "再写一句想送给自己的话",
+            "合上本子，做三次缓慢呼吸"
+          ],
+          "safetyNote": "焦虑持续影响睡眠与进食，请寻求专业支持或产检沟通。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w14_hope.png",
+          "aiPrompt": "我想了解孕 14 周胎教活动「写一句对未来的期待」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 15,
+      "theme": "为产检做轻量准备",
+      "themeDescription": "本周主题：为产检做轻量准备。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w15_prepare",
+          "title": "整理下次产检问题清单",
+          "durationMin": 5,
+          "steps": [
+            "列出 2–3 个想问医生的问题（症状、用药、运动等）",
+            "备好产检本与既往报告位置",
+            "与伴侣确认是否陪同及交通安排"
+          ],
+          "safetyNote": "本活动不能替代产检；异常症状请及时就医。",
+          "type": "prepare",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w15_prepare.png",
+          "aiPrompt": "我想了解孕 15 周胎教活动「整理下次产检问题清单」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 16,
+      "theme": "感受身体的新变化",
+      "themeDescription": "本周主题：感受身体的新变化。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w16_music",
+          "title": "固定一首安慰曲 4 分钟",
+          "durationMin": 4,
+          "steps": [
+            "选一首轻柔曲目，本周重复聆听 2 次",
+            "坐姿或侧卧，音量适中",
+            "留意自己是否更放松，不必记录效果"
+          ],
+          "safetyNote": "避免长时间高音量；不适时立即停止。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w16_music.png",
+          "aiPrompt": "我想了解孕 16 周胎教活动「固定一首安慰曲 4 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        },
+        {
+          "code": "prenatal_edu_w16_talk",
+          "title": "对宝宝轻声问候 2 分钟",
+          "durationMin": 2,
+          "steps": [
+            "用平稳语气说简短问候，如「你好呀」",
+            "每天一次即可，不必连续不停",
+            "以妈妈状态舒适为前提"
+          ],
+          "safetyNote": "早中期胎动个体差异大，勿因未感受到胎动而焦虑。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w16_talk.png",
+          "aiPrompt": "我想了解孕 16 周胎教活动「对宝宝轻声问候 2 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 17,
+      "theme": "稳定情绪的声音陪伴",
+      "themeDescription": "本周主题：稳定情绪的声音陪伴。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w17_read",
+          "title": "朗读短诗或故事开头",
+          "durationMin": 5,
+          "steps": [
+            "选 8–12 行文字朗读，语速放慢",
+            "可在安静傍晚进行",
+            "读完后休息，不必追求「宝宝是否听到」"
+          ],
+          "safetyNote": "朗读时避免憋气或过度用力发声。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w17_read.png",
+          "aiPrompt": "我想了解孕 17 周胎教活动「朗读短诗或故事开头」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 18,
+      "theme": "轻柔声音的日常陪伴",
+      "themeDescription": "本周主题：轻柔声音的日常陪伴。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w18_music",
+          "title": "日常背景轻音乐 5 分钟",
+          "durationMin": 5,
+          "steps": [
+            "做家务或休息时播放轻柔背景乐",
+            "音量低于电视新闻声",
+            "感到烦躁即可关掉，改安静休息"
+          ],
+          "safetyNote": "避免戴耳机贴腹；噪音环境不宜强行胎教。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w18_music.png",
+          "aiPrompt": "我想了解孕 18 周胎教活动「日常背景轻音乐 5 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        },
+        {
+          "code": "prenatal_edu_w18_breath",
+          "title": "配合音乐的慢呼吸",
+          "durationMin": 3,
+          "steps": [
+            "吸气 4 拍、呼气 6 拍，重复 5 轮",
+            "肩胸放松，不必屏气",
+            "头晕时改为自然呼吸"
+          ],
+          "safetyNote": "气短、胸闷请停止并咨询医生。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w18_breath.png",
+          "aiPrompt": "我想了解孕 18 周胎教活动「配合音乐的慢呼吸」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 19,
+      "theme": "伴侣参与的小仪式",
+      "themeDescription": "本周主题：伴侣参与的小仪式。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w19_partner",
+          "title": "伴侣 3 分钟陪伴说话",
+          "durationMin": 3,
+          "steps": [
+            "邀请伴侣用平稳声线分享今日一件小事",
+            "妈妈可闭眼倾听，手轻放腹部（可选）",
+            "结束后互相感谢，避免争论话题"
+          ],
+          "safetyNote": "腹部不适或宫缩感时停止触摸，优先休息。",
+          "type": "partner",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w19_partner.png",
+          "aiPrompt": "我想了解孕 19 周胎教活动「伴侣 3 分钟陪伴说话」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": true
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 20,
+      "theme": "半孕期的放松时光",
+      "themeDescription": "本周主题：半孕期的放松时光。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w20_breath",
+          "title": "半卧位腹式呼吸 5 分钟",
+          "durationMin": 5,
+          "steps": [
+            "半卧，一手胸一手腹，感受腹式呼吸",
+            "吸气腹部轻鼓，呼气缓慢放松",
+            "可闭眼，缓解腰背紧张"
+          ],
+          "safetyNote": "平卧头晕改左侧卧；不适时停止。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w20_breath.png",
+          "aiPrompt": "我想了解孕 20 周胎教活动「半卧位腹式呼吸 5 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        },
+        {
+          "code": "prenatal_edu_w20_music",
+          "title": "哼唱固定摇篮曲",
+          "durationMin": 4,
+          "steps": [
+            "哼唱本周固定的一首轻柔曲子",
+            "节奏稳定，不必唱完整首",
+            "完成后记录今日心情即可"
+          ],
+          "safetyNote": "音量适中，避免长时间高分贝。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w20_music.png",
+          "aiPrompt": "我想了解孕 20 周胎教活动「哼唱固定摇篮曲」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 21,
+      "theme": "朗读与自我安抚",
+      "themeDescription": "本周主题：朗读与自我安抚。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w21_read",
+          "title": "朗读喜欢的段落 5 分钟",
+          "durationMin": 5,
+          "steps": [
+            "选散文、童话或科普中的一段",
+            "语速放慢，关键词句可重复一遍",
+            "也可让伴侣代读，妈妈休息倾听"
+          ],
+          "safetyNote": "眼睛疲劳时改听音频或休息，勿勉强。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w21_read.png",
+          "aiPrompt": "我想了解孕 21 周胎教活动「朗读喜欢的段落 5 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 22,
+      "theme": "轻缓的腹部触摸",
+      "themeDescription": "本周主题：轻缓的腹部触摸。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w22_touch",
+          "title": "轻柔抚触 4 分钟",
+          "durationMin": 4,
+          "steps": [
+            "手掌轻放腹部，缓慢画小圈",
+            "力度以舒适为准，不按压",
+            "若感受到活动，可轻声问候一句"
+          ],
+          "safetyNote": "禁止拍打、快速揉搓；宫缩频繁时停止。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w22_touch.png",
+          "aiPrompt": "我想了解孕 22 周胎教活动「轻柔抚触 4 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        },
+        {
+          "code": "prenatal_edu_w22_talk",
+          "title": "胎动时简短回应",
+          "durationMin": 2,
+          "steps": [
+            "感受到活动时，用平稳语气说简短话",
+            "重复同一句话即可，不必拉长",
+            "活动减少或消失按产检要求就医"
+          ],
+          "safetyNote": "勿因追求「互动」而过度刺激腹部。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w22_talk.png",
+          "aiPrompt": "我想了解孕 22 周胎教活动「胎动时简短回应」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 23,
+      "theme": "熟悉声音的安心感",
+      "themeDescription": "本周主题：熟悉声音的安心感。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w23_music",
+          "title": "巩固一首熟悉曲目",
+          "durationMin": 5,
+          "steps": [
+            "继续播放孕 16 周以来固定的安慰曲",
+            "本周至少聆听 2 次，每次不超过 10 分钟",
+            "安静环境中进行，配合放松呼吸"
+          ],
+          "safetyNote": "避免整夜播放；不适时立即停止。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w23_music.png",
+          "aiPrompt": "我想了解孕 23 周胎教活动「巩固一首熟悉曲目」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 24,
+      "theme": "呼吸放松入门",
+      "themeDescription": "本周主题：呼吸放松入门。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w24_breath",
+          "title": "侧卧腹式呼吸 5 分钟",
+          "durationMin": 5,
+          "steps": [
+            "左侧卧，膝间夹枕更舒适",
+            "鼻吸口呼，呼气略长",
+            "关注肩颈放松，不追求深呼吸幅度"
+          ],
+          "safetyNote": "妊娠糖尿病或高血压请遵医嘱调整活动强度。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w24_breath.png",
+          "aiPrompt": "我想了解孕 24 周胎教活动「侧卧腹式呼吸 5 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 25,
+      "theme": "写给宝宝的一行字",
+      "themeDescription": "本周主题：写给宝宝的一行字。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w25_note",
+          "title": "写给宝宝的一句话",
+          "durationMin": 5,
+          "steps": [
+            "在本子上写一句想对宝宝说的话",
+            "可轻声读一遍，也可只写不读",
+            "不必分享他人，保存或撕掉均可"
+          ],
+          "safetyNote": "情绪起伏大时优先休息，必要时寻求支持。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w25_note.png",
+          "aiPrompt": "我想了解孕 25 周胎教活动「写给宝宝的一句话」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        },
+        {
+          "code": "prenatal_edu_w25_music",
+          "title": "读后听 3 分钟轻音乐",
+          "durationMin": 3,
+          "steps": [
+            "写完话后播放轻柔音乐",
+            "闭眼休息，自然呼吸",
+            "感到困倦可顺势小睡"
+          ],
+          "safetyNote": "避免戴耳机贴腹高音量播放。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w25_music.png",
+          "aiPrompt": "我想了解孕 25 周胎教活动「读后听 3 分钟轻音乐」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 26,
+      "theme": "家庭共同参与",
+      "themeDescription": "本周主题：家庭共同参与。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w26_partner",
+          "title": "伴侣低声说话 4 分钟",
+          "durationMin": 4,
+          "steps": [
+            "伴侣在旁用平稳声线说话或朗读",
+            "内容可为日常分享，避免争吵",
+            "妈妈以舒适姿势倾听即可"
+          ],
+          "safetyNote": "尖锐噪音、争吵环境不利于放松，请暂停。",
+          "type": "partner",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w26_partner.png",
+          "aiPrompt": "我想了解孕 26 周胎教活动「伴侣低声说话 4 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": true
+        }
+      ]
+    },
+    {
+      "pregnancyWeek": 27,
+      "theme": "晚间舒缓仪式",
+      "themeDescription": "本周主题：晚间舒缓仪式。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
+      "activities": [
+        {
+          "code": "prenatal_edu_w27_evening",
+          "title": "睡前舒缓三步",
+          "durationMin": 8,
+          "steps": [
+            "洗漱后做 3 轮慢呼吸",
+            "播放固定轻柔音乐 5 分钟",
+            "关灯前轻声说晚安，准备入睡"
+          ],
+          "safetyNote": "失眠持续请与产检医生讨论，勿自行用药。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w27_evening.png",
+          "aiPrompt": "我想了解孕 27 周胎教活动「睡前舒缓三步」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        },
+        {
+          "code": "prenatal_edu_w27_touch",
+          "title": "睡前轻抚腹部",
+          "durationMin": 3,
+          "steps": [
+            "侧卧，手掌轻放腹部 1–2 分钟",
+            "配合缓慢呼吸，不按压",
+            "不适或宫缩感时立即停止"
+          ],
+          "safetyNote": "以睡眠休息为优先，不必完成全部步骤。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w27_touch.png",
+          "aiPrompt": "我想了解孕 27 周胎教活动「睡前轻抚腹部」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
+        }
+      ]
+    },
+    {
       "pregnancyWeek": 28,
       "theme": "建立温和的声音节奏",
+      "themeDescription": "本周主题：建立温和的声音节奏。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w28_music",
@@ -16,7 +757,11 @@
             "音量保持在日常说话声以下，不必贴近腹部",
             "放松肩颈，自然呼吸，感到疲倦即可停止"
           ],
-          "safetyNote": "避免戴耳机贴腹播放或长时间高音量。"
+          "safetyNote": "避免戴耳机贴腹播放或长时间高音量。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w28_music.png",
+          "aiPrompt": "我想了解孕 28 周胎教活动「轻柔音乐 5 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w28_talk",
@@ -27,15 +772,20 @@
             "可重复同一句话，不必刻意拉长",
             "若胎动突然减少或消失，请按产检要求联系医生"
           ],
-          "safetyNote": "胎教以舒适为原则，勿因追求效果而过度刺激。"
+          "safetyNote": "胎教以舒适为原则，勿因追求效果而过度刺激。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w28_talk.png",
+          "aiPrompt": "我想了解孕 28 周胎教活动「胎动时轻声问候」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 29,
       "theme": "回应宝宝的活动时刻",
+      "themeDescription": "本周主题：回应宝宝的活动时刻。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w29_respond",
@@ -46,7 +796,11 @@
             "配合低声说话或哼唱，不必连续不停",
             "如不适或宫缩频繁，立即停止并休息"
           ],
-          "safetyNote": "避免用力按压或快速拍打腹部。"
+          "safetyNote": "避免用力按压或快速拍打腹部。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w29_respond.png",
+          "aiPrompt": "我想了解孕 29 周胎教活动「触摸与轻声回应 4 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w29_read",
@@ -57,15 +811,20 @@
             "语速放慢，在安静环境朗读即可",
             "也可让家人轮流读，保持轻松氛围"
           ],
-          "safetyNote": "无需固定时段，以妈妈状态良好为前提。"
+          "safetyNote": "无需固定时段，以妈妈状态良好为前提。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w29_read.png",
+          "aiPrompt": "我想了解孕 29 周胎教活动「朗读一小段短文」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 30,
       "theme": "亲子声音与放松",
+      "themeDescription": "本周主题：亲子声音与放松。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w30_breath",
@@ -76,7 +835,11 @@
             "吸气时感受腹部轻轻鼓起，呼气缓慢放松",
             "可闭眼配合轻柔音乐，缓解腰背紧张"
           ],
-          "safetyNote": "若头晕、气短，改为普通休息，必要时咨询医生。"
+          "safetyNote": "若头晕、气短，改为普通休息，必要时咨询医生。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w30_breath.png",
+          "aiPrompt": "我想了解孕 30 周胎教活动「腹式呼吸放松 5 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w30_partner",
@@ -87,7 +850,11 @@
             "内容可为日常分享，避免争吵或尖锐噪音",
             "结束后可记录今日胎动感受（非医疗记录）"
           ],
-          "safetyNote": "家庭氛围轻松即可，不必刻意“上课”。"
+          "safetyNote": "家庭氛围轻松即可，不必刻意“上课”。",
+          "type": "partner",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w30_partner.png",
+          "aiPrompt": "我想了解孕 30 周胎教活动「家人低声说话 3 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": true
         },
         {
           "code": "prenatal_edu_w30_music",
@@ -98,15 +865,20 @@
             "本周重复聆听 2–3 次，每次不超过 10 分钟",
             "出生后也可继续播放，帮助安抚（个体差异存在）"
           ],
-          "safetyNote": "音量适中，勿整夜持续高分贝播放。"
+          "safetyNote": "音量适中，勿整夜持续高分贝播放。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w30_music.png",
+          "aiPrompt": "我想了解孕 30 周胎教活动「固定一首摇篮曲」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 31,
       "theme": "稳定情绪的小仪式",
+      "themeDescription": "本周主题：稳定情绪的小仪式。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w31_journal",
@@ -117,7 +889,11 @@
             "可朗读一遍，不必分享他人",
             "记录日期，作为孕期纪念"
           ],
-          "safetyNote": "情绪起伏较大时，可暂停并寻求家人支持。"
+          "safetyNote": "情绪起伏较大时，可暂停并寻求家人支持。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w31_journal.png",
+          "aiPrompt": "我想了解孕 31 周胎教活动「写给宝宝的一句话」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w31_stretch",
@@ -128,15 +904,20 @@
             "每个动作保持呼吸 3–4 次，不憋气",
             "伸展后可在安静处静坐 2 分钟"
           ],
-          "safetyNote": "有早产风险或医嘱限制者，请遵医嘱减少活动。"
+          "safetyNote": "有早产风险或医嘱限制者，请遵医嘱减少活动。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w31_stretch.png",
+          "aiPrompt": "我想了解孕 31 周胎教活动「温和伸展配合呼吸」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 32,
       "theme": "待产前的安心陪伴",
+      "themeDescription": "本周主题：待产前的安心陪伴。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w32_bag",
@@ -147,7 +928,11 @@
             "保持动作轻缓，避免情绪焦虑时强行胎教",
             "整理完可休息，对照医院清单查漏补缺"
           ],
-          "safetyNote": "整理劳累时以休息为先，勿长时间站立。"
+          "safetyNote": "整理劳累时以休息为先，勿长时间站立。",
+          "type": "prepare",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w32_bag.png",
+          "aiPrompt": "我想了解孕 32 周胎教活动「待产包整理时的轻声陪伴」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w32_music",
@@ -158,15 +943,20 @@
             "侧卧或半躺，关注身体是否舒适",
             "若难以入睡也无需强求，闭目养神即可"
           ],
-          "safetyNote": "睡眠姿势请遵循医生与产检建议。"
+          "safetyNote": "睡眠姿势请遵循医生与产检建议。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w32_music.png",
+          "aiPrompt": "我想了解孕 32 周胎教活动「午间休息音乐」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 33,
       "theme": "家庭共同参与",
+      "themeDescription": "本周主题：家庭共同参与。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w33_partner",
@@ -177,7 +967,11 @@
             "话题可为期待与鼓励，避免紧张争论",
             "妈妈感到不适可随时叫停"
           ],
-          "safetyNote": "他人抚摸需征得妈妈同意，力度宜轻。"
+          "safetyNote": "他人抚摸需征得妈妈同意，力度宜轻。",
+          "type": "partner",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w33_partner.png",
+          "aiPrompt": "我想了解孕 33 周胎教活动「伴侣抚摸与说话 5 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": true
         },
         {
           "code": "prenatal_edu_w33_count",
@@ -188,15 +982,20 @@
             "仅作日常感受记录，不替代医生胎动计数要求",
             "若明显变少，请按产检指引联系医生"
           ],
-          "safetyNote": "本活动为放松观察，不能替代医疗评估。"
+          "safetyNote": "本活动为放松观察，不能替代医疗评估。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w33_count.png",
+          "aiPrompt": "我想了解孕 33 周胎教活动「安静感受胎动 10 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 34,
       "theme": "熟悉的声音与休息",
+      "themeDescription": "本周主题：熟悉的声音与休息。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w34_review",
@@ -207,7 +1006,11 @@
             "观察自己是否放松，不必观察“宝宝反应”",
             "可配合泡脚或热敷缓解下肢酸胀（注意温度）"
           ],
-          "safetyNote": "热敷腹部需避免高温，遵医嘱。"
+          "safetyNote": "热敷腹部需避免高温，遵医嘱。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w34_review.png",
+          "aiPrompt": "我想了解孕 34 周胎教活动「回顾常听的曲目」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w34_read",
@@ -218,15 +1021,20 @@
             "如洗澡、换尿布、安全睡眠环境等",
             "有疑问记录，产检或产后咨询专业人员"
           ],
-          "safetyNote": "科普阅读不能替代医护指导。"
+          "safetyNote": "科普阅读不能替代医护指导。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w34_read.png",
+          "aiPrompt": "我想了解孕 34 周胎教活动「新生儿护理科普阅读」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 35,
       "theme": "期待与放松并存",
+      "themeDescription": "本周主题：期待与放松并存。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w35_visualize",
@@ -237,7 +1045,11 @@
             "配合缓慢呼吸，避免紧张细节",
             "若焦虑加重，转为听音乐或与家人倾诉"
           ],
-          "safetyNote": "持续焦虑可寻求专业心理支持资源。"
+          "safetyNote": "持续焦虑可寻求专业心理支持资源。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w35_visualize.png",
+          "aiPrompt": "我想了解孕 35 周胎教活动「想象见面时刻 4 分钟」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w35_talk",
@@ -248,15 +1060,20 @@
             "语气平和，不必对着腹部高声喊叫",
             "可展示家人照片作为轻松话题"
           ],
-          "safetyNote": "保持环境安静，避免惊吓性噪音。"
+          "safetyNote": "保持环境安静，避免惊吓性噪音。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w35_talk.png",
+          "aiPrompt": "我想了解孕 35 周胎教活动「介绍家庭成员」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 36,
       "theme": "入盆周的安静陪伴",
+      "themeDescription": "本周主题：入盆周的安静陪伴。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w36_rest",
@@ -267,7 +1084,11 @@
             "播放低音量轻音乐，关注呼吸",
             "下肢可垫枕减轻压迫感"
           ],
-          "safetyNote": "出现规律腹痛、出血、破水请及时就医。"
+          "safetyNote": "出现规律腹痛、出血、破水请及时就医。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w36_rest.png",
+          "aiPrompt": "我想了解孕 36 周胎教活动「侧卧休息与轻音乐」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w36_route",
@@ -278,15 +1099,20 @@
             "不在驾驶时分心，仅作静态复习",
             "确认待产包与证件位置"
           ],
-          "safetyNote": "出行安全优先，勿疲劳驾车。"
+          "safetyNote": "出行安全优先，勿疲劳驾车。",
+          "type": "prepare",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w36_route.png",
+          "aiPrompt": "我想了解孕 36 周胎教活动「入院路线默念预习」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 37,
       "theme": "足月准备的温柔对话",
+      "themeDescription": "本周主题：足月准备的温柔对话。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w37_lullaby",
@@ -297,7 +1123,11 @@
             "不必追求音准，放松即可",
             "可录音留存，产后偶尔播放"
           ],
-          "safetyNote": "产后播放音量亦宜适中。"
+          "safetyNote": "产后播放音量亦宜适中。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w37_lullaby.png",
+          "aiPrompt": "我想了解孕 37 周胎教活动「哼唱固定旋律」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w37_feeding",
@@ -308,15 +1138,20 @@
             "记录个人疑问，产检时咨询",
             "与伴侣讨论产后支持分工"
           ],
-          "safetyNote": "具体喂养方案请遵医嘱与哺乳指导。"
+          "safetyNote": "具体喂养方案请遵医嘱与哺乳指导。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w37_feeding.png",
+          "aiPrompt": "我想了解孕 37 周胎教活动「喂养方式科普预习」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 38,
       "theme": "临产信号的心理预习",
+      "themeDescription": "本周主题：临产信号的心理预习。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w38_signs",
@@ -327,7 +1162,11 @@
             "记住何时需要联系医院（按产检告知）",
             "与伴侣确认夜间联系与出行方案"
           ],
-          "safetyNote": "出现紧急症状请立即就医，勿自行判断延误。"
+          "safetyNote": "出现紧急症状请立即就医，勿自行判断延误。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w38_signs.png",
+          "aiPrompt": "我想了解孕 38 周胎教活动「复习临产科普要点」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w38_calm",
@@ -338,15 +1177,20 @@
             "想象呼气带走紧张，不必憋气",
             "每天可练习 1–2 次，每次数分钟"
           ],
-          "safetyNote": "练习时如宫缩明显，请停止并咨询医生。"
+          "safetyNote": "练习时如宫缩明显，请停止并咨询医生。",
+          "type": "mindfulness",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w38_calm.png",
+          "aiPrompt": "我想了解孕 38 周胎教活动「平静呼吸练习」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 39,
       "theme": "迎接见面的倒数时光",
+      "themeDescription": "本周主题：迎接见面的倒数时光。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w39_voice",
@@ -357,7 +1201,11 @@
             "内容为期待与关爱，无需完美",
             "可留给产后播放，也可仅作纪念"
           ],
-          "safetyNote": "录制仅为家庭纪念，非医疗用途。"
+          "safetyNote": "录制仅为家庭纪念，非医疗用途。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w39_voice.png",
+          "aiPrompt": "我想了解孕 39 周胎教活动「录制一段问候语音」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w39_touch",
@@ -368,15 +1216,20 @@
             "感受宝宝活动，不过度解读",
             "疲倦时以睡眠休息为主"
           ],
-          "safetyNote": "睡眠充足比完成胎教更重要。"
+          "safetyNote": "睡眠充足比完成胎教更重要。",
+          "type": "interaction",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w39_touch.png",
+          "aiPrompt": "我想了解孕 39 周胎教活动「轻抚腹部休息」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     },
     {
       "pregnancyWeek": 40,
       "theme": "随时准备的安全陪伴",
+      "themeDescription": "本周主题：随时准备的安全陪伴。用几分钟完成一条即可，舒适为先、无需打卡。",
+      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
+      "reviewStatus": "approved",
       "activities": [
         {
           "code": "prenatal_edu_w40_ready",
@@ -387,7 +1240,11 @@
             "与家人再次确认联系人与交通",
             "保持手机畅通，减少远行"
           ],
-          "safetyNote": "超过预产期或胎动异常，按医嘱复诊。"
+          "safetyNote": "超过预产期或胎动异常，按医嘱复诊。",
+          "type": "prepare",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w40_ready.png",
+          "aiPrompt": "我想了解孕 40 周胎教活动「待产状态自检（非医疗）」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w40_music",
@@ -398,7 +1255,11 @@
             "在舒适姿势下放松即可",
             "随时准备好联系医院，不必焦虑"
           ],
-          "safetyNote": "胎教不能促进分娩，异常情况请就医。"
+          "safetyNote": "胎教不能促进分娩，异常情况请就医。",
+          "type": "music",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w40_music.png",
+          "aiPrompt": "我想了解孕 40 周胎教活动「最后一周轻柔音乐」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         },
         {
           "code": "prenatal_edu_w40_words",
@@ -409,11 +1270,13 @@
             "语气温柔，给自己积极暗示",
             "完成后安心休息，保存体力"
           ],
-          "safetyNote": "以身体信号为准，不适时停止一切胎教活动。"
+          "safetyNote": "以身体信号为准，不适时停止一切胎教活动。",
+          "type": "language",
+          "coverImage": "/assets/content/prenatal/edu/prenatal_edu_w40_words.png",
+          "aiPrompt": "我想了解孕 40 周胎教活动「出生后的第一句期待」的做法与安全注意事项，请给科普参考。",
+          "partnerFriendly": false
         }
-      ],
-      "sourceName": "ACOG / NHS / WHO 公开资料改写 · 胎教科普",
-      "reviewStatus": "approved"
+      ]
     }
   ]
 }

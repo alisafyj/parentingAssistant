@@ -1,5 +1,5 @@
 /**
- * 静态资源 CDN URL 解析：仅 /assets/content/ 走 CDN，其余 /assets/ 使用本地包内路径。
+ * 静态资源 CDN URL 解析：仅 games/foods 走 CDN，其余 /assets/ 使用本地包内路径。
  */
 import { CDN_ASSET_PREFIXES } from './media-url.constants'
 

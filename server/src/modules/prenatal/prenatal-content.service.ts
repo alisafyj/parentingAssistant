@@ -12,16 +12,22 @@ import type {
 } from './prenatal-early-edu.types';
 import {
   assertApprovedEduWeekItem,
+  buildDefaultEduAiPrompt,
   toPrenatalEduPlanView,
 } from './prenatal-early-edu.util';
+import type {
+  PrenatalEduActivityDetailView,
+  PrenatalEduSummaryView,
+} from './prenatal-early-edu.types';
 import type { PrenatalWeekItemRaw } from './prenatal-week.types';
 import {
   assertApprovedWeekItem,
   toPrenatalWeekDetailView,
 } from './prenatal-week-content.util';
 
-/** 正式胎教内容包起始孕周（与 prenatal-early-edu.by-week.json 一致） */
-const PRENATAL_EDU_START_WEEK = 28;
+/** 胎教内容包覆盖孕 1–40 周（见 prenatal-early-edu.by-week.json） */
+const PRENATAL_EDU_MIN_WEEK = 1;
+const PRENATAL_EDU_MAX_WEEK = 40;
 
 export type PrenatalWeekItem = PrenatalWeekItemRaw;
 
@@ -87,13 +93,9 @@ export class PrenatalContentService {
     return toPrenatalWeekDetailView(babyId, item);
   }
 
-  /** 早教 Tab 胎教计划（只读展示，无打卡）；28–40 周读内容包，更早孕周返回引导态 */
+  /** 早教 Tab 胎教计划（只读展示，无打卡）；1–40 周读内容包 */
   getPrenatalEduPlan(pregnancyWeek: number): PrenatalEduPlanView {
     const week = PrenatalContentService.clampPregnancyWeek(pregnancyWeek);
-
-    if (week < PRENATAL_EDU_START_WEEK) {
-      return PrenatalContentService.buildBeforeEduStartPlan(week);
-    }
 
     const eduItem = this.findEduWeekRaw(week);
     if (eduItem) {
@@ -106,6 +108,59 @@ export class PrenatalContentService {
     }
 
     return PrenatalContentService.buildFallbackEduPlan(week);
+  }
+
+  getPrenatalEduSummary(pregnancyWeek: number): PrenatalEduSummaryView {
+    const plan = this.getPrenatalEduPlan(pregnancyWeek);
+    return {
+      pregnancyWeek: plan.pregnancyWeek,
+      theme: plan.theme,
+      themeDescription: plan.themeDescription,
+      activityCount: plan.activities.length,
+    };
+  }
+
+  getPrenatalEduActivityByCode(code: string): PrenatalEduActivityDetailView {
+    const normalized = code.trim();
+    if (!normalized) {
+      throw new Error('胎教活动 code 不能为空');
+    }
+
+    for (const weekItem of this.loadEduWeeks()) {
+      const raw = weekItem.activities.find((row) => row.code === normalized);
+      if (!raw) {
+        continue;
+      }
+      const plan = toPrenatalEduPlanView(weekItem);
+      const activity = plan.activities.find((row) => row.code === normalized);
+      if (!activity) {
+        continue;
+      }
+      return {
+        ...activity,
+        pregnancyWeek: plan.pregnancyWeek,
+        theme: plan.theme,
+        themeDescription: plan.themeDescription,
+        sourceUrl: weekItem.sourceUrl,
+      };
+    }
+
+    const introMatch = normalized.match(/^prenatal_edu_w(\d+)_intro$/);
+    if (introMatch) {
+      const week = Number(introMatch[1]);
+      const plan = this.getPrenatalEduPlan(week);
+      const activity = plan.activities.find((row) => row.code === normalized);
+      if (activity) {
+        return {
+          ...activity,
+          pregnancyWeek: plan.pregnancyWeek,
+          theme: plan.theme,
+          themeDescription: plan.themeDescription,
+        };
+      }
+    }
+
+    throw new Error(`未找到胎教活动：${normalized}`);
   }
 
   getWeekConcerns(pregnancyWeek: number): {
@@ -211,44 +266,29 @@ export class PrenatalContentService {
 
   private static clampPregnancyWeek(week: number): number {
     if (!Number.isFinite(week)) {
-      return PRENATAL_EDU_START_WEEK;
+      return 20;
     }
-    return Math.min(40, Math.max(1, Math.floor(week)));
+    return Math.min(
+      PRENATAL_EDU_MAX_WEEK,
+      Math.max(PRENATAL_EDU_MIN_WEEK, Math.floor(week)),
+    );
   }
 
-  /** 孕 28 周前：引导等待正式胎教内容包 */
-  private static buildBeforeEduStartPlan(pregnancyWeek: number): PrenatalEduPlanView {
-    const sourceName = 'ACOG / NHS / WHO 公开资料改写';
-    return {
-      pregnancyWeek,
-      theme: '孕 28 周起可开始规律胎教',
-      activities: [
-        {
-          code: `prenatal_edu_w${pregnancyWeek}_intro`,
-          title: '了解胎教基本原则',
-          durationMin: 5,
-          steps: [
-            '胎教以妈妈放松舒适为前提，不必追求时长',
-            '避免强噪音、长时间高音量贴近腹部',
-            '孕 28 周起将为你推荐每周差异化胎教活动',
-          ],
-          safetyNote: '如有不适请停止；胎动异常请按产检要求就医。',
-          sourceName,
-        },
-      ],
-    };
-  }
-
-  /** 内容包缺失或未审核时的兜底（与旧版行为接近） */
+  /** 内容包缺失或未审核时的兜底 */
   private static buildFallbackEduPlan(pregnancyWeek: number): PrenatalEduPlanView {
     const sourceName = 'ACOG / NHS / WHO 公开资料改写';
+    const theme = `第 ${pregnancyWeek} 周 · 温柔陪伴的胎教时光`;
+    const musicTitle = '轻柔音乐 5 分钟';
+    const talkTitle = '与宝宝轻声说话';
     return {
       pregnancyWeek,
-      theme: `第 ${pregnancyWeek} 周 · 温柔陪伴的胎教时光`,
+      theme,
+      themeDescription: `本周主题：${theme}。以下为放松身心的轻量陪伴活动，无需打卡。`,
       activities: [
         {
           code: `prenatal_edu_w${pregnancyWeek}_music`,
-          title: '轻柔音乐 5 分钟',
+          type: 'music',
+          title: musicTitle,
           durationMin: 5,
           steps: [
             '选择舒缓、音量适中的音乐',
@@ -257,10 +297,13 @@ export class PrenatalContentService {
           ],
           safetyNote: '避免长时间高音量贴近腹部。',
           sourceName,
+          aiPrompt: buildDefaultEduAiPrompt(pregnancyWeek, musicTitle),
+          partnerFriendly: false,
         },
         {
           code: `prenatal_edu_w${pregnancyWeek}_talk`,
-          title: '与宝宝轻声说话',
+          type: 'language',
+          title: talkTitle,
           durationMin: 3,
           steps: [
             '放慢语速，用温和语气朗读或哼唱',
@@ -269,6 +312,8 @@ export class PrenatalContentService {
           ],
           safetyNote: '胎教以放松舒适为原则，切忌过度刺激。',
           sourceName,
+          aiPrompt: buildDefaultEduAiPrompt(pregnancyWeek, talkTitle),
+          partnerFriendly: false,
         },
       ],
     };

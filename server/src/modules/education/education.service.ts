@@ -15,6 +15,8 @@ import {
 import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
+import { resolveBabyProfileMode } from '../baby/baby-profile.util';
+import { BabyProfileMode } from '../baby/enums/baby-profile-mode.enum';
 import { PrenatalContentService } from '../prenatal/prenatal-content.service';
 import { RedisService } from '../redis/redis.service';
 import { resolveWeekTheme } from './config/week-theme.config';
@@ -102,13 +104,18 @@ export interface WeeklyPlanView {
   prenatalPlan?: {
     pregnancyWeek: number;
     theme: string;
+    themeDescription: string;
     activities: Array<{
       code: string;
+      type: string;
       title: string;
       durationMin: number;
       steps: string[];
       safetyNote: string;
       sourceName: string;
+      aiPrompt: string;
+      partnerFriendly: boolean;
+      coverImage?: string;
     }>;
   };
 }
@@ -181,11 +188,28 @@ export class EducationService {
     query: WeeklyPlanQueryDto,
   ): Promise<WeeklyPlanView> {
     const baby = await this.resolveBaby(userId, query.babyId);
-    if (!baby.birthDate) {
-      return this.buildDueWeeklyPlanView(baby);
+    const profileMode = resolveBabyProfileMode(baby);
+    if (profileMode === BabyProfileMode.DUE) {
+      const status = computeDueDateStatus(baby.expectedDate!);
+      const pregnancyWeek = status.pregnancyWeek ?? 20;
+      const cacheKey = EducationService.dueWeeklyPlanCacheKey(
+        baby.id,
+        pregnancyWeek,
+      );
+      const cached = await this.redis.get(cacheKey);
+      if (cached) {
+        try {
+          return JSON.parse(cached) as WeeklyPlanView;
+        } catch {
+          await this.redis.del(cacheKey);
+        }
+      }
+      const view = this.buildDueWeeklyPlanView(baby);
+      await this.redis.setex(cacheKey, 300, JSON.stringify(view));
+      return view;
     }
 
-    const weekAge = computeWeekAge(baby.birthDate);
+    const weekAge = computeWeekAge(baby.birthDate!);
     const cacheKey = EducationService.weeklyPlanCacheKey(
       baby.id,
       weekAge.weekNumber,
@@ -557,8 +581,7 @@ export class EducationService {
       week: {
         weekNumber: pregnancyWeek,
         themeTitle: prenatalPlan.theme,
-        themeDescription:
-          '以下为胎教阅读建议，无需打卡；如有不适请立即停止并咨询医生。',
+        themeDescription: prenatalPlan.themeDescription,
       },
       skillProgress: ALL_GAME_MODULES.map((module) => ({
         module,
@@ -703,6 +726,13 @@ export class EducationService {
 
   private static weeklyPlanCacheKey(babyId: string, weekNumber: number): string {
     return `baby:${babyId}:weekly_plan:v2:${weekNumber}`;
+  }
+
+  private static dueWeeklyPlanCacheKey(
+    babyId: string,
+    pregnancyWeek: number,
+  ): string {
+    return `baby:${babyId}:weekly_plan:due:w${pregnancyWeek}`;
   }
 
   private static buildAgeLabel(daysSinceBirth: number): string {

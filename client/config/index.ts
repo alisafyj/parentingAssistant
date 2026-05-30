@@ -64,6 +64,11 @@ export default defineConfig<'vite'>(async (merge) => {
           from: 'src/assets/earlyEdu/',
           to: 'assets/earlyEdu/',
         },
+        /** 胎教活动封面（未上 CDN 前走包内；上 CDN 后可改 media-url.constants） */
+        {
+          from: 'src/assets/content/prenatal/',
+          to: 'assets/content/prenatal/',
+        },
         {
           from: 'src/assets/ai_assistant_guest_mode_illustration.png',
           to: 'assets/ai_assistant_guest_mode_illustration.png',

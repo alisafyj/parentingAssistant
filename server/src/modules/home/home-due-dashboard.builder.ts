@@ -47,6 +47,7 @@ export interface HomeDueDashboardView {
   };
   dueNav: DueWeekNavItem[];
   prenatalCards: DueDashboardPrenatalBundle['prenatalCards'];
+  prenatalEduSummary: DueDashboardPrenatalBundle['prenatalEduSummary'];
   todayActions: DueTodayAction[];
   birthTransition?: BirthTransitionCard;
   hospitalBagSummary: DueDashboardPrenatalBundle['hospitalBagSummary'];
@@ -175,6 +176,7 @@ export function assembleDueHomeDashboard(
     },
     dueNav: buildDueWeekNav(weekForContent, status.pregnancyWeek),
     prenatalCards: prenatalBundle.prenatalCards,
+    prenatalEduSummary: prenatalBundle.prenatalEduSummary,
     todayActions: buildDueTodayActions(status, prenatalBundle.hospitalBagSummary),
     birthTransition: buildBirthTransitionCard(status),
     hospitalBagSummary: prenatalBundle.hospitalBagSummary,

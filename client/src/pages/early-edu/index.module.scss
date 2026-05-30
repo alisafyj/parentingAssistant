@@ -19,6 +19,22 @@
   flex-shrink: 0;
 }
 
+.heroWrap {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tabHeroBg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 236rpx;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .guestHeaderTitle {
   display: block;
   font-size: 48rpx;
@@ -89,6 +105,31 @@
 .tabContent {
   padding-bottom: calc(24rpx + var(--custom-tab-bar-offset));
   box-sizing: border-box;
+}
+
+.tabPane {
+  display: block;
+}
+
+.tabPaneHidden {
+  display: none;
+}
+
+.prenatalRefreshHint {
+  display: block;
+  margin: 0 8rpx 16rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #b0a9a8;
+}
+
+.legalNote {
+  display: block;
+  margin: 32rpx 8rpx 16rpx;
+  text-align: center;
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: #b0a9a8;
 }
 
 .guestPanel,
@@ -163,19 +204,90 @@
   font-size: 24rpx;
 }
 
+.prenatalFavSection {
+  margin-bottom: 24rpx;
+}
+
+.prenatalFavHint {
+  display: block;
+  margin: -8rpx 4rpx 16rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: #9a8f8a;
+}
+
 .prenatalEduCard {
+  display: flex;
+  gap: 20rpx;
   margin: 0 4rpx 20rpx;
-  padding: 28rpx;
+  padding: 20rpx;
   border-radius: 24rpx;
   background: #fff;
   box-shadow: 0 12rpx 30rpx rgba(31, 35, 45, 0.06);
 }
 
+.prenatalEduCover {
+  width: 128rpx;
+  height: 128rpx;
+  flex-shrink: 0;
+  border-radius: 18rpx;
+  overflow: hidden;
+  background: #fff5f0;
+}
+
+.prenatalEduCoverImage {
+  width: 100%;
+  height: 100%;
+}
+
+.prenatalEduCoverFallback {
+  width: 100%;
+  height: 100%;
+}
+
+.prenatalEduCardBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.prenatalEduCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
 .prenatalEduTitle {
-  display: block;
-  font-size: 32rpx;
+  flex: 1;
+  font-size: 30rpx;
   font-weight: 700;
   color: #2a2f3a;
+  line-height: 1.35;
+}
+
+.prenatalEduCardActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.prenatalEduTypeTag {
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  background: #fff3ee;
+  color: #c97b63;
+  font-size: 20rpx;
+}
+
+.prenatalEduFavoriteBtn {
+  padding: 4rpx 8rpx;
+}
+
+.prenatalEduFavoriteIcon {
+  font-size: 36rpx;
+  color: #e8a84a;
+  line-height: 1;
 }
 
 .prenatalEduMeta {

@@ -25,6 +25,11 @@ import { PrenatalService } from './prenatal.service';
 export class PrenatalController {
   constructor(private readonly prenatalService: PrenatalService) {}
 
+  @Get('edu-activities/:code')
+  getEduActivity(@Param('code') code: string) {
+    return this.prenatalService.getEduActivityByCode(code);
+  }
+
   @Get('weeks/:week')
   getWeek(
     @CurrentUser() user: AuthUser,

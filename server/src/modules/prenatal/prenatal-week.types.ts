@@ -10,7 +10,8 @@ export interface PrenatalWeekSection {
 export type PrenatalWeekRelatedActionType =
   | 'hospital_bag'
   | 'ai'
-  | 'birth_transition';
+  | 'birth_transition'
+  | 'prenatal_edu';
 
 export interface PrenatalWeekRelatedAction {
   type: PrenatalWeekRelatedActionType;

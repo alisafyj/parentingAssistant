@@ -1,8 +1,9 @@
 flowchart TD
     A[用户进入早教 TAB] --> B{宝宝档案模式}
-    B -- 预产期 due --> P1[GET weekly-plan 返回 mode=due + prenatalPlan]
-    P1 --> P2[Tab1 本周胎教只读 / Tab2 游戏库预习 / Tab3 我的计划空态]
-    P2 --> P3[禁止 join / interact / 我的计划写入]
+    B -- 预产期 due --> P1[GET weekly-plan 返回 mode=due + prenatalPlan 1-40周]
+    P1 --> P2[Tab1 本周胎教 Chip筛选+只读 / Tab2 出生后预习]
+    P2 --> P3[禁止 join / interact / 计划写入]
+    P2 --> P4[详情 GET /prenatal/edu-activities/:code]
     B -- 已出生 born --> C0[计算宝宝当前周龄]
     C0 --> C{"Redis是否有本周计划缓存?<br/>baby:{bid}:weekly_plan:{week}"}
     C -- 是 --> I[返回计划列表+简化进度]

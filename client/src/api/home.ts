@@ -94,6 +94,12 @@ export interface DueHomeDashboard {
     motherChange: PrenatalCard
     prepareTask: PrenatalCard
   }
+  prenatalEduSummary: {
+    pregnancyWeek: number
+    theme: string
+    themeDescription: string
+    activityCount: number
+  }
   todayActions: Array<{
     id: string
     type: DueTodayActionType

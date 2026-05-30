@@ -4,7 +4,7 @@ import { mediaUrl, setMediaCdnBaseUrl } from './media-url'
 describe('mediaUrl', () => {
   const cdn = 'https://xiaoyouyuer.tos-cn-beijing.volces.com'
 
-  it('仅 /assets/content/ 拼接 CDN 前缀', () => {
+  it('games/foods 拼接 CDN 前缀', () => {
     setMediaCdnBaseUrl(cdn)
     expect(mediaUrl('/assets/content/games/yuyanqimeng/lang_action_word_w024_w052.jpg')).toBe(
       `${cdn}/assets/content/games/yuyanqimeng/lang_action_word_w024_w052.jpg`,
@@ -14,6 +14,13 @@ describe('mediaUrl', () => {
     )
     expect(mediaUrl('/assets/content/foods/dairy/food_cheese_soft.jpg')).toBe(
       `${cdn}/assets/content/foods/dairy/food_cheese_soft.jpg`,
+    )
+  })
+
+  it('胎教封面走包内路径，避免 CDN 未上传 404', () => {
+    setMediaCdnBaseUrl(cdn)
+    expect(mediaUrl('/assets/content/prenatal/edu/prenatal_edu_w28_music.png')).toBe(
+      '/assets/content/prenatal/edu/prenatal_edu_w28_music.png',
     )
   })
 

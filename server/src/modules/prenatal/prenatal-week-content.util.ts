@@ -32,6 +32,7 @@ export function buildDefaultRelatedActions(
     return item.relatedActions;
   }
   return [
+    { type: 'prenatal_edu', label: '本周胎教' },
     { type: 'hospital_bag', label: '查看待产包' },
     {
       type: 'ai',

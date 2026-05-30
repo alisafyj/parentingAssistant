@@ -12,6 +12,7 @@ export interface DueHomeContentCardsProps {
   onTodayActionClick: (type: DueTodayActionType) => void
   onRefreshQuote: () => void
   onOpenWeekDetail: () => void
+  onOpenPrenatalEdu: () => void
 }
 
 export function DueHomeContentCards({
@@ -19,6 +20,7 @@ export function DueHomeContentCards({
   onTodayActionClick,
   onRefreshQuote,
   onOpenWeekDetail,
+  onOpenPrenatalEdu,
 }: DueHomeContentCardsProps) {
   const comfortLine = useMemo(
     () => resolveDueComfortLine(dashboard),
@@ -60,6 +62,24 @@ export function DueHomeContentCards({
           </View>
         </View>
       ) : null}
+
+      <View className={styles.dueMainCard}>
+        <View className={styles.dueCardIconWrap}>
+          <Text className={styles.dueCardIcon}>🎵</Text>
+        </View>
+        <View className={styles.dueCardBody}>
+          <Text className={styles.dueCardTitle}>
+            本周胎教 · 孕 {dashboard.prenatalEduSummary.pregnancyWeek} 周
+          </Text>
+          <Text className={styles.dueCardText}>{dashboard.prenatalEduSummary.theme}</Text>
+          <Text className={styles.dueCardHint}>
+            {dashboard.prenatalEduSummary.activityCount} 条活动可参考 · 无需打卡
+          </Text>
+          <Text className={styles.dueActionLink} onClick={onOpenPrenatalEdu}>
+            去看本周胎教 ›
+          </Text>
+        </View>
+      </View>
 
       {cards.map((card, index) => (
         <View key={card.title} className={styles.dueMainCard}>

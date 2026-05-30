@@ -1,0 +1,16 @@
+{
+  "version": "prenatal-edu-cover-v1",
+  "styleBase": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实摄影。孕期胎教活动列表封面，1:1 方图主体居中，干净浅色背景，无文字、无 Logo、无水印。",
+  "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、恐怖或惊悚元素",
+  "prompts": [
+    {
+      "code": "prenatal_edu_w28_music",
+      "title": "轻柔音乐 5 分钟",
+      "type": "music",
+      "pregnancyWeek": 28,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w28_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w28_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：准妈妈在客厅沙发舒适侧卧休息，身旁有小型蓝牙音箱，飘出几条柔和音符与浅色声波弧线，音量示意轻柔（非贴腹、非耳机），暖米色与淡粉配色。活动主题「轻柔音乐 5 分钟」——孕期温和胎教，放松肩颈、自然呼吸。构图 1:1 方图，人物中景侧身，面部简约可爱不过分写实，无文字无 Logo。"
+    }
+  ]
+}

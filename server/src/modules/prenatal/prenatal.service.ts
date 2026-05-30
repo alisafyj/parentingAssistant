@@ -58,6 +58,12 @@ export interface DueDashboardPrenatalBundle {
     motherChange: PrenatalCardView;
     prepareTask: PrenatalCardView;
   };
+  prenatalEduSummary: {
+    pregnancyWeek: number;
+    theme: string;
+    themeDescription: string;
+    activityCount: number;
+  };
   hospitalBagSummary: {
     total: number;
     checked: number;
@@ -140,10 +146,13 @@ export class PrenatalService {
   async buildDueDashboardBundle(
     babyId: string,
     userId: string,
-    pregnancyWeek: number | null,
+    /** 首页当前浏览孕周（与孕周导航选中一致） */
+    contentPregnancyWeek: number | null,
   ): Promise<DueDashboardPrenatalBundle> {
-    const weekItem = this.content.getWeekContentOrFallback(pregnancyWeek);
+    const week = PrenatalService.clampDashboardWeek(contentPregnancyWeek);
+    const weekItem = this.content.getWeekContentOrFallback(week);
     const bag = await this.buildHospitalBagView(babyId, userId);
+    const prenatalEduSummary = this.content.getPrenatalEduSummary(week);
 
     return {
       prenatalCards: {
@@ -151,8 +160,24 @@ export class PrenatalService {
         motherChange: PrenatalService.toCard('妈妈本周', weekItem.motherChange, weekItem.sourceName),
         prepareTask: PrenatalService.toCard('本周准备', weekItem.prepareTask, weekItem.sourceName),
       },
+      prenatalEduSummary,
       hospitalBagSummary: bag.summary,
     };
+  }
+
+  getEduActivityByCode(code: string) {
+    try {
+      return this.content.getPrenatalEduActivityByCode(code);
+    } catch {
+      throw new BusinessException(404, '胎教活动不存在');
+    }
+  }
+
+  private static clampDashboardWeek(week: number | null): number {
+    if (week == null || !Number.isFinite(week)) {
+      return 20;
+    }
+    return Math.min(40, Math.max(1, Math.floor(week)));
   }
 
   private async buildHospitalBagView(

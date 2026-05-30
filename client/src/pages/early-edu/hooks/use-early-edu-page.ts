@@ -25,6 +25,11 @@ import { guessAgeRangeKey, resolveAgeRange } from '../utils/age-range'
 import { buildWeekCalendarDays, toYmd } from '../utils/week-calendar'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
 import { consumeEarlyEduTabIntent } from '../../../utils/tab-navigation-intent'
+import {
+  clearWeeklyPlanCache,
+  readWeeklyPlanCache,
+  writeWeeklyPlanCache,
+} from '../utils/weekly-plan-cache'
 
 export interface UseEarlyEduPageResult {
   profileMode: BabyProfileMode
@@ -63,16 +68,22 @@ function syncBabyFromWeeklyPlan(
   setCurrentBaby: ReturnType<typeof useAppContext>['setCurrentBaby'],
 ): void {
   const mode = data.mode === 'due' ? 'due' : 'born'
-  setCurrentBaby({
-    id: data.baby.id,
-    name: data.baby.name,
-    gender: data.baby.gender,
-    profileMode: mode,
-    weekNumber: data.baby.weekNumber,
-    dayInWeek: data.baby.dayInWeek,
-    daysSinceBirth: data.baby.daysSinceBirth,
-    dueAgeLabel: mode === 'due' ? data.baby.ageLabel : undefined,
-    pregnancyWeek: mode === 'due' ? data.baby.weekNumber : undefined,
+  setCurrentBaby((prev) => {
+    // 避免周计划误返回出生后数据时，把首页已确认的预产期档案覆盖掉
+    if (prev?.profileMode === 'due' && mode === 'born') {
+      return prev
+    }
+    return {
+      id: data.baby.id,
+      name: data.baby.name,
+      gender: data.baby.gender,
+      profileMode: mode,
+      weekNumber: data.baby.weekNumber,
+      dayInWeek: data.baby.dayInWeek,
+      daysSinceBirth: data.baby.daysSinceBirth,
+      dueAgeLabel: mode === 'due' ? data.baby.ageLabel : undefined,
+      pregnancyWeek: mode === 'due' ? data.baby.weekNumber : undefined,
+    }
   })
 }
 
@@ -100,17 +111,35 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   const [feedbackPlan, setFeedbackPlan] = useState<PlanItemView | null>(null)
   const [myPlanSelectedDate, setMyPlanSelectedDate] = useState(() => toYmd(new Date()))
   const loadGenerationRef = useRef(0)
+  const prevBabyIdRef = useRef<string | undefined>(undefined)
+  const libraryLoadedRef = useRef(false)
+  const skipNextDidShowLoadRef = useRef(false)
+  const lastWeeklyLoadAtRef = useRef(0)
 
   const babyId = currentBaby?.id
 
+  const applyWeeklyPlan = useCallback(
+    (plan: WeeklyPlanView) => {
+      setWeeklyPlan(plan)
+      if (babyId) {
+        writeWeeklyPlanCache(babyId, plan)
+      }
+    },
+    [babyId],
+  )
+
+  /** 预产期以档案为准，避免周计划接口慢返回 born 时误显「游戏库/我的计划」 */
   const profileMode: BabyProfileMode = useMemo(() => {
+    if (currentBaby?.profileMode === 'due') {
+      return 'due'
+    }
     if (weeklyPlan?.mode === 'due') {
       return 'due'
     }
-    if (weeklyPlan?.mode === 'born') {
+    if (weeklyPlan?.mode === 'born' || currentBaby?.profileMode === 'born') {
       return 'born'
     }
-    return currentBaby?.profileMode ?? 'born'
+    return 'born'
   }, [currentBaby?.profileMode, weeklyPlan?.mode])
 
   const myPlanCalendarDays = useMemo(
@@ -128,16 +157,38 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     setDetail(null)
     setFeedbackPlan(null)
     setActiveTab('weekly')
+    libraryLoadedRef.current = false
   }, [])
 
   useEffect(() => {
-    resetEduState()
     if (currentBaby?.profileMode === 'due') {
       setSelectedAgeKey('0-3')
     } else {
       setSelectedAgeKey(guessAgeRangeKey(currentBaby?.daysSinceBirth))
     }
-  }, [babyId, currentBaby?.daysSinceBirth, currentBaby?.profileMode, resetEduState])
+  }, [currentBaby?.daysSinceBirth, currentBaby?.profileMode])
+
+  useEffect(() => {
+    if (!babyId) {
+      prevBabyIdRef.current = undefined
+      resetEduState()
+      return
+    }
+    if (prevBabyIdRef.current === babyId) {
+      return
+    }
+    prevBabyIdRef.current = babyId
+    loadGenerationRef.current += 1
+    libraryLoadedRef.current = false
+    const cached = readWeeklyPlanCache(babyId)
+    setWeeklyPlan(cached)
+    setLibraryGames([])
+    setLibraryPreviewNotice(null)
+    setMyPlanItems([])
+    setMyPlanDueEmpty(null)
+    setDetail(null)
+    setFeedbackPlan(null)
+  }, [babyId, resetEduState])
 
   const decoratedLibraryGames = useMemo(() => {
     if (profileMode === 'due') {
@@ -183,81 +234,171 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     return data
   }, [myPlanSelectedDate])
 
-  const loadAll = useCallback(async () => {
-    if (isGuest) {
-      return
-    }
-    const generation = ++loadGenerationRef.current
-    setLoading(true)
-    try {
-      const planData = await getWeeklyPlan(babyId)
-      if (generation !== loadGenerationRef.current) {
-        return
-      }
-
-      setWeeklyPlan(planData)
-      syncBabyFromWeeklyPlan(planData, setCurrentBaby)
-
-      const mode = planData.mode === 'due' ? 'due' : 'born'
-
-      if (mode === 'due') {
-        setMyPlanItems([])
-        setMyPlanDueEmpty({
-          title: '出生后再制定游戏计划',
-          content:
-            '预产期模式下仅提供胎教阅读与出生后游戏预习；填写宝宝生日后，可生成本周计划并加入「我的计划」。',
-          actionText: '去看本周胎教',
-        })
-        const library = await loadLibrary(babyId, 'due')
+  const loadLibraryData = useCallback(
+    async (
+      targetBabyId: string,
+      mode: BabyProfileMode,
+      generation: number,
+    ): Promise<void> => {
+      try {
+        const library = await loadLibrary(targetBabyId, mode)
         if (generation !== loadGenerationRef.current) {
           return
         }
         setLibraryGames(library.list)
         setLibraryPreviewNotice(library.previewNotice ?? null)
-        return
+        libraryLoadedRef.current = true
+      } catch {
+        /* 保留上一屏游戏库 */
       }
+    },
+    [loadLibrary],
+  )
 
-      setMyPlanDueEmpty(null)
-      const [library, myPlan] = await Promise.all([
-        loadLibrary(babyId, 'born'),
-        loadMyPlan(babyId),
-      ])
-      if (generation !== loadGenerationRef.current) {
+  const loadAll = useCallback(
+    async (options?: { background?: boolean; debounce?: boolean }) => {
+      if (isGuest || !babyId) {
         return
       }
-      setLibraryGames(library.list)
-      setLibraryPreviewNotice(library.previewNotice ?? null)
-      if (myPlan.mode === 'due') {
-        setMyPlanItems([])
-        setMyPlanDueEmpty(myPlan.emptyState ?? null)
-      } else {
-        setMyPlanItems(myPlan.items)
+      const now = Date.now()
+      if (options?.debounce && now - lastWeeklyLoadAtRef.current < 800) {
+        return
+      }
+      lastWeeklyLoadAtRef.current = now
+      const generation = ++loadGenerationRef.current
+      const showBlockingLoading = !options?.background
+      if (showBlockingLoading) {
+        setLoading(true)
+      }
+      try {
+        const planData = await getWeeklyPlan(babyId)
+        if (generation !== loadGenerationRef.current) {
+          return
+        }
+
+        const isDueProfile = currentBaby?.profileMode === 'due'
+        const effectivePlan =
+          isDueProfile && planData.mode !== 'due'
+            ? readWeeklyPlanCache(babyId) ?? planData
+            : planData
+
+        if (isDueProfile && effectivePlan.mode !== 'due') {
+          if (!options?.background) {
+            setLoading(false)
+          }
+          void Taro.showToast({
+            title: '胎教内容加载异常，请稍后重试',
+            icon: 'none',
+          })
+          return
+        }
+
+        applyWeeklyPlan(effectivePlan)
+        syncBabyFromWeeklyPlan(effectivePlan, setCurrentBaby)
+
+        const mode = effectivePlan.mode === 'due' ? 'due' : 'born'
+
+        if (mode === 'due') {
+          setMyPlanItems([])
+          setMyPlanDueEmpty(null)
+          setActiveTab((tab) => (tab === 'mine' ? 'weekly' : tab))
+          if (showBlockingLoading) {
+            setLoading(false)
+          }
+          void loadLibraryData(babyId, 'due', generation)
+          return
+        }
+
         setMyPlanDueEmpty(null)
+        const [library, myPlan] = await Promise.all([
+          loadLibrary(babyId, 'born'),
+          loadMyPlan(babyId),
+        ])
+        if (generation !== loadGenerationRef.current) {
+          return
+        }
+        setLibraryGames(library.list)
+        setLibraryPreviewNotice(library.previewNotice ?? null)
+        libraryLoadedRef.current = true
+        if (myPlan.mode === 'due') {
+          setMyPlanItems([])
+          setMyPlanDueEmpty(myPlan.emptyState ?? null)
+        } else {
+          setMyPlanItems(myPlan.items)
+          setMyPlanDueEmpty(null)
+        }
+      } finally {
+        if (generation === loadGenerationRef.current && showBlockingLoading) {
+          setLoading(false)
+        }
       }
-    } finally {
-      if (generation === loadGenerationRef.current) {
-        setLoading(false)
-      }
-    }
-  }, [babyId, isGuest, loadLibrary, loadMyPlan, setCurrentBaby])
+    },
+    [
+      applyWeeklyPlan,
+      babyId,
+      currentBaby?.profileMode,
+      isGuest,
+      loadLibrary,
+      loadLibraryData,
+      loadMyPlan,
+      setCurrentBaby,
+    ],
+  )
 
   useDidShow(() => {
     if (consumeBabyProfileChanged()) {
+      if (babyId) {
+        clearWeeklyPlanCache(babyId)
+      }
+      prevBabyIdRef.current = undefined
       resetEduState()
+      skipNextDidShowLoadRef.current = true
     }
     const intent = consumeEarlyEduTabIntent()
     if (intent?.tab) {
       setActiveTab(intent.tab)
     }
-    void loadAll()
+    if (isGuest || !babyId) {
+      return
+    }
+    if (skipNextDidShowLoadRef.current) {
+      skipNextDidShowLoadRef.current = false
+      const cached = readWeeklyPlanCache(babyId)
+      void loadAll({ background: Boolean(cached), debounce: true })
+      return
+    }
+    const cached = readWeeklyPlanCache(babyId)
+    if (cached) {
+      setWeeklyPlan(cached)
+    }
+    void loadAll({ background: true, debounce: true })
   })
 
   useEffect(() => {
     if (isGuest || !babyId) {
       return
     }
-    void loadAll()
+    const cached = readWeeklyPlanCache(babyId)
+    void loadAll({ background: Boolean(cached) })
   }, [babyId, isGuest, loadAll])
+
+  useEffect(() => {
+    if (isGuest || !babyId || activeTab !== 'library') {
+      return
+    }
+    if (libraryLoadedRef.current && libraryGames.length > 0) {
+      return
+    }
+    const generation = ++loadGenerationRef.current
+    void loadLibraryData(babyId, profileMode, generation)
+  }, [
+    activeTab,
+    babyId,
+    isGuest,
+    libraryGames.length,
+    loadLibraryData,
+    profileMode,
+  ])
 
   useEffect(() => {
     if (isGuest || profileMode === 'due') {

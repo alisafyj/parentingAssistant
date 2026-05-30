@@ -16,5 +16,11 @@
     "promptJson": "server/content/games/ai-illustration-prompts.json",
     "byAbilityTagsJson": "server/content/games/games-by-ability-tags.json"
   },
+  "prenatalEduCoverRule": {
+    "description": "胎教活动封面：每条活动 code 对应一张 PNG，上传 CDN 后与 JSON coverImage 一致。",
+    "publicUrlPattern": "/assets/content/prenatal/edu/{code}.png",
+    "contentJson": "server/content/prenatal/prenatal-early-edu.by-week.json",
+    "optionalLocalPlaceholder": "node server/scripts/copy-prenatal-edu-covers.mjs"
+  },
   "items": []
 }
