@@ -18,33 +18,58 @@
   justify-content: center;
 }
 
-.back,
-.saveText {
+.back {
   position: absolute;
+  left: 32rpx;
   bottom: 20rpx;
+  font-size: 58rpx;
+  line-height: 40rpx;
   color: #e66d82;
   font-weight: 900;
 }
 
-.back {
-  left: 32rpx;
-  font-size: 58rpx;
-  line-height: 40rpx;
-}
-
-.saveText {
-  right: 32rpx;
-  font-size: calc(28rpx * var(--app-font-scale, 1));
-}
-
-.saveTextDisabled {
-  opacity: 0.55;
+.navTitleWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  max-width: 420rpx;
 }
 
 .title {
   font-size: calc(34rpx * var(--app-font-scale, 1));
   font-weight: 900;
   color: #202334;
+}
+
+.navStageChipBorn,
+.navStageChipDue {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+}
+
+.navStageChipBorn {
+  background: rgba(255, 107, 140, 0.12);
+  border: 1rpx solid rgba(255, 107, 140, 0.22);
+
+  .navStageChipText {
+    color: #c54667;
+  }
+}
+
+.navStageChipDue {
+  background: rgba(111, 131, 230, 0.12);
+  border: 1rpx solid rgba(111, 131, 230, 0.24);
+
+  .navStageChipText {
+    color: #5b6dd3;
+  }
+}
+
+.navStageChipText {
+  font-size: 22rpx;
+  line-height: 1.2;
+  font-weight: 600;
 }
 
 .contentScroll {
@@ -57,7 +82,41 @@
 }
 
 .scrollBottomSpacer {
-  height: calc(280rpx + env(safe-area-inset-bottom));
+  height: 24rpx;
+}
+
+.footerBar {
+  flex-shrink: 0;
+  padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1rpx solid rgba(241, 237, 240, 0.9);
+  box-shadow: 0 -10rpx 28rpx rgba(43, 47, 58, 0.06);
+}
+
+.saveButton,
+.saveButtonDisabled {
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.saveButton {
+  background: linear-gradient(135deg, #ff748f 0%, #ff5e79 100%);
+  box-shadow: 0 12rpx 24rpx rgba(255, 94, 121, 0.28);
+}
+
+.saveButtonDisabled {
+  background: #d9d9d9;
+  box-shadow: none;
+}
+
+.saveButtonText {
+  font-size: calc(32rpx * var(--app-font-scale, 1));
+  font-weight: 800;
+  color: #fff;
 }
 
 .formCard {
@@ -127,7 +186,10 @@
 }
 
 .label {
-  width: 180rpx;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-width: 180rpx;
+  padding-right: 12rpx;
   color: #333545;
   font-size: calc(27rpx * var(--app-font-scale, 1));
   font-weight: 800;
@@ -139,6 +201,11 @@
   min-width: 0;
   color: #626676;
   font-size: calc(27rpx * var(--app-font-scale, 1));
+  text-align: right;
+}
+
+.inputPlaceholder {
+  color: #b8bbc6;
   text-align: right;
 }
 
@@ -163,10 +230,57 @@
   font-weight: 800;
 }
 
-.modeTabActive {
+.modeTabActiveBorn {
   background: #fff;
   color: #e6637a;
   box-shadow: 0 8rpx 18rpx rgba(226, 111, 132, 0.14);
+}
+
+.modeTabActiveDue {
+  background: #fff;
+  color: #6f83e6;
+  box-shadow: 0 8rpx 18rpx rgba(111, 131, 230, 0.14);
+}
+
+.dueInfoCard {
+  margin-top: 8rpx;
+  padding: 24rpx 22rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #fdf2ff 0%, #f8fbff 100%);
+  border: 1rpx solid rgba(111, 131, 230, 0.18);
+  box-shadow: 0 8rpx 22rpx rgba(111, 131, 230, 0.08);
+}
+
+.dueInfoTitle {
+  display: block;
+  font-size: calc(27rpx * var(--app-font-scale, 1));
+  font-weight: 800;
+  color: #4a4d5c;
+}
+
+.dueInfoText {
+  display: block;
+  margin-top: 12rpx;
+  font-size: calc(24rpx * var(--app-font-scale, 1));
+  line-height: 1.6;
+  color: #6e7078;
+}
+
+.dueBornLink {
+  margin-top: 18rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7f9bff 0%, #6f83e6 100%);
+  box-shadow: 0 10rpx 18rpx rgba(111, 131, 230, 0.22);
+}
+
+.dueBornLinkText {
+  font-size: calc(26rpx * var(--app-font-scale, 1));
+  font-weight: 700;
+  color: #fff;
 }
 
 .feedingList {

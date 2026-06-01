@@ -22,18 +22,24 @@ export default function BabyEditPage() {
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
   const babyId = Taro.getCurrentInstance().router?.params?.babyId ?? currentBaby?.id
   const form = useBabyEdit(babyId)
+  const isDue = form.isDueMode
 
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
       <View className={styles.header} style={{ paddingTop: headerPaddingTop }}>
         <Text className={styles.back} onClick={() => void Taro.navigateBack()}>‹</Text>
-        <Text className={styles.title}>编辑宝宝档案</Text>
-        <Text
-          className={`${styles.saveText} ${form.saving ? styles.saveTextDisabled : ''}`}
-          onClick={() => void form.handleSave()}
-        >
-          {form.saving ? '保存中' : '保存'}
-        </Text>
+        <View className={styles.navTitleWrap}>
+          <Text className={styles.title}>编辑宝宝档案</Text>
+          {!form.loading ? (
+            <View
+              className={isDue ? styles.navStageChipDue : styles.navStageChipBorn}
+            >
+              <Text className={styles.navStageChipText}>
+                {isDue ? '当前：孕期档案' : '当前：出生后档案'}
+              </Text>
+            </View>
+          ) : null}
+        </View>
       </View>
 
       <ScrollView
@@ -65,11 +71,15 @@ export default function BabyEditPage() {
             </Text>
 
             <View className={styles.field}>
-              <Text className={styles.label}>宝宝小名</Text>
+              <Text className={styles.label}>
+                {isDue ? '宝宝小名（选填）' : '宝宝小名'}
+              </Text>
               <Input
                 className={styles.input}
                 value={form.name}
                 maxlength={32}
+                placeholder={isDue ? '还没起名可留空' : ''}
+                placeholderClass={styles.inputPlaceholder}
                 onInput={(event) => form.setName(event.detail.value)}
               />
             </View>
@@ -92,13 +102,13 @@ export default function BabyEditPage() {
 
             <View className={styles.modeTabs}>
               <View
-                className={`${styles.modeTab} ${form.mode === 'born' ? styles.modeTabActive : ''}`}
+                className={`${styles.modeTab} ${form.mode === 'born' ? styles.modeTabActiveBorn : ''}`}
                 onClick={() => form.setMode('born')}
               >
                 <Text>已出生</Text>
               </View>
               <View
-                className={`${styles.modeTab} ${form.mode === 'due' ? styles.modeTabActive : ''}`}
+                className={`${styles.modeTab} ${form.mode === 'due' ? styles.modeTabActiveDue : ''}`}
                 onClick={() => form.setMode('due')}
               >
                 <Text>预产期</Text>
@@ -124,6 +134,21 @@ export default function BabyEditPage() {
               </View>
             </Picker>
 
+            {isDue ? (
+              <View className={styles.dueInfoCard}>
+                <Text className={styles.dueInfoTitle}>孕期档案说明</Text>
+                <Text className={styles.dueInfoText}>
+                  当前为孕期陪伴模式，暂不填写喂养方式与过敏史。宝宝出生后填写出生日期，即可补充相关信息并解锁出生后内容。
+                </Text>
+                <View
+                  className={styles.dueBornLink}
+                  onClick={form.handleGoBirthTransition}
+                >
+                  <Text className={styles.dueBornLinkText}>宝宝已出生？登记出生日期 ›</Text>
+                </View>
+              </View>
+            ) : (
+              <>
             <View className={styles.section}>
               <Text className={styles.sectionTitle}>喂养方式</Text>
               <View className={styles.feedingList}>
@@ -170,6 +195,8 @@ export default function BabyEditPage() {
                 </Text>
               </View>
             </View>
+              </>
+            )}
           </View>
 
           {form.loading ? (
@@ -182,6 +209,23 @@ export default function BabyEditPage() {
           <View className={styles.scrollBottomSpacer} />
         </View>
       </ScrollView>
+
+      <View className={styles.footerBar}>
+        <View
+          className={
+            form.saving || form.loading ? styles.saveButtonDisabled : styles.saveButton
+          }
+          onClick={() => {
+            if (!form.saving && !form.loading) {
+              void form.handleSave()
+            }
+          }}
+        >
+          <Text className={styles.saveButtonText}>
+            {form.saving ? '保存中…' : '保存'}
+          </Text>
+        </View>
+      </View>
     </View>
   )
 }

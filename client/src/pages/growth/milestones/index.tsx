@@ -367,6 +367,7 @@ export default function MilestoneTreePage() {
         </View>
       ) : (
         <ScrollView scrollY className={styles.treeScroll} enhanced showScrollbar={false}>
+          <View className={styles.scrollContent}>
           <View className={styles.summaryCard}>
             <View>
               <Text className={styles.summaryTitle}>{tree?.baby.ageLabel ?? '成长中'}</Text>
@@ -417,6 +418,7 @@ export default function MilestoneTreePage() {
           <Text className={styles.disclaimer}>
             本工具仅提供健康科普信息，不构成医疗建议或诊断。
           </Text>
+          </View>
         </ScrollView>
       )}
 

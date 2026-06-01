@@ -15,6 +15,9 @@ import { useAppContext } from '../../../../context/AppContext'
 import { emitBabyProfileChanged } from '../../../../utils/baby-profile-changed'
 import { todayYmd } from '../constants'
 
+/** 孕期档案保存时的小名兜底（与创建流程一致） */
+const DEFAULT_DUE_BABY_NAME = '待产宝宝'
+
 export function useBabyEdit(babyId: string | undefined) {
   const { setCurrentBaby } = useAppContext()
   const [baby, setBaby] = useState<BabyProfileView | null>(null)
@@ -57,22 +60,35 @@ export function useBabyEdit(babyId: string | undefined) {
   }, [babyId])
 
   const handleSave = useCallback(async () => {
-    if (!babyId || !name.trim()) {
+    if (!babyId) {
+      return
+    }
+
+    const trimmedName = name.trim()
+    if (mode === 'born' && !trimmedName) {
       void Taro.showToast({ title: '请填写宝宝小名', icon: 'none' })
       return
     }
 
+    const finalName =
+      mode === 'due' ? trimmedName || DEFAULT_DUE_BABY_NAME : trimmedName
+
     setSaving(true)
     try {
       const updated = await updateBabyProfile(babyId, {
-        name: name.trim(),
+        name: finalName,
         gender,
         birthDate: mode === 'born' ? birthDate : null,
         expectedDate:
           mode === 'due' ? expectedDate : baby?.expectedDate ?? null,
-        feedingType,
-        allergyInfo: allergyInfo.trim() || null,
         avatarUrl,
+        // 孕期不更新喂养/过敏，与创建建档规则一致
+        ...(mode === 'born'
+          ? {
+              feedingType,
+              allergyInfo: allergyInfo.trim() || null,
+            }
+          : {}),
       })
       const nextMode = updated.profileMode ?? (mode === 'born' ? 'born' : 'due')
       setCurrentBaby({
@@ -141,9 +157,19 @@ export function useBabyEdit(babyId: string | undefined) {
     }
   }, [babyId, uploadingAvatar])
 
+  const handleGoBirthTransition = useCallback(() => {
+    if (!babyId) {
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/prenatal/birth-transition/index?babyId=${babyId}`,
+    })
+  }, [babyId])
+
   return {
     baby,
     loading,
+    isDueMode: mode === 'due',
     name,
     setName,
     gender,
@@ -163,5 +189,6 @@ export function useBabyEdit(babyId: string | undefined) {
     uploadingAvatar,
     handleSave,
     handleAvatar,
+    handleGoBirthTransition,
   }
 }

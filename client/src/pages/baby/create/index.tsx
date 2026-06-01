@@ -11,23 +11,22 @@ import { ModeEntrySelector } from './components/ModeEntrySelector'
 import { CreateStepOne } from './components/CreateStepOne'
 import { CreateStepTwo } from './components/CreateStepTwo'
 import { useBabyCreate } from './hooks/use-baby-create'
+import { getCreateNavLayoutMetrics } from './utils/nav-layout'
 import styles from './index.module.scss'
-
-function getSystemStatusBarHeight(): number {
-  try {
-    return Taro.getSystemInfoSync().statusBarHeight ?? 0
-  } catch {
-    return 0
-  }
-}
 
 export default function BabyCreatePage() {
   const form = useBabyCreate()
-  const statusBarHeight = useMemo(getSystemStatusBarHeight, [])
+  const navLayout = useMemo(getCreateNavLayoutMetrics, [])
 
   return (
     <View className={styles.page}>
-      <View className={styles.nav} style={{ paddingTop: `${statusBarHeight}px` }}>
+      <View
+        className={styles.nav}
+        style={{
+          paddingTop: `${navLayout.statusBarPaddingTop}px`,
+          paddingRight: `${navLayout.navPaddingRightPx}px`,
+        }}
+      >
         <Text className={styles.back} onClick={form.handleNavBack}>
           ‹
         </Text>
@@ -43,7 +42,12 @@ export default function BabyCreatePage() {
             </View>
           ) : null}
         </View>
-        <MediaImage className={styles.elephant} src={CREATE_ASSETS.elephant} mode='aspectFit' />
+        <MediaImage
+          className={styles.elephant}
+          src={CREATE_ASSETS.elephant}
+          mode='aspectFit'
+          style={{ right: `${navLayout.elephantRightPx}px` }}
+        />
       </View>
 
       <View className={styles.content}>

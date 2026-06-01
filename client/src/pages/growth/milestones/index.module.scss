@@ -2,9 +2,12 @@
  * 里程碑技能树页面样式。
  */
 .page {
+  height: 100vh;
   min-height: 100vh;
-  padding: calc(148rpx + env(safe-area-inset-top)) 22rpx 34rpx;
+  padding: calc(148rpx + env(safe-area-inset-top)) 22rpx 0;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   background:
     radial-gradient(circle at 14% 16%, rgba(255, 226, 141, 0.5), transparent 190rpx),
     radial-gradient(circle at 88% 12%, rgba(122, 189, 118, 0.28), transparent 210rpx),
@@ -84,7 +87,15 @@
 }
 
 .treeScroll {
-  height: calc(100vh - 178rpx - env(safe-area-inset-top));
+  flex: 1;
+  height: 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.scrollContent {
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
 }
 
 .summaryCard {
@@ -180,7 +191,8 @@
 .treeCanvas {
   position: relative;
   width: 660rpx;
-  height: 980rpx;
+  min-height: 1040rpx;
+  height: 1040rpx;
   margin: 0 auto 20rpx;
   border-radius: 44rpx;
   background:
