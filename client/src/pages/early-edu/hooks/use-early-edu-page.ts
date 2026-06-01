@@ -73,7 +73,19 @@ function syncBabyFromWeeklyPlan(
 ): void {
   const mode = data.mode === 'due' ? 'due' : 'born'
   setCurrentBaby((prev) => {
-    // 避免周计划误返回出生后数据时，把首页已确认的预产期档案覆盖掉
+    // 已有出生日期时，禁止周计划接口把档案打回预产期
+    if (prev?.birthDate) {
+      return {
+        ...prev,
+        id: data.baby.id,
+        name: data.baby.name,
+        gender: data.baby.gender,
+        profileMode: 'born',
+        weekNumber: data.baby.weekNumber,
+        dayInWeek: data.baby.dayInWeek,
+        daysSinceBirth: data.baby.daysSinceBirth,
+      }
+    }
     if (prev?.profileMode === 'due' && mode === 'born') {
       return prev
     }

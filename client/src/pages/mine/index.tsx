@@ -14,7 +14,14 @@ import {
   useCustomTabBarSelected,
 } from '../../utils/custom-tab-bar'
 import { MAX_BABY_COUNT } from '../../constants/baby'
-import { emitBabyProfileChanged } from '../../utils/baby-profile-changed'
+import {
+  isDueProfileBaby,
+  mergeListBabyToCurrentState,
+} from '../../utils/baby-profile-mode'
+import {
+  consumeBabyProfileChanged,
+  emitBabyProfileChanged,
+} from '../../utils/baby-profile-changed'
 import { FONT_SCALE_CLASS_MAP, type AppFontScale } from '../../utils/font-scale'
 import { navigateToDisclaimer } from '../../utils/legal-page-nav'
 import { setEarlyEduTabIntent } from '../../utils/tab-navigation-intent'
@@ -105,8 +112,7 @@ export default function MinePage() {
   )
 
   const canAddBaby = babies.length < MAX_BABY_COUNT
-  const activeBabyIsDue =
-    activeBaby?.profileMode === 'due' || (!activeBaby?.birthDate && Boolean(activeBaby?.expectedDate))
+  const activeBabyIsDue = isDueProfileBaby(activeBaby)
 
   const loadBabies = useCallback(async () => {
     if (isGuest) {
@@ -119,22 +125,16 @@ export default function MinePage() {
       ? data.find((baby) => baby.id === currentBaby.id)
       : undefined
     const nextBaby = matched ?? data[0]
-    if (nextBaby && nextBaby.id !== currentBaby?.id) {
-      setCurrentBaby({
-        id: nextBaby.id,
-        name: nextBaby.name,
-        gender: nextBaby.gender,
-        profileMode:
-          nextBaby.profileMode ?? (nextBaby.birthDate ? 'born' : 'due'),
-        expectedDate: nextBaby.expectedDate ?? null,
-        daysUntilDue: nextBaby.daysUntilDue ?? null,
-        pregnancyWeek: nextBaby.pregnancyWeek ?? null,
-        dueAgeLabel: nextBaby.dueAgeLabel ?? null,
-      })
+    if (nextBaby) {
+      setCurrentBaby(mergeListBabyToCurrentState(nextBaby, currentBaby))
     }
-  }, [currentBaby?.id, isGuest, setCurrentBaby])
+  }, [currentBaby, isGuest, setCurrentBaby])
 
   useDidShow(() => {
+    if (consumeBabyProfileChanged()) {
+      void loadBabies()
+      return
+    }
     void loadBabies()
   })
 
@@ -180,20 +180,14 @@ export default function MinePage() {
 
   const selectBaby = useCallback(
     (baby: BabyListItem) => {
-      const profileMode = baby.profileMode ?? (baby.birthDate ? 'born' : 'due')
-      setCurrentBaby({
-        id: baby.id,
-        name: baby.name,
-        gender: baby.gender,
-        profileMode,
-        expectedDate: baby.expectedDate ?? null,
-        daysUntilDue: baby.daysUntilDue ?? null,
-        pregnancyWeek: baby.pregnancyWeek ?? null,
-        dueAgeLabel: baby.dueAgeLabel ?? null,
+      const next = mergeListBabyToCurrentState(baby, currentBaby)
+      setCurrentBaby(next)
+      emitBabyProfileChanged({
+        babyId: baby.id,
+        profileMode: next.profileMode ?? 'born',
       })
-      emitBabyProfileChanged({ babyId: baby.id, profileMode })
     },
-    [setCurrentBaby],
+    [currentBaby, setCurrentBaby],
   )
 
   const openBabyCreate = useCallback(() => {
@@ -348,35 +342,40 @@ export default function MinePage() {
               </Text>
             </View>
             <View className={styles.reportBody}>
-              <View className={styles.reportCover}>
-                <Text className={styles.reportCoverTitle}>
-                  {activeBabyIsDue
-                    ? activeBaby?.dueAgeLabel ?? '孕期档案'
-                    : latestReport?.title ?? '成长简报'}
-                </Text>
-                <Text className={styles.reportChart}>
-                  {activeBabyIsDue ? '♡  ♡  ♡' : '▁▃▆▇  ⌁⌁⌁'}
-                </Text>
-              </View>
-              <View className={styles.reportInfo}>
-                <Text className={styles.reportTitle}>
-                  {activeBabyIsDue ? '待产准备概览' : '最新周报'}
-                </Text>
-                <Text className={styles.reportDate}>
-                  {activeBabyIsDue
-                    ? activeBaby?.expectedDate
-                      ? `预产期 ${activeBaby.expectedDate}`
-                      : '完善预产期后显示'
-                    : latestReport
-                      ? formatReportPeriod(latestReport.periodStart, latestReport.periodEnd)
-                      : '每周一更新'}
-                </Text>
-                <Text className={styles.reportDesc}>
-                  {activeBabyIsDue
-                    ? '出生前可查看待产包、胎教内容与孕期科普；宝宝出生后再生成成长周报。'
-                    : latestReport?.summary ??
-                      '系统会在每周一为已出生宝宝自动生成上一周成长简报。'}
-                </Text>
+              <View className={styles.reportMain}>
+                <View className={styles.reportCover}>
+                  <Text className={styles.reportCoverTitle}>
+                    {activeBabyIsDue
+                      ? activeBaby?.dueAgeLabel ?? '孕期档案'
+                      : latestReport?.title ?? '成长简报'}
+                  </Text>
+                  <Text className={styles.reportChart}>
+                    {activeBabyIsDue ? '♡  ♡  ♡' : '▁▃▆▇  ⌁⌁⌁'}
+                  </Text>
+                </View>
+                <View className={styles.reportInfo}>
+                  <Text className={styles.reportTitle}>
+                    {activeBabyIsDue ? '待产准备概览' : '最新周报'}
+                  </Text>
+                  <Text className={styles.reportDate}>
+                    {activeBabyIsDue
+                      ? activeBaby?.expectedDate
+                        ? `预产期 ${activeBaby.expectedDate}`
+                        : '完善预产期后显示'
+                      : latestReport
+                        ? formatReportPeriod(
+                            latestReport.periodStart,
+                            latestReport.periodEnd,
+                          )
+                        : '每周一更新'}
+                  </Text>
+                  <Text className={styles.reportDesc}>
+                    {activeBabyIsDue
+                      ? '出生前可查看待产包、胎教内容与孕期科普；宝宝出生后再生成成长周报。'
+                      : latestReport?.summary ??
+                        '系统会在每周一为已出生宝宝自动生成上一周成长简报。'}
+                  </Text>
+                </View>
               </View>
               <View
                 className={styles.reportButton}

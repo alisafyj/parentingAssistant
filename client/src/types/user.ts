@@ -15,6 +15,8 @@ export interface CurrentBabyState {
   name?: string
   gender?: 'male' | 'female' | 'undisclosed'
   profileMode?: BabyProfileMode
+  /** 有出生日期时一律按已出生模式展示 */
+  birthDate?: string | null
   weekNumber?: number
   dayInWeek?: number
   daysSinceBirth?: number

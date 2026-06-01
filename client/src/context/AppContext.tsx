@@ -192,17 +192,24 @@ export function AppProvider({ children }: PropsWithChildren) {
       ...(snap.currentBaby ?? { id: babyId }),
       id: data.babyId,
       profileMode,
+      birthDate:
+        profileMode === 'born'
+          ? snap.currentBaby?.birthDate ?? undefined
+          : snap.currentBaby?.birthDate ?? null,
       weekNumber: data.weekNumber,
       dayInWeek: data.dayInWeek,
       daysSinceBirth: data.daysSinceBirth,
-      daysUntilDue: data.daysUntilDue ?? snap.currentBaby?.daysUntilDue,
+      daysUntilDue:
+        profileMode === 'due' ? data.daysUntilDue ?? snap.currentBaby?.daysUntilDue : null,
       pregnancyWeek:
-        (data.pregnancyWeek != null && data.pregnancyWeek >= 1
-          ? data.pregnancyWeek
-          : profileMode === 'due' && data.weekNumber >= 1
-            ? data.weekNumber
-            : null) ?? snap.currentBaby?.pregnancyWeek,
-      dueAgeLabel: data.dueAgeLabel ?? snap.currentBaby?.dueAgeLabel,
+        profileMode === 'due'
+          ? ((data.pregnancyWeek != null && data.pregnancyWeek >= 1
+              ? data.pregnancyWeek
+              : data.weekNumber >= 1
+                ? data.weekNumber
+                : null) ?? snap.currentBaby?.pregnancyWeek)
+          : null,
+      dueAgeLabel: profileMode === 'due' ? data.dueAgeLabel ?? snap.currentBaby?.dueAgeLabel : null,
     }
     setCurrentBaby(next)
   }, [setCurrentBaby])

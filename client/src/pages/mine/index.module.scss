@@ -230,10 +230,15 @@
 }
 
 .reportBody {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.reportMain {
+  display: flex;
   gap: 22rpx;
   align-items: flex-start;
-  flex-wrap: wrap;
 }
 
 .reportCover {
@@ -282,13 +287,15 @@
 }
 
 .reportButton {
-  margin-left: 196rpx;
+  align-self: stretch;
   padding: 16rpx 20rpx;
   border-radius: 999rpx;
   background: #ffeef2;
   color: #e76a80;
   font-size: calc(22rpx * var(--app-font-scale, 1));
   font-weight: 800;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 .twoColumn {

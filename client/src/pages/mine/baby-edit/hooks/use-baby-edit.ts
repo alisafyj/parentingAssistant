@@ -13,11 +13,9 @@ import {
   type BabyProfileView,
 } from '../../../../api/baby'
 import { useAppContext } from '../../../../context/AppContext'
+import { DEFAULT_DUE_BABY_NAME } from '../../../../constants/baby-default-names'
 import { emitBabyProfileChanged } from '../../../../utils/baby-profile-changed'
 import { todayYmd } from '../constants'
-
-/** 孕期档案保存时的小名兜底（与创建流程一致） */
-const DEFAULT_DUE_BABY_NAME = '待产宝宝'
 
 export function useBabyEdit(babyId: string | undefined) {
   const { setCurrentBaby } = useAppContext()

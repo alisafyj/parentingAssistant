@@ -16,6 +16,7 @@ import {
 } from '../../../api/growth'
 import { useAppContext } from '../../../context/AppContext'
 import { ApiBusinessError } from '../../../types/api'
+import { mergeListBabyToCurrentState } from '../../../utils/baby-profile-mode'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
 import { consumeGrowthTabIntent } from '../../../utils/tab-navigation-intent'
@@ -88,14 +89,14 @@ export function useGrowthPage() {
         }
         const data = await getGrowthDashboard({ babyId: resolved.baby.id })
         setDashboard(data)
-        setCurrentBaby({
-          id: data.baby.id,
-          name: data.baby.name,
-          gender: data.baby.gender,
-          weekNumber: data.baby.weekNumber,
-          dayInWeek: data.baby.dayInWeek,
-          daysSinceBirth: data.baby.daysSinceBirth,
-        })
+        setCurrentBaby(
+          mergeListBabyToCurrentState(resolved.baby, {
+            ...resolved.state,
+            weekNumber: data.baby.weekNumber,
+            dayInWeek: data.baby.dayInWeek,
+            daysSinceBirth: data.baby.daysSinceBirth,
+          }),
+        )
       } catch (err) {
         const message =
           err instanceof ApiBusinessError

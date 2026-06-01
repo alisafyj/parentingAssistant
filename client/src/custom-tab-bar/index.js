@@ -5,7 +5,7 @@
  */
 const AI_ICON = '/assets/ai_assistant_guest_mode_illustration.png'
 
-const TAB_BAR_LIST = [
+const TAB_BAR_TEMPLATE = [
   {
     pagePath: '/pages/index/index',
     route: 'pages/index/index',
@@ -31,7 +31,7 @@ const TAB_BAR_LIST = [
   {
     pagePath: '/pages/early-edu/index',
     route: 'pages/early-edu/index',
-    text: '陪伴',
+    text: '早教',
     iconPath: '/assets/icons/tab-edu.svg',
     selectedIconPath: '/assets/icons/tab-edu-active.svg',
   },
@@ -44,38 +44,75 @@ const TAB_BAR_LIST = [
   },
 ]
 
-function getSelectedIndex() {
+/** 从本地档案解析早教 Tab 文案：有出生日期 → 早教，否则预产期 → 陪伴 */
+function resolveEarlyEduTabText() {
+  try {
+    const raw = wx.getStorageSync('xz_current_baby')
+    if (!raw) {
+      return '早教'
+    }
+    const baby = JSON.parse(String(raw))
+    if (baby.birthDate) {
+      return '早教'
+    }
+    if (baby.profileMode === 'due' || baby.expectedDate) {
+      return '陪伴'
+    }
+    return '早教'
+  } catch (e) {
+    return '早教'
+  }
+}
+
+function buildTabBarList() {
+  const earlyEduText = resolveEarlyEduTabText()
+  return TAB_BAR_TEMPLATE.map((item) =>
+    item.route === 'pages/early-edu/index'
+      ? { ...item, text: earlyEduText }
+      : item,
+  )
+}
+
+function getSelectedIndex(list) {
   const pages = getCurrentPages()
   const current = pages[pages.length - 1]
   const route = current && current.route
-  const index = TAB_BAR_LIST.findIndex((item) => item.route === route)
+  const index = list.findIndex((item) => item.route === route)
   return index >= 0 ? index : 0
 }
 
 Component({
   data: {
     selected: 0,
-    list: TAB_BAR_LIST,
+    list: buildTabBarList(),
   },
   lifetimes: {
     attached() {
-      this.syncSelected()
+      this.applyProfileLabels()
     },
   },
   pageLifetimes: {
     show() {
-      this.syncSelected()
+      this.applyProfileLabels()
     },
   },
   methods: {
-    syncSelected() {
+    applyProfileLabels() {
+      const list = buildTabBarList()
       this.setData({
-        selected: getSelectedIndex(),
+        list,
+        selected: getSelectedIndex(list),
+      })
+    },
+    syncSelected() {
+      const list = this.data.list || buildTabBarList()
+      this.setData({
+        selected: getSelectedIndex(list),
       })
     },
     switchTab(event) {
       const index = Number(event.currentTarget.dataset.index)
-      const item = TAB_BAR_LIST[index]
+      const item = (this.data.list || buildTabBarList())[index]
       if (!item) {
         return
       }

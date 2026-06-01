@@ -14,6 +14,10 @@ import {
   type TodayActionType,
 } from '../../../api/home'
 import { useAppContext } from '../../../context/AppContext'
+import {
+  approximateBirthDateFromDays,
+  isDueProfileBaby,
+} from '../../../utils/baby-profile-mode'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
 import { setEarlyEduTabIntent } from '../../../utils/tab-navigation-intent'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
@@ -68,6 +72,7 @@ export function useHomePage(): UseHomePageResult {
           name: data.baby.name,
           gender: data.baby.gender,
           profileMode: 'due',
+          birthDate: null,
           expectedDate: data.baby.expectedDate,
           daysUntilDue: data.baby.daysUntilDue,
           pregnancyWeek: data.baby.pregnancyWeek ?? undefined,
@@ -86,9 +91,14 @@ export function useHomePage(): UseHomePageResult {
         name: data.baby.name,
         gender: data.baby.gender,
         profileMode: 'born',
+        birthDate: approximateBirthDateFromDays(data.baby.daysSinceBirth),
+        expectedDate: null,
         weekNumber: data.baby.weekNumber,
         dayInWeek: data.baby.dayInWeek,
         daysSinceBirth: data.baby.daysSinceBirth,
+        daysUntilDue: null,
+        pregnancyWeek: null,
+        dueAgeLabel: null,
       })
       setSelectedWeek(data.baby.weekNumber)
     },
@@ -114,9 +124,7 @@ export function useHomePage(): UseHomePageResult {
           setCurrentBaby(resolved.state)
         }
 
-        const isDue =
-          resolved.baby.profileMode === 'due' ||
-          (!resolved.baby.birthDate && Boolean(resolved.baby.expectedDate))
+        const isDue = isDueProfileBaby(resolved.baby)
 
         const data = await getHomeDashboard({
           babyId: resolved.baby.id,
@@ -156,7 +164,7 @@ export function useHomePage(): UseHomePageResult {
       void loadDashboard(undefined, false)
       return
     }
-    const isDue = currentBaby?.profileMode === 'due'
+    const isDue = isDueProfileBaby(currentBaby)
     const weekArg = isDue ? selectedPregnancyWeek : selectedWeek
     void loadDashboard(weekArg, true)
   })

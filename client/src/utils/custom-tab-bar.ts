@@ -27,13 +27,33 @@ type PageWithTabBar = {
   getTabBar?: () => TabBarLike
 }
 
+interface TabBarWithLabels extends TabBarLike {
+  applyProfileLabels?: () => void
+}
+
+/** 按当前宝宝档案刷新底部「早教 / 陪伴」文案 */
+export function syncCustomTabBarLabels(): void {
+  const apply = () => {
+    const pages = Taro.getCurrentPages()
+    pages.forEach((page) => {
+      const tabBar = (page as PageWithTabBar).getTabBar?.() as
+        | TabBarWithLabels
+        | undefined
+      tabBar?.applyProfileLabels?.()
+    })
+  }
+  apply()
+  setTimeout(apply, 0)
+}
+
 export function syncCustomTabBarSelected(selectedIndex: number): void {
   const sync = () => {
     const pages = Taro.getCurrentPages()
     const page = pages[pages.length - 1] as PageWithTabBar | undefined
-    const tabBar = page?.getTabBar?.()
+    const tabBar = page?.getTabBar?.() as TabBarWithLabels | undefined
     if (tabBar) {
       tabBar.setData({ selected: selectedIndex })
+      tabBar.applyProfileLabels?.()
     }
   }
 

@@ -3,6 +3,7 @@
  */
 import { listBabies, type BabyListItem } from '../api/baby'
 import type { CurrentBabyState } from '../types/user'
+import { mergeListBabyToCurrentState } from './baby-profile-mode'
 
 export interface ResolvedCurrentBaby {
   baby: BabyListItem
@@ -15,19 +16,7 @@ function toCurrentBabyState(
   baby: BabyListItem,
   previous?: CurrentBabyState | null,
 ): CurrentBabyState {
-  return {
-    id: baby.id,
-    name: baby.name,
-    gender: baby.gender,
-    profileMode: baby.profileMode ?? (baby.birthDate ? 'born' : 'due'),
-    expectedDate: baby.expectedDate ?? null,
-    daysUntilDue: baby.daysUntilDue ?? null,
-    pregnancyWeek: baby.pregnancyWeek ?? null,
-    dueAgeLabel: baby.dueAgeLabel ?? null,
-    weekNumber: previous?.id === baby.id ? previous.weekNumber : undefined,
-    dayInWeek: previous?.id === baby.id ? previous.dayInWeek : undefined,
-    daysSinceBirth: previous?.id === baby.id ? previous.daysSinceBirth : undefined,
-  }
+  return mergeListBabyToCurrentState(baby, previous)
 }
 
 /** 拉取宝宝列表并解析当前应使用的宝宝 */
