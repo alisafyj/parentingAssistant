@@ -2,6 +2,9 @@
 # Finder metadata
 .DS_Store
 
+# Claude Code 本地技能目录（find-skills、skill-creator 等），与仓库 .cursor/skills 分开维护
+.claude/
+
 # Thumbnails
 ._*
 
