@@ -10,6 +10,7 @@ import {
   type AiSessionListItem,
 } from '../../../api/ai'
 import { groupAiSessionsByDate } from '../utils/history-group'
+import { formatAiSessionTime } from '../../../utils/ai-session-time'
 import styles from './index.module.scss'
 
 function getHeaderPaddingTop(): string {
@@ -19,23 +20,6 @@ function getHeaderPaddingTop(): string {
   } catch {
     return '92rpx'
   }
-}
-
-function formatTime(value: string): string {
-  const date = new Date(value)
-  const month = `${date.getMonth() + 1}`.padStart(2, '0')
-  const day = `${date.getDate()}`.padStart(2, '0')
-  const hour = `${date.getHours()}`.padStart(2, '0')
-  const minute = `${date.getMinutes()}`.padStart(2, '0')
-  const today = new Date()
-  if (
-    date.getFullYear() === today.getFullYear() &&
-    date.getMonth() === today.getMonth() &&
-    date.getDate() === today.getDate()
-  ) {
-    return `${hour}:${minute}`
-  }
-  return `${month}-${day} ${hour}:${minute}`
 }
 
 export default function AiHistoryPage() {
@@ -155,7 +139,7 @@ export default function AiHistoryPage() {
                     <Text className={styles.sessionTitle}>{item.title}</Text>
                     <Text className={styles.sessionSummary}>{item.summary}</Text>
                   </View>
-                  <Text className={styles.sessionTime}>{formatTime(item.updatedAt)}</Text>
+                  <Text className={styles.sessionTime}>{formatAiSessionTime(item)}</Text>
                   <Text className={styles.sessionArrow}>›</Text>
                 </View>
                 <View className={styles.deleteButton} onClick={() => void handleDelete(item.id)}>

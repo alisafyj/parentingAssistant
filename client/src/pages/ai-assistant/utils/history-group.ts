@@ -2,6 +2,7 @@
  * AI 历史记录时间分组工具。
  */
 import type { AiSessionListItem } from '../../../api/ai'
+import { resolveSessionUpdatedAt } from '../../../utils/ai-session-time'
 
 export interface AiHistoryGroup {
   key: 'today' | 'yesterday' | 'earlier'
@@ -26,7 +27,11 @@ export function groupAiSessionsByDate(
   ]
 
   items.forEach((item) => {
-    const ts = new Date(item.updatedAt).getTime()
+    const ts = resolveSessionUpdatedAt(item)?.getTime() ?? Number.NaN
+    if (!Number.isFinite(ts)) {
+      groups[2].items.push(item)
+      return
+    }
     if (ts >= todayStart) {
       groups[0].items.push(item)
       return

@@ -16,7 +16,8 @@ export interface AiSessionListItem {
   id: string;
   title: string;
   summary: string;
-  updatedAt: Date;
+  /** ISO 8601，便于前端与 iOS 小程序解析 */
+  updatedAt: string;
 }
 
 export interface AiSessionListView {

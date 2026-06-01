@@ -5,7 +5,8 @@ import Taro from '@tarojs/taro'
 import type { WeeklyPlanView } from '../../../api/education'
 
 const CACHE_KEY_PREFIX = 'xz_early_edu_weekly_v1_'
-const TTL_MS = 5 * 60 * 1000
+/** 周计划缓存：胎教内容按孕周变化较慢，适当延长以减少 Tab 回切时的空白加载 */
+const TTL_MS = 30 * 60 * 1000
 
 interface WeeklyPlanCacheEntry {
   savedAt: number

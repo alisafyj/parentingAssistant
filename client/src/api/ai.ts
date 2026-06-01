@@ -1,6 +1,7 @@
 /**
  * AI 助手 API 封装。
  */
+import { normalizeAiSessionListItem } from '../utils/ai-session-time'
 import { del, get, post, uploadFile } from '../utils/request'
 import {
   sendAiMessageStreamRequest,
@@ -112,7 +113,10 @@ export function listAiSessions(params?: {
   page?: number
   limit?: number
 }): Promise<AiSessionListView> {
-  return get<AiSessionListView>('/ai/sessions', params)
+  return get<AiSessionListView>('/ai/sessions', params).then((view) => ({
+    ...view,
+    items: view.items.map((item) => normalizeAiSessionListItem(item)),
+  }))
 }
 
 export function getAiSession(sessionId: string): Promise<AiSessionDetailView> {

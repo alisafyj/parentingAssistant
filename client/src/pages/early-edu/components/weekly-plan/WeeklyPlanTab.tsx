@@ -49,8 +49,21 @@ export function WeeklyPlanTab({
   }
 
   const isDueProfile = profileMode === 'due'
+  const duePlanReady =
+    weeklyPlan?.mode === 'due' && Boolean(weeklyPlan.prenatalPlan)
 
-  if (isDueProfile && (!weeklyPlan || weeklyPlan.mode !== 'due' || !weeklyPlan.prenatalPlan)) {
+  if (isDueProfile && duePlanReady) {
+    return (
+      <View>
+        {loading ? (
+          <Text className={styles.prenatalRefreshHint}>正在更新…</Text>
+        ) : null}
+        <PrenatalEduWeeklySection weeklyPlan={weeklyPlan!} />
+      </View>
+    )
+  }
+
+  if (isDueProfile) {
     return (
       <View className={styles.loadingBox}>
         <Text>{loading ? '正在加载本周胎教...' : '暂无胎教内容，请稍后重试'}</Text>
@@ -62,17 +75,6 @@ export function WeeklyPlanTab({
     return (
       <View className={styles.loadingBox}>
         <Text>{loading ? '正在加载本周内容...' : '暂无计划，请稍后重试'}</Text>
-      </View>
-    )
-  }
-
-  if (weeklyPlan.mode === 'due' && weeklyPlan.prenatalPlan) {
-    return (
-      <View>
-        {loading ? (
-          <Text className={styles.prenatalRefreshHint}>正在更新…</Text>
-        ) : null}
-        <PrenatalEduWeeklySection weeklyPlan={weeklyPlan} />
       </View>
     )
   }

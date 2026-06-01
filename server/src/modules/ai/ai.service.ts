@@ -85,12 +85,16 @@ export class AiService {
     });
 
     const items = await Promise.all(
-      sessions.map(async (session) => ({
-        id: session.id,
-        title: session.title,
-        summary: await this.getSessionSummary(session.id),
-        updatedAt: session.updatedAt,
-      })),
+      sessions.map(async (session) => {
+        const sortAt = session.lastMessageAt ?? session.updatedAt;
+        return {
+          id: session.id,
+          title: session.title,
+          summary: await this.getSessionSummary(session.id),
+          updatedAt:
+            sortAt instanceof Date ? sortAt.toISOString() : String(sortAt ?? ''),
+        };
+      }),
     );
 
     return { items, total, page, limit };
