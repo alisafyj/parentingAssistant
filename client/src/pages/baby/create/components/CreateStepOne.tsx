@@ -17,6 +17,7 @@ export interface CreateStepOneProps {
   selectedYmd: string
   isFutureSelected: boolean
   canGoNext: boolean
+  submitting: boolean
   cells: CalendarCell[]
   calendarMonth: Date
   onUpdateName: (index: number, value: string) => void
@@ -35,6 +36,7 @@ export function CreateStepOne({
   selectedYmd,
   isFutureSelected,
   canGoNext,
+  submitting,
   cells,
   calendarMonth,
   onUpdateName,
@@ -45,17 +47,26 @@ export function CreateStepOne({
   onGenderChange,
   onNext,
 }: CreateStepOneProps) {
+  const isDue = mode === 'due'
   return (
     <>
       <View className={styles.card}>
-        <Text className={styles.sectionTitle}>宝宝小名</Text>
+        <Text className={styles.sectionTitle}>
+          {isDue ? '宝宝小名（选填）' : '宝宝小名'}
+        </Text>
         {babyNames.map((name, index) => (
           <Input
             key={`baby-name-${index}`}
             className={styles.nameInput}
             value={name}
             maxlength={32}
-            placeholder={index === 0 ? '比如「小汤圆」' : `第 ${index + 1} 个宝宝小名`}
+            placeholder={
+              index === 0
+                ? isDue
+                  ? '还没起名？可跳过，出生后再设置'
+                  : '比如「小汤圆」'
+                : `第 ${index + 1} 个宝宝小名`
+            }
             placeholderClass={styles.inputPlaceholder}
             onInput={(e) => onUpdateName(index, e.detail.value)}
           />
@@ -63,7 +74,7 @@ export function CreateStepOne({
       </View>
 
       <View className={styles.card}>
-        <Text className={styles.sectionTitle}>宝宝生日</Text>
+        <Text className={styles.sectionTitle}>{isDue ? '预产期' : '宝宝生日'}</Text>
         <View className={styles.segment}>
           <View
             className={mode === 'born' ? styles.segmentActive : styles.segmentItem}
@@ -126,7 +137,7 @@ export function CreateStepOne({
           </View>
         </View>
 
-        {mode === 'born' && isFutureSelected ? (
+        {!isDue && isFutureSelected ? (
           <View className={styles.tipBar}>
             <Text className={styles.tipIcon}>♧</Text>
             <Text className={styles.tipText}>
@@ -136,17 +147,7 @@ export function CreateStepOne({
               [ 切换预产期模式 ]
             </Text>
           </View>
-        ) : (
-          <View className={styles.tipBar}>
-            <Text className={styles.tipIcon}>♧</Text>
-            <Text className={styles.tipText}>
-              宝宝今天出生了吗？如果尚未出生，建议切换到「预产期」模式哦～
-            </Text>
-            <Text className={styles.tipLink} onClick={() => onModeChange('due')}>
-              [ 切换预产期模式 ]
-            </Text>
-          </View>
-        )}
+        ) : null}
       </View>
 
       <View className={styles.genderBlock}>
@@ -173,10 +174,20 @@ export function CreateStepOne({
       ) : null}
 
       <View
-        className={canGoNext ? styles.primaryButton : styles.primaryButtonDisabled}
-        onClick={onNext}
+        className={
+          canGoNext && !submitting
+            ? styles.primaryButton
+            : styles.primaryButtonDisabled
+        }
+        onClick={() => {
+          if (!submitting) {
+            onNext()
+          }
+        }}
       >
-        <Text>下一步</Text>
+        <Text>
+          {isDue ? (submitting ? '创建中…' : '开始孕期陪伴') : '下一步'}
+        </Text>
       </View>
     </>
   )

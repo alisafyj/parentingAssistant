@@ -150,6 +150,13 @@ export function DueHomeContentCards({
         <Text className={styles.dueComfortText}>{comfortLine}</Text>
       </View>
 
+      <View
+        className={styles.dueBornEntry}
+        onClick={() => onTodayActionClick('birth_transition')}
+      >
+        <Text className={styles.dueBornEntryText}>宝宝提前出生了？登记出生日期 ›</Text>
+      </View>
+
       <Text className={styles.dueLegalNote}>
         本工具仅提供健康科普信息，不构成医疗建议或诊断。如有不适请及时就医。
       </Text>

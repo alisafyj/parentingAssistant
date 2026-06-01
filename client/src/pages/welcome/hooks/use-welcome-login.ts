@@ -2,9 +2,13 @@
  * 欢迎页：协议勾选、微信隐私授权、手机号登录与游客模式
  */
 import type { BaseEventOrig } from '@tarojs/components'
-import Taro from '@tarojs/taro'
+import Taro, { useDidShow } from '@tarojs/taro'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppContext } from '../../../context/AppContext'
+import {
+  postLoginBootstrap,
+  toastBabyFallbackIfNeeded,
+} from '../../../utils/post-login-bootstrap'
 import { readAuthSnapshot } from '../../../utils/token-sync'
 
 export type LegalSheetType = 'privacy' | 'terms' | null
@@ -29,7 +33,7 @@ function getWxHost(): WxHost | undefined {
 
 export function useWelcomeLogin() {
   const isWeapp = process.env.TARO_ENV === 'weapp'
-  const { loginWithWeChat, enterGuestMode } = useAppContext()
+  const { loginWithWeChat, enterGuestMode, setCurrentBaby } = useAppContext()
   const [loginLoading, setLoginLoading] = useState(false)
   const [agreedToTerms, setAgreedToTerms] = useState(false)
   const [legalSheet, setLegalSheet] = useState<LegalSheetType>(null)
@@ -38,6 +42,36 @@ export function useWelcomeLogin() {
   /** 用户主动点击「微信一键登录」后才挂载 getPhoneNumber，避免页面加载/热更新触发「调用过频」 */
   const [phoneLoginArmed, setPhoneLoginArmed] = useState(false)
   const busyRef = useRef(false)
+  const sessionRedirectRef = useRef(false)
+
+  const runPostLoginBootstrap = useCallback(async (): Promise<void> => {
+    const snap = readAuthSnapshot()
+    void Taro.showLoading({ title: '正在加载宝宝信息…', mask: true })
+    try {
+      const result = await postLoginBootstrap(snap.currentBaby)
+      if (result.resolved) {
+        setCurrentBaby(result.resolved.state)
+        toastBabyFallbackIfNeeded(result.resolved)
+      }
+      await Taro.reLaunch({ url: result.route })
+    } finally {
+      void Taro.hideLoading()
+    }
+  }, [setCurrentBaby])
+
+  useDidShow(() => {
+    if (busyRef.current || loginLoading || sessionRedirectRef.current) {
+      return
+    }
+    const snap = readAuthSnapshot()
+    if (snap.isGuest || !snap.accessToken) {
+      return
+    }
+    sessionRedirectRef.current = true
+    void runPostLoginBootstrap().catch(() => {
+      sessionRedirectRef.current = false
+    })
+  })
 
   useEffect(() => {
     if (!isWeapp) {
@@ -181,13 +215,7 @@ export function useWelcomeLogin() {
         }
 
         await loginWithWeChat({ code, encryptedData, iv })
-
-        const baby = readAuthSnapshot().currentBaby
-        if (baby?.id) {
-          await Taro.reLaunch({ url: '/pages/index/index' })
-        } else {
-          await Taro.reLaunch({ url: '/pages/baby/create/index' })
-        }
+        await runPostLoginBootstrap()
       } catch {
         /* 业务/网络错误由 request 拦截器统一 Toast */
       } finally {
@@ -196,7 +224,12 @@ export function useWelcomeLogin() {
         busyRef.current = false
       }
     },
-    [loginLoading, loginWithWeChat, toastForGetPhoneFailure],
+    [
+      loginLoading,
+      loginWithWeChat,
+      runPostLoginBootstrap,
+      toastForGetPhoneFailure,
+    ],
   )
 
   const handleSkipGuest = useCallback(() => {

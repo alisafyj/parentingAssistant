@@ -1,17 +1,40 @@
 flowchart TD
-    A[用户打开小程序] --> B[获取微信code]
-    B --> C[后端请求微信API获取openid/unionid]
-    C --> D{用户是否已存在?}
-    D -- 否 --> E[创建user记录]
-    D -- 是 --> F[更新登录信息]
-    F --> G[生成JWT令牌]
-    E --> G
-    G --> H["缓存session到Redis<br/>key: user:session:{uid}"]
-    H --> I[返回用户信息+宝宝列表]
-    I --> J[用户点击“新建宝宝”]
-    J --> K[填写乳名/生日/性别等信息]
-    K --> L[写入baby表]
-    L --> M[写入baby_member表<br/>角色=owner]
-    M --> N["清除Redis缓存<br/>user:{uid}:babies"]
-    N --> O[返回创建成功]
-    O --> P[首页展示新宝宝]
+    A[用户打开小程序] --> B{欢迎页 onShow}
+    B -->|有效 Token 且非游客| C[Post-Login Bootstrap<br/>GET 宝宝列表]
+    B -->|未登录或游客| D[展示欢迎页<br/>价值文案 + 登录/游客入口]
+
+    D --> E[用户点击微信一键登录]
+    E --> F[wx.login 获取 code<br/>授权手机号 encryptedData/iv]
+    F --> G[POST /auth/login]
+    G --> H[后端 code2session<br/>upsert user 签发 JWT]
+    H --> I[前端写入 Token + 用户信息]
+    I --> C
+
+    C --> J{宝宝列表是否为空?}
+    J -->|非空| K[解析 currentBaby<br/>本地 id 匹配或列表第一项]
+    K --> L[写入本地 currentBaby]
+    L --> M{profileMode}
+    J -->|空| SEL[创建宝宝档案]
+    J -->|请求失败| O[reLaunch 首页<br/>各 Tab 再兜底拉列表]
+
+    D --> S[用户点击暂不登录] --> T[游客模式] --> HB
+
+    SEL --> MODE{选择模式}
+    MODE -->|已出生 born| BF[Step1: 小名必填 + 生日 + 性别]
+    BF --> BF2[Step2: 喂养/过敏 可跳过]
+    BF2 --> SUB1[POST /baby mode=born]
+    MODE -->|预产期 due| DF[单步: 小名选填 + 预产期含孕周确认 + 性别]
+    DF --> SUB2[POST /baby mode=due<br/>空名默认 待产宝宝]
+
+    SUB1 --> RB[创建后 GET /baby/:id 回填完整 currentBaby]
+    SUB2 --> RB
+    RB --> M
+
+    M -->|born| HB[首页·已出生 周龄向导]
+    M -->|due| HD[首页·孕期 孕周陪伴]
+
+    HD -->|临近/超期 或 早产常驻入口| TURN[转出生向导<br/>确认出生 → 选出生日期]
+    TURN --> UPD[PATCH /baby 写 birth_date<br/>保留 expected_date]
+    UPD -->|无出生后记录| HB
+    UPD -.有出生后记录则拒绝.-> HD
+    HD -->|仍在期待| HD2[更新新预产期·留级] --> HD

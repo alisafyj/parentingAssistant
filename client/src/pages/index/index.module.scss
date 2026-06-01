@@ -794,6 +794,22 @@
   font-weight: 700;
 }
 
+.dueBornEntry {
+  margin-top: 20rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1rpx dashed rgba(212, 160, 120, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dueBornEntryText {
+  font-size: 24rpx;
+  color: #c08a5a;
+}
+
 .dueLegalNote {
   display: block;
   margin-top: 20rpx;
