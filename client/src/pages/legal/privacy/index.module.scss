@@ -1,13 +1,25 @@
-.scroll {
+.page {
   height: 100vh;
-  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 206, 219, 0.45), transparent 30%),
+    linear-gradient(180deg, #fff7f8 0%, #fff 100%);
+  color: #252637;
 }
 
-.header {
-  padding: 32rpx 32rpx 24rpx;
+.contentScroll {
+  flex: 1;
+  min-height: 0;
+  height: 0;
 }
 
-.title {
+.docHeader {
+  padding: 8rpx 32rpx 24rpx;
+}
+
+.docTitle {
   display: block;
   font-size: 40rpx;
   font-weight: 700;

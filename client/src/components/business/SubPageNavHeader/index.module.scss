@@ -1,0 +1,24 @@
+.header {
+  flex-shrink: 0;
+  position: relative;
+  padding: 0 32rpx 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back {
+  position: absolute;
+  left: 32rpx;
+  bottom: 20rpx;
+  font-size: 58rpx;
+  line-height: 40rpx;
+  color: #e66d82;
+  font-weight: 900;
+}
+
+.title {
+  font-size: calc(34rpx * var(--app-font-scale, 1));
+  font-weight: 900;
+  color: #202334;
+}

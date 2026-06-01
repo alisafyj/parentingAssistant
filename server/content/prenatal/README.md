@@ -11,7 +11,7 @@
 
 1. 编辑 `server/scripts/prenatal-early-edu-weeks-1-27.mjs`（1–27 周）或 `generate-prenatal-early-edu.mjs` 内 `LATE_WEEK_PLANS`（28–40 周）
 2. 在 `server` 目录运行：`node scripts/generate-prenatal-early-edu.mjs`
-3. 封面占位：`node scripts/copy-prenatal-edu-covers.mjs`（输出到 `client/src/assets/content/prenatal/edu/`）
+3. 封面上传 CDN 后：`npm run media:prenatal-edu:sync-cdn`（对齐 JSON 路径，可选 `--delete-local` 删本地 PNG）
 4. 确认每条 `reviewStatus: approved` 后部署
 
 密度约定：1–15 周每周 1 条；16–27 周每周 1–2 条；28–40 周每周 2–4 条。

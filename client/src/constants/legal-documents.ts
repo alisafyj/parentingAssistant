@@ -135,3 +135,30 @@ export const USER_AGREEMENT_CLAUSES: LegalClause[] = [
     ],
   },
 ]
+
+/** 「我的-免责声明」独立页：健康科普边界 + 服务责任说明 */
+export const DISCLAIMER_CLAUSES: LegalClause[] = [
+  {
+    title: '健康科普声明',
+    paragraphs: [
+      `「${LEGAL_META.appName}」仅提供 0–1 岁育儿健康科普信息，不构成医疗建议、诊断或治疗方案。`,
+      '本小程序中的周龄内容、AI 回复、图像描述等均属科普参考，不能替代执业医师面诊与检查。',
+      '如您或宝宝出现不适、症状加重或紧急状况，请立即就医或拨打当地急救电话。',
+    ],
+  },
+  {
+    title: '服务责任边界',
+    paragraphs: [
+      '因不可抗力、网络故障、第三方服务异常等非我们可控原因导致的服务不可用，我们在法律允许范围内不承担责任。',
+      '因您违反法律法规或相关协议导致的任何索赔、损失，您应自行承担相应责任。',
+    ],
+  },
+  {
+    title: '联系方式',
+    paragraphs: [
+      `运营主体：${LEGAL_META.operator}`,
+      `更新日期：${LEGAL_META.updateDateTerms}`,
+      `联系邮箱：${LEGAL_META.contactEmail}`,
+    ],
+  },
+]

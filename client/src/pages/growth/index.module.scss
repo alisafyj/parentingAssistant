@@ -110,9 +110,15 @@
   min-height: 0;
 }
 
+/** ScrollView 内统一底部留白，避免被自定义 TabBar 遮挡（含预产期面板） */
+.scrollBody {
+  padding-bottom: calc(48rpx + var(--custom-tab-bar-offset));
+  box-sizing: border-box;
+}
+
 .tabContent {
   position: relative;
-  padding: 28rpx 28rpx calc(40rpx + var(--custom-tab-bar-offset));
+  padding: 28rpx 28rpx 0;
   box-sizing: border-box;
 }
 

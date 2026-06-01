@@ -2,7 +2,7 @@
  * 首页数据加载、周龄/孕周切换、里程碑与语录交互
  */
 import Taro, { useDidShow, usePullDownRefresh } from '@tarojs/taro'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   achieveMilestone,
   getHomeDashboard,
@@ -17,6 +17,7 @@ import { useAppContext } from '../../../context/AppContext'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
 import { setEarlyEduTabIntent } from '../../../utils/tab-navigation-intent'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
+import { pickValidPregnancyWeek } from '../../../utils/pregnancy-week-param'
 import {
   navigateFromDueTodayAction,
   navigateFromFaqAction,
@@ -121,7 +122,11 @@ export function useHomePage(): UseHomePageResult {
           babyId: resolved.baby.id,
           weekNumber: isDue ? undefined : weekNumber,
           pregnancyWeek: isDue
-            ? (weekNumber ?? selectedPregnancyWeek ?? resolved.baby.pregnancyWeek ?? undefined)
+            ? pickValidPregnancyWeek(
+                weekNumber,
+                selectedPregnancyWeek,
+                resolved.baby.pregnancyWeek,
+              )
             : undefined,
         })
         setDashboard(data)
@@ -138,6 +143,11 @@ export function useHomePage(): UseHomePageResult {
     [currentBaby?.id, isGuest, selectedPregnancyWeek, setCurrentBaby, syncCurrentBaby],
   )
 
+  useEffect(() => {
+    setSelectedWeek(undefined)
+    setSelectedPregnancyWeek(undefined)
+  }, [currentBaby?.id])
+
   useDidShow(() => {
     const profileChanged = consumeBabyProfileChanged()
     if (profileChanged) {
@@ -146,7 +156,9 @@ export function useHomePage(): UseHomePageResult {
       void loadDashboard(undefined, false)
       return
     }
-    void loadDashboard(selectedWeek ?? selectedPregnancyWeek, true)
+    const isDue = currentBaby?.profileMode === 'due'
+    const weekArg = isDue ? selectedPregnancyWeek : selectedWeek
+    void loadDashboard(weekArg, true)
   })
 
   usePullDownRefresh(() => {

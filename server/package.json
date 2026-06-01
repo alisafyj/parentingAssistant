@@ -28,6 +28,9 @@
     "media:games:placeholders": "ts-node -r tsconfig-paths/register scripts/generate-game-cover-placeholders.ts",
     "media:games:generate": "ts-node -r tsconfig-paths/register scripts/generate-game-cover-images.ts",
     "media:foods:generate": "ts-node -r tsconfig-paths/register scripts/generate-food-cover-images.ts",
+    "media:prenatal-edu:prompts": "node scripts/generate-prenatal-edu-cover-prompts.mjs",
+    "media:prenatal-edu:generate": "ts-node -r tsconfig-paths/register scripts/generate-prenatal-edu-cover-images.ts",
+    "media:prenatal-edu:sync-cdn": "node scripts/sync-prenatal-edu-cdn.mjs",
     "media:foods:sync-urls": "node scripts/sync-food-image-urls.mjs",
     "media:games:archive-legacy": "ts-node -r tsconfig-paths/register scripts/archive-legacy-games.ts"
   },

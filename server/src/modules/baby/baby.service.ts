@@ -111,11 +111,12 @@ export class BabyService {
       }
       const dueFields = buildBabyDueFields(baby);
       const status = computeDueDateStatus(baby.expectedDate);
-      const pregnancyWeek = status.pregnancyWeek ?? 0;
+      const pregnancyWeek = status.pregnancyWeek;
+      const weekNumber = pregnancyWeek ?? 1;
       return {
         babyId: baby.id,
         profileMode: BabyProfileMode.DUE,
-        weekNumber: pregnancyWeek,
+        weekNumber,
         dayInWeek: status.pregnancyDayInWeek ?? 0,
         daysSinceBirth: 0,
         daysUntilDue: dueFields.daysUntilDue,

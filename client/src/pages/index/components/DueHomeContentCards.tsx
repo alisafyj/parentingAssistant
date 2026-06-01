@@ -122,17 +122,19 @@ export function DueHomeContentCards({
         <View className={styles.dueTodayTag}>
           <Text>今日提示</Text>
         </View>
-        {dashboard.todayActions.map((action) => (
-          <View key={action.id} className={styles.dueActionRow}>
-            <Text className={styles.dueActionText}>{action.text}</Text>
-            <Text
-              className={styles.dueActionLink}
-              onClick={() => onTodayActionClick(action.type)}
-            >
-              {action.actionText} ›
-            </Text>
-          </View>
-        ))}
+        <View className={styles.dueNoteBody}>
+          {dashboard.todayActions.map((action) => (
+            <View key={action.id} className={styles.dueActionRow}>
+              <Text className={styles.dueActionText}>{action.text}</Text>
+              <Text
+                className={styles.dueActionLink}
+                onClick={() => onTodayActionClick(action.type)}
+              >
+                {action.actionText} ›
+              </Text>
+            </View>
+          ))}
+        </View>
       </View>
 
       <View className={styles.dueQuoteCard}>

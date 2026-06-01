@@ -2,7 +2,7 @@
 
 /** 与 custom-tab-bar/index.wxss 占位高度保持一致，供 Tab 页内容区底部留白 */
 page {
-  --custom-tab-bar-offset: calc(118rpx + env(safe-area-inset-bottom));
+  --custom-tab-bar-offset: calc(120rpx + env(safe-area-inset-bottom));
 }
 
 .appFontScaleSmall {

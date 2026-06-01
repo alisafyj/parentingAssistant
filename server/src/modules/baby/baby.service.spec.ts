@@ -107,7 +107,7 @@ describe('BabyService', () => {
 
     expect(result.profileMode).toBe(BabyProfileMode.DUE);
     expect(result.daysSinceBirth).toBe(0);
-    expect(result.weekNumber).toBeGreaterThanOrEqual(0);
+    expect(result.weekNumber).toBeGreaterThanOrEqual(1);
     expect(result.pregnancyWeek).toBe(result.weekNumber);
     expect(result.dueAgeLabel).toBeTruthy();
   });

@@ -1,12 +1,13 @@
 /**
  * 静态资源 CDN URL 解析：库内仍存 /assets/... 相对路径，对外按需拼 CDN。
- * 仅 games/foods 走 CDN；胎教封面等由小程序包内加载。
+ * games/foods/胎教封面走 CDN；UI 静态图仍走包内路径。
  */
 
-/** 需要从 CDN 加载的资源前缀（游戏封面、辅食图等） */
+/** 需要从 CDN 加载的资源前缀（游戏封面、辅食图、胎教封面等） */
 export const CDN_ASSET_PREFIXES = [
   '/assets/content/games/',
   '/assets/content/foods/',
+  '/assets/content/prenatal/',
 ] as const;
 
 export function getMediaCdnBaseUrl(raw?: string | null): string {

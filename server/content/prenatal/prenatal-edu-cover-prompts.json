@@ -1,0 +1,518 @@
+{
+  "version": "prenatal-edu-cover-v2",
+  "styleBase": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。孕期胎教活动列表封面，1:1 方图，干净浅色背景，无文字无 Logo。",
+  "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素",
+  "total": 61,
+  "prompts": [
+    {
+      "code": "prenatal_edu_w11_family",
+      "title": "与家人分享一件小事",
+      "type": "partner",
+      "pregnancyWeek": 11,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w11_family.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w11_family.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈与伴侣并排沙发轻声交谈或相视微笑，温暖陪伴，中景侧面，简约可爱五官。活动主题「与家人分享一件小事」——孕 11 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w12_stretch",
+      "title": "温和肩颈拉伸 4 分钟",
+      "type": "interaction",
+      "pregnancyWeek": 12,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w12_stretch.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w12_stretch.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「温和肩颈拉伸 4 分钟」——孕 12 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w13_hum",
+      "title": "哼唱熟悉小调 4 分钟",
+      "type": "music",
+      "pregnancyWeek": 13,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w13_hum.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w13_hum.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「哼唱熟悉小调 4 分钟」——孕 13 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w14_hope",
+      "title": "写一句对未来的期待",
+      "type": "interaction",
+      "pregnancyWeek": 14,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w14_hope.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w14_hope.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅米色沙发，准妈妈靠坐或侧卧闭目养神，旁有温水杯与薄毯，双手自然放膝或扶杯，宁静放松。活动主题「写一句对未来的期待」——孕 14 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w15_prepare",
+      "title": "整理下次产检问题清单",
+      "type": "prepare",
+      "pregnancyWeek": 15,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w15_prepare.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w15_prepare.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨居家桌面，待产收纳袋、婴儿小衣物与清单卡片整齐摆放，准备迎接宝宝，无医院元素。活动主题「整理下次产检问题清单」——孕 15 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w16_music",
+      "title": "固定一首安慰曲 4 分钟",
+      "type": "music",
+      "pregnancyWeek": 16,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w16_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w16_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「固定一首安慰曲 4 分钟」——孕 16 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w16_talk",
+      "title": "对宝宝轻声问候 2 分钟",
+      "type": "language",
+      "pregnancyWeek": 16,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w16_talk.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w16_talk.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「对宝宝轻声问候 2 分钟」——孕 16 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w17_read",
+      "title": "朗读短诗或故事开头",
+      "type": "language",
+      "pregnancyWeek": 17,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w17_read.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w17_read.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「朗读短诗或故事开头」——孕 17 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w18_music",
+      "title": "日常背景轻音乐 5 分钟",
+      "type": "music",
+      "pregnancyWeek": 18,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w18_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w18_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「日常背景轻音乐 5 分钟」——孕 18 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w18_breath",
+      "title": "配合音乐的慢呼吸",
+      "type": "mindfulness",
+      "pregnancyWeek": 18,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w18_breath.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w18_breath.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「配合音乐的慢呼吸」——孕 18 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w19_partner",
+      "title": "伴侣 3 分钟陪伴说话",
+      "type": "partner",
+      "pregnancyWeek": 19,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w19_partner.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w19_partner.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「伴侣 3 分钟陪伴说话」——孕 19 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w20_breath",
+      "title": "半卧位腹式呼吸 5 分钟",
+      "type": "mindfulness",
+      "pregnancyWeek": 20,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w20_breath.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w20_breath.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「半卧位腹式呼吸 5 分钟」——孕 20 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w20_music",
+      "title": "哼唱固定摇篮曲",
+      "type": "music",
+      "pregnancyWeek": 20,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w20_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w20_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「哼唱固定摇篮曲」——孕 20 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w21_read",
+      "title": "朗读喜欢的段落 5 分钟",
+      "type": "language",
+      "pregnancyWeek": 21,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w21_read.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w21_read.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「朗读喜欢的段落 5 分钟」——孕 21 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w22_touch",
+      "title": "轻柔抚触 4 分钟",
+      "type": "interaction",
+      "pregnancyWeek": 22,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w22_touch.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w22_touch.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「轻柔抚触 4 分钟」——孕 22 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w22_talk",
+      "title": "胎动时简短回应",
+      "type": "language",
+      "pregnancyWeek": 22,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w22_talk.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w22_talk.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨居家，准妈妈轻抚腹部侧面中景（衣物遮盖、非特写），温柔微笑，柔和光线。活动主题「胎动时简短回应」——孕 22 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w23_music",
+      "title": "巩固一首熟悉曲目",
+      "type": "music",
+      "pregnancyWeek": 23,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w23_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w23_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「巩固一首熟悉曲目」——孕 23 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w24_breath",
+      "title": "侧卧腹式呼吸 5 分钟",
+      "type": "mindfulness",
+      "pregnancyWeek": 24,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w24_breath.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w24_breath.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「侧卧腹式呼吸 5 分钟」——孕 24 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w25_note",
+      "title": "写给宝宝的一句话",
+      "type": "interaction",
+      "pregnancyWeek": 25,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w25_note.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w25_note.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅米色沙发，准妈妈靠坐或侧卧闭目养神，旁有温水杯与薄毯，双手自然放膝或扶杯，宁静放松。活动主题「写给宝宝的一句话」——孕 25 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w25_music",
+      "title": "读后听 3 分钟轻音乐",
+      "type": "music",
+      "pregnancyWeek": 25,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w25_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w25_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「读后听 3 分钟轻音乐」——孕 25 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w26_partner",
+      "title": "伴侣低声说话 4 分钟",
+      "type": "partner",
+      "pregnancyWeek": 26,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w26_partner.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w26_partner.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「伴侣低声说话 4 分钟」——孕 26 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w27_evening",
+      "title": "睡前舒缓三步",
+      "type": "interaction",
+      "pregnancyWeek": 27,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w27_evening.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w27_evening.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅米色沙发，准妈妈靠坐或侧卧闭目养神，旁有温水杯与薄毯，双手自然放膝或扶杯，宁静放松。活动主题「睡前舒缓三步」——孕 27 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w27_touch",
+      "title": "睡前轻抚腹部",
+      "type": "interaction",
+      "pregnancyWeek": 27,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w27_touch.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w27_touch.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅米色沙发，准妈妈靠坐或侧卧闭目养神，旁有温水杯与薄毯，双手自然放膝或扶杯，宁静放松。活动主题「睡前轻抚腹部」——孕 27 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w28_music",
+      "title": "轻柔音乐 5 分钟",
+      "type": "music",
+      "pregnancyWeek": 28,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w28_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w28_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「轻柔音乐 5 分钟」——孕 28 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w28_talk",
+      "title": "胎动时轻声问候",
+      "type": "language",
+      "pregnancyWeek": 28,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w28_talk.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w28_talk.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「胎动时轻声问候」——孕 28 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w29_respond",
+      "title": "触摸与轻声回应 4 分钟",
+      "type": "interaction",
+      "pregnancyWeek": 29,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w29_respond.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w29_respond.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨居家，准妈妈轻抚腹部侧面中景（衣物遮盖、非特写），温柔微笑，柔和光线。活动主题「触摸与轻声回应 4 分钟」——孕 29 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w29_read",
+      "title": "朗读一小段短文",
+      "type": "language",
+      "pregnancyWeek": 29,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w29_read.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w29_read.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「朗读一小段短文」——孕 29 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w30_breath",
+      "title": "腹式呼吸放松 5 分钟",
+      "type": "mindfulness",
+      "pregnancyWeek": 30,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w30_breath.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w30_breath.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「腹式呼吸放松 5 分钟」——孕 30 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w30_partner",
+      "title": "家人低声说话 3 分钟",
+      "type": "partner",
+      "pregnancyWeek": 30,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w30_partner.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w30_partner.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「家人低声说话 3 分钟」——孕 30 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w30_music",
+      "title": "固定一首摇篮曲",
+      "type": "music",
+      "pregnancyWeek": 30,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w30_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w30_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「固定一首摇篮曲」——孕 30 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w31_journal",
+      "title": "写给宝宝的一句话",
+      "type": "mindfulness",
+      "pregnancyWeek": 31,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w31_journal.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w31_journal.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「写给宝宝的一句话」——孕 31 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w31_stretch",
+      "title": "温和伸展配合呼吸",
+      "type": "mindfulness",
+      "pregnancyWeek": 31,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w31_stretch.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w31_stretch.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「温和伸展配合呼吸」——孕 31 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w32_bag",
+      "title": "待产包整理时的轻声陪伴",
+      "type": "prepare",
+      "pregnancyWeek": 32,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w32_bag.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w32_bag.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨居家桌面，待产收纳袋、婴儿小衣物与清单卡片整齐摆放，准备迎接宝宝，无医院元素。活动主题「待产包整理时的轻声陪伴」——孕 32 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w32_music",
+      "title": "午间休息音乐",
+      "type": "music",
+      "pregnancyWeek": 32,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w32_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w32_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「午间休息音乐」——孕 32 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w33_partner",
+      "title": "伴侣抚摸与说话 5 分钟",
+      "type": "partner",
+      "pregnancyWeek": 33,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w33_partner.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w33_partner.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「伴侣抚摸与说话 5 分钟」——孕 33 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w33_count",
+      "title": "安静感受胎动 10 分钟",
+      "type": "interaction",
+      "pregnancyWeek": 33,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w33_count.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w33_count.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨居家，准妈妈轻抚腹部侧面中景（衣物遮盖、非特写），温柔微笑，柔和光线。活动主题「安静感受胎动 10 分钟」——孕 33 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w34_review",
+      "title": "回顾常听的曲目",
+      "type": "interaction",
+      "pregnancyWeek": 34,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w34_review.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w34_review.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「回顾常听的曲目」——孕 34 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w34_read",
+      "title": "新生儿护理科普阅读",
+      "type": "language",
+      "pregnancyWeek": 34,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w34_read.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w34_read.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「新生儿护理科普阅读」——孕 34 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w35_visualize",
+      "title": "想象见面时刻 4 分钟",
+      "type": "interaction",
+      "pregnancyWeek": 35,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w35_visualize.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w35_visualize.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅米色沙发，准妈妈靠坐或侧卧闭目养神，旁有温水杯与薄毯，双手自然放膝或扶杯，宁静放松。活动主题「想象见面时刻 4 分钟」——孕 35 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w35_talk",
+      "title": "介绍家庭成员",
+      "type": "language",
+      "pregnancyWeek": 35,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w35_talk.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w35_talk.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「介绍家庭成员」——孕 35 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w36_rest",
+      "title": "侧卧休息与轻音乐",
+      "type": "music",
+      "pregnancyWeek": 36,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w36_rest.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w36_rest.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「侧卧休息与轻音乐」——孕 36 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w36_route",
+      "title": "入院路线默念预习",
+      "type": "prepare",
+      "pregnancyWeek": 36,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w36_route.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w36_route.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨居家桌面，待产收纳袋、婴儿小衣物与清单卡片整齐摆放，准备迎接宝宝，无医院元素。活动主题「入院路线默念预习」——孕 36 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w37_lullaby",
+      "title": "哼唱固定旋律",
+      "type": "music",
+      "pregnancyWeek": 37,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w37_lullaby.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w37_lullaby.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「哼唱固定旋律」——孕 37 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w37_feeding",
+      "title": "喂养方式科普预习",
+      "type": "interaction",
+      "pregnancyWeek": 37,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w37_feeding.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w37_feeding.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅米色沙发，准妈妈靠坐或侧卧闭目养神，旁有温水杯与薄毯，双手自然放膝或扶杯，宁静放松。活动主题「喂养方式科普预习」——孕 37 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w38_signs",
+      "title": "复习临产科普要点",
+      "type": "interaction",
+      "pregnancyWeek": 38,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w38_signs.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w38_signs.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅米色沙发，准妈妈靠坐或侧卧闭目养神，旁有温水杯与薄毯，双手自然放膝或扶杯，宁静放松。活动主题「复习临产科普要点」——孕 38 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w38_calm",
+      "title": "平静呼吸练习",
+      "type": "mindfulness",
+      "pregnancyWeek": 38,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w38_calm.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w38_calm.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「平静呼吸练习」——孕 38 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w39_voice",
+      "title": "录制一段问候语音",
+      "type": "language",
+      "pregnancyWeek": 39,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w39_voice.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w39_voice.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「录制一段问候语音」——孕 39 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w39_touch",
+      "title": "轻抚腹部休息",
+      "type": "interaction",
+      "pregnancyWeek": 39,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w39_touch.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w39_touch.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅沙发，准妈妈靠坐做缓慢深呼吸，旁有温水杯与小盆栽、柔和台灯，双手简单清晰，放松肩颈。活动主题「轻抚腹部休息」——孕 39 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w40_ready",
+      "title": "待产状态自检（非医疗）",
+      "type": "prepare",
+      "pregnancyWeek": 40,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w40_ready.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w40_ready.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨居家桌面，待产收纳袋、婴儿小衣物与清单卡片整齐摆放，准备迎接宝宝，无医院元素。活动主题「待产状态自检（非医疗）」——孕 40 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w40_music",
+      "title": "最后一周轻柔音乐",
+      "type": "music",
+      "pregnancyWeek": 40,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w40_music.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w40_music.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈舒适靠坐或侧卧，身旁小型蓝牙音箱或唱片机，几条柔和音符与浅色声波，音量轻柔，暖米色与淡粉配色。活动主题「最后一周轻柔音乐」——孕 40 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    },
+    {
+      "code": "prenatal_edu_w40_words",
+      "title": "出生后的第一句期待",
+      "type": "language",
+      "pregnancyWeek": 40,
+      "outputFile": "client/src/assets/content/prenatal/edu/prenatal_edu_w40_words.png",
+      "publicUrl": "/assets/content/prenatal/edu/prenatal_edu_w40_words.png",
+      "prompt": "温暖柔和的马卡龙色系扁平矢量插画，圆润造型，中式育儿 App 温馨风格，非写实。场景：温馨客厅，准妈妈手持打开的故事书或诗集轻声朗读，侧脸微笑，书页简约插画风格，浅蓝与米色。活动主题「出生后的第一句期待」——孕 40 周温和胎教，放松肩颈、自然呼吸。构图 3:2 横图，人物中景侧身或靠坐，面部简约可爱不过分写实，五官端正对称，肢体比例正常，无文字无 Logo。",
+      "negativePrompt": "不要写实摄影、裸露腹部特写、医疗仪器、医院场景、刺眼强光、大声喇叭、水印、任何文字、Logo、畸形五官、五官错位、变形脸、多余手指、肢体扭曲、比例失调、恐怖或惊悚元素"
+    }
+  ]
+}

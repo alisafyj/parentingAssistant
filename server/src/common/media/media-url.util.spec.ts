@@ -19,12 +19,12 @@ describe('media-url.util', () => {
         '/assets/content/prenatal/edu/prenatal_edu_w28_music.png',
         base,
       ),
-    ).toBe('/assets/content/prenatal/edu/prenatal_edu_w28_music.png');
+    ).toBe(`${base}/assets/content/prenatal/edu/prenatal_edu_w28_music.png`);
     expect(
       shouldResolveMediaPath(
         '/assets/content/prenatal/edu/prenatal_edu_w28_music.png',
       ),
-    ).toBe(false);
+    ).toBe(true);
   });
 
   it('UI 静态图保持本地路径', () => {

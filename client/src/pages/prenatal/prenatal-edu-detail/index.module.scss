@@ -31,16 +31,22 @@
   font-weight: 600;
 }
 
+/* 封面为 3:2 横图，详情页完整展示（列表小图仍用 aspectFill 裁切） */
 .heroCover {
+  box-sizing: border-box;
   width: 100%;
-  height: 280rpx;
+  aspect-ratio: 3 / 2;
   margin-bottom: 20rpx;
   border-radius: 20rpx;
   overflow: hidden;
-  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff5f0;
 }
 
 .heroCoverImage {
+  display: block;
   width: 100%;
   height: 100%;
 }

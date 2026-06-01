@@ -142,7 +142,7 @@ export default function PrenatalEduDetailPage() {
             fallbackText={resolvePrenatalEduTypeEmoji(activity.type)}
             imageClassName={styles.heroCoverImage}
             wrapClassName={styles.heroCoverFallback}
-            mode='aspectFill'
+            mode='aspectFit'
           />
         </View>
         <Text className={styles.title}>{activity.title}</Text>

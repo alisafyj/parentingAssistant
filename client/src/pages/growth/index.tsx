@@ -159,6 +159,7 @@ export default function GrowthPage() {
           enhanced
           showScrollbar={false}
         >
+          <View className={styles.scrollBody}>
           {view.mode === 'prenatal' &&
           page.prenatalTab === 'fetal' &&
           view.prenatalGrowth ? (
@@ -204,6 +205,7 @@ export default function GrowthPage() {
               onOpenMilestones={handleOpenMilestones}
             />
           ) : null}
+          </View>
         </ScrollView>
 
         {isGuest ? (

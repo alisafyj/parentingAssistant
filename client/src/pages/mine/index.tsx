@@ -14,7 +14,9 @@ import {
   useCustomTabBarSelected,
 } from '../../utils/custom-tab-bar'
 import { MAX_BABY_COUNT } from '../../constants/baby'
+import { emitBabyProfileChanged } from '../../utils/baby-profile-changed'
 import { FONT_SCALE_CLASS_MAP, type AppFontScale } from '../../utils/font-scale'
+import { navigateToDisclaimer } from '../../utils/legal-page-nav'
 import styles from './index.module.scss'
 
 const DEFAULT_AVATAR = '/assets/mine/profile_gender_female.png'
@@ -161,16 +163,18 @@ export default function MinePage() {
 
   const selectBaby = useCallback(
     (baby: BabyListItem) => {
+      const profileMode = baby.profileMode ?? (baby.birthDate ? 'born' : 'due')
       setCurrentBaby({
         id: baby.id,
         name: baby.name,
         gender: baby.gender,
-        profileMode: baby.profileMode ?? (baby.birthDate ? 'born' : 'due'),
+        profileMode,
         expectedDate: baby.expectedDate ?? null,
         daysUntilDue: baby.daysUntilDue ?? null,
         pregnancyWeek: baby.pregnancyWeek ?? null,
         dueAgeLabel: baby.dueAgeLabel ?? null,
       })
+      emitBabyProfileChanged({ babyId: baby.id, profileMode })
     },
     [setCurrentBaby],
   )
@@ -265,9 +269,14 @@ export default function MinePage() {
             onClick={() => placeholder('帮助与反馈')}
           />
           <MenuRow
+            icon='/assets/mine/profile_info_i_icon.png'
+            title='用户协议'
+            onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })}
+          />
+          <MenuRow
             icon='/assets/mine/profile_disclaimer_icon_final.png'
             title='免责声明'
-            onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })}
+            onClick={navigateToDisclaimer}
           />
         </View>
       </View>
@@ -390,7 +399,8 @@ export default function MinePage() {
             </View>
             <MenuRow icon='/assets/mine/profile_ai_purple_chat.png' title='AI 问答历史' onClick={() => void Taro.navigateTo({ url: '/pages/ai-assistant/history/index' })} />
             <MenuRow icon='/assets/mine/profile_help_blue_q.png' title='帮助与反馈' onClick={() => placeholder('帮助与反馈')} />
-            <MenuRow icon='/assets/mine/profile_disclaimer_icon_final.png' title='免责声明' onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })} />
+            <MenuRow icon='/assets/mine/profile_info_i_icon.png' title='用户协议' onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })} />
+            <MenuRow icon='/assets/mine/profile_disclaimer_icon_final.png' title='免责声明' onClick={navigateToDisclaimer} />
           </View>
         </View>
       </ScrollView>

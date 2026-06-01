@@ -15,7 +15,9 @@ export const CUSTOM_TAB_BAR_INDEX = {
 } as const
 
 /** 自定义 TabBar 占位高度，需与 custom-tab-bar/index.wxss 保持一致 */
-export const CUSTOM_TAB_BAR_OFFSET = 'calc(118rpx + env(safe-area-inset-bottom))'
+/** 与 custom-tab-bar：bottom 8rpx + height 96rpx + 内边距，略加缓冲避免遮挡 */
+export const CUSTOM_TAB_BAR_OFFSET =
+  'calc(120rpx + env(safe-area-inset-bottom))'
 
 interface TabBarLike {
   setData: (data: Record<string, unknown>) => void

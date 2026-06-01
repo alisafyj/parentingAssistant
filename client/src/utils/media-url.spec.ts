@@ -17,10 +17,10 @@ describe('mediaUrl', () => {
     )
   })
 
-  it('胎教封面走包内路径，避免 CDN 未上传 404', () => {
+  it('胎教封面拼接 CDN 前缀', () => {
     setMediaCdnBaseUrl(cdn)
     expect(mediaUrl('/assets/content/prenatal/edu/prenatal_edu_w28_music.png')).toBe(
-      '/assets/content/prenatal/edu/prenatal_edu_w28_music.png',
+      `${cdn}/assets/content/prenatal/edu/prenatal_edu_w28_music.png`,
     )
   })
 
