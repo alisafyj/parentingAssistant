@@ -92,6 +92,10 @@ export function useBabyCreate() {
       return
     }
     setMode(nextMode)
+    // 预产期建档时性别常未确定，默认「暂不透露」避免误选
+    if (nextMode === 'due') {
+      setGender('undisclosed')
+    }
     if (nextMode === 'due' && selectedYmd <= todayYmd) {
       const defaultDue = addDays(today, 7)
       setSelectedDate(defaultDue)

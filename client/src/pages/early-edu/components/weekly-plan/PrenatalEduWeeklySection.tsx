@@ -39,6 +39,23 @@ export function PrenatalEduWeeklySection({
     return plan.activities.filter((item) => item.type === typeFilter)
   }, [plan.activities, typeFilter])
 
+  const visibleTypeChips = useMemo(() => {
+    const typeCount = new Map<string, number>()
+    plan.activities.forEach((item) => {
+      typeCount.set(item.type, (typeCount.get(item.type) ?? 0) + 1)
+    })
+
+    return PRENATAL_EDU_TYPE_CHIPS.filter(
+      (chip) => chip.key === 'all' || typeCount.has(chip.key),
+    ).map((chip) => ({
+      ...chip,
+      label:
+        chip.key === 'all'
+          ? `全部 ${plan.activities.length}`
+          : `${chip.label} ${typeCount.get(chip.key) ?? 0}`,
+    }))
+  }, [plan.activities])
+
   const handleOpenActivity = useCallback((code: string) => {
     void Taro.navigateTo({
       url: `/pages/prenatal/prenatal-edu-detail/index?code=${encodeURIComponent(code)}`,
@@ -118,23 +135,38 @@ export function PrenatalEduWeeklySection({
         </View>
       ) : null}
 
-      <ScrollView className={styles.ageScroll} scrollX enhanced showScrollbar={false}>
-        <View className={styles.ageList}>
-          {PRENATAL_EDU_TYPE_CHIPS.map((chip) => (
-            <View
-              key={chip.key}
-              className={`${styles.ageChip} ${
-                typeFilter === chip.key ? styles.ageChipActive : ''
-              }`}
-              onClick={() => handleTypeFilter(chip.key)}
-            >
-              <Text>{chip.label}</Text>
-            </View>
-          ))}
-        </View>
-      </ScrollView>
+      {visibleTypeChips.length > 1 ? (
+        <ScrollView className={styles.ageScroll} scrollX enhanced showScrollbar={false}>
+          <View className={styles.ageList}>
+            {visibleTypeChips.map((chip) => (
+              <View
+                key={chip.key}
+                className={`${styles.ageChip} ${
+                  typeFilter === chip.key ? styles.ageChipActive : ''
+                }`}
+                onClick={() => handleTypeFilter(chip.key)}
+              >
+                <Text>{chip.label}</Text>
+              </View>
+            ))}
+          </View>
+        </ScrollView>
+      ) : null}
 
-      <Text className={styles.sectionTitle}>本周胎教（仅阅读，无需打卡）</Text>
+      <View className={styles.prenatalCountCard}>
+        <Text className={styles.prenatalCountTitle}>
+          本周共 {plan.activities.length} 个胎教参考
+        </Text>
+        <Text className={styles.prenatalCountText}>
+          分类只展示本周实际有内容的类型，避免为了凑分类而打扰你。
+        </Text>
+      </View>
+
+      <Text className={styles.sectionTitle}>
+        {typeFilter === 'all'
+          ? '本周胎教（仅阅读，无需打卡）'
+          : `当前分类（${filteredActivities.length} 条）`}
+      </Text>
       {filteredActivities.length ? (
         filteredActivities.map((activity) => (
           <PrenatalEduActivityCard

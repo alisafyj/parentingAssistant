@@ -79,7 +79,7 @@ export function EarlyEduGuestView() {
     <View className={styles.eduGuestPage}>
       <View className={styles.eduGuestHeader} style={{ paddingTop: guestStatusBarPadding }}>
         <View>
-          <Text className={styles.eduGuestTitle}>早教游戏</Text>
+          <Text className={styles.eduGuestTitle}>亲子陪伴</Text>
           <Text className={styles.eduGuestSub}>寓教于乐 · 快乐成长</Text>
         </View>
         <View className={styles.eduGuestStatusPill} onClick={goLogin}>

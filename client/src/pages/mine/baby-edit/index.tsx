@@ -103,7 +103,13 @@ export default function BabyEditPage() {
             <View className={styles.modeTabs}>
               <View
                 className={`${styles.modeTab} ${form.mode === 'born' ? styles.modeTabActiveBorn : ''}`}
-                onClick={() => form.setMode('born')}
+                onClick={() => {
+                  if (form.isDueMode) {
+                    form.handleGoBirthTransition()
+                    return
+                  }
+                  form.setMode('born')
+                }}
               >
                 <Text>已出生</Text>
               </View>

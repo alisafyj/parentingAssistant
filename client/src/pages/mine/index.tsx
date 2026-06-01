@@ -17,6 +17,7 @@ import { MAX_BABY_COUNT } from '../../constants/baby'
 import { emitBabyProfileChanged } from '../../utils/baby-profile-changed'
 import { FONT_SCALE_CLASS_MAP, type AppFontScale } from '../../utils/font-scale'
 import { navigateToDisclaimer } from '../../utils/legal-page-nav'
+import { setEarlyEduTabIntent } from '../../utils/tab-navigation-intent'
 import styles from './index.module.scss'
 
 const DEFAULT_AVATAR = '/assets/mine/profile_gender_female.png'
@@ -104,6 +105,8 @@ export default function MinePage() {
   )
 
   const canAddBaby = babies.length < MAX_BABY_COUNT
+  const activeBabyIsDue =
+    activeBaby?.profileMode === 'due' || (!activeBaby?.birthDate && Boolean(activeBaby?.expectedDate))
 
   const loadBabies = useCallback(async () => {
     if (isGuest) {
@@ -160,6 +163,20 @@ export default function MinePage() {
       url: `/pages/mine/reports/detail/index?babyId=${activeBaby.id}&reportId=${latestReport.id}`,
     })
   }, [activeBaby?.id, latestReport?.id])
+
+  const openBirthTransition = useCallback(() => {
+    if (!activeBaby?.id) {
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/prenatal/birth-transition/index?babyId=${activeBaby.id}`,
+    })
+  }, [activeBaby?.id])
+
+  const openPrenatalFavorites = useCallback(() => {
+    setEarlyEduTabIntent({ tab: 'weekly' })
+    void Taro.switchTab({ url: '/pages/early-edu/index' })
+  }, [])
 
   const selectBaby = useCallback(
     (baby: BabyListItem) => {
@@ -326,29 +343,46 @@ export default function MinePage() {
           <View className={styles.reportCard}>
             <View className={styles.sectionTitleRow}>
               <Text className={styles.sectionIcon}>▥</Text>
-              <Text className={styles.sectionTitle}>成长数据</Text>
+              <Text className={styles.sectionTitle}>
+                {activeBabyIsDue ? '孕期准备' : '成长数据'}
+              </Text>
             </View>
             <View className={styles.reportBody}>
               <View className={styles.reportCover}>
                 <Text className={styles.reportCoverTitle}>
-                  {latestReport?.title ?? '成长简报'}
+                  {activeBabyIsDue
+                    ? activeBaby?.dueAgeLabel ?? '孕期档案'
+                    : latestReport?.title ?? '成长简报'}
                 </Text>
-                <Text className={styles.reportChart}>▁▃▆▇  ⌁⌁⌁</Text>
+                <Text className={styles.reportChart}>
+                  {activeBabyIsDue ? '♡  ♡  ♡' : '▁▃▆▇  ⌁⌁⌁'}
+                </Text>
               </View>
               <View className={styles.reportInfo}>
-                <Text className={styles.reportTitle}>最新周报</Text>
+                <Text className={styles.reportTitle}>
+                  {activeBabyIsDue ? '待产准备概览' : '最新周报'}
+                </Text>
                 <Text className={styles.reportDate}>
-                  {latestReport
-                    ? formatReportPeriod(latestReport.periodStart, latestReport.periodEnd)
-                    : '每周一更新'}
+                  {activeBabyIsDue
+                    ? activeBaby?.expectedDate
+                      ? `预产期 ${activeBaby.expectedDate}`
+                      : '完善预产期后显示'
+                    : latestReport
+                      ? formatReportPeriod(latestReport.periodStart, latestReport.periodEnd)
+                      : '每周一更新'}
                 </Text>
                 <Text className={styles.reportDesc}>
-                  {latestReport?.summary ??
-                    '系统会在每周一为已出生宝宝自动生成上一周成长简报。'}
+                  {activeBabyIsDue
+                    ? '出生前可查看待产包、胎教内容与孕期科普；宝宝出生后再生成成长周报。'
+                    : latestReport?.summary ??
+                      '系统会在每周一为已出生宝宝自动生成上一周成长简报。'}
                 </Text>
               </View>
-              <View className={styles.reportButton} onClick={openReportDetail}>
-                <Text>查看完整周报 →</Text>
+              <View
+                className={styles.reportButton}
+                onClick={activeBabyIsDue ? openBirthTransition : openReportDetail}
+              >
+                <Text>{activeBabyIsDue ? '宝宝出生了？登记生日 →' : '查看完整周报 →'}</Text>
               </View>
             </View>
           </View>
@@ -398,6 +432,9 @@ export default function MinePage() {
               <Text className={styles.cardHeaderText}>其他</Text>
             </View>
             <MenuRow icon='/assets/mine/profile_ai_purple_chat.png' title='AI 问答历史' onClick={() => void Taro.navigateTo({ url: '/pages/ai-assistant/history/index' })} />
+            {activeBabyIsDue ? (
+              <MenuRow icon='/assets/mine/profile_other_yellow_star.png' title='胎教收藏' extra='本机' onClick={openPrenatalFavorites} />
+            ) : null}
             <MenuRow icon='/assets/mine/profile_help_blue_q.png' title='帮助与反馈' onClick={() => placeholder('帮助与反馈')} />
             <MenuRow icon='/assets/mine/profile_info_i_icon.png' title='用户协议' onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })} />
             <MenuRow icon='/assets/mine/profile_disclaimer_icon_final.png' title='免责声明' onClick={navigateToDisclaimer} />

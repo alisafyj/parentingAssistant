@@ -80,10 +80,7 @@ export function buildDueWeekNav(
   return items;
 }
 
-export function buildDueTodayActions(
-  status: DueDateStatus,
-  bagSummary: DueDashboardPrenatalBundle['hospitalBagSummary'],
-): DueTodayAction[] {
+export function buildDueTodayActions(status: DueDateStatus): DueTodayAction[] {
   const actions: DueTodayAction[] = [];
 
   if (status.isOverdueWarning) {
@@ -115,22 +112,6 @@ export function buildDueTodayActions(
       actionText: '宝宝已出生',
     });
   }
-
-  actions.push({
-    id: 'hospital-bag',
-    type: 'hospital_bag',
-    icon: 'bag',
-    text: `待产包进度：${bagSummary.progressText}`,
-    actionText: '管理待产包',
-  });
-
-  actions.push({
-    id: 'prenatal-tip',
-    type: 'prenatal_tip',
-    icon: 'heart',
-    text: '下方卡片为本周科普参考，不能替代医生诊断',
-    actionText: '我知道了',
-  });
 
   return actions;
 }
@@ -177,7 +158,7 @@ export function assembleDueHomeDashboard(
     dueNav: buildDueWeekNav(weekForContent, status.pregnancyWeek),
     prenatalCards: prenatalBundle.prenatalCards,
     prenatalEduSummary: prenatalBundle.prenatalEduSummary,
-    todayActions: buildDueTodayActions(status, prenatalBundle.hospitalBagSummary),
+    todayActions: buildDueTodayActions(status),
     birthTransition: buildBirthTransitionCard(status),
     hospitalBagSummary: prenatalBundle.hospitalBagSummary,
     quote: {

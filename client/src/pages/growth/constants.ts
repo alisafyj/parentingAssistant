@@ -45,7 +45,7 @@ export const PRENATAL_GROWTH_TAB_LIST: Array<{
   label: string
 }> = [
   { key: 'fetal', label: '胎儿生长' },
-  { key: 'preview', label: '出生后预习' },
+  { key: 'preview', label: '新生儿照护' },
 ]
 
 export const BREAST_FEED_MODE_OPTIONS: Array<{ mode: BreastFeedMode; label: string }> = [

@@ -232,6 +232,8 @@
 .reportBody {
   position: relative;
   gap: 22rpx;
+  align-items: flex-start;
+  flex-wrap: wrap;
 }
 
 .reportCover {
@@ -261,7 +263,6 @@
 .reportInfo {
   flex: 1;
   min-width: 0;
-  padding-right: 140rpx;
 }
 
 .reportTitle {
@@ -281,9 +282,7 @@
 }
 
 .reportButton {
-  position: absolute;
-  right: 0;
-  top: 18rpx;
+  margin-left: 196rpx;
   padding: 16rpx 20rpx;
   border-radius: 999rpx;
   background: #ffeef2;

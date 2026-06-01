@@ -31,7 +31,7 @@ const TAB_BAR_LIST = [
   {
     pagePath: '/pages/early-edu/index',
     route: 'pages/early-edu/index',
-    text: '早教',
+    text: '陪伴',
     iconPath: '/assets/icons/tab-edu.svg',
     selectedIconPath: '/assets/icons/tab-edu-active.svg',
   },

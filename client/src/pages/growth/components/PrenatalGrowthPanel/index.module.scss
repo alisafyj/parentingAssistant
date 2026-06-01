@@ -10,11 +10,183 @@
   box-shadow: 0 8rpx 24rpx rgba(34, 39, 51, 0.06);
 }
 
+.newbornHero {
+  position: relative;
+  margin-bottom: 26rpx;
+  padding: 34rpx 30rpx 28rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(255, 221, 170, 0.82), transparent 34%),
+    radial-gradient(circle at 16% 0%, rgba(255, 180, 188, 0.35), transparent 36%),
+    linear-gradient(145deg, #fff9ee 0%, #fff0e6 48%, #fff8f4 100%);
+  border: 1rpx solid rgba(255, 224, 191, 0.8);
+  box-shadow: 0 18rpx 44rpx rgba(226, 148, 104, 0.14);
+}
+
+.newbornHero::after {
+  content: '';
+  position: absolute;
+  right: -34rpx;
+  bottom: -42rpx;
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 50%;
+  border: 28rpx solid rgba(255, 255, 255, 0.48);
+}
+
+.newbornHeroKicker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.72);
+  color: #bf6d43;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.newbornHeroTitle {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 18rpx;
+  color: #2d2520;
+  font-size: 38rpx;
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.newbornHeroText {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 14rpx;
+  color: #735b4f;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.newbornStats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(10px);
+}
+
+.newbornStatItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.newbornStatValue {
+  color: #e06f5b;
+  font-size: 34rpx;
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.newbornStatLabel {
+  margin-top: 6rpx;
+  color: #8b7164;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.newbornStatDivider {
+  width: 1rpx;
+  height: 54rpx;
+  margin: 0 24rpx;
+  background: rgba(188, 138, 108, 0.22);
+}
+
+.sectionBlock {
+  margin-bottom: 26rpx;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 0 4rpx 16rpx;
+}
+
+.sectionIcon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #fff4ea 0%, #ffe5d4 100%);
+  font-size: 34rpx;
+  box-shadow: 0 8rpx 20rpx rgba(226, 148, 104, 0.12);
+}
+
+.sectionCopy {
+  flex: 1;
+  min-width: 0;
+}
+
+.sectionTitle {
+  display: block;
+  color: #2c303a;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.sectionSubtitle {
+  display: block;
+  margin-top: 4rpx;
+  color: #8d7480;
+  font-size: 22rpx;
+  line-height: 1.35;
+}
+
+.newbornCard {
+  display: flex;
+  gap: 18rpx;
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border-radius: 28rpx;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, rgba(255, 198, 185, 0.72), rgba(255, 239, 214, 0.72)) border-box;
+  border: 1rpx solid transparent;
+  box-shadow: 0 12rpx 34rpx rgba(52, 45, 40, 0.06);
+}
+
+.cardIndex {
+  width: 58rpx;
+  height: 58rpx;
+  flex-shrink: 0;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff3ef;
+  color: #e06f5b;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.newbornCardBody {
+  flex: 1;
+  min-width: 0;
+}
+
 .cardTitle {
   display: block;
   margin-bottom: 12rpx;
-  font-size: 32rpx;
-  font-weight: 600;
+  font-size: 31rpx;
+  font-weight: 900;
   color: #222733;
 }
 
@@ -28,19 +200,23 @@
 .aiLink {
   margin-top: 20rpx;
   padding-top: 16rpx;
-  border-top: 1rpx solid #eef1f6;
+  border-top: 1rpx dashed rgba(224, 111, 91, 0.2);
 }
 
 .aiLink Text {
-  font-size: 28rpx;
-  color: #ff6b6b;
+  font-size: 26rpx;
+  color: #e06f5b;
+  font-weight: 800;
 }
 
 .footer {
   margin-top: 16rpx;
   padding: 32rpx 28rpx;
-  border-radius: 24rpx;
-  background: linear-gradient(180deg, #fff5f5 0%, #fff 100%);
+  border-radius: 30rpx;
+  background:
+    linear-gradient(180deg, rgba(255, 245, 245, 0.96) 0%, #fff 100%);
+  border: 1rpx solid rgba(255, 210, 210, 0.62);
+  box-shadow: 0 12rpx 30rpx rgba(226, 111, 132, 0.08);
   text-align: center;
 }
 
@@ -66,7 +242,8 @@
   justify-content: center;
   padding: 18rpx 48rpx;
   border-radius: 999rpx;
-  background: #ff6b6b;
+  background: linear-gradient(135deg, #ff8c7a 0%, #ff626e 100%);
+  box-shadow: 0 12rpx 24rpx rgba(255, 98, 110, 0.22);
 }
 
 .footerButton Text {

@@ -2,10 +2,9 @@
  * 预产期模式首页内容区：温馨卡片、今日提示、孕期心语与陪伴语
  */
 import { Text, View } from '@tarojs/components'
-import { useMemo } from 'react'
 import type { DueHomeDashboard, DueTodayActionType } from '../../../api/home'
 import styles from '../index.module.scss'
-import { resolveDueComfortLine, resolvePrenatalCardIcon } from '../utils/due-home-ui'
+import { resolvePrenatalCardIcon } from '../utils/due-home-ui'
 
 export interface DueHomeContentCardsProps {
   dashboard: DueHomeDashboard
@@ -22,11 +21,6 @@ export function DueHomeContentCards({
   onOpenWeekDetail,
   onOpenPrenatalEdu,
 }: DueHomeContentCardsProps) {
-  const comfortLine = useMemo(
-    () => resolveDueComfortLine(dashboard),
-    [dashboard],
-  )
-
   const cards = [
     dashboard.prenatalCards.babyChange,
     dashboard.prenatalCards.motherChange,
@@ -118,24 +112,26 @@ export function DueHomeContentCards({
         </View>
       </View>
 
-      <View className={styles.dueNoteCard}>
-        <View className={styles.dueTodayTag}>
-          <Text>今日提示</Text>
+      {dashboard.todayActions.length ? (
+        <View className={styles.dueNoteCard}>
+          <View className={styles.dueTodayTag}>
+            <Text>今日提醒</Text>
+          </View>
+          <View className={styles.dueNoteBody}>
+            {dashboard.todayActions.map((action) => (
+              <View key={action.id} className={styles.dueActionRow}>
+                <Text className={styles.dueActionText}>{action.text}</Text>
+                <Text
+                  className={styles.dueActionLink}
+                  onClick={() => onTodayActionClick(action.type)}
+                >
+                  {action.actionText} ›
+                </Text>
+              </View>
+            ))}
+          </View>
         </View>
-        <View className={styles.dueNoteBody}>
-          {dashboard.todayActions.map((action) => (
-            <View key={action.id} className={styles.dueActionRow}>
-              <Text className={styles.dueActionText}>{action.text}</Text>
-              <Text
-                className={styles.dueActionLink}
-                onClick={() => onTodayActionClick(action.type)}
-              >
-                {action.actionText} ›
-              </Text>
-            </View>
-          ))}
-        </View>
-      </View>
+      ) : null}
 
       <View className={styles.dueQuoteCard}>
         <Text className={styles.dueQuoteLabel}>今日心语</Text>
@@ -143,11 +139,6 @@ export function DueHomeContentCards({
         <View className={styles.dueQuoteRefresh} onClick={() => void onRefreshQuote()}>
           <Text>换一句心语</Text>
         </View>
-      </View>
-
-      <View className={styles.dueComfortFooter}>
-        <Text className={styles.dueComfortEmoji}>💛</Text>
-        <Text className={styles.dueComfortText}>{comfortLine}</Text>
       </View>
 
       <View

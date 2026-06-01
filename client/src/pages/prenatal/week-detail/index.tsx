@@ -3,7 +3,7 @@
  */
 import { ScrollView, Text, View } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   getPrenatalWeekDetail,
   type PrenatalWeekDetailView,
@@ -16,6 +16,99 @@ import {
   setEarlyEduTabIntent,
 } from '../../../utils/tab-navigation-intent'
 import styles from './index.module.scss'
+
+interface WeekFocusCard {
+  key: string
+  label: string
+  title: string
+  body: string
+  icon: string
+}
+
+function resolveTrimesterLabel(week: number): string {
+  if (week <= 12) {
+    return '孕早期 · 先稳住节奏'
+  }
+  if (week <= 27) {
+    return '孕中期 · 感受变化'
+  }
+  return '孕晚期 · 为见面准备'
+}
+
+function resolveWeekProgress(week: number): number {
+  return Math.min(100, Math.max(3, Math.round((week / 40) * 100)))
+}
+
+function resolveSectionIcon(key: string): string {
+  if (key.includes('baby')) {
+    return '🌱'
+  }
+  if (key.includes('mother')) {
+    return '🌷'
+  }
+  if (key.includes('prepare')) {
+    return '🧺'
+  }
+  return '📖'
+}
+
+function resolveActionIcon(type: PrenatalWeekRelatedAction['type']): string {
+  if (type === 'prenatal_edu') {
+    return '🎵'
+  }
+  if (type === 'hospital_bag') {
+    return '🎒'
+  }
+  if (type === 'birth_transition') {
+    return '👶'
+  }
+  return '💬'
+}
+
+/** 默认 sections 与上方三张重点卡同源，需过滤避免重复展示 */
+function resolveExtraReadingSections(
+  detail: PrenatalWeekDetailView,
+): PrenatalWeekDetailView['sections'] {
+  const focusBodies = new Map<string, string>([
+    ['baby', detail.babyChange],
+    ['mother', detail.motherChange],
+    ['prepare', detail.prepareTask],
+  ])
+
+  return detail.sections.filter((section) => {
+    const focusBody = focusBodies.get(section.key)
+    if (focusBody === undefined) {
+      return true
+    }
+    return section.body.trim() !== focusBody.trim()
+  })
+}
+
+function buildFocusCards(detail: PrenatalWeekDetailView): WeekFocusCard[] {
+  return [
+    {
+      key: 'baby',
+      label: '宝宝',
+      title: '这周的小变化',
+      body: detail.babyChange,
+      icon: '🌱',
+    },
+    {
+      key: 'mother',
+      label: '妈妈',
+      title: '身体与感受',
+      body: detail.motherChange,
+      icon: '🌷',
+    },
+    {
+      key: 'prepare',
+      label: '准备',
+      title: '可以做一件小事',
+      body: detail.prepareTask,
+      icon: '🧺',
+    },
+  ]
+}
 
 export default function PrenatalWeekDetailPage() {
   const router = useRouter()
@@ -76,18 +169,21 @@ export default function PrenatalWeekDetailPage() {
     [babyId, detail?.babyId],
   )
 
+  const focusCards = detail ? buildFocusCards(detail) : []
+  const extraReadingSections = useMemo(
+    () => (detail ? resolveExtraReadingSections(detail) : []),
+    [detail],
+  )
+  const progress = week ? resolveWeekProgress(week) : 0
+  const trimesterLabel = week ? resolveTrimesterLabel(week) : '孕期手册'
+
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
-      <View className={styles.header}>
-        <View className={styles.backRow} onClick={() => Taro.navigateBack()}>
-          <Text className={styles.backText}>‹ 返回</Text>
+      <View className={styles.navBar}>
+        <View className={styles.backCircle} onClick={() => Taro.navigateBack()}>
+          <Text>‹</Text>
         </View>
-        <Text className={styles.title}>
-          {detail?.title ?? (week ? `第 ${week} 周` : '孕周详情')}
-        </Text>
-        {detail?.visualHint ? (
-          <Text className={styles.hint}>{detail.visualHint}</Text>
-        ) : null}
+        <Text className={styles.navTitle}>孕周手册</Text>
       </View>
 
       {loading ? (
@@ -98,18 +194,72 @@ export default function PrenatalWeekDetailPage() {
 
       {!loading && detail ? (
         <ScrollView className={styles.scroll} scrollY enhanced showScrollbar={false}>
-          {detail.sections.map((section) => (
-            <View key={section.key} className={styles.section}>
-              <Text className={styles.sectionTitle}>{section.title}</Text>
-              <Text className={styles.sectionBody}>{section.body}</Text>
+          <View className={styles.hero}>
+            <View className={styles.heroGlow} />
+            <Text className={styles.heroKicker}>{trimesterLabel}</Text>
+            <Text className={styles.heroTitle}>
+              孕 {detail.pregnancyWeek} 周
+            </Text>
+            <Text className={styles.heroSubtitle}>
+              {detail.visualHint || '把宝宝变化、妈妈感受和本周准备放在一起看，按自己的节奏慢慢来。'}
+            </Text>
+            <View className={styles.progressPanel}>
+              <View className={styles.progressHeader}>
+                <Text className={styles.progressLabel}>孕期进度</Text>
+                <Text className={styles.progressValue}>{detail.pregnancyWeek}/40 周</Text>
+              </View>
+              <View className={styles.progressTrack}>
+                <View className={styles.progressFill} style={{ width: `${progress}%` }} />
+              </View>
             </View>
-          ))}
+          </View>
+
+          <View className={styles.focusGrid}>
+            {focusCards.map((card) => (
+              <View key={card.key} className={styles.focusCard}>
+                <View className={styles.focusHeader}>
+                  <Text className={styles.focusIcon}>{card.icon}</Text>
+                  <Text className={styles.focusLabel}>{card.label}</Text>
+                </View>
+                <Text className={styles.focusTitle}>{card.title}</Text>
+                <Text className={styles.focusBody}>{card.body}</Text>
+              </View>
+            ))}
+          </View>
+
+          {extraReadingSections.length > 0 ? (
+            <View className={styles.readingBlock}>
+              <View className={styles.blockHeader}>
+                <Text className={styles.blockKicker}>延伸阅读</Text>
+                <Text className={styles.blockTitle}>本周还有这些补充说明</Text>
+              </View>
+              {extraReadingSections.map((section, index) => (
+                <View key={section.key} className={styles.section}>
+                  <View className={styles.sectionMarker}>
+                    <Text className={styles.sectionIcon}>
+                      {resolveSectionIcon(section.key)}
+                    </Text>
+                    <Text className={styles.sectionNo}>{`0${index + 1}`.slice(-2)}</Text>
+                  </View>
+                  <View className={styles.sectionContent}>
+                    <Text className={styles.sectionTitle}>{section.title}</Text>
+                    <Text className={styles.sectionBody}>{section.body}</Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+          ) : null}
 
           <View className={styles.safety}>
-            <Text className={styles.safetyTitle}>安全提示</Text>
+            <Text className={styles.safetyBadge}>安全提示</Text>
+            <Text className={styles.safetyTitle}>出现异常时优先联系医生</Text>
             <Text className={styles.safetyBody}>{detail.safetyTip}</Text>
           </View>
 
+          <View className={styles.actionsHeader}>
+            <Text className={styles.blockKicker}>接下来可以做</Text>
+            <Text className={styles.blockTitle}>从这一周继续往下走</Text>
+          </View>
           <View className={styles.actions}>
             {detail.relatedActions.map((action) => (
               <View
@@ -117,15 +267,19 @@ export default function PrenatalWeekDetailPage() {
                 className={styles.actionBtn}
                 onClick={() => handleAction(action)}
               >
-                <Text>{action.label}</Text>
+                <Text className={styles.actionIcon}>{resolveActionIcon(action.type)}</Text>
+                <Text className={styles.actionText}>{action.label}</Text>
+                <Text className={styles.actionArrow}>›</Text>
               </View>
             ))}
           </View>
 
-          <Text className={styles.source}>来源：{detail.sourceName}</Text>
-          <Text className={styles.disclaimer}>
-            本工具仅提供健康科普信息，不构成医疗建议或诊断。
-          </Text>
+          <View className={styles.sourceCard}>
+            <Text className={styles.source}>来源：{detail.sourceName}</Text>
+            <Text className={styles.disclaimer}>
+              本工具仅提供健康科普信息，不构成医疗建议或诊断。
+            </Text>
+          </View>
         </ScrollView>
       ) : null}
     </View>

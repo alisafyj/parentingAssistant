@@ -1,12 +1,42 @@
 .page {
   min-height: 100vh;
   background: linear-gradient(180deg, #fff5f0 0%, #fff 40%);
-  padding: 24rpx;
+  padding: calc(84rpx + env(safe-area-inset-top)) 24rpx 24rpx;
   box-sizing: border-box;
 }
 
+.navBar {
+  position: relative;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backButton {
+  position: absolute;
+  left: 0;
+  top: 4rpx;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 8rpx 22rpx rgba(93, 70, 42, 0.1);
+  color: #e06f5b;
+  font-size: 58rpx;
+  line-height: 58rpx;
+  text-align: center;
+  font-weight: 700;
+}
+
+.navTitle {
+  color: #342d28;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
 .header {
-  padding: 80rpx 0 32rpx;
+  padding: 42rpx 0 32rpx;
 }
 
 .title {

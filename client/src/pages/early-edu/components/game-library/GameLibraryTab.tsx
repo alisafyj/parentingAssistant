@@ -42,7 +42,7 @@ export function GameLibraryTab({
       <View className={styles.libraryHero}>
         <View>
           <Text className={styles.libraryTitle}>
-            {previewMode ? '出生后预习' : '游戏库'}
+            {previewMode ? '新生儿预习' : '游戏库'}
           </Text>
           <Text className={styles.librarySub}>
             {previewMode

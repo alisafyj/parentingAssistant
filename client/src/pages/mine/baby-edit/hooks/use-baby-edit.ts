@@ -3,6 +3,7 @@
  */
 import Taro from '@tarojs/taro'
 import { useCallback, useEffect, useState } from 'react'
+import { getBabyWeekAge } from '../../../../api/auth'
 import {
   getBabyProfile,
   updateBabyProfile,
@@ -91,6 +92,7 @@ export function useBabyEdit(babyId: string | undefined) {
           : {}),
       })
       const nextMode = updated.profileMode ?? (mode === 'born' ? 'born' : 'due')
+      const weekAge = updated.birthDate ? await getBabyWeekAge(updated.id) : null
       setCurrentBaby({
         id: updated.id,
         name: updated.name,
@@ -100,8 +102,9 @@ export function useBabyEdit(babyId: string | undefined) {
         daysUntilDue: updated.daysUntilDue ?? null,
         pregnancyWeek: updated.pregnancyWeek ?? null,
         dueAgeLabel: updated.dueAgeLabel ?? null,
-        weekNumber: updated.birthDate ? 0 : undefined,
-        daysSinceBirth: updated.birthDate ? 0 : undefined,
+        weekNumber: weekAge?.weekNumber,
+        dayInWeek: weekAge?.dayInWeek,
+        daysSinceBirth: weekAge?.daysSinceBirth,
       })
       emitBabyProfileChanged({ babyId: updated.id, profileMode: nextMode })
       void Taro.showToast({ title: '已保存', icon: 'success' })

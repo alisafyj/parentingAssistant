@@ -10,10 +10,10 @@ export const EARLY_EDU_TABS_BORN: EarlyEduTabItem[] = [
   { key: 'mine', label: '我的计划' },
 ]
 
-/** 预产期模式 Tab：仅胎教 + 出生后预习（无「我的计划」） */
+/** 预产期模式 Tab：仅胎教 + 新生儿照护预习（无「我的计划」） */
 export const EARLY_EDU_TABS_DUE: EarlyEduTabItem[] = [
   { key: 'weekly', label: '本周胎教' },
-  { key: 'library', label: '出生后预习' },
+  { key: 'library', label: '新生儿预习' },
 ]
 
 export type PrenatalEduTypeFilter =

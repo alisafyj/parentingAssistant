@@ -4,6 +4,7 @@
 import { Picker, Text, View } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
 import { useCallback, useState } from 'react'
+import { getBabyWeekAge } from '../../../api/auth'
 import { updateBabyProfile } from '../../../api/baby'
 import { useAppContext } from '../../../context/AppContext'
 import { emitBabyProfileChanged } from '../../../utils/baby-profile-changed'
@@ -28,6 +29,14 @@ export default function BirthTransitionPage() {
   const [birthDate, setBirthDate] = useState(todayYmd())
   const [saving, setSaving] = useState(false)
 
+  const handleBack = useCallback(() => {
+    if (Taro.getCurrentPages().length > 1) {
+      void Taro.navigateBack()
+      return
+    }
+    void Taro.switchTab({ url: '/pages/index/index' })
+  }, [])
+
   const handleSaveBirth = useCallback(async () => {
     if (!babyId) {
       return
@@ -37,6 +46,7 @@ export default function BirthTransitionPage() {
       const updated = await updateBabyProfile(babyId, {
         birthDate,
       })
+      const weekAge = await getBabyWeekAge(updated.id)
       setCurrentBaby({
         id: updated.id,
         name: updated.name,
@@ -44,9 +54,9 @@ export default function BirthTransitionPage() {
         profileMode: 'born',
         expectedDate: updated.expectedDate ?? null,
         birthDate: updated.birthDate ?? birthDate,
-        weekNumber: 0,
-        dayInWeek: 0,
-        daysSinceBirth: 0,
+        weekNumber: weekAge.weekNumber,
+        dayInWeek: weekAge.dayInWeek,
+        daysSinceBirth: weekAge.daysSinceBirth,
       })
       emitBabyProfileChanged({ babyId: updated.id, profileMode: 'born' })
       setStep('success')
@@ -71,6 +81,10 @@ export default function BirthTransitionPage() {
   if (step === 'confirm') {
     return (
       <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+        <View className={styles.navBar}>
+          <Text className={styles.backButton} onClick={handleBack}>‹</Text>
+          <Text className={styles.navTitle}>出生日期登记</Text>
+        </View>
         <View className={styles.header}>
           <Text className={styles.title}>宝宝是否已经出生？</Text>
           <Text className={styles.subtitle}>
@@ -95,6 +109,10 @@ export default function BirthTransitionPage() {
   if (step === 'birthday') {
     return (
       <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+        <View className={styles.navBar}>
+          <Text className={styles.backButton} onClick={handleBack}>‹</Text>
+          <Text className={styles.navTitle}>出生日期登记</Text>
+        </View>
         <View className={styles.header}>
           <Text className={styles.title}>填写宝宝出生日期</Text>
           <Text className={styles.subtitle}>
@@ -127,6 +145,10 @@ export default function BirthTransitionPage() {
 
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+      <View className={styles.navBar}>
+        <Text className={styles.backButton} onClick={handleBack}>‹</Text>
+        <Text className={styles.navTitle}>出生日期登记</Text>
+      </View>
       <View className={styles.header}>
         <Text className={styles.title}>欢迎来到这个世界</Text>
         <Text className={styles.subtitle}>

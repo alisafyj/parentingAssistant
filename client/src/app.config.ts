@@ -55,7 +55,7 @@ export default defineAppConfig({
       },
       {
         pagePath: 'pages/early-edu/index',
-        text: '早教'
+        text: '陪伴'
       },
       {
         pagePath: 'pages/mine/index',
