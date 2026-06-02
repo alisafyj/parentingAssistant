@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, forwardRef } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
@@ -17,6 +17,7 @@ import {
   resolveBabyProfileMode,
 } from './baby-profile.util';
 import { computeDueDateStatus } from '../../common/utils/due-date.util';
+import { HealthScheduleService } from '../health-schedule/health-schedule.service';
 
 /** GET /baby/:id/week-age 响应体（由全局拦截器再包一层信封） */
 export interface BabyWeekAgeView {
@@ -77,6 +78,8 @@ export class BabyService {
     private readonly babyRepo: Repository<Baby>,
     @InjectRepository(BabyMember)
     private readonly memberRepo: Repository<BabyMember>,
+    @Inject(forwardRef(() => HealthScheduleService))
+    private readonly healthScheduleService: HealthScheduleService,
   ) {}
 
   /**
@@ -191,6 +194,15 @@ export class BabyService {
 
     await this.invalidateUserBabiesCache(userId);
 
+    if (dto.mode === BabyProfileMode.BORN && dto.birthDate) {
+      for (const item of result.babies) {
+        await this.healthScheduleService.ensureScheduleForBaby(
+          item.id,
+          dto.birthDate,
+        );
+      }
+    }
+
     return result;
   }
 
@@ -268,6 +280,7 @@ export class BabyService {
     }
 
     const previousMode = resolveBabyProfileMode(baby);
+    const previousBirthDate = baby.birthDate;
 
     if (dto.name !== undefined) {
       baby.name = dto.name;
@@ -300,6 +313,12 @@ export class BabyService {
     const nextMode = resolveBabyProfileMode(saved);
     if (previousMode !== nextMode) {
       await this.invalidateBabyContentCaches(saved.id);
+    }
+    if (saved.birthDate && saved.birthDate !== previousBirthDate) {
+      await this.healthScheduleService.ensureScheduleForBaby(
+        saved.id,
+        saved.birthDate,
+      );
     }
 
     return BabyService.toProfileView(saved, BabyMemberRole.OWNER);

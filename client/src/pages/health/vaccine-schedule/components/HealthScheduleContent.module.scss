@@ -1,0 +1,91 @@
+.wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapEmbedded {
+  display: block;
+  width: 100%;
+}
+
+.embeddedBody {
+  width: 100%;
+  padding-bottom: 48rpx;
+}
+
+.scroll {
+  flex: 1;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.hint {
+  font-size: 24rpx;
+  color: #888;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+}
+
+.monthBlock {
+  margin-bottom: 8rpx;
+}
+
+.monthTitle {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+  padding-left: 4rpx;
+}
+
+.empty,
+.emptyFilter {
+  padding: 60rpx 24rpx;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.retry {
+  display: block;
+  margin-top: 20rpx;
+  color: #ff6b81;
+  font-size: 28rpx;
+}
+
+.actionRow {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+
+.actionBtn {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 16rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #ff6b81;
+  background: #fff;
+  border: 2rpx solid #ffd6de;
+}
+
+.actionBtnPrimary {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 16rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8a9b 0%, #ff6b81 100%);
+}
+
+.disclaimer {
+  font-size: 22rpx;
+  color: #aaa;
+  line-height: 1.5;
+  margin-top: 24rpx;
+  padding-bottom: 32rpx;
+}

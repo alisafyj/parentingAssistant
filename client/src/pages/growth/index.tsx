@@ -19,6 +19,7 @@ import { PrenatalFetalGrowthPanel } from "./components/PrenatalFetalGrowthPanel"
 import { PrenatalGrowthPanel } from "./components/PrenatalGrowthPanel";
 import { SleepTab } from "./components/SleepTab";
 import { SleepTimerOverlay } from "./components/SleepTimerOverlay";
+import { HealthScheduleContent } from "../health/vaccine-schedule/components/HealthScheduleContent";
 import { GROWTH_TAB_LIST, PRENATAL_GROWTH_TAB_LIST } from "./constants";
 import { useGrowthPage } from "./hooks/use-growth-page";
 import styles from "./index.module.scss";
@@ -46,6 +47,15 @@ export default function GrowthPage() {
   const handleOpenMilestones = useCallback(() => {
     void Taro.navigateTo({ url: '/pages/growth/milestones/index' });
   }, []);
+  const handleOpenVaccineScheduleFull = useCallback(() => {
+    const id = page.currentDashboard?.baby.id;
+    if (!id) {
+      return;
+    }
+    void Taro.navigateTo({
+      url: `/pages/health/vaccine-schedule/index?babyId=${id}`,
+    });
+  }, [page.currentDashboard?.baby.id]);
   const handleOpenSleepPattern = useCallback(() => {
     if (isGuest) {
       void Taro.navigateTo({ url: '/pages/growth/sleep-pattern/index' });
@@ -204,6 +214,21 @@ export default function GrowthPage() {
               onAddRecord={() => page.openModal("growth")}
               onOpenMilestones={handleOpenMilestones}
             />
+          ) : null}
+          {view.mode !== 'prenatal' && page.activeTab === 'vaccine' ? (
+            <View className={styles.vaccinePanel}>
+              <View
+                className={styles.vaccineFullLink}
+                onClick={handleOpenVaccineScheduleFull}
+              >
+                <Text>全屏查看健康日程 ›</Text>
+              </View>
+              <HealthScheduleContent
+                babyId={view.baby.id}
+                showHint={false}
+                embedded
+              />
+            </View>
           ) : null}
           </View>
         </ScrollView>

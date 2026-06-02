@@ -2,7 +2,7 @@ import { get, post } from '../utils/request'
 import type { BabyGender } from './baby'
 
 export type WeekDotState = 'past' | 'today' | 'future'
-export type TodayActionType = 'vaccine' | 'game' | 'sleep' | 'feeding'
+export type TodayActionType = 'vaccine' | 'checkup' | 'game' | 'sleep' | 'feeding'
 export type DueTodayActionType =
   | 'hospital_bag'
   | 'birth_transition'

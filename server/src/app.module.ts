@@ -20,6 +20,7 @@ import { GrowthModule } from './modules/growth/growth.module';
 import { HomeModule } from './modules/home/home.module';
 import { PrenatalModule } from './modules/prenatal/prenatal.module';
 import { MediaModule } from './modules/media/media.module';
+import { HealthScheduleModule } from './modules/health-schedule/health-schedule.module';
 import { NutritionModule } from './modules/nutrition/nutrition.module';
 import { RedisModule } from './modules/redis/redis.module';
 import { UserModule } from './modules/user/user.module';
@@ -67,6 +68,7 @@ import { UserModule } from './modules/user/user.module';
     BabyModule,
     GrowthModule,
     NutritionModule,
+    HealthScheduleModule,
     EducationModule,
     AiModule,
     HomeModule,

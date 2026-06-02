@@ -3,7 +3,7 @@
  */
 import type { FeedingRecordType, GrowthMetric, SleepQuality } from '../../api/growth'
 
-export type GrowthTabKey = 'feeding' | 'sleep' | 'growth'
+export type GrowthTabKey = 'feeding' | 'sleep' | 'growth' | 'vaccine'
 
 /** 预产期模式成长子 Tab */
 export type PrenatalGrowthTabKey = 'fetal' | 'preview'

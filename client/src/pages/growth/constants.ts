@@ -37,6 +37,7 @@ export const GROWTH_TAB_LIST: Array<{ key: GrowthTabKey; label: string }> = [
   { key: 'feeding', label: '喂养' },
   { key: 'sleep', label: '睡眠' },
   { key: 'growth', label: '生长' },
+  { key: 'vaccine', label: '健康日程' },
 ]
 
 /** 预产期模式成长 Tab */
@@ -80,6 +81,9 @@ export function resolveGrowthHeaderBg(tab: GrowthTabKey): string {
   }
   if (tab === 'sleep') {
     return GROWTH_ASSETS.sleepBg
+  }
+  if (tab === 'vaccine') {
+    return GROWTH_ASSETS.growthBg
   }
   return GROWTH_ASSETS.growthBg
 }

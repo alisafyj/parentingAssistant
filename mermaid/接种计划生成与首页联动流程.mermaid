@@ -1,0 +1,51 @@
+flowchart TD
+    subgraph init [计划生成]
+        A[宝宝写入 birth_date<br/>创建/转出生/编辑档案] --> B{是否已出生?}
+        B -- 否 --> B1[不生成健康日程]
+        B -- 是 --> C[读取 health_schedule_definitions 种子]
+        C --> D[一类全量 + default_selected 二类]
+        D --> E[读取宝宝二类偏好 enabled_codes]
+        E --> F[按出生日+间隔规则计算 planned_date]
+        F --> G[写入 baby_health_schedule_items<br/>status=pending]
+        G --> H[清理 home_dashboard 缓存]
+    end
+
+    subgraph home [首页今日便签]
+        I[GET /api/home/dashboard] --> J[HealthScheduleService.getUpcoming]
+        J --> K{存在窗口内 pending 项?<br/>窗口=today..today+N}
+        K -- 否 --> L[不插入疫苗/儿保行<br/>移除 static-vaccine 占位]
+        K -- 是 --> M[按优先级插入 todayActions<br/>疫苗/儿保 > 游戏 > 喂养/睡眠]
+        M --> N[最多展示 2 条健康日程]
+    end
+
+    subgraph page [独立页操作]
+        O[用户打开 vaccine-schedule 页] --> P[GET /baby/:id/items]
+        P --> Q{用户操作}
+        Q -- 已接种 --> R[PATCH status=completed<br/>actual_date]
+        Q -- 推迟 --> S[PATCH planned_date 顺延<br/>postpone_count+1]
+        Q -- 跳过 --> T[PATCH status=skipped<br/>skip_reason]
+        Q -- 手动添加 --> U[POST manual item]
+        R --> H
+        S --> H
+        T --> H
+        U --> H
+    end
+
+    subgraph birthChange [修改出生日]
+        V[PATCH baby.birth_date] --> W[保留 completed 项]
+        W --> X[重算 pending/postponed 的 planned_date]
+        X --> H
+    end
+
+    subgraph push [订阅推送 P2]
+        Y[Bull 每日 08:00] --> Z[扫描 reminder_preferences<br/>vaccine_enabled/checkup_enabled]
+        Z --> AA[advance_days=N]
+        AA --> AB[查询 planned_date = today+N 的 pending 项]
+        AB --> AC{模板 ID 已配置?}
+        AC -- 否 --> AD[ReminderPushLog mock]
+        AC -- 是 --> AE[微信订阅消息<br/>payload 含 itemId/标题/日期]
+        AE --> AD
+    end
+
+    N --> O
+    L --> I

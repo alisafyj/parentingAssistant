@@ -14,7 +14,7 @@ export interface HomeContentCardsProps {
   onMilestoneAchieve: () => void
   onMilestoneCardClick: () => void
   onFaqActionClick: (action: { text: string; type: string }) => void
-  onTodayActionClick: (type: TodayActionType) => void
+  onTodayActionClick: (type: TodayActionType, scheduleItemId?: string) => void
   onNavigateGame: () => void
   onRefreshQuote: () => void
   onOpenBriefing: () => void
@@ -115,7 +115,7 @@ export function HomeContentCards({
                 action.type === 'game' ? styles.actionLinkBlue : '',
                 action.type === 'sleep' ? styles.actionLinkPurple : '',
               ].join(' ')}
-              onClick={() => onTodayActionClick(action.type)}
+              onClick={() => onTodayActionClick(action.type, action.id)}
             >
               {action.actionText} ›
             </Text>

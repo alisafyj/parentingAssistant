@@ -9,6 +9,9 @@ export function resolveTodayActionIcon(type: TodayActionType | string): string {
   if (type === 'vaccine') {
     return HOME_ASSETS.vaccine
   }
+  if (type === 'checkup') {
+    return HOME_ASSETS.vaccine
+  }
   if (type === 'game') {
     return HOME_ASSETS.voice
   }

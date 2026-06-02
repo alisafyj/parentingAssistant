@@ -101,11 +101,25 @@ export function navigateFromDueTodayAction(
 export function navigateFromTodayAction(
   type: TodayActionType,
   babyId?: string,
+  scheduleItemId?: string,
 ): void {
   switch (type) {
     case 'vaccine':
-      void Taro.navigateTo({ url: '/pages/mine/reminders/index' })
+    case 'checkup': {
+      const itemQuery = scheduleItemId
+        ? `&itemId=${encodeURIComponent(scheduleItemId)}`
+        : ''
+      if (babyId) {
+        void Taro.navigateTo({
+          url: `/pages/health/vaccine-schedule/index?babyId=${babyId}${itemQuery}`,
+        })
+      } else {
+        void Taro.navigateTo({
+          url: `/pages/health/vaccine-schedule/index${itemQuery ? `?${itemQuery.slice(1)}` : ''}`,
+        })
+      }
       break
+    }
     case 'game':
       setEarlyEduTabIntent({ tab: 'weekly' })
       void Taro.switchTab({ url: '/pages/early-edu/index' })

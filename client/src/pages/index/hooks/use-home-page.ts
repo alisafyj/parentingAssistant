@@ -42,7 +42,7 @@ export interface UseHomePageResult {
   handleMilestoneAchieve: () => Promise<void>
   handleMilestoneCardClick: () => void
   handleFaqActionClick: (action: { text: string; type: string }) => void
-  handleTodayActionClick: (type: TodayActionType) => void
+  handleTodayActionClick: (type: TodayActionType, scheduleItemId?: string) => void
   handleDueTodayActionClick: (type: DueTodayActionType) => void
   handleRefreshQuote: () => Promise<void>
   navigateBabyEdit: () => void
@@ -259,8 +259,11 @@ export function useHomePage(): UseHomePageResult {
     navigateFromFaqAction(action, dashboard.faqCard, dashboard.baby.id)
   }
 
-  function handleTodayActionClick(type: TodayActionType): void {
-    navigateFromTodayAction(type, dashboard?.baby.id)
+  function handleTodayActionClick(
+    type: TodayActionType,
+    scheduleItemId?: string,
+  ): void {
+    navigateFromTodayAction(type, dashboard?.baby.id, scheduleItemId)
   }
 
   function handleDueTodayActionClick(type: DueTodayActionType): void {

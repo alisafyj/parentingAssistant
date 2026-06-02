@@ -3,6 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { BabyService } from '../baby/baby.service';
+import { HealthScheduleService } from '../health-schedule/health-schedule.service';
+import { HealthScheduleType } from '../health-schedule/enums/health-schedule-type.enum';
 import { ReminderPreference } from './entities/reminder-preference.entity';
 import { ReminderPushLog } from './entities/reminder-push-log.entity';
 import { UpdateReminderPreferenceDto } from './dto/update-reminder-preference.dto';
@@ -30,6 +32,7 @@ export class ReminderService {
   constructor(
     private readonly config: ConfigService,
     private readonly babyService: BabyService,
+    private readonly healthScheduleService: HealthScheduleService,
     @InjectRepository(ReminderPreference)
     private readonly prefRepo: Repository<ReminderPreference>,
     @InjectRepository(ReminderPushLog)
@@ -160,6 +163,21 @@ export class ReminderService {
         ? ReminderPushStatus.PENDING
         : ReminderPushStatus.MOCK_SENT;
 
+      const scheduleType =
+        item.type === ReminderType.VACCINE
+          ? HealthScheduleType.VACCINE
+          : item.type === ReminderType.CHECKUP
+            ? HealthScheduleType.CHECKUP
+            : undefined;
+      const scheduleItems =
+        scheduleType !== undefined
+          ? await this.healthScheduleService.getPushCandidates(
+              babyId,
+              next.advanceDays,
+              scheduleType,
+            )
+          : [];
+
       await this.pushLogRepo.save(
         this.pushLogRepo.create({
           userId,
@@ -172,6 +190,7 @@ export class ReminderService {
             mode: templateId ? 'pending_real_push' : 'mock',
             advanceDays: next.advanceDays,
             templateId,
+            scheduleItems,
           },
         }),
       );

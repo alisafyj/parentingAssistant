@@ -13,9 +13,10 @@ flowchart TD
     L --> M[返回最新偏好]
 
     N[Bull 定时任务 每日早 8 点] --> O[扫描已开启提醒的用户]
-    O --> P{模板 ID 是否配置}
+    O --> O1["P2: 读取 baby_health_schedule_items<br/>planned_date = today + advance_days<br/>status=pending"]
+    O1 --> P{模板 ID 是否配置}
     P -- 否 --> Q[仅写推送日志 mock 不实际发送]
-    P -- 是 --> R[调用微信订阅消息 API]
+    P -- 是 --> R[调用微信订阅消息 API<br/>payload 含 schedule_item_id]
     R --> S[更新 ReminderPushLog 状态]
 
     subgraph 合规

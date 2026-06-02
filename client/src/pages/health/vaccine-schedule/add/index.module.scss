@@ -1,0 +1,152 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fff5f6 0%, #fff 36%);
+}
+
+.header {
+  padding: 24rpx 32rpx 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.back {
+  font-size: 48rpx;
+  line-height: 1;
+  color: #333;
+}
+
+.title {
+  flex: 1;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+.modeRow {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.modeChip {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 12rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  font-size: 26rpx;
+  color: #666;
+  border: 2rpx solid #f0f0f0;
+}
+
+.modeChipActive {
+  border-color: #ff6b81;
+  color: #ff6b81;
+  background: #fff5f7;
+  font-weight: 600;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(255, 107, 129, 0.06);
+}
+
+.field {
+  margin-bottom: 24rpx;
+}
+
+.rowField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.input,
+.pickerValue {
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.defItem {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.defItemDisabled {
+  opacity: 0.45;
+}
+
+.defName {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.defMeta {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.typeRow {
+  display: flex;
+  gap: 16rpx;
+}
+
+.typeChip {
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  background: #f5f5f5;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.typeChipActive {
+  background: #ffe8ec;
+  color: #ff6b81;
+}
+
+.footer {
+  padding: 16rpx 32rpx 48rpx;
+}
+
+.submitBtn {
+  background: linear-gradient(135deg, #ff8a9b 0%, #ff6b81 100%);
+  color: #fff;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 28rpx;
+  border-radius: 48rpx;
+}
+
+.disclaimer {
+  font-size: 22rpx;
+  color: #aaa;
+  line-height: 1.5;
+  margin-top: 24rpx;
+  text-align: center;
+}

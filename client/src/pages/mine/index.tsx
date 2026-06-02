@@ -7,6 +7,10 @@ import Taro, { useDidShow } from '@tarojs/taro'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { deleteAccountRemote } from '../../api/auth'
 import { listBabies, type BabyListItem } from '../../api/baby'
+import {
+  getHealthScheduleSummary,
+  type HealthScheduleSummaryView,
+} from '../../api/health-schedule'
 import { formatReportPeriod, getLatestWeeklyReport, type ReportSummaryView } from '../../api/report'
 import { useAppContext } from '../../context/AppContext'
 import {
@@ -106,6 +110,8 @@ export default function MinePage() {
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
   const [babies, setBabies] = useState<BabyListItem[]>([])
   const [latestReport, setLatestReport] = useState<ReportSummaryView | null>(null)
+  const [scheduleSummary, setScheduleSummary] =
+    useState<HealthScheduleSummaryView | null>(null)
   const activeBaby = useMemo(
     () => babies.find((baby) => baby.id === currentBaby?.id) ?? babies[0] ?? null,
     [babies, currentBaby?.id],
@@ -154,6 +160,41 @@ export default function MinePage() {
     void loadReport()
   }, [activeBaby?.id, isGuest])
 
+  useEffect(() => {
+    async function loadScheduleSummary() {
+      if (!activeBaby?.id || isGuest || activeBabyIsDue || !activeBaby.birthDate) {
+        setScheduleSummary(null)
+        return
+      }
+      try {
+        const summary = await getHealthScheduleSummary(activeBaby.id)
+        setScheduleSummary(summary)
+      } catch {
+        setScheduleSummary(null)
+      }
+    }
+    void loadScheduleSummary()
+  }, [activeBaby?.id, activeBaby?.birthDate, activeBabyIsDue, isGuest])
+
+  const scheduleMenuExtra = useMemo(() => {
+    if (activeBabyIsDue) {
+      return '出生后自动生成'
+    }
+    if (!activeBaby?.birthDate) {
+      return '登记出生日期后生成计划'
+    }
+    if (!scheduleSummary?.nextItem) {
+      return `已完成 ${scheduleSummary?.completedCount ?? 0}/${scheduleSummary?.totalCount ?? 0}`
+    }
+    const dose = scheduleSummary.nextItem.doseLabel
+      ? ` ${scheduleSummary.nextItem.doseLabel}`
+      : ''
+    const countdown = scheduleSummary.nextCountdownText
+      ? ` · ${scheduleSummary.nextCountdownText}`
+      : ''
+    return `下一针：${scheduleSummary.nextItem.title}${dose}${countdown}`
+  }, [activeBaby?.birthDate, activeBabyIsDue, scheduleSummary])
+
   const openReportDetail = useCallback(() => {
     if (!activeBaby?.id || !latestReport?.id) {
       void Taro.showToast({ title: '暂无周报，每周一自动生成', icon: 'none' })
@@ -197,6 +238,20 @@ export default function MinePage() {
     }
     void Taro.navigateTo({ url: '/pages/baby/create/index' })
   }, [babies.length])
+
+  const openVaccineSchedule = useCallback(() => {
+    if (activeBabyIsDue) {
+      openBirthTransition()
+      return
+    }
+    if (!activeBaby?.id) {
+      openBabyCreate()
+      return
+    }
+    void Taro.navigateTo({
+      url: `/pages/health/vaccine-schedule/index?babyId=${activeBaby.id}`,
+    })
+  }, [activeBaby?.id, activeBabyIsDue, openBirthTransition, openBabyCreate])
 
   const openBabyEdit = useCallback(() => {
     if (!activeBaby) {
@@ -385,6 +440,17 @@ export default function MinePage() {
               </View>
             </View>
           </View>
+
+          {!activeBabyIsDue ? (
+            <View className={styles.card}>
+              <MenuRow
+                icon='/assets/mine/profile_reminder_red_bell.png'
+                title='健康日程'
+                extra={scheduleMenuExtra}
+                onClick={openVaccineSchedule}
+              />
+            </View>
+          ) : null}
 
           <View className={styles.twoColumn}>
             <View className={styles.card}>

@@ -1,0 +1,70 @@
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.04);
+  border: 2rpx solid transparent;
+}
+
+.cardHighlight {
+  border-color: #ff6b81;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 129, 0.15);
+}
+
+.cardOverdue {
+  border-color: rgba(255, 107, 107, 0.2);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: #ffe8ec;
+  color: #ff6b81;
+  flex-shrink: 0;
+}
+
+.tagCheckup {
+  background: #e8f4ff;
+  color: #4a90d9;
+}
+
+.title {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+}
+
+.status {
+  font-size: 22rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.date {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.actual {
+  font-size: 24rpx;
+  color: #4a9b6e;
+  margin-top: 6rpx;
+}
+
+.overdueHint {
+  font-size: 24rpx;
+  color: #c45c5c;
+  margin-top: 10rpx;
+  line-height: 1.5;
+}

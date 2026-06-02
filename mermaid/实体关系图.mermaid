@@ -294,6 +294,53 @@ erDiagram
         timestamptz updated_at
     }
 
+    HEALTH_SCHEDULE_DEFINITION {
+        uuid id PK
+        string code UK
+        int schedule_type
+        string name
+        string dose_label
+        int vaccine_class
+        boolean default_selected
+        int recommended_day_offset
+        int min_day_offset
+        int max_day_offset
+        string depends_on_code
+        int min_interval_days
+        text tips
+        int sort_order
+        int status
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    BABY_HEALTH_SCHEDULE_ITEM {
+        uuid id PK
+        uuid baby_id FK
+        uuid definition_id FK
+        int schedule_type
+        string title
+        string dose_label
+        date planned_date
+        date actual_date
+        int status
+        int source
+        int postpone_count
+        text skip_reason
+        text note
+        uuid completed_by FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    BABY_HEALTH_PLAN_PREFERENCE {
+        uuid id PK
+        uuid baby_id FK UK
+        jsonb enabled_definition_codes
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
     USER ||--o{ REMINDER_PREFERENCE : "configures"
     BABY ||--o{ REMINDER_PREFERENCE : "scoped_to"
     USER ||--o{ REMINDER_PUSH_LOG : "receives"
@@ -301,6 +348,10 @@ erDiagram
     BABY ||--o{ REPORT_RECORD : "has"
     BABY ||--o{ EXPORT_JOB : "exports"
     USER ||--o{ EXPORT_JOB : "requests"
+    HEALTH_SCHEDULE_DEFINITION ||--o{ BABY_HEALTH_SCHEDULE_ITEM : "instantiates"
+    BABY ||--o{ BABY_HEALTH_SCHEDULE_ITEM : "has"
+    BABY ||--o| BABY_HEALTH_PLAN_PREFERENCE : "health_prefs"
+    USER ||--o{ BABY_HEALTH_SCHEDULE_ITEM : "completes"
     USER ||--o{ BABY_MEMBER : "has"
     USER ||--o{ ACCESS_TOKEN_REVOCATION : "revokes"
     BABY ||--o{ BABY_MEMBER : "contains"

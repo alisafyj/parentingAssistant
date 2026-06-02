@@ -24,6 +24,8 @@ const REMINDER_ROWS: Array<{ key: ReminderKey; title: string; desc: string; temp
 const ADVANCE_OPTIONS = [
   { label: '当天提醒', value: 0 },
   { label: '提前 1 天', value: 1 },
+  { label: '提前 2 天', value: 2 },
+  { label: '提前 3 天', value: 3 },
 ]
 
 function getHeaderPaddingTop(): string {
@@ -130,7 +132,10 @@ export default function RemindersPage() {
     [currentBaby?.id, pref],
   )
 
-  const advanceIndex = pref?.advanceDays === 1 ? 1 : 0
+  const advanceIndex = Math.max(
+    0,
+    ADVANCE_OPTIONS.findIndex((option) => option.value === pref?.advanceDays),
+  )
 
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>

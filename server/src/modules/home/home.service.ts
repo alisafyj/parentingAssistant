@@ -16,6 +16,7 @@ import { Plan } from '../education/entities/plan.entity';
 import { GameStatus } from '../education/enums/game-status.enum';
 import { PlanStatus } from '../education/enums/plan-status.enum';
 import { PlanType } from '../education/enums/plan-type.enum';
+import { HealthScheduleService } from '../health-schedule/health-schedule.service';
 import { PrenatalService } from '../prenatal/prenatal.service';
 import { AchieveMilestoneDto } from './dto/achieve-milestone.dto';
 import { HomeDashboardQueryDto } from './dto/home-dashboard-query.dto';
@@ -72,7 +73,7 @@ export interface BornHomeDashboardView {
   };
   todayActions: Array<{
     id: string;
-    type: 'vaccine' | 'game' | 'sleep' | 'feeding';
+    type: 'vaccine' | 'checkup' | 'game' | 'sleep' | 'feeding';
     icon: string;
     text: string;
     actionText: string;
@@ -94,6 +95,7 @@ export class HomeService {
 
   constructor(
     private readonly babyService: BabyService,
+    private readonly healthScheduleService: HealthScheduleService,
     private readonly prenatalService: PrenatalService,
     private readonly redis: RedisService,
     private readonly milestoneService: MilestoneService,
@@ -355,15 +357,18 @@ export class HomeService {
       }),
     ]);
 
-    const actions: HomeDashboardView['todayActions'] = [
-      {
-        id: `static-vaccine-${todayYmd}`,
-        type: 'vaccine',
-        icon: 'syringe',
-        text: '今天上午五联疫苗第 2 针，记得带接种证',
-        actionText: '查看提醒',
-      },
-    ];
+    const healthActions =
+      await this.healthScheduleService.getHomeHealthActions(babyId);
+
+    const actions: HomeDashboardView['todayActions'] = healthActions.map(
+      (item) => ({
+        id: item.id,
+        type: item.type,
+        icon: item.icon,
+        text: item.text,
+        actionText: item.actionText,
+      }),
+    );
 
     const todayGamePlan = joinedPlan ?? weeklyPlan;
     if (todayGamePlan) {

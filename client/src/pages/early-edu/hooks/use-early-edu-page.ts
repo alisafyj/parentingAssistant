@@ -19,7 +19,7 @@ import {
   type WeeklyPlanView,
 } from '../../../api/education'
 import { useAppContext } from '../../../context/AppContext'
-import type { BabyProfileMode } from '../../../types/user'
+import type { BabyProfileMode, CurrentBabyState } from '../../../types/user'
 import type { EarlyEduTabKey } from '../types'
 import { guessAgeRangeKey, resolveAgeRange } from '../utils/age-range'
 import { buildWeekCalendarDays, toYmd } from '../utils/week-calendar'
@@ -67,39 +67,66 @@ export interface UseEarlyEduPageResult {
   submitFeedback: (payload: { emotion?: string; note?: string }) => Promise<void>
 }
 
+function buildBabyStateFromWeeklyPlan(
+  prev: CurrentBabyState | null,
+  data: WeeklyPlanView,
+): CurrentBabyState {
+  const mode = data.mode === 'due' ? 'due' : 'born'
+  // 已有出生日期时，禁止周计划接口把档案打回预产期
+  if (prev?.birthDate) {
+    return {
+      ...prev,
+      id: data.baby.id,
+      name: data.baby.name,
+      gender: data.baby.gender,
+      profileMode: 'born',
+      weekNumber: data.baby.weekNumber,
+      dayInWeek: data.baby.dayInWeek,
+      daysSinceBirth: data.baby.daysSinceBirth,
+    }
+  }
+  if (prev?.profileMode === 'due' && mode === 'born') {
+    return prev
+  }
+  return {
+    id: data.baby.id,
+    name: data.baby.name,
+    gender: data.baby.gender,
+    profileMode: mode,
+    weekNumber: data.baby.weekNumber,
+    dayInWeek: data.baby.dayInWeek,
+    daysSinceBirth: data.baby.daysSinceBirth,
+    dueAgeLabel: mode === 'due' ? data.baby.ageLabel : undefined,
+    pregnancyWeek: mode === 'due' ? data.baby.weekNumber : undefined,
+  }
+}
+
+function isSameBabyWeekSnapshot(a: CurrentBabyState, b: CurrentBabyState): boolean {
+  return (
+    a.id === b.id &&
+    a.name === b.name &&
+    a.gender === b.gender &&
+    a.profileMode === b.profileMode &&
+    a.weekNumber === b.weekNumber &&
+    a.dayInWeek === b.dayInWeek &&
+    a.daysSinceBirth === b.daysSinceBirth &&
+    a.dueAgeLabel === b.dueAgeLabel &&
+    a.pregnancyWeek === b.pregnancyWeek
+  )
+}
+
 function syncBabyFromWeeklyPlan(
   data: WeeklyPlanView,
   setCurrentBaby: ReturnType<typeof useAppContext>['setCurrentBaby'],
 ): void {
-  const mode = data.mode === 'due' ? 'due' : 'born'
   setCurrentBaby((prev) => {
-    // 已有出生日期时，禁止周计划接口把档案打回预产期
-    if (prev?.birthDate) {
-      return {
-        ...prev,
-        id: data.baby.id,
-        name: data.baby.name,
-        gender: data.baby.gender,
-        profileMode: 'born',
-        weekNumber: data.baby.weekNumber,
-        dayInWeek: data.baby.dayInWeek,
-        daysSinceBirth: data.baby.daysSinceBirth,
-      }
+    const resolvedPrev =
+      typeof prev === 'function' || prev === null ? null : prev
+    const next = buildBabyStateFromWeeklyPlan(resolvedPrev, data)
+    if (resolvedPrev && isSameBabyWeekSnapshot(resolvedPrev, next)) {
+      return resolvedPrev
     }
-    if (prev?.profileMode === 'due' && mode === 'born') {
-      return prev
-    }
-    return {
-      id: data.baby.id,
-      name: data.baby.name,
-      gender: data.baby.gender,
-      profileMode: mode,
-      weekNumber: data.baby.weekNumber,
-      dayInWeek: data.baby.dayInWeek,
-      daysSinceBirth: data.baby.daysSinceBirth,
-      dueAgeLabel: mode === 'due' ? data.baby.ageLabel : undefined,
-      pregnancyWeek: mode === 'due' ? data.baby.weekNumber : undefined,
-    }
+    return next
   })
 }
 
@@ -139,6 +166,10 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   const lastWeeklyLoadAtRef = useRef(0)
 
   const babyId = currentBaby?.id
+  const currentBabyRef = useRef(currentBaby)
+  currentBabyRef.current = currentBaby
+  const weeklyPlanRef = useRef(weeklyPlan)
+  weeklyPlanRef.current = weeklyPlan
 
   const applyWeeklyPlan = useCallback(
     (plan: WeeklyPlanView) => {
@@ -361,13 +392,11 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     [
       applyWeeklyPlan,
       babyId,
-      currentBaby,
       isGuest,
       loadLibrary,
       loadLibraryData,
       loadMyPlan,
       setCurrentBaby,
-      weeklyPlan,
     ],
   )
 
@@ -415,10 +444,12 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
       cached?.mode === 'due' && Boolean(cached.prenatalPlan)
     void loadAll({
       background: Boolean(
-        dueCached || isDueEarlyEduProfile(currentBaby, cached),
+        dueCached || isDueEarlyEduProfile(currentBabyRef.current, cached),
       ),
     })
-  }, [babyId, currentBaby, isGuest, loadAll])
+    // 仅宝宝切换时拉全量；勿依赖 currentBaby，避免 loadAll 内 syncBaby 触发死循环
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- babyId/isGuest 即可
+  }, [babyId, isGuest, loadAll])
 
   useEffect(() => {
     if (isGuest || !babyId || activeTab !== 'library') {

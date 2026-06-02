@@ -361,6 +361,20 @@
 | NEXT-18 | 早教 P1 增强 | P1 | 待办 | 能力地图星级、游戏库多选筛选、拍照打卡、跳过计划、视频/GIF 玩法 |
 | NEXT-18a | 游戏库与辅食库内容扩容 | P1 | 设计已完成 | 不先做后台配置；采用内容包 + 审核 + 导入脚本 + CDN 媒体资源；设计见 `docs/content-library-expansion-design.md` |
 | NEXT-19 | 主题与无障碍 | P1 | 待办 | 字体大小已覆盖核心页；继续覆盖详情/表单/报告页，并补皮肤/夜间模式 |
+| NEXT-20 | 接种计划与健康日程 | P2 | 需求已确认 | 一类+默认二类、儿保共用模型、独立页 `pages/health/vaccine-schedule`、替换首页写死疫苗、扩展 advance_days 与订阅推送；需求稿 `docs/vaccine-schedule-requirements.md`，流程图 `mermaid/接种计划生成与首页联动流程.mermaid` |
+
+### 20.2.0 P2-H 接种计划与健康日程 Todo
+
+| ID | 任务 | 状态 | 交付物 |
+|----|------|------|--------|
+| P2H-01 | 需求与流程设计 | 已完成 | `docs/vaccine-schedule-requirements.md`；`mermaid/接种计划生成与首页联动流程.mermaid`；`实体关系图.mermaid` 增补健康日程实体 |
+| P2H-02 | 种子 JSON + 导入脚本 | 种子已完成 | `server/content/health-schedule/definitions.json`（依据 NHC 2021 免疫程序 + 公卫儿保规范）；导入脚本待建 |
+| P2H-03 | 后端 health-schedule 模块 | 已完成 | 实体、Service、Controller、`/api/health-schedule/*`；含 `baby/summary` |
+| P2H-04 | 宝宝创建/转出生/改生日钩子 | 已完成 | `ensureScheduleForBaby` / `regenerateSchedule` |
+| P2H-05 | 首页接入 | 已完成 | `todayActions` 动态疫苗/儿保；`查看计划` + `itemId` 定位 |
+| P2H-06 | 小程序进度表体验 | 已完成 | Hero/筛选/分组/详情；成长 Tab「接种」；我的「接种计划」；见 `docs/health-schedule-progress-product-doc.md` |
+| P2H-07 | 提醒推送接入 | 待办 | Bull 读计划项；扩展 `advance_days` 0～3 |
+| P2H-08 | 文档与冒烟 | 待办 | `docs/health-schedule-smoke-test.md` |
 
 ### 20.2.0 P1-A 辅食搭建器开发 Todo
 
