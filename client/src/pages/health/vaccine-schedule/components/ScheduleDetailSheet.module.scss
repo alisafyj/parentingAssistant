@@ -4,7 +4,7 @@
   right: 0;
   top: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(42, 30, 34, 0.48);
   z-index: 100;
   display: flex;
   align-items: flex-end;
@@ -12,35 +12,46 @@
 
 .sheet {
   width: 100%;
-  background: #fff;
-  border-radius: 32rpx 32rpx 0 0;
-  padding: 36rpx 32rpx calc(36rpx + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 205, 215, 0.42) 0, rgba(255, 205, 215, 0) 34%),
+    linear-gradient(180deg, #fff 0%, #fff9fa 100%);
+  border-radius: 42rpx 42rpx 0 0;
+  padding: 42rpx 32rpx calc(38rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
+  box-shadow: 0 -18rpx 50rpx rgba(42, 30, 34, 0.12);
 }
 
 .sheetTitle {
-  font-size: 34rpx;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 8rpx;
+  display: block;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #30262a;
+  margin-bottom: 10rpx;
 }
 
 .meta {
+  display: block;
   font-size: 28rpx;
-  color: #666;
-  margin-bottom: 12rpx;
+  color: #6f6064;
+  margin-bottom: 16rpx;
 }
 
 .tips {
+  display: block;
   font-size: 26rpx;
-  color: #555;
+  color: #5e5457;
   line-height: 1.5;
-  margin-bottom: 12rpx;
+  margin-bottom: 14rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1rpx solid rgba(255, 226, 232, 0.86);
 }
 
 .disclaimerHint {
+  display: block;
   font-size: 24rpx;
-  color: #999;
+  color: #9b8c90;
   line-height: 1.5;
   margin-bottom: 24rpx;
 }
@@ -53,11 +64,13 @@
 
 .btnPrimary {
   text-align: center;
-  padding: 22rpx 0;
+  padding: 26rpx 0;
   border-radius: 999rpx;
   font-size: 28rpx;
+  font-weight: 700;
   color: #fff;
   background: linear-gradient(135deg, #ff8fa3, #ff6b81);
+  box-shadow: 0 14rpx 28rpx rgba(255, 107, 129, 0.22);
 }
 
 .postponeRow {
@@ -65,19 +78,24 @@
   align-items: center;
   gap: 12rpx;
   flex-wrap: wrap;
+  padding: 18rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1rpx solid rgba(255, 226, 232, 0.82);
 }
 
 .postponeLabel {
   font-size: 26rpx;
-  color: #666;
+  color: #6f6064;
 }
 
 .datePick {
   font-size: 28rpx;
   color: #ff6b81;
-  padding: 12rpx 20rpx;
+  padding: 14rpx 22rpx;
   background: #fff0f3;
-  border-radius: 12rpx;
+  border-radius: 16rpx;
+  font-weight: 700;
 }
 
 .btnGhost {
@@ -88,11 +106,12 @@
 
 .btnGhostFull {
   text-align: center;
-  padding: 18rpx 0;
+  padding: 22rpx 0;
   font-size: 26rpx;
-  color: #666;
-  background: #f5f5f5;
+  color: #6f6064;
+  background: #fff;
   border-radius: 999rpx;
+  border: 1rpx solid #f2e4e7;
 }
 
 .doneHint {

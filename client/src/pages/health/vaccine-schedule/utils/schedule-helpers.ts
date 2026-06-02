@@ -1,8 +1,25 @@
 /**
  * 健康日程列表筛选、分组与展示文案
  */
-import type { HealthScheduleItemView } from '../../../../api/health-schedule'
+import type {
+  HealthScheduleDefinitionView,
+  HealthScheduleItemView,
+} from '../../../../api/health-schedule'
 import type { ScheduleMonthGroup, ScheduleScopeTab, ScheduleStatusFilter } from '../types'
+
+/** 标准库条目分类标签（优先 scheduleType，再按疫苗属性） */
+export function getDefinitionCategoryLabel(def: HealthScheduleDefinitionView): string {
+  if (def.scheduleType === 'checkup') {
+    return '儿保'
+  }
+  if (def.vaccineClass === 'national_class1') {
+    return '一类疫苗'
+  }
+  if (def.vaccineClass === 'class2') {
+    return '二类疫苗'
+  }
+  return '疫苗'
+}
 
 export function todayYmd(): string {
   const now = new Date()

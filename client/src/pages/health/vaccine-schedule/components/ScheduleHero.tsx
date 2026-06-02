@@ -16,6 +16,11 @@ export function ScheduleHero({ summary, onNextClick }: ScheduleHeroProps) {
     return null
   }
 
+  const progressPercent =
+    summary.totalCount > 0
+      ? Math.round((summary.completedCount / summary.totalCount) * 100)
+      : 0
+
   const toneClass =
     summary.nextStatusTone === 'overdue'
       ? styles.heroOverdue
@@ -27,23 +32,49 @@ export function ScheduleHero({ summary, onNextClick }: ScheduleHeroProps) {
 
   return (
     <View className={`${styles.hero} ${toneClass}`}>
+      <View className={styles.heroGlow} />
       <View className={styles.progressRow}>
-        <Text className={styles.progressLabel}>健康日程进度</Text>
-        <Text className={styles.progressValue}>
-          已完成 {summary.completedCount} / {summary.totalCount}
-        </Text>
+        <View>
+          <Text className={styles.eyebrow}>VACCINE & CHECKUP</Text>
+          <Text className={styles.progressLabel}>健康日程进度</Text>
+        </View>
+        <View className={styles.percentBadge}>
+          <Text className={styles.percentValue}>{progressPercent}%</Text>
+          <Text className={styles.percentLabel}>完成</Text>
+        </View>
       </View>
-      <Text className={styles.subStats}>
-        疫苗 {summary.vaccineCompleted}/{summary.vaccineTotal} · 儿保{' '}
-        {summary.checkupCompleted}/{summary.checkupTotal}
-        {summary.skippedCount > 0 ? ` · 已跳过 ${summary.skippedCount}` : ''}
-      </Text>
+
+      <View className={styles.statGrid}>
+        <View className={styles.statCard}>
+          <Text className={styles.statValue}>
+            {summary.completedCount}/{summary.totalCount}
+          </Text>
+          <Text className={styles.statLabel}>总进度</Text>
+        </View>
+        <View className={styles.statCard}>
+          <Text className={styles.statValue}>
+            {summary.vaccineCompleted}/{summary.vaccineTotal}
+          </Text>
+          <Text className={styles.statLabel}>疫苗</Text>
+        </View>
+        <View className={styles.statCard}>
+          <Text className={styles.statValue}>
+            {summary.checkupCompleted}/{summary.checkupTotal}
+          </Text>
+          <Text className={styles.statLabel}>儿保</Text>
+        </View>
+      </View>
+
+      {summary.skippedCount > 0 ? (
+        <Text className={styles.subStats}>已跳过 {summary.skippedCount} 项，可在筛选中查看</Text>
+      ) : null}
 
       {summary.nextItem ? (
         <View
           className={styles.nextCard}
           onClick={onNextClick}
         >
+          <Text className={styles.nextKicker}>下一项</Text>
           <Text className={styles.nextTitle}>{formatNextItemTitle(summary.nextItem)}</Text>
           <Text className={styles.nextMeta}>
             计划日 {summary.nextItem.plannedDate}

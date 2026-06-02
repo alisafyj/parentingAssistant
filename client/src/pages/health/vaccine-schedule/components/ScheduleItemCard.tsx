@@ -19,13 +19,25 @@ export function ScheduleItemCard({
 }: ScheduleItemCardProps) {
   const overdue = isScheduleOverdue(item)
   const statusLabel = statusDisplayLabel(item)
+  const isCompleted = item.status === 'completed'
+  const isSkipped = item.status === 'skipped'
+  const statusClass = isCompleted
+    ? styles.statusDone
+    : isSkipped
+      ? styles.statusMuted
+      : overdue
+        ? styles.statusOverdue
+        : styles.statusOpen
 
   return (
     <View
       id={`schedule-item-${item.id}`}
-      className={`${styles.card} ${highlighted ? styles.cardHighlight : ''} ${overdue ? styles.cardOverdue : ''}`}
+      className={`${styles.card} ${highlighted ? styles.cardHighlight : ''} ${overdue ? styles.cardOverdue : ''} ${isCompleted ? styles.cardDone : ''}`}
       onClick={onClick}
     >
+      <View
+        className={`${styles.timelineDot} ${item.scheduleType === 'checkup' ? styles.timelineDotCheckup : ''}`}
+      />
       <View className={styles.head}>
         <Text
           className={`${styles.tag} ${item.scheduleType === 'checkup' ? styles.tagCheckup : ''}`}
@@ -36,11 +48,17 @@ export function ScheduleItemCard({
           {item.title}
           {item.doseLabel ? ` ${item.doseLabel}` : ''}
         </Text>
-        <Text className={styles.status}>{statusLabel}</Text>
+        <Text className={`${styles.status} ${statusClass}`}>{statusLabel}</Text>
       </View>
-      <Text className={styles.date}>计划日 {item.plannedDate}</Text>
+      <View className={styles.dateRow}>
+        <Text className={styles.dateLabel}>计划日</Text>
+        <Text className={styles.date}>{item.plannedDate}</Text>
+      </View>
       {item.actualDate ? (
-        <Text className={styles.actual}>实际 {item.actualDate}</Text>
+        <View className={styles.dateRow}>
+          <Text className={styles.dateLabel}>实际</Text>
+          <Text className={styles.actual}>{item.actualDate}</Text>
+        </View>
       ) : null}
       {overdue ? (
         <Text className={styles.overdueHint}>

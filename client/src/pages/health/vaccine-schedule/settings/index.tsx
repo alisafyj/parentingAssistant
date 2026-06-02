@@ -13,21 +13,13 @@ import {
 } from '../../../../api/health-schedule'
 import { useAppContext } from '../../../../context/AppContext'
 import { FONT_SCALE_CLASS_MAP } from '../../../../utils/font-scale'
+import { getHealthScheduleNavMetrics } from '../utils/nav-layout'
 import styles from './index.module.scss'
-
-function getHeaderPaddingTop(): string {
-  try {
-    const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
-    return `${height + 22}px`
-  } catch {
-    return '92rpx'
-  }
-}
 
 export default function VaccineScheduleSettingsPage() {
   const router = useRouter()
   const { currentBaby, fontScale } = useAppContext()
-  const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
+  const navMetrics = useMemo(() => getHealthScheduleNavMetrics(), [])
   const babyId = router.params.babyId ?? currentBaby?.id
 
   const [loading, setLoading] = useState(true)
@@ -111,7 +103,13 @@ export default function VaccineScheduleSettingsPage() {
 
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
-      <View className={styles.header} style={{ paddingTop: headerPaddingTop }}>
+      <View
+        className={styles.header}
+        style={{
+          paddingTop: `${navMetrics.headerPaddingTopPx}px`,
+          paddingRight: `${navMetrics.headerPaddingRightPx}px`,
+        }}
+      >
         <Text className={styles.back} onClick={handleBack}>
           ‹
         </Text>
@@ -133,40 +131,50 @@ export default function VaccineScheduleSettingsPage() {
               调整后将更新未来待完成项，已完成记录保留。一类疫苗按国家免疫规划自动纳入，不可关闭。
             </Text>
 
-            <View className={styles.card}>
-              <Text className={styles.cardTitle}>五联与一类替代</Text>
+            <View className={`${styles.card} ${styles.cardHighlight}`}>
+              <View className={styles.cardTitleRow}>
+                <View className={styles.cardAccent} />
+                <Text className={styles.cardTitle}>五联与一类替代</Text>
+              </View>
               <Text className={styles.cardDesc}>
                 开启后使用五联疫苗，不再单独提醒百白破第1-3剂、脊灰灭活第1-2剂（与常见门诊方案一致）。
               </Text>
-              <View className={`${styles.row} ${styles.rowFirst}`}>
+              <View className={styles.switchRow}>
                 <View className={styles.rowLabel}>
                   <Text className={styles.rowName}>使用五联替代前期剂次</Text>
+                  <Text className={styles.rowMeta}>推荐与门诊方案一致时开启</Text>
                 </View>
                 <Switch checked={usePenta} onChange={(e) => setUsePenta(e.detail.value)} />
               </View>
             </View>
 
             <View className={styles.card}>
-              <Text className={styles.cardTitle}>二类疫苗（自愿）</Text>
+              <View className={styles.cardTitleRow}>
+                <View className={`${styles.cardAccent} ${styles.cardAccentMint}`} />
+                <Text className={styles.cardTitle}>二类疫苗（自愿）</Text>
+              </View>
               <Text className={styles.cardDesc}>
                 非免疫规划疫苗为自愿接种，可按家庭计划选择是否纳入提醒。
               </Text>
-              {seriesOptions.map((opt, index) => (
-                <View
-                  key={opt.key}
-                  className={`${styles.row} ${index === 0 ? styles.rowFirst : ''}`}
-                >
-                  <View className={styles.rowLabel}>
-                    <Text className={styles.rowName}>{opt.label}</Text>
-                    <Text className={styles.rowMeta}>{opt.doseCount} 剂</Text>
+              <View className={styles.seriesList}>
+                {seriesOptions.map((opt) => (
+                  <View key={opt.key} className={styles.seriesItem}>
+                    <View className={styles.rowLabel}>
+                      <Text className={styles.rowName}>{opt.label}</Text>
+                      <Text className={styles.rowMeta}>{opt.doseCount} 剂</Text>
+                    </View>
+                    <Switch
+                      checked={enabledSeries.includes(opt.key)}
+                      onChange={(e) => toggleSeries(opt.key, e.detail.value)}
+                    />
                   </View>
-                  <Switch
-                    checked={enabledSeries.includes(opt.key)}
-                    onChange={(e) => toggleSeries(opt.key, e.detail.value)}
-                  />
-                </View>
-              ))}
+                ))}
+              </View>
             </View>
+
+            <Text className={styles.scrollDisclaimer}>
+              本工具仅提供健康科普信息与日程记录辅助，不构成医疗建议或诊断。
+            </Text>
           </ScrollView>
 
           <View className={styles.footer}>
@@ -175,9 +183,6 @@ export default function VaccineScheduleSettingsPage() {
               onClick={() => void handleSave()}
             >
               {saving ? '保存中…' : '保存并更新计划'}
-            </Text>
-            <Text className={styles.disclaimer}>
-              本工具仅提供健康科普信息与日程记录辅助，不构成医疗建议或诊断。
             </Text>
           </View>
         </>

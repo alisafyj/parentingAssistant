@@ -1,124 +1,194 @@
 .page {
   min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #fff5f6 0%, #fff 36%);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 205, 215, 0.45) 0, rgba(255, 205, 215, 0) 32%),
+    radial-gradient(circle at 92% 12%, rgba(184, 238, 224, 0.38) 0, rgba(184, 238, 224, 0) 30%),
+    linear-gradient(180deg, #fff6f7 0%, #fffaf7 38%, #fff 100%);
 }
 
 .header {
-  padding: 24rpx 32rpx 20rpx;
+  padding: 16rpx 30rpx 20rpx;
   display: flex;
   align-items: center;
   gap: 16rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .back {
-  font-size: 48rpx;
-  line-height: 1;
-  color: #333;
-  padding: 0 8rpx;
+  flex-shrink: 0;
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 54rpx;
+  text-align: center;
+  font-size: 46rpx;
+  color: #4a393e;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 8rpx 22rpx rgba(89, 63, 69, 0.06);
 }
 
 .title {
   flex: 1;
-  font-size: 34rpx;
-  font-weight: 600;
-  color: #333;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #30262a;
 }
 
 .scroll {
   flex: 1;
   min-height: 0;
-  padding: 0 32rpx 48rpx;
+  padding: 0 30rpx 32rpx;
   box-sizing: border-box;
 }
 
 .intro {
+  display: block;
   font-size: 26rpx;
-  color: #666;
+  color: #6f6064;
   line-height: 1.6;
   margin-bottom: 24rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 28rpx;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 246, 248, 0.78)),
+    #fff;
+  border: 1rpx solid rgba(255, 226, 232, 0.9);
+  box-shadow: 0 12rpx 30rpx rgba(89, 63, 69, 0.05);
 }
 
 .card {
   background: #fff;
-  border-radius: 24rpx;
-  padding: 28rpx 32rpx;
+  border-radius: 30rpx;
+  padding: 30rpx 32rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 8rpx 32rpx rgba(255, 107, 129, 0.08);
+  box-shadow: 0 16rpx 38rpx rgba(89, 63, 69, 0.06);
+  border: 1rpx solid rgba(255, 236, 240, 0.95);
+}
+
+.cardHighlight {
+  background: linear-gradient(160deg, #fff 0%, #fff8fa 100%);
+  border-color: rgba(255, 214, 222, 0.95);
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 10rpx;
+}
+
+.cardAccent {
+  width: 8rpx;
+  height: 32rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #ff9aab 0%, #ff6b81 100%);
+  flex-shrink: 0;
+}
+
+.cardAccentMint {
+  background: linear-gradient(180deg, #8edfc8 0%, #5ec9a8 100%);
 }
 
 .cardTitle {
-  font-size: 30rpx;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 8rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #30262a;
 }
 
 .cardDesc {
+  display: block;
   font-size: 24rpx;
-  color: #888;
-  line-height: 1.5;
-  margin-bottom: 20rpx;
+  color: #8d7c81;
+  line-height: 1.55;
+  margin-bottom: 22rpx;
 }
 
-.row {
+.switchRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20rpx 0;
-  border-top: 1rpx solid #f5f5f5;
+  padding: 24rpx 26rpx;
+  border-radius: 22rpx;
+  background: #fff6f8;
+  border: 1rpx solid #fce8ec;
 }
 
-.rowFirst {
-  border-top: none;
-  padding-top: 0;
+.seriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.seriesItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 24rpx;
+  border-radius: 22rpx;
+  background: #fafafa;
+  border: 1rpx solid #f3ecee;
 }
 
 .rowLabel {
   flex: 1;
   padding-right: 24rpx;
+  min-width: 0;
 }
 
 .rowName {
   font-size: 28rpx;
-  color: #333;
+  color: #352b2e;
+  font-weight: 600;
 }
 
 .rowMeta {
   font-size: 24rpx;
-  color: #999;
+  color: #a08d92;
   margin-top: 6rpx;
 }
 
+.scrollDisclaimer {
+  display: block;
+  font-size: 22rpx;
+  color: #aaa;
+  line-height: 1.55;
+  text-align: center;
+  padding: 8rpx 12rpx 24rpx;
+}
+
 .footer {
-  padding: 16rpx 32rpx 48rpx;
+  flex-shrink: 0;
+  padding: 20rpx 30rpx calc(32rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 24%);
+  box-sizing: border-box;
 }
 
 .saveBtn {
+  display: block;
+  width: 100%;
+  max-width: 640rpx;
+  margin: 0 auto;
+  box-sizing: border-box;
   background: linear-gradient(135deg, #ff8a9b 0%, #ff6b81 100%);
   color: #fff;
   text-align: center;
-  font-size: 30rpx;
-  font-weight: 600;
-  padding: 28rpx;
-  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+  padding: 32rpx 48rpx;
+  border-radius: 999rpx;
+  box-shadow: 0 16rpx 36rpx rgba(255, 107, 129, 0.28);
 }
 
 .saveBtnDisabled {
   opacity: 0.5;
 }
 
-.disclaimer {
-  font-size: 22rpx;
-  color: #aaa;
-  line-height: 1.5;
-  margin-top: 24rpx;
-  text-align: center;
-}
-
 .empty {
-  padding: 80rpx 32rpx;
+  padding: 92rpx 32rpx;
   text-align: center;
   color: #888;
   font-size: 28rpx;

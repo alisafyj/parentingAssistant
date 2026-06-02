@@ -13,18 +13,11 @@ import {
 import { useAppContext } from '../../../../context/AppContext'
 import { FONT_SCALE_CLASS_MAP } from '../../../../utils/font-scale'
 import { ApiBusinessError } from '../../../../types/api'
+import { getHealthScheduleNavMetrics } from '../utils/nav-layout'
+import { getDefinitionCategoryLabel } from '../utils/schedule-helpers'
 import styles from './index.module.scss'
 
 type AddMode = 'definition' | 'custom'
-
-function getHeaderPaddingTop(): string {
-  try {
-    const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
-    return `${height + 22}px`
-  } catch {
-    return '92rpx'
-  }
-}
 
 function formatToday(): string {
   const d = new Date()
@@ -37,7 +30,7 @@ function formatToday(): string {
 export default function VaccineScheduleAddPage() {
   const router = useRouter()
   const { currentBaby, fontScale } = useAppContext()
-  const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
+  const navMetrics = useMemo(() => getHealthScheduleNavMetrics(), [])
   const babyId = router.params.babyId ?? currentBaby?.id
 
   const [mode, setMode] = useState<AddMode>('definition')
@@ -140,7 +133,13 @@ export default function VaccineScheduleAddPage() {
 
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
-      <View className={styles.header} style={{ paddingTop: headerPaddingTop }}>
+      <View
+        className={styles.header}
+        style={{
+          paddingTop: `${navMetrics.headerPaddingTopPx}px`,
+          paddingRight: `${navMetrics.headerPaddingRightPx}px`,
+        }}
+      >
         <Text className={styles.back} onClick={handleBack}>
           ‹
         </Text>
@@ -190,10 +189,17 @@ export default function VaccineScheduleAddPage() {
               definitions.map((def) => {
                 const disabled = def.alreadyInPlan
                 const active = def.id === selectedDefId
+                const categoryLabel = getDefinitionCategoryLabel(def)
+                const tagClass =
+                  def.scheduleType === 'checkup'
+                    ? styles.defTagCheckup
+                    : def.vaccineClass === 'class2'
+                      ? styles.defTagClass2
+                      : styles.defTagClass1
                 return (
                   <View
                     key={def.id}
-                    className={`${styles.defItem} ${disabled ? styles.defItemDisabled : ''}`}
+                    className={`${styles.defItem} ${active ? styles.defItemActive : ''} ${disabled ? styles.defItemDisabled : ''}`}
                     onClick={() => {
                       if (disabled) {
                         void Taro.showToast({ title: '该针次已在计划中', icon: 'none' })
@@ -205,20 +211,18 @@ export default function VaccineScheduleAddPage() {
                       }
                     }}
                   >
-                    <Text className={styles.defName}>
-                      {active ? '✓ ' : ''}
-                      {def.name}
-                      {def.doseLabel ? ` ${def.doseLabel}` : ''}
-                    </Text>
-                    <Text className={styles.defMeta}>
-                      {def.alreadyInPlan
-                        ? '已在计划中'
-                        : def.vaccineClass === 'class1'
-                          ? '一类疫苗'
-                          : def.vaccineClass === 'class2'
-                            ? '二类疫苗'
-                            : '儿保'}
-                    </Text>
+                    <View className={styles.defItemMain}>
+                      <Text className={styles.defName}>
+                        {active ? '✓ ' : ''}
+                        {def.name}
+                        {def.doseLabel ? ` ${def.doseLabel}` : ''}
+                      </Text>
+                      {def.alreadyInPlan ? (
+                        <Text className={styles.defStatus}>已在计划中</Text>
+                      ) : (
+                        <Text className={`${styles.defTag} ${tagClass}`}>{categoryLabel}</Text>
+                      )}
+                    </View>
                   </View>
                 )
               })
@@ -257,12 +261,15 @@ export default function VaccineScheduleAddPage() {
               value={plannedDate}
               onChange={(e) => setPlannedDate(e.detail.value)}
             >
-              <Text className={styles.pickerValue}>{plannedDate}</Text>
+              <View className={styles.pickerRow}>
+                <Text className={styles.pickerValue}>{plannedDate}</Text>
+                <Text className={styles.pickerArrow}>›</Text>
+              </View>
             </Picker>
           </View>
 
           <View className={styles.rowField}>
-            <Text className={styles.label}>标记为已完成</Text>
+            <Text className={styles.rowLabel}>标记为已完成</Text>
             <Switch checked={markCompleted} onChange={(e) => setMarkCompleted(e.detail.value)} />
           </View>
 
@@ -274,37 +281,43 @@ export default function VaccineScheduleAddPage() {
                 value={actualDate}
                 onChange={(e) => setActualDate(e.detail.value)}
               >
-                <Text className={styles.pickerValue}>{actualDate}</Text>
+                <View className={styles.pickerRow}>
+                  <Text className={styles.pickerValue}>{actualDate}</Text>
+                  <Text className={styles.pickerArrow}>›</Text>
+                </View>
               </Picker>
             </View>
           ) : null}
 
-          <View className={styles.field}>
+          <View className={`${styles.field} ${styles.fieldLast}`}>
             <Text className={styles.label}>备注（选填）</Text>
             <Textarea
-              className={styles.input}
+              className={styles.textarea}
               value={note}
               maxlength={500}
               placeholder="接种点、反应等"
+              placeholderClass={styles.inputPlaceholder}
               onInput={(e) => setNote(e.detail.value)}
             />
           </View>
         </View>
 
         {selectedDef?.tips ? (
-          <Text className={styles.defMeta}>{selectedDef.tips}</Text>
+          <View className={styles.tipsCard}>
+            <Text className={styles.tipsText}>{selectedDef.tips}</Text>
+          </View>
         ) : null}
       </ScrollView>
 
       <View className={styles.footer}>
+        <Text className={styles.disclaimer}>
+          本工具仅提供健康科普信息与日程记录辅助，不构成医疗建议或诊断。
+        </Text>
         <Text
-          className={styles.submitBtn}
+          className={`${styles.submitBtn} ${submitting ? styles.submitBtnDisabled : ''}`}
           onClick={() => !submitting && void handleSubmit()}
         >
           {submitting ? '提交中…' : '保存'}
-        </Text>
-        <Text className={styles.disclaimer}>
-          本工具仅提供健康科普信息与日程记录辅助，不构成医疗建议或诊断。
         </Text>
       </View>
     </View>

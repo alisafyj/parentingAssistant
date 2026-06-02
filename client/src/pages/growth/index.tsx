@@ -217,16 +217,11 @@ export default function GrowthPage() {
           ) : null}
           {view.mode !== 'prenatal' && page.activeTab === 'vaccine' ? (
             <View className={styles.vaccinePanel}>
-              <View
-                className={styles.vaccineFullLink}
-                onClick={handleOpenVaccineScheduleFull}
-              >
-                <Text>全屏查看健康日程 ›</Text>
-              </View>
               <HealthScheduleContent
                 babyId={view.baby.id}
                 showHint={false}
                 embedded
+                onOpenFullScreen={handleOpenVaccineScheduleFull}
               />
             </View>
           ) : null}

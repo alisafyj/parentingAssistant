@@ -18,6 +18,8 @@ export interface HealthScheduleContentProps {
   showHint?: boolean
   /** 嵌入成长 Tab 时由外层 ScrollView 滚动，避免嵌套滚动导致首屏只显示少量条目 */
   embedded?: boolean
+  /** 嵌入模式下打开独立全屏页 */
+  onOpenFullScreen?: () => void
 }
 
 export function HealthScheduleContent({
@@ -25,6 +27,7 @@ export function HealthScheduleContent({
   highlightItemId,
   showHint = true,
   embedded = false,
+  onOpenFullScreen,
 }: HealthScheduleContentProps) {
   const page = useHealthSchedulePage({ babyId, highlightItemId })
 
@@ -97,6 +100,16 @@ export function HealthScheduleContent({
 
       <ScheduleHero summary={page.summary} onNextClick={handleNextClick} />
 
+      {embedded && onOpenFullScreen ? (
+        <View className={styles.fullScreenEntry} onClick={onOpenFullScreen}>
+          <View className={styles.fullScreenEntryMain}>
+            <Text className={styles.fullScreenEntryTitle}>全屏查看健康日程</Text>
+            <Text className={styles.fullScreenEntrySub}>独立页面 · 完整筛选与详情</Text>
+          </View>
+          <Text className={styles.fullScreenEntryArrow}>›</Text>
+        </View>
+      ) : null}
+
       <ScheduleFilters
         scopeTab={page.scopeTab}
         statusFilter={page.statusFilter}
@@ -109,19 +122,25 @@ export function HealthScheduleContent({
           <Text>当前筛选下暂无条目</Text>
         </View>
       ) : (
-        page.monthGroups.map((group) => (
-          <View key={group.monthKey} className={styles.monthBlock}>
-            <Text className={styles.monthTitle}>{group.monthLabel}</Text>
-            {group.items.map((item: HealthScheduleItemView) => (
-              <ScheduleItemCard
-                key={item.id}
-                item={item}
-                highlighted={item.id === highlightItemId}
-                onClick={() => page.setActiveItem(item)}
-              />
-            ))}
+        <View className={styles.timelinePanel}>
+          <View className={styles.timelineHeader}>
+            <Text className={styles.timelineTitle}>日程清单</Text>
+            <Text className={styles.timelineCount}>{page.filteredItems.length} 项</Text>
           </View>
-        ))
+          {page.monthGroups.map((group) => (
+            <View key={group.monthKey} className={styles.monthBlock}>
+              <Text className={styles.monthTitle}>{group.monthLabel}</Text>
+              {group.items.map((item: HealthScheduleItemView) => (
+                <ScheduleItemCard
+                  key={item.id}
+                  item={item}
+                  highlighted={item.id === highlightItemId}
+                  onClick={() => page.setActiveItem(item)}
+                />
+              ))}
+            </View>
+          ))}
+        </View>
       )}
 
       <View className={styles.actionRow}>

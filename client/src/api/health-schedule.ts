@@ -83,7 +83,8 @@ export function updateHealthScheduleItem(
   return patch<HealthScheduleItemView>(`/health-schedule/items/${itemId}`, payload)
 }
 
-export type VaccineClass = 'class1' | 'class2'
+/** 与后端 VaccineClass 枚举一致 */
+export type VaccineClass = 'national_class1' | 'class2'
 
 export type HealthScheduleVaccineSeriesKey =
   | 'pentavalent'

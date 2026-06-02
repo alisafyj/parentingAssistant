@@ -7,21 +7,13 @@ import { useCallback, useMemo } from 'react'
 import { useAppContext } from '../../../context/AppContext'
 import { FONT_SCALE_CLASS_MAP } from '../../../utils/font-scale'
 import { HealthScheduleContent } from './components/HealthScheduleContent'
+import { getHealthScheduleNavMetrics } from './utils/nav-layout'
 import styles from './index.module.scss'
-
-function getHeaderPaddingTop(): string {
-  try {
-    const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
-    return `${height + 22}px`
-  } catch {
-    return '92rpx'
-  }
-}
 
 export default function VaccineSchedulePage() {
   const router = useRouter()
   const { currentBaby, fontScale } = useAppContext()
-  const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
+  const navMetrics = useMemo(() => getHealthScheduleNavMetrics(), [])
   const babyId = router.params.babyId ?? currentBaby?.id
   const highlightItemId = router.params.itemId
 
@@ -44,17 +36,25 @@ export default function VaccineSchedulePage() {
 
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
-      <View className={styles.header} style={{ paddingTop: headerPaddingTop }}>
-        <Text className={styles.back} onClick={handleBack}>
-          ‹
-        </Text>
-        <Text className={styles.title}>健康日程</Text>
-        <View className={styles.headerLinks}>
-          <Text className={styles.link} onClick={openManagePlan}>
+      <View
+        className={styles.header}
+        style={{
+          paddingTop: `${navMetrics.headerPaddingTopPx}px`,
+          paddingRight: `${navMetrics.headerPaddingRightPx}px`,
+        }}
+      >
+        <View className={styles.headerTop}>
+          <Text className={styles.back} onClick={handleBack}>
+            ‹
+          </Text>
+          <Text className={styles.title}>健康日程</Text>
+        </View>
+        <View className={styles.headerToolbar}>
+          <Text className={styles.toolbarBtn} onClick={openManagePlan}>
             管理计划
           </Text>
-          <Text className={styles.link} onClick={openReminders}>
-            提醒
+          <Text className={styles.toolbarBtn} onClick={openReminders}>
+            提醒设置
           </Text>
         </View>
       </View>

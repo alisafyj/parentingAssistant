@@ -1,47 +1,72 @@
 .card {
+  position: relative;
   background: #fff;
-  border-radius: 20rpx;
-  padding: 24rpx;
-  margin-bottom: 16rpx;
-  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.04);
-  border: 2rpx solid transparent;
+  border-radius: 28rpx;
+  padding: 26rpx 26rpx 26rpx 36rpx;
+  margin-bottom: 18rpx;
+  box-shadow:
+    0 14rpx 34rpx rgba(89, 63, 69, 0.06),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.95);
+  border: 2rpx solid rgba(255, 238, 242, 0.95);
 }
 
 .cardHighlight {
-  border-color: #ff6b81;
-  box-shadow: 0 8rpx 24rpx rgba(255, 107, 129, 0.15);
+  border-color: rgba(255, 107, 129, 0.72);
+  box-shadow:
+    0 16rpx 36rpx rgba(255, 107, 129, 0.18),
+    0 0 0 6rpx rgba(255, 107, 129, 0.07);
 }
 
 .cardOverdue {
-  border-color: rgba(255, 107, 107, 0.2);
+  border-color: rgba(255, 107, 107, 0.28);
+  background: linear-gradient(180deg, #fff 0%, #fff8f7 100%);
+}
+
+.cardDone {
+  background: linear-gradient(180deg, #fff 0%, #f8fffb 100%);
+}
+
+.timelineDot {
+  position: absolute;
+  left: 14rpx;
+  top: 34rpx;
+  width: 12rpx;
+  height: 52rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #ff8095 0%, #ffc0ca 100%);
+}
+
+.timelineDotCheckup {
+  background: linear-gradient(180deg, #75c8ff 0%, #bfe9ff 100%);
 }
 
 .head {
   display: flex;
   align-items: flex-start;
   gap: 12rpx;
-  margin-bottom: 10rpx;
+  margin-bottom: 14rpx;
 }
 
 .tag {
   font-size: 22rpx;
-  padding: 4rpx 12rpx;
-  border-radius: 8rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
   background: #ffe8ec;
   color: #ff6b81;
   flex-shrink: 0;
+  font-weight: 600;
 }
 
 .tagCheckup {
-  background: #e8f4ff;
-  color: #4a90d9;
+  background: #e9f6ff;
+  color: #2f8ed2;
 }
 
 .title {
   flex: 1;
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #333;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2f292b;
   line-height: 1.4;
 }
 
@@ -49,22 +74,62 @@
   font-size: 22rpx;
   color: #999;
   flex-shrink: 0;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+.statusOpen {
+  color: #ff6b81;
+  background: #fff0f3;
+}
+
+.statusOverdue {
+  color: #d45f5f;
+  background: #fff0ee;
+}
+
+.statusDone {
+  color: #399b65;
+  background: #eefbf4;
+}
+
+.statusMuted {
+  color: #999;
+  background: #f5f5f5;
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 8rpx;
+}
+
+.dateLabel {
+  width: 72rpx;
+  font-size: 23rpx;
+  color: #a79a9d;
 }
 
 .date {
   font-size: 26rpx;
-  color: #666;
+  color: #5e5457;
+  font-weight: 500;
 }
 
 .actual {
-  font-size: 24rpx;
+  font-size: 26rpx;
   color: #4a9b6e;
-  margin-top: 6rpx;
+  font-weight: 600;
 }
 
 .overdueHint {
+  display: block;
   font-size: 24rpx;
   color: #c45c5c;
-  margin-top: 10rpx;
+  margin-top: 14rpx;
+  padding: 14rpx 18rpx;
+  background: #fff3f1;
+  border-radius: 16rpx;
   line-height: 1.5;
 }
