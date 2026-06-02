@@ -22,6 +22,7 @@ import {
   isDueProfileBaby,
   mergeListBabyToCurrentState,
 } from '../../utils/baby-profile-mode'
+import { formatBornBabyAgeLabel } from '../../utils/baby-age-label'
 import {
   consumeBabyProfileChanged,
   emitBabyProfileChanged,
@@ -47,16 +48,7 @@ function formatBabyAge(baby?: BabyListItem | null): string {
     return '还没有宝宝档案'
   }
   if (baby.birthDate) {
-    const days = Math.max(
-      0,
-      Math.floor(
-        (Date.now() - new Date(`${baby.birthDate}T00:00:00`).getTime()) /
-          (24 * 60 * 60 * 1000),
-      ),
-    )
-    const month = Math.floor(days / 30)
-    const week = Math.floor((days % 30) / 7)
-    return `${month}个月第${week + 1}周`
+    return formatBornBabyAgeLabel(baby.birthDate)
   }
   if (baby.expectedDate) {
     return '预产期宝宝'

@@ -47,6 +47,7 @@ export function toYmd(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+/** 图表插值用连续月龄（可带小数），勿用于「X个月」文案展示 */
 export function monthAge(birthDateYmd: string, atDate?: string | Date): number {
   const birth = parseLocalYmd(birthDateYmd);
   const target =
@@ -85,11 +86,13 @@ export function monthAgeInt(birthDateYmd: string, atDate?: string | Date): numbe
   return Math.max(0, months);
 }
 
+/** 用户可见月龄文案：整月数 + 月内第几周（禁止 0.03个月 等小数展示） */
 export function buildAgeLabel(
   birthDateYmd: string,
   daysSinceBirth: number,
 ): string {
-  const months = monthAge(birthDateYmd);
-  const weekInMonth = Math.floor((Math.max(0, daysSinceBirth) % 30) / 7) + 1;
+  const months = monthAgeInt(birthDateYmd);
+  const safeDays = Math.max(0, Math.floor(daysSinceBirth));
+  const weekInMonth = Math.floor((safeDays % 30) / 7) + 1;
   return `${months}个月第${weekInMonth}周`;
 }
