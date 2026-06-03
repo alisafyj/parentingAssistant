@@ -116,23 +116,20 @@ export function CareGuidePanel({
         className={emphasized ? styles.pickCard : styles.topicCard}
         onClick={() => handleOpen(item.code)}
       >
-        <View className={styles.cardLeading}>
-          <Text className={styles.cardIndex}>{item.categoryLabel.slice(0, 1)}</Text>
+        {emphasized ? <Text className={styles.pickKicker}>本周推荐</Text> : null}
+        <View className={styles.cardMetaRow}>
+          <Text className={styles.cardTag}>{item.categoryLabel}</Text>
+          {item.weekLabel ? (
+            <Text className={styles.cardWeek}>{item.weekLabel}</Text>
+          ) : null}
         </View>
-        <View className={styles.cardBody}>
-          <View className={styles.cardTop}>
-            <Text className={styles.cardTag}>{item.categoryLabel}</Text>
-            {item.weekLabel ? (
-              <Text className={styles.cardMeta}>{item.weekLabel}</Text>
-            ) : null}
-          </View>
-          <Text className={emphasized ? styles.pickTitle : styles.cardTitle}>
-            {item.title}
-          </Text>
-          <Text className={styles.cardSummary} numberOfLines={2}>
-            {item.summary}
-          </Text>
-          <Text className={styles.readMore}>阅读要点 ›</Text>
+        <Text className={styles.cardMainTitle}>{item.title}</Text>
+        <Text className={styles.cardSubTitle} numberOfLines={2}>
+          {item.summary}
+        </Text>
+        <View className={styles.cardFoot}>
+          <Text className={styles.readMore}>阅读要点</Text>
+          <Text className={styles.cardArrow}>›</Text>
         </View>
       </View>
     ),
@@ -160,6 +157,17 @@ export function CareGuidePanel({
 
   return (
     <View className={styles.wrap}>
+      {isFullList ? (
+        <View className={styles.pageIntro}>
+          <Text className={styles.pageIntroTitle}>按主题筛选</Text>
+          <Text className={styles.pageIntroDesc}>
+            {audience === 'maternal'
+              ? '按孕周与主题浏览护理科普，点击卡片阅读要点。'
+              : '按周龄与主题浏览照护科普，点击卡片阅读要点。'}
+          </Text>
+        </View>
+      ) : null}
+
       {!isFullList ? (
         <View className={styles.heroCard}>
           <View className={styles.heroText}>
@@ -179,7 +187,9 @@ export function CareGuidePanel({
       {categoryKeys.length > 0 ? (
         <View className={styles.filterBlock}>
           <View className={styles.filterHeader}>
-            <Text className={styles.filterTitle}>按主题筛选</Text>
+            <Text className={styles.filterTitle}>
+              {isFullList ? '主题分类' : '按主题筛选'}
+            </Text>
             <Text className={styles.filterCurrent}>{activeCategoryLabel}</Text>
           </View>
           <ScrollView className={styles.chips} scrollX showScrollbar={false}>
@@ -218,7 +228,7 @@ export function CareGuidePanel({
             {isFullList ? '全部专题' : '专题库'}
           </Text>
           <Text className={styles.sectionHint}>
-            {isFullList ? `${libraryItems.length} 篇` : activeCategoryLabel}
+            {isFullList ? `共 ${list.length} 篇` : activeCategoryLabel}
           </Text>
         </View>
         {previewItems.length === 0 ? (

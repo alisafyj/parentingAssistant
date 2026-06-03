@@ -77,7 +77,11 @@ export function HomeContentCards({
 
       {dashboard.careWeeklyTip ? (
         <View className={styles.mainCard}>
-          <MediaImage className={styles.cardIcon} src={HOME_ASSETS.faq} mode='aspectFit' />
+          <MediaImage
+            className={styles.cardIcon}
+            src={HOME_ASSETS.careWeekly}
+            mode='aspectFit'
+          />
           <View
             className={styles.cardBody}
             onClick={() =>

@@ -11,102 +11,72 @@
 .scroll {
   flex: 1;
   min-height: 0;
-  padding: 8rpx 30rpx 48rpx;
+  padding: 20rpx 30rpx calc(48rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
 }
 
 .section {
-  margin-top: 24rpx;
-  padding: 32rpx 30rpx;
+  margin-bottom: 28rpx;
+  padding: 32rpx 30rpx 36rpx;
   border-radius: 30rpx;
   background: #fff;
   box-shadow: 0 14rpx 36rpx rgba(89, 63, 69, 0.06);
   border: 1rpx solid rgba(255, 236, 240, 0.95);
 }
 
+.section:last-child {
+  margin-bottom: 0;
+}
+
 .sectionTitle {
   font-size: calc(32rpx * var(--app-font-scale, 1));
   font-weight: 800;
   color: #30262a;
-  margin-bottom: 22rpx;
+  margin-bottom: 28rpx;
 }
 
 .choiceRow {
   display: flex;
-  gap: 14rpx;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 16rpx;
 }
 
-.choice,
-.choiceActive {
+.choiceItem,
+.choiceItemActive {
   flex: 1;
-  text-align: center;
-  padding: 24rpx 10rpx;
+  min-width: 0;
+  min-height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 12rpx;
   border-radius: 22rpx;
   font-size: calc(28rpx * var(--app-font-scale, 1));
   font-weight: 700;
   border: 1rpx solid #f0e8ea;
   color: #6f6064;
   background: #faf8f9;
+  box-sizing: border-box;
 }
 
-.choiceActive {
+.choiceItemActive {
   color: #fff;
   background: var(--app-accent-primary, #ff6b81);
   border-color: transparent;
   box-shadow: 0 10rpx 24rpx rgba(255, 107, 129, 0.22);
 }
 
-.swatchRow {
-  display: flex;
-  gap: 18rpx;
-}
-
-.swatch {
-  flex: 1;
-  min-height: 120rpx;
-  padding: 20rpx 12rpx;
-  border-radius: 24rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 3rpx solid transparent;
-  box-sizing: border-box;
-}
-
-.swatchActive {
-  border-color: #30262a;
-  transform: scale(1.02);
-}
-
-.swatchWarm {
-  background: linear-gradient(145deg, #ffd1d1, #ff6b81);
-}
-
-.swatchMint {
-  background: linear-gradient(145deg, #c8f0e4, #5ec9a8);
-}
-
-.swatchCalm {
-  background: linear-gradient(145deg, #d4e0ff, #6b8cff);
-}
-
-.swatchLabel {
-  font-size: calc(26rpx * var(--app-font-scale, 1));
-  color: #fff;
-  font-weight: 800;
-  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
-}
-
 .hint {
   display: block;
-  margin-top: 18rpx;
+  margin-top: 24rpx;
   font-size: calc(24rpx * var(--app-font-scale, 1));
   color: #a08d92;
   line-height: 1.55;
 }
 
 .disabledRow {
-  padding: 22rpx 24rpx;
+  padding: 24rpx 26rpx;
   border-radius: 20rpx;
   background: #faf8f9;
   color: #a08d92;

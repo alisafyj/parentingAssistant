@@ -19,6 +19,24 @@
   text-align: center;
 }
 
+.pageIntro {
+  margin-bottom: 20rpx;
+  padding: 8rpx 4rpx 4rpx;
+}
+
+.pageIntroTitle {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #3e342a;
+  margin-bottom: 8rpx;
+}
+
+.pageIntroDesc {
+  font-size: 24rpx;
+  line-height: 1.55;
+  color: #8a7a6c;
+}
+
 .heroCard {
   position: relative;
   display: flex;
@@ -94,7 +112,8 @@
 
 .filterHeader,
 .sectionHeader,
-.cardTop {
+.cardMetaRow,
+.cardFoot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -150,10 +169,8 @@
 
 .pickCard,
 .topicCard {
-  display: flex;
-  gap: 20rpx;
-  padding: 24rpx;
-  margin-bottom: 16rpx;
+  padding: 28rpx 28rpx 24rpx;
+  margin-bottom: 18rpx;
   border-radius: 28rpx;
   background: #fff;
   border: 1rpx solid rgba(237, 225, 211, 0.82);
@@ -166,28 +183,21 @@
     linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 238, 0.98)),
     radial-gradient(circle at 0% 0%, rgba(255, 139, 98, 0.12), transparent 42%);
   border-color: rgba(255, 213, 174, 0.95);
+  border-left: 6rpx solid #ff8b62;
 }
 
-.cardLeading {
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 22rpx;
-  background: linear-gradient(145deg, #fff0e4 0%, #ffe8d8 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.cardIndex {
-  font-size: 30rpx;
-  font-weight: 900;
+.pickKicker {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 22rpx;
+  font-weight: 800;
   color: #d06f44;
+  letter-spacing: 1rpx;
 }
 
-.cardBody {
-  flex: 1;
-  min-width: 0;
+.cardMetaRow {
+  margin-bottom: 14rpx;
+  gap: 12rpx;
 }
 
 .cardTag {
@@ -199,35 +209,44 @@
   background: rgba(255, 233, 213, 0.8);
 }
 
-.cardTitle,
-.pickTitle {
-  font-size: 30rpx;
-  font-weight: 850;
-  color: #2c2925;
-  margin: 12rpx 0 8rpx;
-}
-
-.pickTitle {
-  font-size: 32rpx;
-}
-
-.cardSummary {
-  font-size: 26rpx;
-  color: #6d6359;
-  line-height: 1.55;
-}
-
-.cardMeta {
+.cardWeek {
   font-size: 22rpx;
   color: #9b8069;
+  flex-shrink: 0;
+}
+
+.cardMainTitle {
+  display: block;
+  font-size: 34rpx;
+  line-height: 1.35;
+  font-weight: 900;
+  color: #2c2925;
+  margin-bottom: 10rpx;
+}
+
+.cardSubTitle {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.58;
+  color: #7a7168;
+  margin-bottom: 18rpx;
+}
+
+.cardFoot {
+  padding-top: 4rpx;
 }
 
 .readMore {
-  display: block;
-  margin-top: 12rpx;
   font-size: 24rpx;
   color: #ff6c62;
   font-weight: 700;
+}
+
+.cardArrow {
+  font-size: 32rpx;
+  color: #ff6c62;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .viewAllRow {

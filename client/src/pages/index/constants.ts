@@ -7,6 +7,7 @@ export const HOME_ASSETS = {
   weekCompleted: `${HOME_ASSET_DIR}/completed_checkmark_icon.png`,
   milestone: `${HOME_ASSET_DIR}/icon_milestone_star.png`,
   faq: `${HOME_ASSET_DIR}/icon_faq_question.png`,
+  careWeekly: `${HOME_ASSET_DIR}/icon_care_weekly_tip.png`,
   game: `${HOME_ASSET_DIR}/icon_game_controller.png`,
   vaccine: `${HOME_ASSET_DIR}/icon_vaccine_syringe.png`,
   voice: `${HOME_ASSET_DIR}/icon_voice_note.png`,

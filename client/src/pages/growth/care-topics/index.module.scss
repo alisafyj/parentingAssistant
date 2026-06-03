@@ -1,9 +1,20 @@
 .page {
   min-height: 100vh;
-  background: #f7fbff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 210, 170, 0.35) 0, transparent 38%),
+    linear-gradient(180deg, #fff9f4 0%, #f7fbff 48%, #fff 100%);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
   box-sizing: border-box;
 }
 
 .body {
-  padding: 0 28rpx calc(48rpx + var(--custom-tab-bar-offset));
+  padding: 12rpx 28rpx calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
 }

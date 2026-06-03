@@ -1,8 +1,9 @@
 /**
  * 照护专题全列表页
  */
-import { View } from '@tarojs/components'
-import Taro, { useRouter } from '@tarojs/taro'
+import { ScrollView, View } from '@tarojs/components'
+import { useRouter } from '@tarojs/taro'
+import { SubPageNavHeader } from '../../../components/business/SubPageNavHeader'
 import { CareGuidePanel } from '../components/CareGuidePanel'
 import type { CareAudience } from '../../../api/care'
 import styles from './index.module.scss'
@@ -25,18 +26,22 @@ export default function CareTopicsPage() {
   const babyId = router.params.babyId
   const weekNumber = parseOptionalInt(router.params.weekNumber)
   const pregnancyWeek = parseOptionalInt(router.params.pregnancyWeek)
+  const pageTitle = audience === 'maternal' ? '孕期照护专题' : '宝宝照护专题'
 
   return (
     <View className={styles.page}>
-      <View className={styles.body}>
-        <CareGuidePanel
-          variant="full"
-          audience={audience}
-          babyId={babyId}
-          weekNumber={weekNumber}
-          pregnancyWeek={pregnancyWeek}
-        />
-      </View>
+      <SubPageNavHeader title={pageTitle} />
+      <ScrollView className={styles.scroll} scrollY enhanced showScrollbar={false}>
+        <View className={styles.body}>
+          <CareGuidePanel
+            variant="full"
+            audience={audience}
+            babyId={babyId}
+            weekNumber={weekNumber}
+            pregnancyWeek={pregnancyWeek}
+          />
+        </View>
+      </ScrollView>
     </View>
   )
 }
