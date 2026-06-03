@@ -24,7 +24,11 @@ import type { EarlyEduTabKey } from '../types'
 import { guessAgeRangeKey, resolveAgeRange } from '../utils/age-range'
 import { buildWeekCalendarDays, toYmd } from '../utils/week-calendar'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
-import { consumeEarlyEduTabIntent } from '../../../utils/tab-navigation-intent'
+import { resolveEducationGameId } from '../../../utils/education-game-resolve'
+import {
+  consumeEarlyEduTabIntent,
+  type EarlyEduGameSearchIntent,
+} from '../../../utils/tab-navigation-intent'
 import {
   isDueEarlyEduProfile,
   resolveEarlyEduProfileMode,
@@ -164,6 +168,10 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   const libraryLoadedRef = useRef(false)
   const skipNextDidShowLoadRef = useRef(false)
   const lastWeeklyLoadAtRef = useRef(0)
+  const pendingGameIntentRef = useRef<{
+    openGameId?: string
+    openGameSearch?: EarlyEduGameSearchIntent
+  } | null>(null)
 
   const babyId = currentBaby?.id
   const currentBabyRef = useRef(currentBaby)
@@ -413,6 +421,12 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     if (intent?.tab) {
       setActiveTab(intent.tab)
     }
+    if (intent?.openGameId || intent?.openGameSearch) {
+      pendingGameIntentRef.current = {
+        openGameId: intent.openGameId,
+        openGameSearch: intent.openGameSearch,
+      }
+    }
     if (isGuest || !babyId) {
       return
     }
@@ -522,13 +536,45 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   }, [babyId, isGuest, loadMyPlan, profileMode])
 
   const openDetail = useCallback(async (gameId: string) => {
-    const data = await getEducationGameDetail(gameId)
-    setDetail(data)
+    try {
+      const data = await getEducationGameDetail(gameId)
+      setDetail(data)
+    } catch {
+      void Taro.showToast({ title: '游戏详情加载失败', icon: 'none' })
+    }
   }, [])
 
   const closeDetail = useCallback(() => {
     setDetail(null)
   }, [])
+
+  useEffect(() => {
+    const pending = pendingGameIntentRef.current
+    if (!pending || isGuest || !babyId) {
+      return
+    }
+    void (async () => {
+      try {
+        if (pending.openGameId) {
+          pendingGameIntentRef.current = null
+          await openDetail(pending.openGameId)
+          return
+        }
+        if (pending.openGameSearch) {
+          const gameId = await resolveEducationGameId(babyId, pending.openGameSearch)
+          pendingGameIntentRef.current = null
+          if (gameId) {
+            await openDetail(gameId)
+          } else {
+            void Taro.showToast({ title: '未找到相关游戏', icon: 'none' })
+          }
+        }
+      } catch {
+        pendingGameIntentRef.current = null
+        void Taro.showToast({ title: '打开游戏失败', icon: 'none' })
+      }
+    })()
+  }, [activeTab, babyId, isGuest, openDetail])
 
   const requireLogin = useCallback(() => {
     void Taro.showModal({

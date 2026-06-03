@@ -15,8 +15,19 @@ export interface GrowthTabIntent {
   openModal?: 'feeding' | 'sleep' | 'growth'
 }
 
+export interface EarlyEduGameSearchIntent {
+  /** 按标题关键字依次尝试匹配游戏 */
+  keywords: string[]
+  /** 关键字均未命中时按标题精确匹配 */
+  fallbackTitle?: string
+}
+
 export interface EarlyEduTabIntent {
   tab: EarlyEduTabKey
+  /** 直接打开指定游戏详情 */
+  openGameId?: string
+  /** 打开游戏库后按关键字匹配并弹出详情 */
+  openGameSearch?: EarlyEduGameSearchIntent
 }
 
 export function setGrowthTabIntent(intent: GrowthTabIntent): void {

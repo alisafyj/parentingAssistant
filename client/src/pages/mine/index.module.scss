@@ -334,6 +334,29 @@
   color: #de4e63;
 }
 
+.scheduleMenuRow {
+  display: flex;
+  align-items: center;
+  min-height: 96rpx;
+  padding: 16rpx 0;
+}
+
+.scheduleMenuBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.scheduleMenuSub {
+  display: block;
+  margin-top: 8rpx;
+  color: #9b9ea9;
+  font-size: calc(22rpx * var(--app-font-scale, 1));
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .menuExtra,
 .chevron {
   color: #9b9ea9;

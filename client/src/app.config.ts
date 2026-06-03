@@ -30,6 +30,9 @@ export default defineAppConfig({
     'pages/health/vaccine-schedule/add/index',
     'pages/mine/reports/detail/index',
     'pages/mine/export/index',
+    'pages/mine/settings/index',
+    'pages/mine/skin/index',
+    'pages/mine/help/index',
   ],
   window: {
     /** 全站隐藏微信自带顶部导航，由各页自定义顶栏（如 BabyStatusBar） */

@@ -101,7 +101,22 @@ export class ExportService implements OnModuleInit {
       }),
     );
 
-    await this.exportQueue.add('process', { jobId: job.id, babyName: baby.name });
+    try {
+      await this.exportQueue.add('process', {
+        jobId: job.id,
+        babyName: baby.name,
+      });
+    } catch (error) {
+      this.logger.warn(
+        `Export queue unavailable for job ${job.id}, processing inline`,
+        error instanceof Error ? error.stack : error,
+      );
+      await this.processJob(job.id, baby.name);
+      const refreshed = await this.jobRepo.findOne({ where: { id: job.id } });
+      if (refreshed) {
+        return this.toView(refreshed);
+      }
+    }
     return this.toView(job);
   }
 

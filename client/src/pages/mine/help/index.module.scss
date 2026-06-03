@@ -1,0 +1,109 @@
+.page {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fff6f7 0%, #fff 40%);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 30rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.faqItem {
+  margin-top: 20rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 28rpx rgba(89, 63, 69, 0.05);
+}
+
+.faqQ {
+  font-size: calc(28rpx * var(--app-font-scale, 1));
+  font-weight: 800;
+  color: #30262a;
+}
+
+.faqA {
+  display: block;
+  margin-top: 12rpx;
+  font-size: calc(26rpx * var(--app-font-scale, 1));
+  color: #6f6064;
+  line-height: 1.55;
+}
+
+.formCard {
+  margin-top: 28rpx;
+  padding: 28rpx 32rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 32rpx rgba(89, 63, 69, 0.05);
+}
+
+.formTitle {
+  font-size: calc(30rpx * var(--app-font-scale, 1));
+  font-weight: 800;
+  color: #30262a;
+  margin-bottom: 16rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background: #faf8f9;
+  font-size: calc(26rpx * var(--app-font-scale, 1));
+  color: #352b2e;
+}
+
+.input {
+  width: 100%;
+  margin-top: 16rpx;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  background: #faf8f9;
+  font-size: calc(26rpx * var(--app-font-scale, 1));
+}
+
+.submitBtn {
+  display: block;
+  margin-top: 24rpx;
+  text-align: center;
+  padding: 28rpx;
+  border-radius: 999rpx;
+  background: var(--app-accent-primary, #ff6b81);
+  color: #fff;
+  font-size: calc(30rpx * var(--app-font-scale, 1));
+  font-weight: 800;
+}
+
+.contactRow {
+  margin-top: 24rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 24rpx;
+  background: #fff6f8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.contactText {
+  flex: 1;
+  font-size: calc(24rpx * var(--app-font-scale, 1));
+  color: #6f6064;
+  line-height: 1.5;
+}
+
+.copyBtn {
+  flex-shrink: 0;
+  font-size: calc(26rpx * var(--app-font-scale, 1));
+  color: var(--app-accent-primary, #ff6b81);
+  font-weight: 700;
+}

@@ -8,6 +8,7 @@ import {
   setEarlyEduTabIntent,
   setGrowthTabIntent,
 } from '../../../utils/tab-navigation-intent'
+import { navigateFaqExercise } from './faq-exercise-navigation'
 
 interface FaqAction {
   text: string
@@ -65,6 +66,11 @@ export function navigateFromFaqAction(
     }
     setGrowthTabIntent({ tab: 'sleep' })
     void Taro.switchTab({ url: '/pages/growth/index' })
+    return
+  }
+
+  if (action.text.includes('排气操')) {
+    void navigateFaqExercise(action.text, babyId)
     return
   }
 

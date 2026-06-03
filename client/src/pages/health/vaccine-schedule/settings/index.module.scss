@@ -111,10 +111,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24rpx 26rpx;
+  gap: 20rpx;
+  padding: 28rpx 26rpx;
   border-radius: 22rpx;
   background: #fff6f8;
   border: 1rpx solid #fce8ec;
+  min-height: 120rpx;
+  box-sizing: border-box;
 }
 
 .seriesList {
@@ -135,20 +138,33 @@
 
 .rowLabel {
   flex: 1;
-  padding-right: 24rpx;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.switchRow .rowLabel {
+  padding-right: 8rpx;
 }
 
 .rowName {
+  display: block;
+  width: 100%;
   font-size: 28rpx;
   color: #352b2e;
   font-weight: 600;
+  line-height: 1.45;
 }
 
 .rowMeta {
+  display: block;
+  width: 100%;
   font-size: 24rpx;
   color: #a08d92;
-  margin-top: 6rpx;
+  line-height: 1.45;
 }
 
 .scrollDisclaimer {

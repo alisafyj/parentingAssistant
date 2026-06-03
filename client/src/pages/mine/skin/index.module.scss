@@ -1,0 +1,105 @@
+.page {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fff6f7 0%, #fff 40%);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 30rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.section {
+  margin-top: 28rpx;
+  padding: 28rpx 32rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 32rpx rgba(89, 63, 69, 0.05);
+}
+
+.sectionTitle {
+  font-size: calc(30rpx * var(--app-font-scale, 1));
+  font-weight: 800;
+  color: #30262a;
+  margin-bottom: 20rpx;
+}
+
+.choiceRow {
+  display: flex;
+  gap: 16rpx;
+}
+
+.choice,
+.choiceActive {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 12rpx;
+  border-radius: 20rpx;
+  font-size: calc(26rpx * var(--app-font-scale, 1));
+  font-weight: 700;
+  border: 1rpx solid #f0e8ea;
+  color: #6f6064;
+}
+
+.choiceActive {
+  color: #fff;
+  background: var(--app-accent-primary, #ff6b81);
+  border-color: transparent;
+}
+
+.swatchRow {
+  display: flex;
+  gap: 20rpx;
+}
+
+.swatch {
+  flex: 1;
+  padding: 24rpx 16rpx;
+  border-radius: 22rpx;
+  text-align: center;
+  border: 2rpx solid transparent;
+}
+
+.swatchActive {
+  border-color: #30262a;
+}
+
+.swatchWarm {
+  background: linear-gradient(135deg, #ffd1d1, #ff6b81);
+}
+
+.swatchMint {
+  background: linear-gradient(135deg, #c8f0e4, #5ec9a8);
+}
+
+.swatchCalm {
+  background: linear-gradient(135deg, #d4e0ff, #6b8cff);
+}
+
+.swatchLabel {
+  font-size: calc(24rpx * var(--app-font-scale, 1));
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.12);
+}
+
+.hint {
+  display: block;
+  margin-top: 16rpx;
+  font-size: calc(24rpx * var(--app-font-scale, 1));
+  color: #a08d92;
+  line-height: 1.5;
+}
+
+.disabledRow {
+  margin-top: 16rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  background: #faf8f9;
+  color: #a08d92;
+  font-size: calc(24rpx * var(--app-font-scale, 1));
+}

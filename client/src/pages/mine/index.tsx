@@ -27,7 +27,7 @@ import {
   consumeBabyProfileChanged,
   emitBabyProfileChanged,
 } from '../../utils/baby-profile-changed'
-import { FONT_SCALE_CLASS_MAP, type AppFontScale } from '../../utils/font-scale'
+import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { navigateToDisclaimer } from '../../utils/legal-page-nav'
 import { setEarlyEduTabIntent } from '../../utils/tab-navigation-intent'
 import styles from './index.module.scss'
@@ -96,7 +96,6 @@ export default function MinePage() {
     isGuest,
     logout,
     setCurrentBaby,
-    setFontScale,
   } = useAppContext()
   useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.mine)
   const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
@@ -168,23 +167,25 @@ export default function MinePage() {
     void loadScheduleSummary()
   }, [activeBaby?.id, activeBaby?.birthDate, activeBabyIsDue, isGuest])
 
-  const scheduleMenuExtra = useMemo(() => {
+  const scheduleMenuSubtitle = useMemo(() => {
     if (activeBabyIsDue) {
-      return '出生后自动生成'
+      return '出生后自动生成接种与儿保计划'
     }
     if (!activeBaby?.birthDate) {
       return '登记出生日期后生成计划'
     }
     if (!scheduleSummary?.nextItem) {
-      return `已完成 ${scheduleSummary?.completedCount ?? 0}/${scheduleSummary?.totalCount ?? 0}`
+      const done = scheduleSummary?.completedCount ?? 0
+      const total = scheduleSummary?.totalCount ?? 0
+      return `已完成 ${done}/${total} 项`
     }
-    const dose = scheduleSummary.nextItem.doseLabel
-      ? ` ${scheduleSummary.nextItem.doseLabel}`
-      : ''
+    const next = scheduleSummary.nextItem
+    const dose = next.doseLabel ? ` ${next.doseLabel}` : ''
     const countdown = scheduleSummary.nextCountdownText
-      ? ` · ${scheduleSummary.nextCountdownText}`
-      : ''
-    return `下一针：${scheduleSummary.nextItem.title}${dose}${countdown}`
+    if (countdown) {
+      return `${next.title}${dose} · ${countdown}`
+    }
+    return `下一针：${next.title}${dose}`
   }, [activeBaby?.birthDate, activeBabyIsDue, scheduleSummary])
 
   const openReportDetail = useCallback(() => {
@@ -268,14 +269,6 @@ export default function MinePage() {
     })
   }, [babies, selectBaby])
 
-  const setFont = useCallback(
-    (scale: AppFontScale) => {
-      setFontScale(scale)
-      void Taro.showToast({ title: '字号已更新', icon: 'none' })
-    },
-    [setFontScale],
-  )
-
   const handleDeleteAccount = useCallback(async () => {
     const first = await Taro.showModal({
       title: '注销账户',
@@ -300,8 +293,16 @@ export default function MinePage() {
     void Taro.reLaunch({ url: '/pages/welcome/index' })
   }, [logout])
 
-  const placeholder = useCallback((title: string) => {
-    void Taro.showToast({ title: `${title}即将上线`, icon: 'none' })
+  const openSettings = useCallback(() => {
+    void Taro.navigateTo({ url: '/pages/mine/settings/index' })
+  }, [])
+
+  const openSkin = useCallback(() => {
+    void Taro.navigateTo({ url: '/pages/mine/skin/index' })
+  }, [])
+
+  const openHelp = useCallback(() => {
+    void Taro.navigateTo({ url: '/pages/mine/help/index' })
   }, [])
 
   if (isGuest) {
@@ -324,7 +325,7 @@ export default function MinePage() {
           <MenuRow
             icon='/assets/mine/profile_help_blue_q.png'
             title='帮助与反馈'
-            onClick={() => placeholder('帮助与反馈')}
+            onClick={openHelp}
           />
           <MenuRow
             icon='/assets/mine/profile_info_i_icon.png'
@@ -435,41 +436,26 @@ export default function MinePage() {
 
           {!activeBabyIsDue ? (
             <View className={styles.card}>
-              <MenuRow
-                icon='/assets/mine/profile_reminder_red_bell.png'
-                title='健康日程'
-                extra={scheduleMenuExtra}
-                onClick={openVaccineSchedule}
-              />
+              <View className={styles.scheduleMenuRow} onClick={openVaccineSchedule}>
+                <MediaImage
+                  className={styles.menuIcon}
+                  src='/assets/mine/profile_reminder_red_bell.png'
+                  mode='aspectFit'
+                />
+                <View className={styles.scheduleMenuBody}>
+                  <Text className={styles.menuTitle}>健康日程</Text>
+                  <Text className={styles.scheduleMenuSub}>{scheduleMenuSubtitle}</Text>
+                </View>
+                <Text className={styles.chevron}>›</Text>
+              </View>
             </View>
           ) : null}
 
           <View className={styles.twoColumn}>
             <View className={styles.card}>
-              <MenuRow icon='/assets/mine/profile_settings_blue_gear.png' title='设置' onClick={() => placeholder('设置')} />
+              <MenuRow icon='/assets/mine/profile_settings_blue_gear.png' title='设置' onClick={openSettings} />
               <MenuRow icon='/assets/mine/profile_reminder_red_bell.png' title='提醒管理' onClick={() => void Taro.navigateTo({ url: '/pages/mine/reminders/index' })} />
-              <View className={styles.fontRow}>
-                <MediaImage className={styles.menuIcon} src='/assets/mine/profile_font_size_blue_A.png' mode='aspectFit' />
-                <Text className={styles.fontTitle}>字体大小</Text>
-                <View className={styles.fontChoices}>
-                  {(
-                    [
-                      { scale: 'small' as AppFontScale, label: 'A-' },
-                      { scale: 'medium' as AppFontScale, label: 'A' },
-                      { scale: 'large' as AppFontScale, label: 'A+' },
-                    ] as const
-                  ).map((item) => (
-                    <Text
-                      key={item.scale}
-                      className={`${styles.fontChoice} ${fontScale === item.scale ? styles.fontChoiceActive : ''}`}
-                      onClick={() => setFont(item.scale)}
-                    >
-                      {item.label}
-                    </Text>
-                  ))}
-                </View>
-              </View>
-              <MenuRow icon='/assets/mine/profile_skin_purple_palette.png' title='皮肤与模式' onClick={() => placeholder('皮肤与模式')} />
+              <MenuRow icon='/assets/mine/profile_skin_purple_palette.png' title='皮肤与模式' onClick={openSkin} />
             </View>
 
             <View className={styles.card}>
@@ -492,7 +478,7 @@ export default function MinePage() {
             {activeBabyIsDue ? (
               <MenuRow icon='/assets/mine/profile_other_yellow_star.png' title='胎教收藏' extra='本机' onClick={openPrenatalFavorites} />
             ) : null}
-            <MenuRow icon='/assets/mine/profile_help_blue_q.png' title='帮助与反馈' onClick={() => placeholder('帮助与反馈')} />
+            <MenuRow icon='/assets/mine/profile_help_blue_q.png' title='帮助与反馈' onClick={openHelp} />
             <MenuRow icon='/assets/mine/profile_info_i_icon.png' title='用户协议' onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })} />
             <MenuRow icon='/assets/mine/profile_disclaimer_icon_final.png' title='免责声明' onClick={navigateToDisclaimer} />
           </View>

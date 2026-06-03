@@ -1,3 +1,4 @@
+import { View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import {
   createContext,
@@ -14,9 +15,15 @@ import { getMediaConfig } from '../api/media'
 import {
   STORAGE_CURRENT_BABY,
   STORAGE_FONT_SCALE,
+  STORAGE_APP_ACCENT,
   STORAGE_MEDIA_CDN,
   STORAGE_USER_INFO,
 } from '../constants/storage-keys'
+import {
+  applyAppAccent,
+  readStoredAppAccent,
+  type AppAccent,
+} from '../utils/app-accent'
 import type { CurrentBabyState, UserInfo } from '../types/user'
 import {
   normalizeFontScale,
@@ -37,6 +44,7 @@ export interface AppContextValue {
   userInfo: UserInfo | null
   currentBaby: CurrentBabyState | null
   fontScale: AppFontScale
+  appAccent: AppAccent
   mediaCdnBaseUrl: string
   isGuest: boolean
   resolveMediaUrl: (path: string | null | undefined) => string
@@ -46,6 +54,7 @@ export interface AppContextValue {
   setUserInfo: (u: UserInfo | null) => void
   setCurrentBaby: (b: CurrentBabyState | null) => void
   setFontScale: (scale: AppFontScale) => void
+  setAppAccent: (accent: AppAccent) => void
   refreshCurrentBabyWeekAge: () => Promise<void>
 }
 
@@ -66,6 +75,7 @@ export function AppProvider({ children }: PropsWithChildren) {
   const [fontScale, setFontScaleState] = useState<AppFontScale>(() =>
     normalizeFontScale(Taro.getStorageSync(STORAGE_FONT_SCALE)),
   )
+  const [appAccent, setAppAccentState] = useState<AppAccent>(() => readStoredAppAccent())
   const [isGuest, setIsGuest] = useState(snap0.isGuest)
   const [mediaCdnBaseUrl, setMediaCdnBaseUrlState] = useState(() => {
     const cached = Taro.getStorageSync(STORAGE_MEDIA_CDN) as string
@@ -159,6 +169,15 @@ export function AppProvider({ children }: PropsWithChildren) {
     Taro.setStorageSync(STORAGE_FONT_SCALE, scale)
   }, [])
 
+  const setAppAccent = useCallback((accent: AppAccent) => {
+    setAppAccentState(accent)
+    applyAppAccent(accent)
+  }, [])
+
+  useEffect(() => {
+    applyAppAccent(appAccent)
+  }, [appAccent])
+
   const loginWithWeChat = useCallback(async (payload: WxLoginPayload) => {
     const data = await AuthApi.wxLogin(payload)
     persistLoginSuccess(data)
@@ -230,6 +249,7 @@ export function AppProvider({ children }: PropsWithChildren) {
       setUserInfo,
       setCurrentBaby,
       setFontScale,
+      setAppAccent,
       refreshCurrentBabyWeekAge,
     }),
     [
@@ -247,11 +267,16 @@ export function AppProvider({ children }: PropsWithChildren) {
       setUserInfo,
       setCurrentBaby,
       setFontScale,
+      setAppAccent,
       refreshCurrentBabyWeekAge,
     ],
   )
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>
+  return (
+    <AppContext.Provider value={value}>
+      <View className={`app-root app-accent-${appAccent}`}>{children}</View>
+    </AppContext.Provider>
+  )
 }
 
 export function useAppContext(): AppContextValue {

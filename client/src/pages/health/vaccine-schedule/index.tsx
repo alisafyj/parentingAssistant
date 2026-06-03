@@ -48,14 +48,14 @@ export default function VaccineSchedulePage() {
             ‹
           </Text>
           <Text className={styles.title}>健康日程</Text>
-        </View>
-        <View className={styles.headerToolbar}>
-          <Text className={styles.toolbarBtn} onClick={openManagePlan}>
-            管理计划
-          </Text>
-          <Text className={styles.toolbarBtn} onClick={openReminders}>
-            提醒设置
-          </Text>
+          <View className={styles.headerActions}>
+            <Text className={styles.toolbarBtn} onClick={openManagePlan}>
+              管理计划
+            </Text>
+            <Text className={styles.toolbarBtn} onClick={openReminders}>
+              提醒
+            </Text>
+          </View>
         </View>
       </View>
 

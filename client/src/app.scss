@@ -25,3 +25,15 @@ page {
 .appFontScaleLarge view {
   font-size-adjust: none;
 }
+
+.app-accent-warm {
+  --app-accent-primary: #ff6b81;
+}
+
+.app-accent-mint {
+  --app-accent-primary: #5ec9a8;
+}
+
+.app-accent-calm {
+  --app-accent-primary: #6b8cff;
+}
