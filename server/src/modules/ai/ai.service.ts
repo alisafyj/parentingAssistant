@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { BusinessException } from '../../common/exceptions/business.exception';
 import { BabyService } from '../baby/baby.service';
+import { CareService } from '../care/care.service';
 import { Baby } from '../baby/entities/baby.entity';
 import { AiPromptService } from './ai-prompt.service';
 import { AiSafetyService } from './ai-safety.service';
@@ -40,6 +41,7 @@ export type {
 export class AiService {
   constructor(
     private readonly babyService: BabyService,
+    private readonly careService: CareService,
     private readonly safety: AiSafetyService,
     private readonly prompt: AiPromptService,
     private readonly deepSeek: DeepSeekProvider,
@@ -191,8 +193,18 @@ export class AiService {
           take: 12,
         });
 
+    const careContext = AiService.resolveCareContext(
+      this.careService,
+      dto.careTopicCode,
+    );
     const completion = await this.deepSeek.complete(
-      this.prompt.buildMessages(baby, content, history, contextExpired),
+      this.prompt.buildMessages(
+        baby,
+        content,
+        history,
+        contextExpired,
+        careContext,
+      ),
     );
     const assistantMessage = await this.messageRepo.save(
       this.messageRepo.create({
@@ -292,8 +304,18 @@ export class AiService {
           take: 12,
         });
 
+    const careContext = AiService.resolveCareContext(
+      this.careService,
+      dto.careTopicCode,
+    );
     const completion = await this.deepSeek.streamComplete(
-      this.prompt.buildMessages(baby, content, history, contextExpired),
+      this.prompt.buildMessages(
+        baby,
+        content,
+        history,
+        contextExpired,
+        careContext,
+      ),
       {
         onDisplayUpdate: (displayText) => {
           if (displayText.trim()) {
@@ -392,5 +414,19 @@ export class AiService {
       safetyFlag: message.safetyFlag,
       createdAt: message.createdAt,
     };
+  }
+
+  private static resolveCareContext(
+    careService: CareService,
+    careTopicCode?: string,
+  ): string | undefined {
+    if (!careTopicCode?.trim()) {
+      return undefined;
+    }
+    try {
+      return careService.getAiContext(careTopicCode.trim());
+    } catch {
+      return undefined;
+    }
   }
 }

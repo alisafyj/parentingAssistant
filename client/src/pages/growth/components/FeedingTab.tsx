@@ -11,6 +11,7 @@ import { EmptyLine, RecordSection, StatItem, TimelineRow } from './growth-presen
 
 export interface FeedingTabProps {
   summary: GrowthDashboard['feeding']
+  solidFoodEligible: boolean
   onRecordFeeding: () => void
   onBackfillFeeding: () => void
   onOpenSolidFood: () => void
@@ -18,6 +19,7 @@ export interface FeedingTabProps {
 
 export function FeedingTab({
   summary,
+  solidFoodEligible,
   onRecordFeeding,
   onBackfillFeeding,
   onOpenSolidFood,
@@ -103,16 +105,30 @@ export function FeedingTab({
         ) : null}
       </View>
 
-      <View className={styles.entryCard} onClick={onOpenSolidFood}>
-        <View className={styles.entryIconClip}>
-          <MediaImage className={styles.iconCircleImg} src={GROWTH_ASSETS.solid} mode='aspectFill' />
+      {solidFoodEligible ? (
+        <View className={styles.entryCard} onClick={onOpenSolidFood}>
+          <View className={styles.entryIconClip}>
+            <MediaImage className={styles.iconCircleImg} src={GROWTH_ASSETS.solid} mode='aspectFill' />
+          </View>
+          <View className={styles.entryText}>
+            <Text className={styles.entryTitle}>本周辅食计划</Text>
+            <Text className={styles.entrySub}>按月龄生成排敏计划，已吃后同步到喂养记录</Text>
+          </View>
+          <Text className={styles.entryArrow}>›</Text>
         </View>
-        <View className={styles.entryText}>
-          <Text className={styles.entryTitle}>本周辅食计划</Text>
-          <Text className={styles.entrySub}>按月龄生成排敏计划，已吃后同步到喂养记录</Text>
+      ) : (
+        <View className={styles.entryCardLocked}>
+          <View className={styles.entryIconClip}>
+            <MediaImage className={styles.iconCircleImg} src={GROWTH_ASSETS.solid} mode='aspectFill' />
+          </View>
+          <View className={styles.entryText}>
+            <Text className={styles.entryCardLockedTitle}>辅食计划</Text>
+            <Text className={styles.entryCardLockedSub}>
+              宝宝满 4 个月后可开启排敏计划，届时将按月龄生成本周安排
+            </Text>
+          </View>
         </View>
-        <Text className={styles.entryArrow}>›</Text>
-      </View>
+      )}
 
       <RecordSection title='今天'>
         {summary.records.length ? (

@@ -4,10 +4,23 @@ export interface StaticMilestoneContent {
   encouragement: string;
 }
 
+/** FAQ 按钮跳转目标（与前端 home-navigation 对齐） */
+export type StaticFaqActionTarget =
+  | { kind: 'education_game'; gameCode: string }
+  | { kind: 'care_topic'; careTopicCode: string; sectionAnchor?: string }
+  | { kind: 'growth_feeding' }
+  | { kind: 'growth_sleep' };
+
+export interface StaticFaqAction {
+  text: string;
+  type: 'exercise' | 'ai';
+  target?: StaticFaqActionTarget;
+}
+
 export interface StaticFaqContent {
   title: string;
   content: string;
-  actions: Array<{ text: string; type: 'exercise' | 'ai' }>;
+  actions: StaticFaqAction[];
 }
 
 export interface StaticGameContent {
@@ -40,7 +53,15 @@ const FAQS: StaticFaqContent[] = [
     title: '和你一样，很多爸妈正在研究……',
     content: '胀气与黄昏哭闹：宝宝一到傍晚就哭闹不止、满脸通红、肚子鼓鼓的。',
     actions: [
-      { text: '试试排气操', type: 'exercise' },
+      {
+        text: '试试排气操',
+        type: 'exercise',
+        target: {
+          kind: 'care_topic',
+          careTopicCode: 'care_baby_gas_relief',
+          sectionAnchor: '排气操',
+        },
+      },
       { text: '了解更多安抚方法', type: 'ai' },
     ],
   },
@@ -58,7 +79,7 @@ const FAQS: StaticFaqContent[] = [
     content:
       '吃奶节奏变化：宝宝有时吃得少、有时又频繁要奶，可能与猛长期和安抚需求有关。',
     actions: [
-      { text: '记录喂养', type: 'exercise' },
+      { text: '记录喂养', type: 'exercise', target: { kind: 'growth_feeding' } },
       { text: '了解喂养信号', type: 'ai' },
     ],
   },

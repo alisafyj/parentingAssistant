@@ -15,6 +15,8 @@ export default defineAppConfig({
     'pages/growth/prenatal-ultrasound-edit/index',
     'pages/growth/prenatal-ultrasound-detail/index',
     'pages/growth/prenatal-ultrasound-trend/index',
+    'pages/growth/care-topic-detail/index',
+    'pages/growth/care-topics/index',
     'pages/ai-assistant/index',
     'pages/ai-assistant/history/index',
     'pages/early-edu/index',

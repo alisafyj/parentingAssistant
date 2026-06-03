@@ -1,7 +1,7 @@
 /**
  * 接种与健康日程独立页：小豆苗式进度表
  */
-import { Text, View } from '@tarojs/components'
+import { ScrollView, Text, View } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
 import { useCallback, useMemo } from 'react'
 import { useAppContext } from '../../../context/AppContext'
@@ -59,13 +59,19 @@ export default function VaccineSchedulePage() {
         </View>
       </View>
 
-      <View className={styles.body}>
+      <ScrollView
+        className={styles.bodyScroll}
+        scrollY
+        enhanced
+        showScrollbar={false}
+      >
         <HealthScheduleContent
           babyId={babyId}
           highlightItemId={highlightItemId}
           showHint
+          embedded
         />
-      </View>
+      </ScrollView>
     </View>
   )
 }

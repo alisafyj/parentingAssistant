@@ -3,9 +3,13 @@
  */
 import type { FeedingRecordType } from '../../api/growth'
 import type {
+  BornCareHealthTabKey,
+  BornPrimarySegmentKey,
   BreastFeedMode,
   GrowthMetric,
   GrowthTabKey,
+  PrenatalCarePreviewTabKey,
+  PrenatalPrimarySegmentKey,
   PrenatalGrowthTabKey,
 } from './types'
 
@@ -33,20 +37,63 @@ export const GROWTH_ASSETS = {
   milestoneTree: `${GROWTH_ASSET_DIR}/milestone_tree_illustration.png`,
 } as const
 
-export const GROWTH_TAB_LIST: Array<{ key: GrowthTabKey; label: string }> = [
+/** 已出生 · 一级导航 */
+export const BORN_PRIMARY_SEGMENTS: Array<{
+  key: BornPrimarySegmentKey
+  label: string
+}> = [
+  { key: 'record', label: '记录' },
+  { key: 'careHealth', label: '照护与健康' },
+]
+
+/** 已出生 · 记录 二级 */
+export const BORN_RECORD_TAB_LIST: Array<{ key: GrowthTabKey; label: string }> = [
   { key: 'feeding', label: '喂养' },
   { key: 'sleep', label: '睡眠' },
   { key: 'growth', label: '生长' },
+]
+
+/** 已出生 · 照护与健康 二级 */
+export const BORN_CARE_HEALTH_TAB_LIST: Array<{
+  key: BornCareHealthTabKey
+  label: string
+}> = [
+  { key: 'care', label: '照护指南' },
   { key: 'vaccine', label: '健康日程' },
 ]
 
-/** 预产期模式成长 Tab */
-export const PRENATAL_GROWTH_TAB_LIST: Array<{
-  key: PrenatalGrowthTabKey
+/** @deprecated 使用 BORN_RECORD_TAB_LIST + BORN_CARE_HEALTH_TAB_LIST */
+export const GROWTH_TAB_LIST = [
+  ...BORN_RECORD_TAB_LIST,
+  { key: 'vaccine' as GrowthTabKey, label: '健康日程' },
+]
+
+/** 预产期 · 一级 */
+export const PRENATAL_PRIMARY_SEGMENTS: Array<{
+  key: PrenatalPrimarySegmentKey
   label: string
 }> = [
-  { key: 'fetal', label: '胎儿生长' },
-  { key: 'preview', label: '新生儿照护' },
+  { key: 'record', label: '孕期记录' },
+  { key: 'carePreview', label: '护理与预习' },
+]
+
+export const PRENATAL_RECORD_TAB_LIST: Array<{
+  key: PrenatalGrowthTabKey
+  label: string
+}> = [{ key: 'fetal', label: '胎儿生长' }]
+
+export const PRENATAL_CARE_PREVIEW_TAB_LIST: Array<{
+  key: PrenatalCarePreviewTabKey
+  label: string
+}> = [
+  { key: 'maternal', label: '孕期护理' },
+  { key: 'preview', label: '宝宝预习' },
+]
+
+/** @deprecated */
+export const PRENATAL_GROWTH_TAB_LIST = [
+  ...PRENATAL_RECORD_TAB_LIST,
+  ...PRENATAL_CARE_PREVIEW_TAB_LIST,
 ]
 
 export const BREAST_FEED_MODE_OPTIONS: Array<{ mode: BreastFeedMode; label: string }> = [
@@ -75,15 +122,22 @@ export const GROWTH_METRIC_OPTIONS: Array<{
   { key: 'headCircumCm', title: '头围', unit: 'cm', color: '#8d70d6' },
 ]
 
-export function resolveGrowthHeaderBg(tab: GrowthTabKey): string {
-  if (tab === 'feeding') {
+export function resolveGrowthHeaderBg(
+  mode: 'born' | 'prenatal',
+  bornSegment: BornPrimarySegmentKey,
+  recordTab: GrowthTabKey,
+): string {
+  if (mode === 'prenatal') {
+    return GROWTH_ASSETS.growthBg
+  }
+  if (bornSegment === 'careHealth') {
+    return GROWTH_ASSETS.growthBg
+  }
+  if (recordTab === 'feeding') {
     return GROWTH_ASSETS.feedingBg
   }
-  if (tab === 'sleep') {
+  if (recordTab === 'sleep') {
     return GROWTH_ASSETS.sleepBg
-  }
-  if (tab === 'vaccine') {
-    return GROWTH_ASSETS.growthBg
   }
   return GROWTH_ASSETS.growthBg
 }

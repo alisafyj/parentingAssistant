@@ -114,10 +114,19 @@ export default function ExportPage() {
       setJob(finalJob)
       if (finalJob.status === 2) {
         void Taro.showToast({ title: '导出完成', icon: 'success' })
-        await handleDownload(finalJob)
+        try {
+          await handleDownload(finalJob)
+        } catch {
+          void Taro.showToast({
+            title: '文件已生成，可点下方重新下载',
+            icon: 'none',
+          })
+        }
       } else if (finalJob.status === 3) {
         void Taro.showToast({ title: finalJob.errorMessage ?? '导出失败', icon: 'none' })
       }
+    } catch {
+      void Taro.showToast({ title: '导出请求失败，请稍后重试', icon: 'none' })
     } finally {
       setSubmitting(false)
     }

@@ -5,8 +5,20 @@ import type { FeedingRecordType, GrowthMetric, SleepQuality } from '../../api/gr
 
 export type GrowthTabKey = 'feeding' | 'sleep' | 'growth' | 'vaccine'
 
-/** 预产期模式成长子 Tab */
-export type PrenatalGrowthTabKey = 'fetal' | 'preview'
+/** 已出生 · 一级 Segment */
+export type BornPrimarySegmentKey = 'record' | 'careHealth'
+
+/** 已出生 · 照护与健康 二级 */
+export type BornCareHealthTabKey = 'care' | 'vaccine'
+
+/** 预产期 · 一级 Segment */
+export type PrenatalPrimarySegmentKey = 'record' | 'carePreview'
+
+/** 预产期 · 护理与预习 二级 */
+export type PrenatalCarePreviewTabKey = 'maternal' | 'preview'
+
+/** 预产期模式 · 孕期记录 二级 */
+export type PrenatalGrowthTabKey = 'fetal'
 
 export type GrowthModalKey = 'feeding' | 'sleep' | 'growth' | null
 

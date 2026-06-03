@@ -1,5 +1,5 @@
 /**
- * 首页卡片跳转：FAQ、今日便签等分流到对应 Tab 或子页。
+ * 首页卡片跳转：FAQ、今日便签、游戏卡统一按 targetKind / gameId 分发。
  */
 import Taro from '@tarojs/taro'
 import type { DueTodayActionType, TodayActionType } from '../../../api/home'
@@ -8,11 +8,24 @@ import {
   setEarlyEduTabIntent,
   setGrowthTabIntent,
 } from '../../../utils/tab-navigation-intent'
-import { navigateFaqExercise } from './faq-exercise-navigation'
+import {
+  navigateToCareTopicDetail,
+  navigateToEducationGame,
+} from './care-navigation'
 
-interface FaqAction {
+export { navigateToEducationGame } from './care-navigation'
+
+export interface HomeFaqAction {
   text: string
   type: string
+  targetKind?:
+    | 'education_game'
+    | 'care_topic'
+    | 'growth_feeding'
+    | 'growth_sleep'
+  gameId?: string
+  careTopicCode?: string
+  sectionAnchor?: string
 }
 
 interface FaqContext {
@@ -32,7 +45,7 @@ export function navigateToMilestones(highlightId?: string): void {
 }
 
 export function navigateFromFaqAction(
-  action: FaqAction,
+  action: HomeFaqAction,
   faq: FaqContext,
   babyId?: string,
 ): void {
@@ -47,8 +60,45 @@ export function navigateFromFaqAction(
     return
   }
 
+  if (action.targetKind === 'education_game' && action.gameId) {
+    navigateToEducationGame(action.gameId)
+    return
+  }
+
+  if (action.targetKind === 'care_topic' && action.careTopicCode) {
+    navigateToCareTopicDetail(action.careTopicCode, {
+      sectionAnchor: action.sectionAnchor,
+      babyId,
+    })
+    return
+  }
+
+  if (action.targetKind === 'growth_feeding') {
+    setGrowthTabIntent({ bornSegment: 'record', tab: 'feeding', openModal: 'feeding' })
+    void Taro.switchTab({ url: '/pages/growth/index' })
+    return
+  }
+
+  if (action.targetKind === 'growth_sleep') {
+    if (babyId) {
+      void Taro.navigateTo({
+        url: `/pages/growth/sleep-pattern/index?babyId=${babyId}`,
+      })
+      return
+    }
+    setGrowthTabIntent({ bornSegment: 'record', tab: 'sleep' })
+    void Taro.switchTab({ url: '/pages/growth/index' })
+    return
+  }
+
+  if (action.gameId) {
+    navigateToEducationGame(action.gameId)
+    return
+  }
+
+  // 兼容旧数据：无 target 时按文案兜底
   if (action.text.includes('喂养') || faq.content.includes('吃奶')) {
-    setGrowthTabIntent({ tab: 'feeding', openModal: 'feeding' })
+    setGrowthTabIntent({ bornSegment: 'record', tab: 'feeding', openModal: 'feeding' })
     void Taro.switchTab({ url: '/pages/growth/index' })
     return
   }
@@ -64,13 +114,16 @@ export function navigateFromFaqAction(
       })
       return
     }
-    setGrowthTabIntent({ tab: 'sleep' })
+    setGrowthTabIntent({ bornSegment: 'record', tab: 'sleep' })
     void Taro.switchTab({ url: '/pages/growth/index' })
     return
   }
 
   if (action.text.includes('排气操')) {
-    void navigateFaqExercise(action.text, babyId)
+    navigateToCareTopicDetail('care_baby_gas_relief', {
+      sectionAnchor: '排气操',
+      babyId,
+    })
     return
   }
 
@@ -108,6 +161,7 @@ export function navigateFromTodayAction(
   type: TodayActionType,
   babyId?: string,
   scheduleItemId?: string,
+  gameId?: string,
 ): void {
   switch (type) {
     case 'vaccine':
@@ -127,15 +181,19 @@ export function navigateFromTodayAction(
       break
     }
     case 'game':
-      setEarlyEduTabIntent({ tab: 'weekly' })
-      void Taro.switchTab({ url: '/pages/early-edu/index' })
+      if (gameId) {
+        navigateToEducationGame(gameId)
+      } else {
+        setEarlyEduTabIntent({ tab: 'weekly' })
+        void Taro.switchTab({ url: '/pages/early-edu/index' })
+      }
       break
     case 'sleep':
-      setGrowthTabIntent({ tab: 'sleep', openModal: 'sleep' })
+      setGrowthTabIntent({ bornSegment: 'record', tab: 'sleep', openModal: 'sleep' })
       void Taro.switchTab({ url: '/pages/growth/index' })
       break
     case 'feeding':
-      setGrowthTabIntent({ tab: 'feeding', openModal: 'feeding' })
+      setGrowthTabIntent({ bornSegment: 'record', tab: 'feeding', openModal: 'feeding' })
       void Taro.switchTab({ url: '/pages/growth/index' })
       break
     default:

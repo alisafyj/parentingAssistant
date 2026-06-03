@@ -16,6 +16,8 @@ import { Plan } from '../education/entities/plan.entity';
 import { GameStatus } from '../education/enums/game-status.enum';
 import { PlanStatus } from '../education/enums/plan-status.enum';
 import { PlanType } from '../education/enums/plan-type.enum';
+import { CareService } from '../care/care.service';
+import type { CareWeeklyTipView } from '../care/care.types';
 import { HealthScheduleService } from '../health-schedule/health-schedule.service';
 import { PrenatalService } from '../prenatal/prenatal.service';
 import { AchieveMilestoneDto } from './dto/achieve-milestone.dto';
@@ -64,9 +66,22 @@ export interface BornHomeDashboardView {
   faqCard: {
     title: string;
     content: string;
-    actions: Array<{ text: string; type: string }>;
+    actions: Array<{
+      text: string;
+      type: string;
+      targetKind?:
+        | 'education_game'
+        | 'care_topic'
+        | 'growth_feeding'
+        | 'growth_sleep';
+      gameId?: string;
+      careTopicCode?: string;
+      sectionAnchor?: string;
+    }>;
   };
+  careWeeklyTip?: CareWeeklyTipView | null;
   gameCard: {
+    /** 早教游戏 game.id（非 plan.id） */
     id?: string;
     title: string;
     description: string;
@@ -77,6 +92,7 @@ export interface BornHomeDashboardView {
     icon: string;
     text: string;
     actionText: string;
+    gameId?: string;
   }>;
   quote: {
     text: string;
@@ -96,6 +112,7 @@ export class HomeService {
   constructor(
     private readonly babyService: BabyService,
     private readonly healthScheduleService: HealthScheduleService,
+    private readonly careService: CareService,
     private readonly prenatalService: PrenatalService,
     private readonly redis: RedisService,
     private readonly milestoneService: MilestoneService,
@@ -138,11 +155,19 @@ export class HomeService {
       }
     }
 
-    const [milestoneCard, gameCard, todayActions] = await Promise.all([
-      this.buildMilestoneCard(baby.id, selectedWeek),
-      this.buildGameCard(baby.id, selectedWeek, current.daysSinceBirth),
-      this.buildTodayActions(baby.id, selectedWeek),
-    ]);
+    const [milestoneCard, gameCard, todayActions, faqCard, careWeeklyTip] =
+      await Promise.all([
+        this.buildMilestoneCard(baby.id, selectedWeek),
+        this.buildGameCard(baby.id, selectedWeek, current.daysSinceBirth),
+        this.buildTodayActions(baby.id, selectedWeek),
+        this.buildFaqCard(selectedWeek),
+        this.careService.buildWeeklyTip(
+          'born',
+          userId,
+          baby.id,
+          current.weekNumber,
+        ),
+      ]);
 
     const result: BornHomeDashboardView = {
       mode: 'born',
@@ -165,7 +190,8 @@ export class HomeService {
         selectedWeek,
       ),
       milestoneCard,
-      faqCard: pickStaticFaq(selectedWeek),
+      faqCard,
+      careWeeklyTip,
       gameCard,
       todayActions,
       quote: {
@@ -211,12 +237,26 @@ export class HomeService {
       }
     }
 
-    const prenatalBundle = await this.prenatalService.buildDueDashboardBundle(
-      baby.id,
-      userId,
+    const [prenatalBundle, careWeeklyTip] = await Promise.all([
+      this.prenatalService.buildDueDashboardBundle(
+        baby.id,
+        userId,
+        selectedWeek,
+      ),
+      this.careService.buildWeeklyTip(
+        'due',
+        userId,
+        baby.id,
+        undefined,
+        selectedWeek,
+      ),
+    ]);
+    const result = assembleDueHomeDashboard(
+      baby,
       selectedWeek,
+      prenatalBundle,
+      careWeeklyTip,
     );
-    const result = assembleDueHomeDashboard(baby, selectedWeek, prenatalBundle);
 
     await this.redis.setex(
       cacheKey,
@@ -265,6 +305,60 @@ export class HomeService {
     weekNumber: number,
   ): Promise<HomeDashboardView['milestoneCard']> {
     return this.milestoneService.buildHomeMilestoneCard(babyId, weekNumber);
+  }
+
+  /** FAQ 按钮解析内容库 gameCode → gameId，供前端直达早教详情 */
+  private async buildFaqCard(
+    weekNumber: number,
+  ): Promise<HomeDashboardView['faqCard']> {
+    const base = pickStaticFaq(weekNumber);
+    const actions = await Promise.all(
+      base.actions.map(async (action) => {
+        if (action.type === 'ai' || !action.target) {
+          return { text: action.text, type: action.type };
+        }
+        if (action.target.kind === 'growth_feeding') {
+          return {
+            text: action.text,
+            type: action.type,
+            targetKind: 'growth_feeding' as const,
+          };
+        }
+        if (action.target.kind === 'growth_sleep') {
+          return {
+            text: action.text,
+            type: action.type,
+            targetKind: 'growth_sleep' as const,
+          };
+        }
+        if (action.target.kind === 'care_topic') {
+          return {
+            text: action.text,
+            type: action.type,
+            targetKind: 'care_topic' as const,
+            careTopicCode: action.target.careTopicCode,
+            sectionAnchor: action.target.sectionAnchor,
+          };
+        }
+        const game = await this.gameRepo.findOne({
+          where: {
+            code: action.target.gameCode,
+            status: GameStatus.PUBLISHED,
+          },
+        });
+        return {
+          text: action.text,
+          type: action.type,
+          targetKind: 'education_game' as const,
+          gameId: game?.id,
+        };
+      }),
+    );
+    return {
+      title: base.title,
+      content: base.content,
+      actions,
+    };
   }
 
   private async buildGameCard(
@@ -379,6 +473,7 @@ export class HomeService {
         icon: 'music',
         text: `今天和宝宝试试「${todayGamePlan.title}」`,
         actionText: done ? '已完成' : '开始游戏',
+        gameId: todayGamePlan.gameId ?? undefined,
       });
     } else {
       const fallback = pickStaticGame(weekNumber);

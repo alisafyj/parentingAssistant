@@ -29,6 +29,13 @@ import { ExportRangeType } from './enums/export-range-type.enum';
 
 export const EXPORT_QUEUE = 'export';
 
+/** 中文等非 ASCII 文件名需 RFC 5987，否则 Content-Disposition 会触发 ERR_INVALID_CHAR */
+function buildContentDisposition(fileName: string): string {
+  const asciiFallback =
+    fileName.replace(/[^\x20-\x7E]/g, '_').replace(/["\\]/g, '_') || 'export';
+  return `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(fileName)}`;
+}
+
 function snapshotToCsv(snapshot: Record<string, unknown>): string {
   const lines = ['section,key,value'];
   const walk = (prefix: string, obj: unknown): void => {
@@ -111,7 +118,14 @@ export class ExportService implements OnModuleInit {
         `Export queue unavailable for job ${job.id}, processing inline`,
         error instanceof Error ? error.stack : error,
       );
-      await this.processJob(job.id, baby.name);
+      try {
+        await this.processJob(job.id, baby.name);
+      } catch (processError) {
+        this.logger.error(
+          `Inline export failed for job ${job.id}`,
+          processError instanceof Error ? processError.stack : processError,
+        );
+      }
       const refreshed = await this.jobRepo.findOne({ where: { id: job.id } });
       if (refreshed) {
         return this.toView(refreshed);
@@ -140,9 +154,10 @@ export class ExportService implements OnModuleInit {
       throw new BusinessException(404, '导出文件已过期');
     }
     const stream = createReadStream(job.filePath);
+    const fileName = job.fileName ?? 'export';
     return new StreamableFile(stream, {
       type: job.fileFormat === ExportFileFormat.JSON ? 'application/json' : 'text/csv',
-      disposition: `attachment; filename="${job.fileName ?? 'export'}"`,
+      disposition: buildContentDisposition(fileName),
     });
   }
 

@@ -8,6 +8,7 @@ import {
   type DueDateStatus,
 } from '../../common/utils/due-date.util';
 import type { DueDashboardPrenatalBundle } from '../prenatal/prenatal.service';
+import type { CareWeeklyTipView } from '../care/care.types';
 import { pickDueQuote } from './home.static-content';
 
 export interface DueWeekNavItem {
@@ -51,6 +52,7 @@ export interface HomeDueDashboardView {
   todayActions: DueTodayAction[];
   birthTransition?: BirthTransitionCard;
   hospitalBagSummary: DueDashboardPrenatalBundle['hospitalBagSummary'];
+  careWeeklyTip?: CareWeeklyTipView | null;
   quote: {
     text: string;
     remainingRefreshCount: number;
@@ -136,6 +138,7 @@ export function assembleDueHomeDashboard(
   baby: Baby,
   selectedPregnancyWeek: number,
   prenatalBundle: DueDashboardPrenatalBundle,
+  careWeeklyTip?: CareWeeklyTipView | null,
 ): HomeDueDashboardView {
   const status = computeDueDateStatus(baby.expectedDate!);
   const currentWeek = status.pregnancyWeek ?? selectedPregnancyWeek;
@@ -161,6 +164,7 @@ export function assembleDueHomeDashboard(
     todayActions: buildDueTodayActions(status),
     birthTransition: buildBirthTransitionCard(status),
     hospitalBagSummary: prenatalBundle.hospitalBagSummary,
+    careWeeklyTip: careWeeklyTip ?? null,
     quote: {
       text: pickDueQuote(weekForContent + status.daysUntilDue),
       remainingRefreshCount: 3,

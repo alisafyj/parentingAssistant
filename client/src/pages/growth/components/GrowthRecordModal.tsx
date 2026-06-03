@@ -3,7 +3,7 @@
  */
 import { Button, Input, Picker, ScrollView, Text, View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { MediaImage } from '../../../components/base/MediaImage'
 import type { SleepQuality } from '../../../api/growth'
@@ -35,6 +35,7 @@ export interface GrowthRecordModalProps {
   sleepForm: SleepFormState
   growthForm: GrowthFormState
   babyId?: string
+  solidFoodEligible: boolean
   isGuest: boolean
   onClose: () => void
   onFeedingFormChange: (patch: Partial<FeedingFormState>) => void
@@ -151,6 +152,7 @@ export function GrowthRecordModal({
   sleepForm,
   growthForm,
   babyId,
+  solidFoodEligible,
   isGuest,
   onClose,
   onFeedingFormChange,
@@ -161,7 +163,15 @@ export function GrowthRecordModal({
   onSubmitGrowth,
 }: GrowthRecordModalProps) {
   const [solidPickerOpen, setSolidPickerOpen] = useState(false)
-  const solidLibraryEnabled = modal === 'feeding' && feedingForm.type === 'solid'
+  const solidLibraryEnabled =
+    solidFoodEligible && modal === 'feeding' && feedingForm.type === 'solid'
+  const feedingTypeOptions = useMemo(
+    () =>
+      solidFoodEligible
+        ? FEEDING_TYPE_OPTIONS
+        : FEEDING_TYPE_OPTIONS.filter((item) => item.type !== 'solid'),
+    [solidFoodEligible],
+  )
   const {
     foods,
     recentFoods,
@@ -229,7 +239,7 @@ export function GrowthRecordModal({
             <View className={styles.formBody}>
               <Text className={styles.formSectionTitle}>喂养类型</Text>
               <View className={styles.typeGrid}>
-                {FEEDING_TYPE_OPTIONS.map((item) => (
+                {feedingTypeOptions.map((item) => (
                   <View
                     key={item.type}
                     className={`${styles.typeCard} ${

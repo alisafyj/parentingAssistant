@@ -5,6 +5,7 @@ import { ScrollView, Text, View } from "@tarojs/components";
 import { MediaImage } from "../../components/base/MediaImage";
 import Taro from "@tarojs/taro";
 import { useCallback } from "react";
+import { isSolidFoodEligible } from "../../utils/month-age";
 import { BabyStatusBar } from "../../components/BabyStatusBar";
 import { useAppContext } from "../../context/AppContext";
 import {
@@ -20,7 +21,15 @@ import { PrenatalGrowthPanel } from "./components/PrenatalGrowthPanel";
 import { SleepTab } from "./components/SleepTab";
 import { SleepTimerOverlay } from "./components/SleepTimerOverlay";
 import { HealthScheduleContent } from "../health/vaccine-schedule/components/HealthScheduleContent";
-import { GROWTH_TAB_LIST, PRENATAL_GROWTH_TAB_LIST } from "./constants";
+import { CareGuidePanel } from "./components/CareGuidePanel";
+import {
+  BORN_CARE_HEALTH_TAB_LIST,
+  BORN_PRIMARY_SEGMENTS,
+  BORN_RECORD_TAB_LIST,
+  PRENATAL_CARE_PREVIEW_TAB_LIST,
+  PRENATAL_PRIMARY_SEGMENTS,
+  PRENATAL_RECORD_TAB_LIST,
+} from "./constants";
 import { useGrowthPage } from "./hooks/use-growth-page";
 import styles from "./index.module.scss";
 
@@ -42,8 +51,16 @@ export default function GrowthPage() {
       });
       return;
     }
+    const birthDate = page.currentDashboard?.baby.birthDate;
+    if (birthDate && !isSolidFoodEligible(birthDate)) {
+      void Taro.showToast({
+        title: '宝宝满 4 个月后再开启辅食计划',
+        icon: 'none',
+      });
+      return;
+    }
     void Taro.navigateTo({ url: '/pages/growth/solid-food/index' });
-  }, [isGuest]);
+  }, [isGuest, page.currentDashboard?.baby.birthDate]);
   const handleOpenMilestones = useCallback(() => {
     void Taro.navigateTo({ url: '/pages/growth/milestones/index' });
   }, []);
@@ -69,8 +86,8 @@ export default function GrowthPage() {
       url: `/pages/growth/sleep-pattern/index?babyId=${id}`,
     });
   }, [isGuest, page.currentDashboard?.baby.id]);
-  const themeClass =
-    styles[`theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`];
+
+  const solidFoodEligible = isSolidFoodEligible(page.currentDashboard?.baby.birthDate);
 
   if (!page.currentDashboard) {
     return (
@@ -98,6 +115,14 @@ export default function GrowthPage() {
   }
 
   const view = page.currentDashboard;
+  const themeClass =
+    view.mode === 'prenatal'
+      ? styles.themeGrowth
+      : page.bornSegment === 'careHealth'
+        ? styles.themeVaccine
+        : styles[
+            `theme${page.activeTab[0].toUpperCase()}${page.activeTab.slice(1)}`
+          ];
 
   return (
     <View
@@ -125,33 +150,100 @@ export default function GrowthPage() {
       </View>
 
       <View className={styles.sheet}>
+        <View className={styles.navDock}>
+          <View className={styles.navKicker}>
+            <Text>成长工作台</Text>
+            <Text className={styles.navKickerSub}>
+              {view.mode === 'prenatal' ? '孕期记录与护理预习' : '记录数据与日常照护'}
+            </Text>
+          </View>
+          <View className={styles.segmentRow}>
+            {(view.mode === "prenatal"
+              ? PRENATAL_PRIMARY_SEGMENTS
+              : BORN_PRIMARY_SEGMENTS
+            ).map((seg) => (
+              <View
+                key={seg.key}
+                className={`${styles.segmentItem} ${
+                  view.mode === "prenatal"
+                    ? page.prenatalSegment === seg.key
+                      ? styles.segmentItemActive
+                      : ""
+                    : page.bornSegment === seg.key
+                      ? styles.segmentItemActive
+                      : ""
+                }`}
+                onClick={() => {
+                  if (view.mode === "prenatal") {
+                    page.setPrenatalSegment(seg.key)
+                  } else {
+                    page.setBornSegment(seg.key)
+                  }
+                }}
+              >
+                <Text className={styles.segmentTitle}>{seg.label}</Text>
+                <Text className={styles.segmentDesc}>
+                  {seg.key === 'record' ? '记录与趋势' : '指南与日程'}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        <View className={styles.tabTray}>
         <View className={styles.tabs}>
-          {(view.mode === 'prenatal'
-            ? PRENATAL_GROWTH_TAB_LIST
-            : GROWTH_TAB_LIST
-          ).map((tab) => (
-            <View
-              key={tab.key}
-              className={`${styles.tabItem} ${
-                view.mode === 'prenatal'
-                  ? page.prenatalTab === tab.key
-                    ? styles.tabItemActive
-                    : ''
-                  : page.activeTab === tab.key
-                    ? styles.tabItemActive
-                    : ''
-              }`}
-              onClick={() => {
-                if (view.mode === 'prenatal') {
-                  page.setPrenatalTab(tab.key as typeof page.prenatalTab)
-                } else {
-                  page.setActiveTab(tab.key as typeof page.activeTab)
-                }
-              }}
-            >
-              <Text>{tab.label}</Text>
-            </View>
-          ))}
+          {view.mode === "prenatal" &&
+          page.prenatalSegment === "record"
+            ? PRENATAL_RECORD_TAB_LIST.map((tab) => (
+                <View
+                  key={tab.key}
+                  className={`${styles.tabItem} ${styles.tabItemSecondary} ${styles.tabItemActive}`}
+                >
+                  <Text>{tab.label}</Text>
+                </View>
+              ))
+            : null}
+          {view.mode === "prenatal" &&
+          page.prenatalSegment === "carePreview"
+            ? PRENATAL_CARE_PREVIEW_TAB_LIST.map((tab) => (
+                <View
+                  key={tab.key}
+                  className={`${styles.tabItem} ${styles.tabItemSecondary} ${
+                    page.prenatalCareTab === tab.key ? styles.tabItemActive : ""
+                  }`}
+                  onClick={() => page.setPrenatalCareTab(tab.key)}
+                >
+                  <Text>{tab.label}</Text>
+                </View>
+              ))
+            : null}
+          {view.mode !== "prenatal" && page.bornSegment === "record"
+            ? BORN_RECORD_TAB_LIST.map((tab) => (
+                <View
+                  key={tab.key}
+                  className={`${styles.tabItem} ${styles.tabItemSecondary} ${
+                    page.activeTab === tab.key ? styles.tabItemActive : ""
+                  }`}
+                  onClick={() => page.setActiveTab(tab.key)}
+                >
+                  <Text>{tab.label}</Text>
+                </View>
+              ))
+            : null}
+          {view.mode !== "prenatal" && page.bornSegment === "careHealth"
+            ? BORN_CARE_HEALTH_TAB_LIST.map((tab) => (
+                <View
+                  key={tab.key}
+                  className={`${styles.tabItem} ${styles.tabItemSecondary} ${
+                    page.bornCareTab === tab.key ? styles.tabItemActive : ""
+                  }`}
+                  onClick={() => page.setBornCareTab(tab.key)}
+                >
+                  <Text>{tab.label}</Text>
+                </View>
+              ))
+            : null}
+        </View>
         </View>
 
         {page.offlineCount > 0 ? (
@@ -170,16 +262,30 @@ export default function GrowthPage() {
           showScrollbar={false}
         >
           <View className={styles.scrollBody}>
-          {view.mode === 'prenatal' &&
-          page.prenatalTab === 'fetal' &&
+          {view.mode === "prenatal" &&
+          page.prenatalSegment === "record" &&
           view.prenatalGrowth ? (
             <PrenatalFetalGrowthPanel
               babyId={view.baby.id}
               growth={view.prenatalGrowth}
             />
           ) : null}
-          {view.mode === 'prenatal' &&
-          page.prenatalTab === 'preview' &&
+          {view.mode === "prenatal" &&
+          page.prenatalSegment === "carePreview" &&
+          page.prenatalCareTab === "maternal" ? (
+            <CareGuidePanel
+              audience="maternal"
+              babyId={view.baby.id}
+              pregnancyWeek={
+                view.prenatalConcerns?.pregnancyWeek ??
+                view.baby.pregnancyWeek ??
+                undefined
+              }
+            />
+          ) : null}
+          {view.mode === "prenatal" &&
+          page.prenatalSegment === "carePreview" &&
+          page.prenatalCareTab === "preview" &&
           view.prenatalConcerns ? (
             <PrenatalGrowthPanel
               activeTab="feeding"
@@ -188,15 +294,41 @@ export default function GrowthPage() {
               showAllConcerns
             />
           ) : null}
-          {view.mode !== 'prenatal' && page.activeTab === "feeding" ? (
+          {view.mode !== "prenatal" &&
+          page.bornSegment === "careHealth" &&
+          page.bornCareTab === "care" ? (
+            <CareGuidePanel
+              audience="baby"
+              babyId={view.baby.id}
+              weekNumber={view.baby.weekNumber}
+            />
+          ) : null}
+          {view.mode !== "prenatal" &&
+          page.bornSegment === "careHealth" &&
+          page.bornCareTab === "vaccine" ? (
+            <View className={styles.vaccinePanel}>
+              <HealthScheduleContent
+                babyId={view.baby.id}
+                showHint={false}
+                embedded
+                onOpenFullScreen={handleOpenVaccineScheduleFull}
+              />
+            </View>
+          ) : null}
+          {view.mode !== "prenatal" &&
+          page.bornSegment === "record" &&
+          page.activeTab === "feeding" ? (
             <FeedingTab
               summary={view.feeding}
+              solidFoodEligible={solidFoodEligible}
               onRecordFeeding={() => page.openModal('feeding', { feedingMode: 'now' })}
               onBackfillFeeding={() => page.openModal('feeding', { feedingMode: 'backfill' })}
               onOpenSolidFood={handleOpenSolidFood}
             />
           ) : null}
-          {view.mode !== 'prenatal' && page.activeTab === "sleep" ? (
+          {view.mode !== "prenatal" &&
+          page.bornSegment === "record" &&
+          page.activeTab === "sleep" ? (
             <SleepTab
               summary={view.sleep}
               onStartSleep={page.handleStartSleep}
@@ -204,7 +336,9 @@ export default function GrowthPage() {
               onOpenSleepPattern={handleOpenSleepPattern}
             />
           ) : null}
-          {view.mode !== 'prenatal' && page.activeTab === "growth" ? (
+          {view.mode !== "prenatal" &&
+          page.bornSegment === "record" &&
+          page.activeTab === "growth" ? (
             <GrowthMetricTab
               growth={view.growth}
               activeMetric={page.activeMetric}
@@ -214,16 +348,6 @@ export default function GrowthPage() {
               onAddRecord={() => page.openModal("growth")}
               onOpenMilestones={handleOpenMilestones}
             />
-          ) : null}
-          {view.mode !== 'prenatal' && page.activeTab === 'vaccine' ? (
-            <View className={styles.vaccinePanel}>
-              <HealthScheduleContent
-                babyId={view.baby.id}
-                showHint={false}
-                embedded
-                onOpenFullScreen={handleOpenVaccineScheduleFull}
-              />
-            </View>
           ) : null}
           </View>
         </ScrollView>
@@ -266,6 +390,7 @@ export default function GrowthPage() {
           sleepForm={page.sleepForm}
           growthForm={page.growthForm}
           babyId={page.currentDashboard?.baby.id}
+          solidFoodEligible={solidFoodEligible}
           isGuest={isGuest}
           onClose={() => page.setModal(null)}
           onFeedingFormChange={(patch) =>

@@ -263,8 +263,10 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     void Taro.navigateTo({ url: '/pages/ai-assistant/history/index' })
   }, [isGuest, requireLogin])
 
+  const pendingCareTopicRef = useRef<string | undefined>(undefined)
+
   const sendQuestion = useCallback(
-    async (question?: string) => {
+    async (question?: string, careTopicCode?: string) => {
       if (isGuest) {
         requireLogin()
         return
@@ -290,6 +292,8 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
       try {
         const id = await ensureSession()
         let finalResult: SendAiMessageResult | null = null
+        const topicCode = careTopicCode ?? pendingCareTopicRef.current
+        pendingCareTopicRef.current = undefined
         await sendAiMessageStream(id, content, {
           onMeta: (data) => {
             if (data.contextExpired) {
@@ -315,7 +319,7 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
             resetTypewriter()
             void Taro.showToast({ title: message, icon: 'none' })
           },
-        })
+        }, { careTopicCode: topicCode })
         await waitTypewriterComplete()
         if (finalResult) {
           setMessages((prev) => [
@@ -388,11 +392,12 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
       void refreshCurrentBabyWeekAge()
       void loadPresetQuestions()
     }
-    const prompt = consumeAiPendingPrompt()
-    if (!prompt || isGuest || generatingRef.current) {
+    const pending = consumeAiPendingPrompt()
+    if (!pending?.prompt || isGuest || generatingRef.current) {
       return
     }
-    void sendQuestionRef.current(prompt)
+    pendingCareTopicRef.current = pending.careTopicCode
+    void sendQuestionRef.current(pending.prompt)
   })
 
   return {

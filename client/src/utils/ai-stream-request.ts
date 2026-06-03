@@ -103,11 +103,20 @@ function dispatchStreamEvent(
 /**
  * 以 SSE 方式发送 AI 消息，适用于微信小程序 enableChunked 流式消费。
  */
+export interface SendAiMessagePayload {
+  content: string
+  careTopicCode?: string
+}
+
 export function sendAiMessageStreamRequest(
   sessionId: string,
-  content: string,
+  payload: string | SendAiMessagePayload,
   handlers: AiStreamRequestHandlers,
 ): Promise<void> {
+  const body =
+    typeof payload === 'string'
+      ? { content: payload }
+      : { content: payload.content, careTopicCode: payload.careTopicCode }
   return new Promise((resolve, reject) => {
     const snap = readAuthSnapshot()
     let buffer = ''
@@ -136,7 +145,7 @@ export function sendAiMessageStreamRequest(
           ? { Authorization: `Bearer ${snap.accessToken}` }
           : {}),
       },
-      data: { content },
+      data: body,
       success: (response) => {
         const statusCode = response.statusCode ?? 0
         if (statusCode >= 400) {

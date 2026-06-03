@@ -50,23 +50,20 @@ export default function MineHelpPage() {
   }, [])
 
   const handleSubmit = useCallback(() => {
+    if (submitting) {
+      return
+    }
     const trimmed = content.trim()
     if (trimmed.length < 5) {
       void Taro.showToast({ title: '请至少输入 5 个字', icon: 'none' })
       return
     }
-    if (submitting) {
-      return
-    }
     setSubmitting(true)
-    try {
-      appendUserFeedback(trimmed, contact)
-      setContent('')
-      setContact('')
-      void Taro.showToast({ title: '感谢反馈', icon: 'success' })
-    } finally {
-      setSubmitting(false)
-    }
+    appendUserFeedback(trimmed, contact)
+    setContent('')
+    setContact('')
+    void Taro.showToast({ title: '感谢反馈，我们已记录', icon: 'success' })
+    setSubmitting(false)
   }, [contact, content, submitting])
 
   return (
@@ -96,12 +93,12 @@ export default function MineHelpPage() {
             placeholder='微信号或邮箱（选填，便于回访）'
             onInput={(e) => setContact(e.detail.value)}
           />
-          <Text
-            className={styles.submitBtn}
-            onClick={() => !submitting && handleSubmit()}
+          <View
+            className={`${styles.submitBtn} ${submitting ? styles.submitBtnDisabled : ''}`}
+            onClick={handleSubmit}
           >
-            {submitting ? '提交中…' : '提交反馈'}
-          </Text>
+            <Text>{submitting ? '提交中…' : '提交反馈'}</Text>
+          </View>
         </View>
 
         <View className={styles.contactRow}>

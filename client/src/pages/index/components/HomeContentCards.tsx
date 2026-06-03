@@ -7,6 +7,10 @@ import type { BornHomeDashboard, TodayActionType } from '../../../api/home'
 import { HOME_ASSETS } from '../constants'
 import styles from '../index.module.scss'
 import { resolveTodayActionIcon } from '../utils/home-ui'
+import {
+  navigateToCareTopicDetail,
+  navigateToGrowthCareGuide,
+} from '../utils/care-navigation'
 
 export interface HomeContentCardsProps {
   dashboard: BornHomeDashboard
@@ -14,7 +18,11 @@ export interface HomeContentCardsProps {
   onMilestoneAchieve: () => void
   onMilestoneCardClick: () => void
   onFaqActionClick: (action: { text: string; type: string }) => void
-  onTodayActionClick: (type: TodayActionType, scheduleItemId?: string) => void
+  onTodayActionClick: (
+    type: TodayActionType,
+    scheduleItemId?: string,
+    gameId?: string,
+  ) => void
   onNavigateGame: () => void
   onRefreshQuote: () => void
   onOpenBriefing: () => void
@@ -67,6 +75,30 @@ export function HomeContentCards({
         </View>
       </View>
 
+      {dashboard.careWeeklyTip ? (
+        <View className={styles.mainCard}>
+          <MediaImage className={styles.cardIcon} src={HOME_ASSETS.faq} mode='aspectFit' />
+          <View
+            className={styles.cardBody}
+            onClick={() =>
+              navigateToCareTopicDetail(dashboard.careWeeklyTip!.code, {
+                babyId: dashboard.baby.id,
+              })
+            }
+          >
+            <Text className={styles.cardTitle}>本周照护提示</Text>
+            <Text className={styles.cardText}>{dashboard.careWeeklyTip.title}</Text>
+            <Text className={styles.cardMeta}>{dashboard.careWeeklyTip.summary}</Text>
+          </View>
+          <View
+            className={styles.pillButton}
+            onClick={() => navigateToGrowthCareGuide('baby')}
+          >
+            <Text>查看全部</Text>
+          </View>
+        </View>
+      ) : null}
+
       <View className={styles.mainCard}>
         <MediaImage className={styles.cardIcon} src={HOME_ASSETS.faq} mode='aspectFit' />
         <View className={styles.cardBodyWide}>
@@ -115,7 +147,9 @@ export function HomeContentCards({
                 action.type === 'game' ? styles.actionLinkBlue : '',
                 action.type === 'sleep' ? styles.actionLinkPurple : '',
               ].join(' ')}
-              onClick={() => onTodayActionClick(action.type, action.id)}
+              onClick={() =>
+                onTodayActionClick(action.type, action.id, action.gameId)
+              }
             >
               {action.actionText} ›
             </Text>

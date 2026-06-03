@@ -54,9 +54,27 @@ export interface BornHomeDashboard {
   faqCard: {
     title: string
     content: string
-    actions: Array<{ text: string; type: string }>
+    actions: Array<{
+      text: string
+      type: string
+      targetKind?:
+        | 'education_game'
+        | 'care_topic'
+        | 'growth_feeding'
+        | 'growth_sleep'
+      gameId?: string
+      careTopicCode?: string
+      sectionAnchor?: string
+    }>
   }
+  careWeeklyTip?: {
+    code: string
+    title: string
+    summary: string
+    audience: 'baby' | 'maternal'
+  } | null
   gameCard: {
+    /** 早教游戏 id（非计划 id） */
     id?: string
     title: string
     description: string
@@ -67,6 +85,7 @@ export interface BornHomeDashboard {
     icon: string
     text: string
     actionText: string
+    gameId?: string
   }>
   quote: {
     text: string
@@ -117,6 +136,12 @@ export interface DueHomeDashboard {
     checked: number
     progressText: string
   }
+  careWeeklyTip?: {
+    code: string
+    title: string
+    summary: string
+    audience: 'baby' | 'maternal'
+  } | null
   quote: {
     text: string
     remainingRefreshCount: number

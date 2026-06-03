@@ -16,6 +16,8 @@ import {
   type SolidFoodWeeklyPlanView,
 } from '../../../api/nutrition'
 import { useAppContext } from '../../../context/AppContext'
+import { ApiBusinessError } from '../../../types/api'
+import { isSolidFoodEligible } from '../../../utils/month-age'
 import { FoodLibraryDrawer } from './components/FoodLibraryDrawer'
 import { FoodAvatar } from './components/FoodAvatar'
 import { LogTrialSheet } from './components/LogTrialSheet'
@@ -49,8 +51,10 @@ export default function SolidFoodPage() {
   const [logTrialSubmitting, setLogTrialSubmitting] = useState(false)
   const [photoTarget, setPhotoTarget] = useState<PlanPhotoTarget | null>(null)
   const [photoSubmitting, setPhotoSubmitting] = useState(false)
+  const [blockedMessage, setBlockedMessage] = useState<string | null>(null)
 
   const babyId = currentBaby?.id
+  const birthDate = currentBaby?.birthDate
 
   const requireLogin = useCallback((): boolean => {
     if (!isGuest) {
@@ -86,10 +90,17 @@ export default function SolidFoodPage() {
     if (isGuest) {
       const sample = createGuestSolidFoodPlan()
       setPlan(sample)
+      setBlockedMessage(null)
       setSelectedDate(sample.todayPlan?.planDate ?? sample.days[0]?.date ?? '')
       return
     }
+    if (birthDate && !isSolidFoodEligible(birthDate)) {
+      setPlan(null)
+      setBlockedMessage('宝宝满 4 个月后再开启辅食计划更合适')
+      return
+    }
     setLoading(true)
+    setBlockedMessage(null)
     try {
       const data = await getSolidFoodWeeklyPlan(babyId)
       setPlan(data)
@@ -102,10 +113,19 @@ export default function SolidFoodPage() {
         dayInWeek: data.baby.dayInWeek,
         daysSinceBirth: data.baby.daysSinceBirth,
       })
+    } catch (err) {
+      setPlan(null)
+      const message =
+        err instanceof ApiBusinessError
+          ? err.message
+          : err instanceof Error
+            ? err.message
+            : '辅食计划加载失败'
+      setBlockedMessage(message)
     } finally {
       setLoading(false)
     }
-  }, [babyId, isGuest, setCurrentBaby])
+  }, [babyId, birthDate, isGuest, setCurrentBaby])
 
   const refreshTrials = useCallback(() => {
     setTrialsRefreshKey((value) => value + 1)
@@ -348,6 +368,26 @@ export default function SolidFoodPage() {
       setPhotoSubmitting(false)
     }
   }, [loadPlan, photoTarget, refreshTrials, requireLogin])
+
+  if (blockedMessage) {
+    return (
+      <View className={styles.page}>
+        <View className={styles.navBar}>
+          <View className={styles.backButton} onClick={() => Taro.navigateBack()}>
+            <Text>‹</Text>
+          </View>
+          <Text className={styles.navTitle}>本周辅食计划</Text>
+        </View>
+        <View className={styles.blockedWrap}>
+          <Text className={styles.blockedTitle}>辅食计划暂未开启</Text>
+          <Text className={styles.blockedDesc}>{blockedMessage}</Text>
+          <View className={styles.blockedAction} onClick={() => Taro.navigateBack()}>
+            <Text>返回成长页</Text>
+          </View>
+        </View>
+      </View>
+    )
+  }
 
   return (
     <View className={styles.page}>

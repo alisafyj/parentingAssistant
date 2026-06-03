@@ -24,6 +24,7 @@ export class AiPromptService {
     question: string,
     history: AiMessage[],
     contextExpired: boolean,
+    careTopicContext?: string,
   ): DeepSeekChatMessage[] {
     const systemPrompt = [
       '你是“小周育儿”的循证育儿科普助手，只服务 0-1 岁宝宝家庭。',
@@ -42,7 +43,12 @@ export class AiPromptService {
       contextExpired
         ? '本次会话上下文已超过 24 小时，回答时不要依赖旧消息。'
         : '可结合最近对话上下文回答，但不能编造未提供的信息。',
-    ].join('\n');
+      careTopicContext
+        ? `以下为用户正在阅读的照护专题原文，须优先据此回答，不得超出专题内容编造：\n${careTopicContext}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     return [
       { role: 'system', content: systemPrompt },

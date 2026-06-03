@@ -5,6 +5,21 @@
  */
 const AI_ICON = '/assets/ai_assistant_guest_mode_illustration.png'
 
+const ACCENT_COLORS = {
+  warm: '#f05f78',
+  mint: '#5ec9a8',
+  calm: '#6b8cff',
+}
+
+function resolveAccentColor() {
+  try {
+    const raw = wx.getStorageSync('xz_app_accent')
+    return ACCENT_COLORS[raw] || ACCENT_COLORS.warm
+  } catch (e) {
+    return ACCENT_COLORS.warm
+  }
+}
+
 const TAB_BAR_TEMPLATE = [
   {
     pagePath: '/pages/index/index',
@@ -85,6 +100,7 @@ Component({
   data: {
     selected: 0,
     list: buildTabBarList(),
+    accentColor: resolveAccentColor(),
   },
   lifetimes: {
     attached() {
@@ -102,6 +118,7 @@ Component({
       this.setData({
         list,
         selected: getSelectedIndex(list),
+        accentColor: resolveAccentColor(),
       })
     },
     syncSelected() {

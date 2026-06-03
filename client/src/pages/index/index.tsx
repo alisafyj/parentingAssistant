@@ -133,6 +133,7 @@ export default function Index() {
       {page.briefingVisible ? (
         <DailyBriefingSheet dashboard={dashboard} onClose={page.handleCloseBriefing} />
       ) : null}
+
     </View>
   )
 }

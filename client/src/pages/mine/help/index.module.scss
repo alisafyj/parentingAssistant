@@ -72,15 +72,20 @@
 }
 
 .submitBtn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-top: 24rpx;
-  text-align: center;
   padding: 28rpx;
   border-radius: 999rpx;
   background: var(--app-accent-primary, #ff6b81);
   color: #fff;
   font-size: calc(30rpx * var(--app-font-scale, 1));
   font-weight: 800;
+}
+
+.submitBtnDisabled {
+  opacity: 0.55;
 }
 
 .contactRow {

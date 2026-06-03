@@ -27,11 +27,14 @@ import {
 } from '../../../utils/growth-offline-queue'
 import { resolveGrowthHeaderBg } from '../constants'
 import type {
+  BornCareHealthTabKey,
+  BornPrimarySegmentKey,
   FeedingModalMode,
   GrowthFormState,
   GrowthModalKey,
   GrowthTabKey,
-  PrenatalGrowthTabKey,
+  PrenatalCarePreviewTabKey,
+  PrenatalPrimarySegmentKey,
   SleepFormState,
 } from '../types'
 import { buildGrowthChartViewData } from '../utils/chart'
@@ -47,8 +50,13 @@ import { createGuestGrowthDashboard } from '../utils/sample-dashboard'
 
 export function useGrowthPage() {
   const { currentBaby, setCurrentBaby, isGuest } = useAppContext()
+  const [bornSegment, setBornSegment] = useState<BornPrimarySegmentKey>('record')
   const [activeTab, setActiveTab] = useState<GrowthTabKey>('feeding')
-  const [prenatalTab, setPrenatalTab] = useState<PrenatalGrowthTabKey>('fetal')
+  const [bornCareTab, setBornCareTab] = useState<BornCareHealthTabKey>('care')
+  const [prenatalSegment, setPrenatalSegment] =
+    useState<PrenatalPrimarySegmentKey>('record')
+  const [prenatalCareTab, setPrenatalCareTab] =
+    useState<PrenatalCarePreviewTabKey>('maternal')
   const [activeMetric, setActiveMetric] = useState<GrowthMetric>('weightKg')
   const [dashboard, setDashboard] = useState<GrowthDashboard | null>(null)
   const [loading, setLoading] = useState(false)
@@ -62,9 +70,50 @@ export function useGrowthPage() {
   const [timerNow, setTimerNow] = useState(Date.now())
   const [offlineCount, setOfflineCount] = useState(readGrowthOfflineQueue().length)
 
-  const headerBg = resolveGrowthHeaderBg(activeTab)
+  const applyDefaultNavigation = useCallback(() => {
+    setBornSegment('record')
+    setActiveTab('feeding')
+    setBornCareTab('care')
+    setPrenatalSegment('record')
+    setPrenatalCareTab('maternal')
+  }, [])
+
+  const applyGrowthIntent = useCallback(
+    (intent: NonNullable<ReturnType<typeof consumeGrowthTabIntent>>) => {
+      if (intent.bornSegment) {
+        setBornSegment(intent.bornSegment)
+      }
+      if (intent.tab) {
+        setActiveTab(intent.tab)
+        if (!intent.bornSegment) {
+          setBornSegment('record')
+        }
+      }
+      if (intent.careHealthTab) {
+        setBornCareTab(intent.careHealthTab)
+        setBornSegment('careHealth')
+      }
+      if (intent.prenatalSegment) {
+        setPrenatalSegment(intent.prenatalSegment)
+      }
+      if (intent.prenatalTab === 'fetal') {
+        setPrenatalSegment('record')
+      }
+      if (intent.prenatalTab === 'maternal' || intent.prenatalTab === 'preview') {
+        setPrenatalCareTab(intent.prenatalTab)
+        setPrenatalSegment('carePreview')
+      }
+    },
+    [],
+  )
+
   const currentDashboard = dashboard ?? (isGuest ? createGuestGrowthDashboard() : null)
   const babyId = currentDashboard?.baby.id
+  const headerBg = resolveGrowthHeaderBg(
+    currentDashboard?.mode === 'prenatal' ? 'prenatal' : 'born',
+    bornSegment,
+    activeTab,
+  )
 
   const loadDashboard = useCallback(
     async (silent = false) => {
@@ -132,8 +181,10 @@ export function useGrowthPage() {
   useDidShow(() => {
     const profileChanged = consumeBabyProfileChanged()
     const intent = consumeGrowthTabIntent()
-    if (intent?.tab) {
-      setActiveTab(intent.tab)
+    if (profileChanged) {
+      applyDefaultNavigation()
+    } else if (intent) {
+      applyGrowthIntent(intent)
     }
     void syncOfflineQueue().finally(() => {
       void loadDashboard(profileChanged ? false : Boolean(dashboard))
@@ -358,10 +409,16 @@ export function useGrowthPage() {
     loading,
     loadError,
     reloadDashboard: () => loadDashboard(false),
+    bornSegment,
+    setBornSegment,
     activeTab,
     setActiveTab,
-    prenatalTab,
-    setPrenatalTab,
+    bornCareTab,
+    setBornCareTab,
+    prenatalSegment,
+    setPrenatalSegment,
+    prenatalCareTab,
+    setPrenatalCareTab,
     activeMetric,
     setActiveMetric,
     headerBg,

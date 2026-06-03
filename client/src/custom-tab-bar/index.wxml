@@ -12,7 +12,10 @@
         src="{{item.iconPath}}"
         mode="aspectFit"
       />
-      <text class="center-text {{selected === idx ? 'text-active' : ''}}">{{item.text}}</text>
+      <text
+        class="center-text {{selected === idx ? 'text-active' : ''}}"
+        style="{{selected === idx ? 'color:' + accentColor : ''}}"
+      >{{item.text}}</text>
     </view>
 
     <view
@@ -26,7 +29,10 @@
         src="{{selected === idx ? item.selectedIconPath : item.iconPath}}"
         mode="aspectFit"
       />
-      <text class="tab-text {{selected === idx ? 'text-active' : ''}}">{{item.text}}</text>
+      <text
+        class="tab-text {{selected === idx ? 'text-active' : ''}}"
+        style="{{selected === idx ? 'color:' + accentColor : ''}}"
+      >{{item.text}}</text>
     </view>
   </block>
 </view>

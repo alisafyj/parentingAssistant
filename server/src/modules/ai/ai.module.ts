@@ -7,6 +7,7 @@ import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BabyModule } from '../baby/baby.module';
+import { CareModule } from '../care/care.module';
 import { AiController } from './ai.controller';
 import { AiPromptService } from './ai-prompt.service';
 import { AiSafetyService } from './ai-safety.service';
@@ -18,7 +19,12 @@ import { DeepSeekProvider } from './providers/deepseek.provider';
 import { SpeechToTextService } from './speech-to-text.service';
 
 @Module({
-  imports: [BabyModule, HttpModule, TypeOrmModule.forFeature([AiSession, AiMessage])],
+  imports: [
+    BabyModule,
+    CareModule,
+    HttpModule,
+    TypeOrmModule.forFeature([AiSession, AiMessage]),
+  ],
   controllers: [AiController],
   providers: [
     AiService,

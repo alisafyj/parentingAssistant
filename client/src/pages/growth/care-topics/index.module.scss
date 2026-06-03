@@ -1,0 +1,9 @@
+.page {
+  min-height: 100vh;
+  background: #f7fbff;
+  box-sizing: border-box;
+}
+
+.body {
+  padding: 0 28rpx calc(48rpx + var(--custom-tab-bar-offset));
+}

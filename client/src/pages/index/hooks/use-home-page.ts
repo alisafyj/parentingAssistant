@@ -27,6 +27,7 @@ import {
   navigateFromFaqAction,
   navigateFromTodayAction,
   navigateToBabyEdit,
+  navigateToEducationGame,
   navigateToMilestones,
 } from '../utils/home-navigation'
 
@@ -262,8 +263,9 @@ export function useHomePage(): UseHomePageResult {
   function handleTodayActionClick(
     type: TodayActionType,
     scheduleItemId?: string,
+    gameId?: string,
   ): void {
-    navigateFromTodayAction(type, dashboard?.baby.id, scheduleItemId)
+    navigateFromTodayAction(type, dashboard?.baby.id, scheduleItemId, gameId)
   }
 
   function handleDueTodayActionClick(type: DueTodayActionType): void {
@@ -294,6 +296,10 @@ export function useHomePage(): UseHomePageResult {
   }
 
   function navigateGame(): void {
+    if (dashboard && isBornHomeDashboard(dashboard) && dashboard.gameCard.id) {
+      navigateToEducationGame(dashboard.gameCard.id)
+      return
+    }
     void Taro.switchTab({ url: '/pages/early-edu/index' })
   }
 

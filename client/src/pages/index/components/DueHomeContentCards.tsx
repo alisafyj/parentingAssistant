@@ -5,6 +5,10 @@ import { Text, View } from '@tarojs/components'
 import type { DueHomeDashboard, DueTodayActionType } from '../../../api/home'
 import styles from '../index.module.scss'
 import { resolvePrenatalCardIcon } from '../utils/due-home-ui'
+import {
+  navigateToCareTopicDetail,
+  navigateToGrowthCareGuide,
+} from '../utils/care-navigation'
 
 export interface DueHomeContentCardsProps {
   dashboard: DueHomeDashboard
@@ -38,6 +42,36 @@ export function DueHomeContentCards({
         <Text className={styles.dueIntroEmoji}>🌸</Text>
         <Text className={styles.dueIntroText}>{weekLabel}</Text>
       </View>
+
+      {dashboard.careWeeklyTip ? (
+        <View className={styles.dueHighlightCard}>
+          <Text className={styles.dueHighlightKicker}>本周照护提示</Text>
+          <Text className={styles.dueHighlightTitle}>
+            {dashboard.careWeeklyTip.title}
+          </Text>
+          <Text className={styles.dueHighlightText}>
+            {dashboard.careWeeklyTip.summary}
+          </Text>
+          <View className={styles.dueActionRow}>
+            <Text
+              className={styles.dueActionLink}
+              onClick={() =>
+                navigateToCareTopicDetail(dashboard.careWeeklyTip!.code, {
+                  babyId: dashboard.baby.id,
+                })
+              }
+            >
+              阅读详情
+            </Text>
+            <Text
+              className={styles.dueActionLink}
+              onClick={() => navigateToGrowthCareGuide('maternal')}
+            >
+              查看全部
+            </Text>
+          </View>
+        </View>
+      ) : null}
 
       {dashboard.birthTransition ? (
         <View className={styles.dueHighlightCard}>

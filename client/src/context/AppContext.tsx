@@ -22,6 +22,7 @@ import {
 import {
   applyAppAccent,
   readStoredAppAccent,
+  syncCustomTabBarAccent,
   type AppAccent,
 } from '../utils/app-accent'
 import type { CurrentBabyState, UserInfo } from '../types/user'
@@ -175,7 +176,7 @@ export function AppProvider({ children }: PropsWithChildren) {
   }, [])
 
   useEffect(() => {
-    applyAppAccent(appAccent)
+    syncCustomTabBarAccent(appAccent)
   }, [appAccent])
 
   const loginWithWeChat = useCallback(async (payload: WxLoginPayload) => {

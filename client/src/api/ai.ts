@@ -127,12 +127,18 @@ export function deleteAiSession(sessionId: string): Promise<{ success: true }> {
   return del<{ success: true }>(`/ai/sessions/${sessionId}`)
 }
 
+export interface SendAiMessageOptions {
+  careTopicCode?: string
+}
+
 export function sendAiMessage(
   sessionId: string,
   content: string,
+  options?: SendAiMessageOptions,
 ): Promise<SendAiMessageResult> {
   return post<SendAiMessageResult>(`/ai/sessions/${sessionId}/messages`, {
     content,
+    careTopicCode: options?.careTopicCode,
   })
 }
 
@@ -140,8 +146,13 @@ export function sendAiMessageStream(
   sessionId: string,
   content: string,
   handlers: AiStreamRequestHandlers,
+  options?: SendAiMessageOptions,
 ): Promise<void> {
-  return sendAiMessageStreamRequest(sessionId, content, handlers)
+  return sendAiMessageStreamRequest(
+    sessionId,
+    { content, careTopicCode: options?.careTopicCode },
+    handlers,
+  )
 }
 
 export interface SpeechToTextResult {

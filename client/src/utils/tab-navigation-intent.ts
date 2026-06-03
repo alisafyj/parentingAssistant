@@ -1,9 +1,15 @@
 /**
  * Tab 页跨页跳转意图：首页卡片点击后写入，目标 Tab 页 useDidShow 时消费。
- * 因 switchTab 无法携带 query，用本地存储传递 tab / 弹窗 / AI 预填等参数。
  */
 import Taro from '@tarojs/taro'
-import type { GrowthTabKey } from '../pages/growth/types'
+import type {
+  BornCareHealthTabKey,
+  BornPrimarySegmentKey,
+  GrowthTabKey,
+  PrenatalCarePreviewTabKey,
+  PrenatalPrimarySegmentKey,
+  PrenatalGrowthTabKey,
+} from '../pages/growth/types'
 import type { EarlyEduTabKey } from '../pages/early-edu/types'
 
 const STORAGE_GROWTH_INTENT = 'xz_growth_tab_intent'
@@ -11,23 +17,33 @@ const STORAGE_EARLY_EDU_INTENT = 'xz_early_edu_tab_intent'
 const STORAGE_AI_PROMPT = 'xz_ai_pending_prompt'
 
 export interface GrowthTabIntent {
-  tab: GrowthTabKey
+  /** 已出生：一级导航 */
+  bornSegment?: BornPrimarySegmentKey
+  /** 已出生 · 记录 */
+  tab?: GrowthTabKey
+  /** 已出生 · 照护与健康 */
+  careHealthTab?: BornCareHealthTabKey
+  /** 预产期：一级导航 */
+  prenatalSegment?: PrenatalPrimarySegmentKey
+  /** 预产期 · 二级 */
+  prenatalTab?: PrenatalGrowthTabKey | PrenatalCarePreviewTabKey
   openModal?: 'feeding' | 'sleep' | 'growth'
 }
 
 export interface EarlyEduGameSearchIntent {
-  /** 按标题关键字依次尝试匹配游戏 */
   keywords: string[]
-  /** 关键字均未命中时按标题精确匹配 */
   fallbackTitle?: string
 }
 
 export interface EarlyEduTabIntent {
   tab: EarlyEduTabKey
-  /** 直接打开指定游戏详情 */
   openGameId?: string
-  /** 打开游戏库后按关键字匹配并弹出详情 */
   openGameSearch?: EarlyEduGameSearchIntent
+}
+
+export interface AiPendingPayload {
+  prompt: string
+  careTopicCode?: string
 }
 
 export function setGrowthTabIntent(intent: GrowthTabIntent): void {
@@ -66,15 +82,25 @@ export function consumeEarlyEduTabIntent(): EarlyEduTabIntent | null {
   }
 }
 
-export function setAiPendingPrompt(prompt: string): void {
-  Taro.setStorageSync(STORAGE_AI_PROMPT, prompt)
+export function setAiPendingPrompt(prompt: string, careTopicCode?: string): void {
+  const payload: AiPendingPayload = { prompt, careTopicCode }
+  Taro.setStorageSync(STORAGE_AI_PROMPT, JSON.stringify(payload))
 }
 
-export function consumeAiPendingPrompt(): string | null {
-  const raw = Taro.getStorageSync(STORAGE_AI_PROMPT)
-  if (!raw) {
+export function consumeAiPendingPrompt(): AiPendingPayload | null {
+  try {
+    const raw = Taro.getStorageSync(STORAGE_AI_PROMPT)
+    if (!raw) {
+      return null
+    }
+    Taro.removeStorageSync(STORAGE_AI_PROMPT)
+    const parsed = JSON.parse(String(raw)) as AiPendingPayload | string
+    if (typeof parsed === 'string') {
+      return { prompt: parsed }
+    }
+    return parsed
+  } catch {
+    Taro.removeStorageSync(STORAGE_AI_PROMPT)
     return null
   }
-  Taro.removeStorageSync(STORAGE_AI_PROMPT)
-  return String(raw)
 }
