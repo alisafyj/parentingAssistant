@@ -212,6 +212,11 @@ export default function MinePage() {
     void Taro.switchTab({ url: '/pages/early-edu/index' })
   }, [])
 
+  const openGameFavorites = useCallback(() => {
+    setEarlyEduTabIntent({ tab: 'library' })
+    void Taro.switchTab({ url: '/pages/early-edu/index' })
+  }, [])
+
   const selectBaby = useCallback(
     (baby: BabyListItem) => {
       const next = mergeListBabyToCurrentState(baby, currentBaby)
@@ -477,7 +482,9 @@ export default function MinePage() {
             <MenuRow icon='/assets/mine/profile_ai_purple_chat.png' title='AI 问答历史' onClick={() => void Taro.navigateTo({ url: '/pages/ai-assistant/history/index' })} />
             {activeBabyIsDue ? (
               <MenuRow icon='/assets/mine/profile_other_yellow_star.png' title='胎教收藏' extra='本机' onClick={openPrenatalFavorites} />
-            ) : null}
+            ) : (
+              <MenuRow icon='/assets/mine/profile_other_yellow_star.png' title='游戏收藏' extra='本机' onClick={openGameFavorites} />
+            )}
             <MenuRow icon='/assets/mine/profile_help_blue_q.png' title='帮助与反馈' onClick={openHelp} />
             <MenuRow icon='/assets/mine/profile_info_i_icon.png' title='用户协议' onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })} />
             <MenuRow icon='/assets/mine/profile_disclaimer_icon_final.png' title='免责声明' onClick={navigateToDisclaimer} />

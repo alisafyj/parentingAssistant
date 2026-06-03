@@ -1122,6 +1122,26 @@
   color: #8f97a3;
 }
 
+.modalCloseBtn,
+.modalDoneBtn {
+  min-width: 72rpx;
+  padding: 8rpx 4rpx;
+  font-size: 28rpx;
+  color: #8f97a3;
+}
+
+.modalCloseBtn {
+  font-size: 44rpx;
+  line-height: 1;
+  color: #5c6470;
+}
+
+.modalDoneBtn {
+  text-align: right;
+  color: #ff6a72;
+  font-weight: 700;
+}
+
 .modalHeaderTitle {
   font-size: 34rpx;
   font-weight: 900;
@@ -1429,8 +1449,12 @@
 .qualityChip.qualityActive,
 .qualityRow .qualityActive {
   background: #6f7cff;
-  color: #fff;
   font-weight: 700;
+}
+
+.qualityChip.qualityActive .qualityChipText,
+.qualityRow .qualityActive .qualityChipText {
+  color: #fff;
 }
 
 /** 喂养弹窗 - 母乳亲喂/瓶喂切换（暖色系，勿复用睡眠 qualityActive） */

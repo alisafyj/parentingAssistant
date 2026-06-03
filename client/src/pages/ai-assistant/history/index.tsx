@@ -11,6 +11,7 @@ import {
 } from '../../../api/ai'
 import { groupAiSessionsByDate } from '../utils/history-group'
 import { formatAiSessionTime } from '../../../utils/ai-session-time'
+import { navigateToAiSession } from '../../../utils/tab-navigation-intent'
 import styles from './index.module.scss'
 
 function getHeaderPaddingTop(): string {
@@ -54,9 +55,7 @@ export default function AiHistoryPage() {
   }, [])
 
   const handleOpen = useCallback((sessionId: string) => {
-    void Taro.navigateTo({
-      url: `/pages/ai-assistant/index?sessionId=${sessionId}`,
-    })
+    navigateToAiSession(sessionId)
   }, [])
 
   const handleDelete = useCallback(

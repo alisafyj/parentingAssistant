@@ -134,6 +134,7 @@ function EarlyEduLoggedInPage() {
               }`}
             >
               <GameLibraryTab
+                favorites={page.gameFavorites}
                 games={page.libraryGames}
                 selectedAgeKey={page.selectedAgeKey}
                 selectedModule={page.selectedModule}
@@ -144,6 +145,8 @@ function EarlyEduLoggedInPage() {
                 onModuleChange={page.setSelectedModule}
                 onKeywordChange={page.setKeyword}
                 onOpenGame={(gameId) => void page.openDetail(gameId)}
+                onToggleBookmark={page.handleLibraryToggleBookmark}
+                onToggleFavoriteSnapshot={page.handleFavoriteSnapshotToggle}
               />
             </View>
             {page.activeTab === 'mine' && page.profileMode !== 'due' ? (
@@ -171,8 +174,25 @@ function EarlyEduLoggedInPage() {
       {page.detail ? (
         <GameDetailSheet
           detail={page.detail}
+          plan={page.detailPlan}
           previewMode={page.profileMode === 'due'}
+          isBookmarked={page.detail.isBookmarked}
           onClose={page.closeDetail}
+          onToggleBookmark={page.toggleDetailBookmark}
+          onJoinPlan={
+            page.profileMode === 'due' ? undefined : (plan) => void page.joinPlan(plan)
+          }
+          onLeavePlan={
+            page.profileMode === 'due' ? undefined : (plan) => void page.leavePlan(plan)
+          }
+          onPlayed={
+            page.profileMode === 'due'
+              ? undefined
+              : (plan) => {
+                  page.closeDetail()
+                  page.openFeedback(plan)
+                }
+          }
         />
       ) : null}
       {page.feedbackPlan ? (

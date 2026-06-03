@@ -315,6 +315,7 @@ export class BabyService {
       await this.invalidateBabyContentCaches(saved.id);
     }
     if (saved.birthDate && saved.birthDate !== previousBirthDate) {
+      await this.invalidateBabyContentCaches(saved.id);
       await this.healthScheduleService.ensureScheduleForBaby(
         saved.id,
         saved.birthDate,

@@ -15,6 +15,7 @@ import type { EarlyEduTabKey } from '../pages/early-edu/types'
 const STORAGE_GROWTH_INTENT = 'xz_growth_tab_intent'
 const STORAGE_EARLY_EDU_INTENT = 'xz_early_edu_tab_intent'
 const STORAGE_AI_PROMPT = 'xz_ai_pending_prompt'
+const STORAGE_AI_SESSION = 'xz_ai_pending_session'
 
 export interface GrowthTabIntent {
   /** 已出生：一级导航 */
@@ -103,4 +104,29 @@ export function consumeAiPendingPrompt(): AiPendingPayload | null {
     Taro.removeStorageSync(STORAGE_AI_PROMPT)
     return null
   }
+}
+
+/** 从历史记录等子页打开 Tab 页 AI 助手时写入，目标页 useDidShow 消费 */
+export function setAiPendingSession(sessionId: string): void {
+  Taro.setStorageSync(STORAGE_AI_SESSION, sessionId)
+}
+
+export function consumeAiPendingSession(): string | null {
+  try {
+    const raw = Taro.getStorageSync(STORAGE_AI_SESSION)
+    if (!raw) {
+      return null
+    }
+    Taro.removeStorageSync(STORAGE_AI_SESSION)
+    return String(raw)
+  } catch {
+    Taro.removeStorageSync(STORAGE_AI_SESSION)
+    return null
+  }
+}
+
+/** 打开 AI Tab 并加载指定会话（Tab 页不可用 navigateTo 带参） */
+export function navigateToAiSession(sessionId: string): void {
+  setAiPendingSession(sessionId)
+  void Taro.switchTab({ url: '/pages/ai-assistant/index' })
 }

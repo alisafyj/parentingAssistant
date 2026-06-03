@@ -125,8 +125,14 @@ export function HomeContentCards({
       <View className={styles.mainCard}>
         <MediaImage className={styles.cardIcon} src={HOME_ASSETS.game} mode='aspectFit' />
         <View className={styles.cardBody}>
-          <Text className={styles.cardTitle}>本周的亲子时光：一起玩个游戏吧</Text>
-          <Text className={styles.cardText}>{dashboard.gameCard.description}</Text>
+          <Text className={styles.cardTitle}>
+            {dashboard.gameCard.title
+              ? `本周的亲子时光：${dashboard.gameCard.title}`
+              : '本周的亲子时光'}
+          </Text>
+          <Text className={styles.cardText}>
+            {dashboard.gameCard.description || '根据宝宝周龄推荐亲子小游戏'}
+          </Text>
         </View>
         <View className={styles.pillButton} onClick={onNavigateGame}>
           <Text>开始游戏</Text>

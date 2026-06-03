@@ -5,6 +5,7 @@ import { BusinessException } from '../../common/exceptions/business.exception';
 import { ContentReviewStatus } from '../../common/enums/content-review-status.enum';
 import { computeDueDateStatus } from '../../common/utils/due-date.util';
 import { computeWeekAge } from '../../common/utils/week-age.util';
+import { monthAgeInt } from '../growth/utils/growth-date.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { BabyService } from '../baby/baby.service';
 import { FeedingRecord } from '../feeding/entities/feeding-record.entity';
@@ -158,7 +159,13 @@ export class HomeService {
     const [milestoneCard, gameCard, todayActions, faqCard, careWeeklyTip] =
       await Promise.all([
         this.buildMilestoneCard(baby.id, selectedWeek),
-        this.buildGameCard(baby.id, selectedWeek, current.daysSinceBirth),
+        this.buildGameCard(
+          baby.id,
+          baby.birthDate!,
+          selectedWeek,
+          current.weekNumber,
+          current.daysSinceBirth,
+        ),
         this.buildTodayActions(baby.id, selectedWeek),
         this.buildFaqCard(selectedWeek),
         this.careService.buildWeeklyTip(
@@ -363,9 +370,12 @@ export class HomeService {
 
   private async buildGameCard(
     babyId: string,
-    weekNumber: number,
+    birthDateYmd: string,
+    selectedWeek: number,
+    currentWeekNumber: number,
     daysSinceBirth: number,
   ): Promise<HomeDashboardView['gameCard']> {
+    const ageMonth = monthAgeInt(birthDateYmd);
     const todayYmd = HomeService.toYmd(HomeService.startOfLocalDay(new Date()));
     const todayPlan =
       (await this.planRepo.findOne({
@@ -374,6 +384,7 @@ export class HomeService {
           scheduledDate: todayYmd,
           status: In([PlanStatus.JOINED, PlanStatus.INTERACTED]),
         },
+        relations: ['game'],
         order: { sortOrder: 'ASC', createdAt: 'ASC' },
       })) ??
       (await this.planRepo.findOne({
@@ -383,19 +394,15 @@ export class HomeService {
           planType: PlanType.WEEKLY,
           status: PlanStatus.PLANNED,
         },
+        relations: ['game'],
         order: { sortOrder: 'ASC', createdAt: 'ASC' },
       }));
 
-    if (todayPlan) {
-      return {
-        id: todayPlan.id,
-        title: todayPlan.title,
-        description:
-          todayPlan.description ?? `游戏：${todayPlan.title}；目的：亲子互动。`,
-      };
+    const planCard = HomeService.buildGameCardFromPlan(todayPlan, ageMonth);
+    if (planCard) {
+      return planCard;
     }
 
-    const ageMonth = Math.max(0, Math.floor(daysSinceBirth / 30));
     const games = await this.gameRepo
       .createQueryBuilder('game')
       .where('game.status = :status', { status: GameStatus.PUBLISHED })
@@ -408,14 +415,41 @@ export class HomeService {
       .orderBy('game.sort_order', 'ASC')
       .addOrderBy('game.created_at', 'ASC')
       .getMany();
-    const game = games.length > 0 ? games[weekNumber % games.length] : null;
-    const fallback = pickStaticGame(weekNumber);
+    const pickWeek =
+      selectedWeek === currentWeekNumber ? currentWeekNumber : selectedWeek;
+    const game = games.length > 0 ? games[pickWeek % games.length] : null;
+    const fallback = pickStaticGame(pickWeek);
 
     return {
       id: game?.id,
       title: game?.title ?? fallback.title,
       description: game?.description ?? fallback.description,
     };
+  }
+
+  /** 今日计划关联游戏须符合当前月龄，避免改生日后仍展示新生儿游戏 */
+  private static buildGameCardFromPlan(
+    plan: Plan | null,
+    ageMonth: number,
+  ): HomeDashboardView['gameCard'] | null {
+    if (!plan) {
+      return null;
+    }
+    if (plan.game && !HomeService.gameMatchesAgeMonth(plan.game, ageMonth)) {
+      return null;
+    }
+    return {
+      id: plan.gameId ?? undefined,
+      title: plan.title,
+      description:
+        plan.description ??
+        plan.game?.description ??
+        `游戏：${plan.title}；目的：亲子互动。`,
+    };
+  }
+
+  private static gameMatchesAgeMonth(game: Game, ageMonth: number): boolean {
+    return game.minAgeMonth <= ageMonth && game.maxAgeMonth >= ageMonth;
   }
 
   private async buildTodayActions(

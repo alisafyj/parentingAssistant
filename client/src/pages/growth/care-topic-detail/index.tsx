@@ -1,5 +1,5 @@
 /**
- * 照护专题详情页
+ * 照护专题详情页（内容来自 care 专题库，按 code 拉取）
  */
 import { ScrollView, Text, View } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
@@ -115,10 +115,14 @@ export default function CareTopicDetailPage() {
       </View>
       <ScrollView className={styles.scroll} scrollY>
         <View className={styles.body}>
-          <Text className={styles.summary}>{detail.summary}</Text>
-          {detail.weekLabel ? (
-            <Text className={styles.meta}>{detail.weekLabel}</Text>
-          ) : null}
+          <View className={styles.hero}>
+            <Text className={styles.kicker}>照护专题 · {detail.categoryLabel}</Text>
+            <Text className={styles.heroTitle}>{detail.title}</Text>
+            <Text className={styles.heroSummary}>{detail.summary}</Text>
+            {detail.weekLabel ? (
+              <Text className={styles.heroMeta}>{detail.weekLabel}</Text>
+            ) : null}
+          </View>
 
           {detail.sections.map((section) => (
             <View
@@ -155,7 +159,7 @@ export default function CareTopicDetailPage() {
                   className={styles.gameRow}
                   onClick={() => navigateToEducationGame(game.id)}
                 >
-                  <Text>{game.title}</Text>
+                  <Text className={styles.gameTitle}>{game.title}</Text>
                   <Text className={styles.gameLink}>去练习 ›</Text>
                 </View>
               ))}
@@ -163,7 +167,8 @@ export default function CareTopicDetailPage() {
           ) : null}
 
           <View className={styles.aiBtn} onClick={handleAskAi}>
-            <Text>还有疑问？问问 AI</Text>
+            <Text className={styles.aiBtnTitle}>还有疑问？问问 AI</Text>
+            <Text className={styles.aiBtnSub}>将带上本专题上下文，回答更贴近当前阶段</Text>
           </View>
         </View>
       </ScrollView>

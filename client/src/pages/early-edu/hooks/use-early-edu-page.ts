@@ -19,6 +19,8 @@ import {
   type WeeklyPlanView,
 } from '../../../api/education'
 import { useAppContext } from '../../../context/AppContext'
+import { useEducationGameFavorites } from '../../../hooks/use-education-game-favorites'
+import type { EducationGameFavoriteSnapshot } from '../../../utils/education-game-favorites'
 import type { BabyProfileMode, CurrentBabyState } from '../../../types/user'
 import type { EarlyEduTabKey } from '../types'
 import { guessAgeRangeKey, resolveAgeRange } from '../utils/age-range'
@@ -46,6 +48,7 @@ export interface UseEarlyEduPageResult {
   isGuest: boolean
   weeklyPlan: WeeklyPlanView | null
   libraryGames: GameListItemView[]
+  gameFavorites: EducationGameFavoriteSnapshot[]
   libraryPreviewNotice: string | null
   myPlanItems: PlanItemView[]
   myPlanDueEmpty: { title: string; content: string; actionText: string } | null
@@ -62,6 +65,9 @@ export interface UseEarlyEduPageResult {
   setSelectedModule: (module?: GameModule) => void
   openDetail: (gameId: string) => Promise<void>
   closeDetail: () => void
+  toggleDetailBookmark: () => void
+  handleLibraryToggleBookmark: (game: GameListItemView) => void
+  handleFavoriteSnapshotToggle: (item: EducationGameFavoriteSnapshot) => void
   requireLogin: () => void
   joinPlan: (plan: PlanItemView) => Promise<void>
   leavePlan: (plan: PlanItemView) => Promise<void>
@@ -159,9 +165,13 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   const [keyword, setKeyword] = useState('')
   const [loading, setLoading] = useState(false)
   const [detail, setDetail] = useState<GameDetailView | null>(null)
+  const [detailPlan, setDetailPlan] = useState<PlanItemView | null>(null)
   const [feedbackPlan, setFeedbackPlan] = useState<PlanItemView | null>(null)
   const [myPlanSelectedDate, setMyPlanSelectedDate] = useState(() => toYmd(new Date()))
+  /** 仅用于周计划 loadAll 的并发取消，勿与游戏库/我的计划筛选共用 */
   const loadGenerationRef = useRef(0)
+  const libraryFilterGenerationRef = useRef(0)
+  const myPlanGenerationRef = useRef(0)
   /** 游戏库独立序号，避免与周计划 loadAll 争用 generation 导致预习列表被丢弃 */
   const libraryRequestIdRef = useRef(0)
   const prevBabyIdRef = useRef<string | undefined>(undefined)
@@ -174,6 +184,8 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   } | null>(null)
 
   const babyId = currentBaby?.id
+  const { favorites: gameFavorites, isFavorite, toggleFavorite, toggleFavoriteBySnapshot } =
+    useEducationGameFavorites(babyId)
   const currentBabyRef = useRef(currentBaby)
   currentBabyRef.current = currentBaby
   const weeklyPlanRef = useRef(weeklyPlan)
@@ -266,9 +278,24 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     )
     return libraryGames.map((game) => ({
       ...game,
-      isBookmarked: game.isBookmarked || joinedGameIds.has(game.id),
+      isBookmarked:
+        isFavorite(game.id) || game.isBookmarked || joinedGameIds.has(game.id),
     }))
-  }, [libraryGames, profileMode, weeklyPlan?.plans])
+  }, [isFavorite, libraryGames, profileMode, weeklyPlan?.plans])
+
+  const findPlanByGameId = useCallback(
+    (gameId: string): PlanItemView | null => {
+      return weeklyPlan?.plans?.find((plan) => plan.gameId === gameId) ?? null
+    },
+    [weeklyPlan?.plans],
+  )
+
+  useEffect(() => {
+    if (!detail?.id) {
+      return
+    }
+    setDetailPlan(findPlanByGameId(detail.id))
+  }, [detail?.id, findPlanByGameId, weeklyPlan?.plans])
 
   const loadLibrary = useCallback(
     async (targetBabyId: string | undefined, mode: BabyProfileMode) => {
@@ -346,9 +373,6 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
             : planData
 
         if (isDueProfile && effectivePlan.mode !== 'due') {
-          if (!options?.background) {
-            setLoading(false)
-          }
           void Taro.showToast({
             title: '胎教内容加载异常，请稍后重试',
             icon: 'none',
@@ -366,9 +390,6 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
           setMyPlanItems([])
           setMyPlanDueEmpty(null)
           setActiveTab((tab) => (tab === 'mine' ? 'weekly' : tab))
-          if (showBlockingLoading) {
-            setLoading(false)
-          }
           await loadLibraryData(babyId, 'due')
           return
         }
@@ -391,8 +412,15 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
           setMyPlanItems(myPlan.items)
           setMyPlanDueEmpty(null)
         }
+      } catch {
+        if (generation === loadGenerationRef.current) {
+          void Taro.showToast({
+            title: '本周计划加载失败，请稍后重试',
+            icon: 'none',
+          })
+        }
       } finally {
-        if (generation === loadGenerationRef.current && showBlockingLoading) {
+        if (showBlockingLoading && generation === loadGenerationRef.current) {
           setLoading(false)
         }
       }
@@ -501,11 +529,11 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     if (isGuest || profileMode === 'due') {
       return
     }
-    const generation = ++loadGenerationRef.current
+    const generation = ++libraryFilterGenerationRef.current
     void (async () => {
       try {
         const library = await loadLibrary(babyId, 'born')
-        if (generation !== loadGenerationRef.current) {
+        if (generation !== libraryFilterGenerationRef.current) {
           return
         }
         setLibraryGames(library.list)
@@ -520,11 +548,11 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     if (isGuest || profileMode === 'due') {
       return
     }
-    const generation = ++loadGenerationRef.current
+    const generation = ++myPlanGenerationRef.current
     void (async () => {
       try {
         const myPlan = await loadMyPlan(babyId)
-        if (generation !== loadGenerationRef.current) {
+        if (generation !== myPlanGenerationRef.current) {
           return
         }
         setMyPlanItems(myPlan.items)
@@ -535,18 +563,68 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     })()
   }, [babyId, isGuest, loadMyPlan, profileMode])
 
-  const openDetail = useCallback(async (gameId: string) => {
-    try {
-      const data = await getEducationGameDetail(gameId)
-      setDetail(data)
-    } catch {
-      void Taro.showToast({ title: '游戏详情加载失败', icon: 'none' })
-    }
-  }, [])
+  const openDetail = useCallback(
+    async (gameId: string) => {
+      try {
+        const data = await getEducationGameDetail(gameId)
+        setDetailPlan(findPlanByGameId(gameId))
+        setDetail({
+          ...data,
+          isBookmarked: isFavorite(gameId),
+        })
+      } catch {
+        void Taro.showToast({ title: '游戏详情加载失败', icon: 'none' })
+      }
+    },
+    [findPlanByGameId, isFavorite],
+  )
 
   const closeDetail = useCallback(() => {
     setDetail(null)
+    setDetailPlan(null)
   }, [])
+
+  const toggleDetailBookmark = useCallback(() => {
+    if (!detail) {
+      return
+    }
+    const added = toggleFavorite(detail)
+    setDetail({
+      ...detail,
+      isBookmarked: added,
+    })
+    void Taro.showToast({
+      title: added ? '已加入收藏' : '已取消收藏',
+      icon: 'none',
+    })
+  }, [detail, toggleFavorite])
+
+  const handleLibraryToggleBookmark = useCallback(
+    (game: GameListItemView) => {
+      const added = toggleFavorite(game)
+      void Taro.showToast({
+        title: added ? '已加入收藏' : '已取消收藏',
+        icon: 'none',
+      })
+    },
+    [toggleFavorite],
+  )
+
+  const handleFavoriteSnapshotToggle = useCallback(
+    (item: EducationGameFavoriteSnapshot) => {
+      const added = toggleFavoriteBySnapshot({
+        gameId: item.gameId,
+        title: item.title,
+        moduleLabel: item.moduleLabel,
+        coverImage: item.coverImage,
+      })
+      void Taro.showToast({
+        title: added ? '已加入收藏' : '已取消收藏',
+        icon: 'none',
+      })
+    },
+    [toggleFavoriteBySnapshot],
+  )
 
   useEffect(() => {
     const pending = pendingGameIntentRef.current
@@ -574,7 +652,7 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
         void Taro.showToast({ title: '打开游戏失败', icon: 'none' })
       }
     })()
-  }, [activeTab, babyId, isGuest, openDetail])
+  }, [activeTab, babyId, isGuest, openDetail, weeklyPlan])
 
   const requireLogin = useCallback(() => {
     void Taro.showModal({
@@ -677,7 +755,9 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     isGuest,
     weeklyPlan,
     libraryGames: decoratedLibraryGames,
+    gameFavorites,
     libraryPreviewNotice,
+    handleFavoriteSnapshotToggle,
     myPlanItems,
     myPlanDueEmpty,
     myPlanSelectedDate,
@@ -687,12 +767,15 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     keyword,
     loading,
     detail,
+    detailPlan,
     feedbackPlan,
     setKeyword,
     setSelectedAgeKey,
     setSelectedModule,
     openDetail,
     closeDetail,
+    toggleDetailBookmark,
+    handleLibraryToggleBookmark,
     requireLogin,
     joinPlan,
     leavePlan,

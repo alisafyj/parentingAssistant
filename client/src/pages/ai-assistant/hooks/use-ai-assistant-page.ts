@@ -19,7 +19,10 @@ import { useAppContext } from '../../../context/AppContext'
 import type { AiPresetCategoryKey } from '../types'
 import { checkEmergencyKeyword } from '../utils/emergency-keyword'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
-import { consumeAiPendingPrompt } from '../../../utils/tab-navigation-intent'
+import {
+  consumeAiPendingPrompt,
+  consumeAiPendingSession,
+} from '../../../utils/tab-navigation-intent'
 import { useVoiceInput } from './use-voice-input'
 
 export interface UseAiAssistantPageResult {
@@ -89,6 +92,9 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
   const typingCompleteResolverRef = useRef<(() => void) | null>(null)
   const generatingRef = useRef(false)
   const sendQuestionRef = useRef<(question?: string) => Promise<void>>(async () => {})
+  const loadSessionByIdRef = useRef<(sessionId: string) => Promise<void>>(
+    async () => {},
+  )
 
   const inputPlaceholder = useMemo(
     () =>
@@ -138,22 +144,6 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     })
   }, [])
 
-  const loadSessionFromRoute = useCallback(async () => {
-    const params = Taro.getCurrentInstance().router?.params
-    const routeSessionId = params?.sessionId
-    if (!routeSessionId || isGuest) {
-      return
-    }
-    const detail = await getAiSession(routeSessionId)
-    setSessionId(detail.id)
-    setMessages(detail.messages)
-    setPresetCollapsed(detail.messages.length > 0)
-  }, [isGuest])
-
-  useEffect(() => {
-    void loadSessionFromRoute()
-  }, [loadSessionFromRoute])
-
   const stopTypewriter = useCallback(() => {
     if (typingTimerRef.current) {
       clearInterval(typingTimerRef.current)
@@ -173,6 +163,33 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     setStreamingText('')
     resolveTypingComplete()
   }, [resolveTypingComplete, stopTypewriter])
+
+  const loadSessionById = useCallback(
+    async (targetSessionId: string) => {
+      const detail = await getAiSession(targetSessionId)
+      setSessionId(detail.id)
+      setMessages(detail.messages)
+      setPresetCollapsed(detail.messages.length > 0)
+      setEmergency(null)
+      resetTypewriter()
+    },
+    [resetTypewriter],
+  )
+
+  loadSessionByIdRef.current = loadSessionById
+
+  const loadSessionFromRoute = useCallback(async () => {
+    const params = Taro.getCurrentInstance().router?.params
+    const routeSessionId = params?.sessionId
+    if (!routeSessionId || isGuest) {
+      return
+    }
+    await loadSessionById(routeSessionId)
+  }, [isGuest, loadSessionById])
+
+  useEffect(() => {
+    void loadSessionFromRoute()
+  }, [loadSessionFromRoute])
 
   const startTypewriter = useCallback(() => {
     if (typingTimerRef.current) {
@@ -391,6 +408,11 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
     if (!isGuest) {
       void refreshCurrentBabyWeekAge()
       void loadPresetQuestions()
+    }
+    const pendingSessionId = consumeAiPendingSession()
+    if (pendingSessionId && !isGuest) {
+      void loadSessionByIdRef.current(pendingSessionId)
+      return
     }
     const pending = consumeAiPendingPrompt()
     if (!pending?.prompt || isGuest || generatingRef.current) {

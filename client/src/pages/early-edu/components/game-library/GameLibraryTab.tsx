@@ -4,10 +4,13 @@
 import { Input, ScrollView, Text, View } from '@tarojs/components'
 import type { GameListItemView, GameModule } from '../../../../api/education'
 import { ContentCoverImage } from '../../../../components/business/ContentCoverImage'
+import type { EducationGameFavoriteSnapshot } from '../../../../utils/education-game-favorites'
 import { AGE_RANGE_OPTIONS, MODULE_EMOJI, MODULE_FILTER_OPTIONS } from '../../constants'
+import { GameFavoritesSection } from './GameFavoritesSection'
 import styles from '../../index.module.scss'
 
 export interface GameLibraryTabProps {
+  favorites?: EducationGameFavoriteSnapshot[]
   games: GameListItemView[]
   selectedAgeKey: string
   selectedModule?: GameModule
@@ -18,9 +21,12 @@ export interface GameLibraryTabProps {
   onModuleChange: (module?: GameModule) => void
   onKeywordChange: (value: string) => void
   onOpenGame: (gameId: string) => void
+  onToggleBookmark?: (game: GameListItemView) => void
+  onToggleFavoriteSnapshot?: (item: EducationGameFavoriteSnapshot) => void
 }
 
 export function GameLibraryTab({
+  favorites = [],
   games,
   selectedAgeKey,
   selectedModule,
@@ -31,9 +37,18 @@ export function GameLibraryTab({
   onModuleChange,
   onKeywordChange,
   onOpenGame,
+  onToggleBookmark,
+  onToggleFavoriteSnapshot,
 }: GameLibraryTabProps) {
   return (
     <View>
+      {!previewMode && favorites.length > 0 ? (
+        <GameFavoritesSection
+          favorites={favorites}
+          onOpen={onOpenGame}
+          onToggle={(item) => onToggleFavoriteSnapshot?.(item)}
+        />
+      ) : null}
       {previewMode && previewNotice ? (
         <View className={styles.previewBanner}>
           <Text className={styles.previewBannerText}>{previewNotice}</Text>
@@ -116,8 +131,16 @@ export function GameLibraryTab({
                 <Text>{MODULE_EMOJI[game.module]} {game.moduleLabel}</Text>
               </View>
               {!previewMode ? (
-                <Text className={styles.bookmark}>
-                  {game.isBookmarked ? '🔖' : '♡'}
+                <Text
+                  className={`${styles.bookmark} ${
+                    game.isBookmarked ? styles.bookmarkActive : ''
+                  }`}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    onToggleBookmark?.(game)
+                  }}
+                >
+                  {game.isBookmarked ? '★' : '☆'}
                 </Text>
               ) : (
                 <Text className={styles.previewTag}>预习</Text>

@@ -3,9 +3,11 @@ import {
   buildDueAgeLabel,
   computeDueDateStatus,
 } from '../../common/utils/due-date.util';
+import { computeWeekAge } from '../../common/utils/week-age.util';
 import { Baby } from '../baby/entities/baby.entity';
 import { resolveBabyProfileMode } from '../baby/baby-profile.util';
 import { BabyProfileMode } from '../baby/enums/baby-profile-mode.enum';
+import { buildAgeLabel } from '../growth/utils/growth-date.util';
 import { AiMessageRole } from './enums/ai-message-role.enum';
 import { AiMessage } from './entities/ai-message.entity';
 import { DeepSeekChatMessage } from './interfaces/deepseek-message.interface';
@@ -39,6 +41,7 @@ export class AiPromptService {
       '所有涉及用药、疾病处理的建议，必须以“AAP 建议”或“循证医学认为”等归因式表述开头。',
       '风险/危险信号/何时咨询医生分段必须将 level 设为 warning，并提醒及时就医或咨询医生，但不要替用户做诊断。',
       'followUps 给出 1-2 个简短追问按钮文本。',
+      '涉及宝宝当前周龄、月龄或「结合周龄」类问题时，必须使用下方「宝宝信息」中服务端给出的周龄数据原样表述，禁止自行换算、猜测月龄，禁止用预产期与出生日期的间隔推算年龄。',
       AiPromptService.buildBabyContextLine(baby),
       contextExpired
         ? '本次会话上下文已超过 24 小时，回答时不要依赖旧消息。'
@@ -70,16 +73,54 @@ export class AiPromptService {
     if (mode === BabyProfileMode.DUE && baby.expectedDate) {
       const status = computeDueDateStatus(baby.expectedDate);
       return [
-        `用户处于预产期模式（未出生）。`,
-        `宝宝小名 ${baby.name}；预产期 ${baby.expectedDate}；${buildDueAgeLabel(status)}；`,
+        `【宝宝信息·服务端】用户处于预产期模式（未出生）。`,
+        `小名 ${baby.name}；预产期 ${baby.expectedDate}；${buildDueAgeLabel(status)}；`,
         status.pregnancyWeek
-          ? `推算孕周约第 ${status.pregnancyWeek} 周。`
+          ? `当前孕周：第 ${status.pregnancyWeek} 周（须原样采用，禁止自行推算）。`
           : '当前推算孕周超出常规展示范围。',
         `回答须以孕期科普为主，不涉及出生后周龄喂养细则；若问出生后事项，可说明出生后再记录。`,
       ].join('');
     }
 
-    return `宝宝信息：小名 ${baby.name}；出生日期 ${baby.birthDate ?? '未填写'}；${baby.expectedDate ? `历史预产期 ${baby.expectedDate}；` : ''}`;
+    if (!baby.birthDate) {
+      return [
+        `【宝宝信息·服务端】小名 ${baby.name}；出生日期未填写。`,
+        baby.expectedDate
+          ? `预产期 ${baby.expectedDate}（档案尚未切换为已出生，勿编造出生后周龄）。`
+          : '无法计算周龄，回答时勿编造具体周龄或月龄。',
+      ].join('');
+    }
+
+    return AiPromptService.buildBornBabyContextLine(baby);
+  }
+
+  /**
+   * 已出生宝宝：注入服务端计算的周龄，避免模型自行换算出错。
+   */
+  private static buildBornBabyContextLine(baby: Baby): string {
+    const weekAge = computeWeekAge(baby.birthDate!);
+    const ageLabel = buildAgeLabel(baby.birthDate!, weekAge.daysSinceBirth);
+
+    if (weekAge.daysSinceBirth < 0) {
+      return [
+        `【宝宝信息·服务端】小名 ${baby.name}；出生日期 ${baby.birthDate}（为未来日期，尚未出生）。`,
+        `禁止按已出生周龄或月龄作答；若用户问出生后照护，可说明出生后再结合周龄咨询。`,
+      ].join('');
+    }
+
+    const lines = [
+      `【宝宝信息·服务端】以下周龄由服务器按出生日与当前日期计算，回答时必须原样采用：`,
+      `小名 ${baby.name}；出生日期 ${baby.birthDate}；`,
+      `当前周龄：第 ${weekAge.weekNumber} 周第 ${weekAge.dayInWeek} 天（出生后第 ${weekAge.daysSinceBirth} 天）；展示用月龄：${ageLabel}。`,
+    ];
+
+    if (baby.expectedDate) {
+      lines.push(
+        `历史预产期 ${baby.expectedDate}（仅档案背景，不得用于推算当前月龄、周龄或「X 个月大」）。`,
+      );
+    }
+
+    return lines.join('');
   }
 }
 

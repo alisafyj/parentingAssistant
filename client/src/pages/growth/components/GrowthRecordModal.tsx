@@ -219,9 +219,13 @@ export function GrowthRecordModal({
     <View className={styles.modalMask} catchMove>
       <View className={styles.modalPanel}>
         <View className={styles.modalHeader}>
-          <Text>×</Text>
+          <Text className={styles.modalCloseBtn} onClick={onClose}>
+            ×
+          </Text>
           <Text className={styles.modalHeaderTitle}>{meta.title}</Text>
-          <Text onClick={onClose}>完成</Text>
+          <Text className={styles.modalDoneBtn} onClick={onClose}>
+            完成
+          </Text>
         </View>
 
         <View className={styles.modalHero} style={{ background: `${meta.accent}14` }}>
@@ -469,7 +473,7 @@ export function GrowthRecordModal({
                     }`}
                     onClick={() => onSleepFormChange({ quality })}
                   >
-                    <Text>
+                    <Text className={styles.qualityChipText}>
                       {quality === 'good' ? '😴 安稳' : quality === 'average' ? '😐 一般' : '😣 易醒'}
                     </Text>
                   </View>
