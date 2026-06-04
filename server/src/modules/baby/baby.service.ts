@@ -304,6 +304,15 @@ export class BabyService {
       baby.avatarUrl = BabyService.normalizeNullableString(dto.avatarUrl);
     }
 
+    if (
+      previousMode === BabyProfileMode.DUE &&
+      dto.birthDate !== undefined &&
+      baby.birthDate &&
+      dto.expectedDate === undefined
+    ) {
+      baby.expectedDate = null;
+    }
+
     await this.assertProfileModeTransition(baby, previousMode);
     BabyService.validateProfileDates(baby.birthDate, baby.expectedDate, {
       allowPastDueDate: true,
@@ -519,6 +528,10 @@ export class BabyService {
   ): void {
     if (!birthDate && !expectedDate) {
       throw new BusinessException(400, '请填写出生日期或预产期');
+    }
+
+    if (birthDate && expectedDate) {
+      throw new BusinessException(400, '出生日期和预产期不能同时填写');
     }
 
     if (!birthDate && expectedDate && !options?.allowPastDueDate) {

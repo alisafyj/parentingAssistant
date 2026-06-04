@@ -43,15 +43,19 @@ export default function PrenatalUltrasoundDetailPage() {
   const babyId = router.params.babyId ?? ''
   const recordId = router.params.recordId ?? ''
   const [record, setRecord] = useState<PrenatalUltrasoundRecord | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     if (!babyId || !recordId) {
+      setLoadError('缺少 B 超记录参数，请返回后重试')
       return
     }
     try {
+      setLoadError(null)
       const data = await getPrenatalUltrasoundRecord(babyId, recordId)
       setRecord(data)
     } catch (error) {
+      setLoadError(error instanceof Error ? error.message : '加载失败')
       void Taro.showToast({
         title: error instanceof Error ? error.message : '加载失败',
         icon: 'none',
@@ -89,6 +93,19 @@ export default function PrenatalUltrasoundDetailPage() {
         }
       },
     })
+  }
+
+  if (loadError) {
+    return (
+      <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
+        <View className={styles.loadingWrap}>
+          <Text>{loadError}</Text>
+          <Text className={styles.backText} onClick={() => void Taro.navigateBack()}>
+            ‹ 返回
+          </Text>
+        </View>
+      </View>
+    )
   }
 
   if (!record) {

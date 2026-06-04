@@ -7,6 +7,7 @@ import { GameModule } from '../enums/game-module.enum';
 import { GameStatus } from '../enums/game-status.enum';
 
 export interface GameSeedRow {
+  code: string;
   module: GameModule;
   title: string;
   description: string;
@@ -29,6 +30,7 @@ export const GAME_SEED_STATUS = GameStatus.PUBLISHED;
 
 export const GAME_SEED_ROWS: GameSeedRow[] = [
   {
+    code: 'p0-gross-tummy-tracking',
     module: GameModule.GROSS_MOTOR,
     title: '趴卧追视',
     description: '让宝宝趴卧，用玩具引导视线左右移动。',
@@ -50,6 +52,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['大运动'],
   },
   {
+    code: 'p0-fine-rattle-grasp',
     module: GameModule.FINE_MOTOR,
     title: '抓握小铃铛',
     description: '提供轻质摇铃，鼓励宝宝抓握摇晃。',
@@ -67,6 +70,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['精细运动'],
   },
   {
+    code: 'p0-cognitive-contrast-card-tracking',
     module: GameModule.COGNITIVE,
     title: '黑白卡追视',
     description: '使用高对比度卡片，缓慢移动刺激视觉。',
@@ -80,6 +84,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['感官认知'],
   },
   {
+    code: 'p0-language-sound-imitation',
     module: GameModule.LANGUAGE,
     title: '声音模仿',
     description: '对着宝宝缓慢发出元音，等待宝宝回应。',
@@ -92,6 +97,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['语言启蒙'],
   },
   {
+    code: 'p0-social-peekaboo',
     module: GameModule.SOCIAL_EMOTIONAL,
     title: '躲猫猫',
     description: '用手帕遮脸再打开，配合夸张表情。',
@@ -104,6 +110,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['社交'],
   },
   {
+    code: 'p0-gross-side-roll-prep',
     module: GameModule.GROSS_MOTOR,
     title: '侧卧翻身预备',
     description: '辅助宝宝侧卧，轻推臀部完成翻身体验。',
@@ -116,6 +123,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['大运动'],
   },
   {
+    code: 'p0-fine-pincer-soft-food',
     module: GameModule.FINE_MOTOR,
     title: '指捏辅食块',
     description: '提供合适大小的软食块，鼓励捏取。',
@@ -128,6 +136,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['精细运动'],
   },
   {
+    code: 'p0-cognitive-mirror-me',
     module: GameModule.COGNITIVE,
     title: '镜子里的我',
     description: '抱着宝宝看安全镜，指认五官。',
@@ -140,6 +149,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['感官认知'],
   },
   {
+    code: 'p0-language-rhyme-rhythm',
     module: GameModule.LANGUAGE,
     title: '儿歌节奏拍',
     description: '边唱儿歌边轻拍宝宝手心或脚丫。',
@@ -152,6 +162,7 @@ export const GAME_SEED_ROWS: GameSeedRow[] = [
     abilityTags: ['语言启蒙'],
   },
   {
+    code: 'p0-social-expression-guess',
     module: GameModule.SOCIAL_EMOTIONAL,
     title: '表情猜猜猜',
     description: '做出开心、惊讶表情，让宝宝模仿观察。',

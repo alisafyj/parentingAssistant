@@ -22,13 +22,13 @@ export function toYmd(date: Date): string {
 
 /** 以周一为一周起点，生成 7 天日历数据。 */
 export function buildWeekCalendarDays(selectedYmd: string): WeekCalendarDay[] {
-  const today = new Date()
-  const weekday = today.getDay()
+  const baseDate = new Date(`${selectedYmd}T00:00:00`)
+  const weekday = baseDate.getDay()
   const diff = weekday === 0 ? -6 : 1 - weekday
   const monday = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate() + diff,
+    baseDate.getFullYear(),
+    baseDate.getMonth(),
+    baseDate.getDate() + diff,
   )
 
   return Array.from({ length: 7 }, (_, index) => {

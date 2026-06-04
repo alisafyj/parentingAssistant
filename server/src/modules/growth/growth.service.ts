@@ -364,6 +364,7 @@ export class GrowthService {
           existed?.headCircumCm,
         ),
         note: dto.note?.trim() || existed?.note || null,
+        createdAt: existed?.createdAt,
       }),
     );
 

@@ -29,7 +29,6 @@ export function ChatInputBar({
   voicePhase,
   onChange,
   onSubmit,
-  onRequireLogin,
   onVoiceTouchStart,
   onVoiceTouchMove,
   onVoiceTouchEnd,
@@ -40,12 +39,12 @@ export function ChatInputBar({
 
   return (
     <View className={styles.inputWrap}>
-      <View className={styles.inputBox} onClick={isGuest ? onRequireLogin : undefined}>
+      <View className={styles.inputBox}>
         <Input
           className={styles.input}
           value={value}
-          disabled={isGuest || disabled || voiceBusy}
-          placeholder={isGuest ? '登录后提问，AI 为您解答' : placeholder}
+          disabled={disabled || voiceBusy}
+          placeholder={isGuest ? '紧急情况可直接输入，普通问题登录后提问' : placeholder}
           onInput={(event) => onChange(event.detail.value)}
           onConfirm={onSubmit}
         />
@@ -64,9 +63,12 @@ export function ChatInputBar({
         </View>
         <View
           className={`${styles.sendButton} ${
-            value.trim() && !disabled && !isGuest && !voiceBusy ? styles.sendButtonActive : ''
+            value.trim() && !disabled && !voiceBusy ? styles.sendButtonActive : ''
           }`}
-          onClick={onSubmit}
+          onClick={(event) => {
+            event.stopPropagation()
+            onSubmit()
+          }}
         >
           <Text>发送</Text>
         </View>

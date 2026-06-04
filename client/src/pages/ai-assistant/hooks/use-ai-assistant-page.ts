@@ -284,12 +284,24 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
 
   const sendQuestion = useCallback(
     async (question?: string, careTopicCode?: string) => {
-      if (isGuest) {
-        requireLogin()
-        return
-      }
       const content = (question ?? inputValue).trim()
       if (!content || generating) {
+        return
+      }
+
+      const localEmergency = checkEmergencyKeyword(content)
+      if (localEmergency) {
+        setInputValue('')
+        setEmergency(localEmergency)
+        if (!isGuest) {
+          setPresetCollapsed(true)
+          setMessages((prev) => [...prev, createLocalUserMessage(content)])
+        }
+        return
+      }
+
+      if (isGuest) {
+        requireLogin()
         return
       }
 
@@ -297,12 +309,6 @@ export function useAiAssistantPage(): UseAiAssistantPageResult {
       setInputValue('')
       setPresetCollapsed(true)
       setMessages((prev) => [...prev, localMessage])
-
-      const localEmergency = checkEmergencyKeyword(content)
-      if (localEmergency) {
-        setEmergency(localEmergency)
-        return
-      }
 
       setGenerating(true)
       resetTypewriter()

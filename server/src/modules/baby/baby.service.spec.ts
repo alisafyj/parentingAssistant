@@ -6,7 +6,15 @@ import { Gender } from './enums/gender.enum';
 
 describe('BabyService', () => {
   function createService() {
-    const redis = { get: jest.fn(), setex: jest.fn(), del: jest.fn() };
+    const redis = {
+      get: jest.fn(),
+      setex: jest.fn(),
+      del: jest.fn(),
+      raw: jest.fn(() => ({
+        keys: jest.fn().mockResolvedValue([]),
+        del: jest.fn().mockResolvedValue(0),
+      })),
+    };
     const babyRepo = {
       findOne: jest.fn(),
       save: jest.fn(async (value) => value),
@@ -16,14 +24,18 @@ describe('BabyService', () => {
       exist: jest.fn(),
       find: jest.fn(),
     };
+    const healthScheduleService = {
+      ensureScheduleForBaby: jest.fn(),
+    };
     const service = new BabyService(
       {} as never,
       redis as never,
       babyRepo as never,
       memberRepo as never,
+      healthScheduleService as never,
     );
 
-    return { service, redis, babyRepo, memberRepo };
+    return { service, redis, babyRepo, memberRepo, healthScheduleService };
   }
 
   it('Owner 可以编辑宝宝档案并清理缓存', async () => {
@@ -110,6 +122,56 @@ describe('BabyService', () => {
     expect(result.weekNumber).toBeGreaterThanOrEqual(1);
     expect(result.pregnancyWeek).toBe(result.weekNumber);
     expect(result.dueAgeLabel).toBeTruthy();
+  });
+
+  it('due → born 只传 birthDate 时自动清空 expectedDate', async () => {
+    const { service, babyRepo, memberRepo, healthScheduleService } = createService();
+    babyRepo.findOne.mockResolvedValue({
+      id: 'due-baby',
+      name: '待产宝宝',
+      createdBy: 'user-id',
+      gender: Gender.UNDISCLOSED,
+      birthDate: null,
+      expectedDate: '2026-08-01',
+    });
+    memberRepo.findOne.mockResolvedValue({ role: BabyMemberRole.OWNER });
+
+    const result = await service.updateProfile('user-id', 'due-baby', {
+      birthDate: '2026-06-01',
+    });
+
+    expect(result.profileMode).toBe(BabyProfileMode.BORN);
+    expect(result.birthDate).toBe('2026-06-01');
+    expect(result.expectedDate).toBeNull();
+    expect(babyRepo.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        birthDate: '2026-06-01',
+        expectedDate: null,
+      }),
+    );
+    expect(healthScheduleService.ensureScheduleForBaby).toHaveBeenCalledWith(
+      'due-baby',
+      '2026-06-01',
+    );
+  });
+
+  it('编辑档案时不允许出生日期和预产期同时存在', async () => {
+    const { service, babyRepo, memberRepo } = createService();
+    babyRepo.findOne.mockResolvedValue({
+      id: 'baby-id',
+      name: '小汤圆',
+      createdBy: 'user-id',
+      gender: Gender.UNDISCLOSED,
+      birthDate: '2026-03-01',
+      expectedDate: null,
+    });
+    memberRepo.findOne.mockResolvedValue({ role: BabyMemberRole.OWNER });
+
+    await expect(
+      service.updateProfile('user-id', 'baby-id', {
+        expectedDate: '2026-08-01',
+      }),
+    ).rejects.toThrow(BusinessException);
   });
 
   it('非 Owner 不能编辑宝宝档案', async () => {

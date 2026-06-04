@@ -40,7 +40,11 @@ describe('AiService', () => {
         assertUserCanAccessBaby: jest.fn().mockResolvedValue({
           id: 'baby-id',
           name: '小周',
+          birthDate: '2026-03-01',
         }),
+      } as never,
+      {
+        getAiContext: jest.fn(),
       } as never,
       new AiSafetyService({
         get: (_key: string, defaultValue: string) => defaultValue,
@@ -106,7 +110,11 @@ describe('AiService', () => {
         assertUserCanAccessBaby: jest.fn().mockResolvedValue({
           id: 'baby-id',
           name: '小周',
+          birthDate: '2026-03-01',
         }),
+      } as never,
+      {
+        getAiContext: jest.fn(),
       } as never,
       new AiSafetyService({
         get: (_key: string, defaultValue: string) => defaultValue,

@@ -5,7 +5,7 @@
  */
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { IsNull, Repository } from 'typeorm';
 import { GAME_SEED_ROWS, GAME_SEED_STATUS } from './data/games.seed';
 import { Game } from './entities/game.entity';
 
@@ -21,6 +21,7 @@ export class EducationGamesSeedService implements OnModuleInit {
   async onModuleInit(): Promise<void> {
     const count = await this.gameRepo.count();
     if (count > 0) {
+      await this.backfillSeedCodes();
       return;
     }
 
@@ -32,5 +33,31 @@ export class EducationGamesSeedService implements OnModuleInit {
     );
     await this.gameRepo.save(rows);
     this.logger.log(`已写入 ${rows.length} 条早教游戏种子数据`);
+  }
+
+  /**
+   * 回填早期 P0 种子数据的稳定 code。
+   *
+   * 背景：游戏库列表会过滤 `code IS NOT NULL`，旧种子没有 code 时会导致
+   * 游客游戏库为空。这里仅按「标题 + 模块 + code 为空」回填，不覆盖运营内容。
+   */
+  private async backfillSeedCodes(): Promise<void> {
+    let updatedCount = 0;
+
+    for (const row of GAME_SEED_ROWS) {
+      const result = await this.gameRepo.update(
+        {
+          title: row.title,
+          module: row.module,
+          code: IsNull(),
+        },
+        { code: row.code },
+      );
+      updatedCount += result.affected ?? 0;
+    }
+
+    if (updatedCount > 0) {
+      this.logger.log(`已回填 ${updatedCount} 条早教游戏种子 code`);
+    }
   }
 }
