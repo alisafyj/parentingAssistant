@@ -144,8 +144,14 @@ export interface GameListParams {
   pageSize?: number
 }
 
-export function getWeeklyPlan(babyId?: string): Promise<WeeklyPlanView> {
-  return get<WeeklyPlanView>('/education/weekly-plan', { babyId })
+export function getWeeklyPlan(
+  babyId?: string,
+  pregnancyWeek?: number,
+): Promise<WeeklyPlanView> {
+  return get<WeeklyPlanView>('/education/weekly-plan', {
+    babyId,
+    pregnancyWeek,
+  })
 }
 
 export function listEducationGames(

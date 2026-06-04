@@ -15,7 +15,6 @@ export const CUSTOM_TAB_BAR_INDEX = {
 } as const
 
 /** 自定义 TabBar 占位高度，需与 custom-tab-bar/index.wxss 保持一致 */
-/** 与 custom-tab-bar：bottom 8rpx + height 96rpx + 内边距，略加缓冲避免遮挡 */
 export const CUSTOM_TAB_BAR_OFFSET =
   'calc(120rpx + env(safe-area-inset-bottom))'
 
@@ -27,43 +26,46 @@ type PageWithTabBar = {
   getTabBar?: () => TabBarLike
 }
 
-interface TabBarWithLabels extends TabBarLike {
-  applyProfileLabels?: () => void
+interface TabBarWithMethods extends TabBarLike {
+  refreshTabBarList?: () => void
+  updateSelected?: (index: number) => void
 }
 
-/** 按当前宝宝档案刷新底部「早教 / 陪伴」文案 */
+/** 快速连点时丢弃过期 useDidShow，只保留最后一次 show */
+let tabPageShowSeq = 0
+
+function getTabBarFromTopPage(): TabBarWithMethods | undefined {
+  const pages = Taro.getCurrentPages()
+  const page = pages[pages.length - 1] as PageWithTabBar | undefined
+  return page?.getTabBar?.() as TabBarWithMethods | undefined
+}
+
+/** 按当前宝宝档案刷新底部「早教 / 陪伴」文案（不改动选中态） */
 export function syncCustomTabBarLabels(): void {
-  const apply = () => {
-    const pages = Taro.getCurrentPages()
-    pages.forEach((page) => {
-      const tabBar = (page as PageWithTabBar).getTabBar?.() as
-        | TabBarWithLabels
-        | undefined
-      tabBar?.applyProfileLabels?.()
-    })
-  }
-  apply()
-  setTimeout(apply, 0)
+  getTabBarFromTopPage()?.refreshTabBarList?.()
 }
 
-export function syncCustomTabBarSelected(selectedIndex: number): void {
-  const sync = () => {
-    const pages = Taro.getCurrentPages()
-    const page = pages[pages.length - 1] as PageWithTabBar | undefined
-    const tabBar = page?.getTabBar?.() as TabBarWithLabels | undefined
-    if (tabBar) {
-      tabBar.setData({ selected: selectedIndex })
-      tabBar.applyProfileLabels?.()
-    }
+/**
+ * 将 TabBar 高亮设为指定索引（立即执行，不依赖路由反查）。
+ * @param showSeq 与 useDidShow 绑定，用于忽略过期的同步
+ */
+export function syncCustomTabBarSelected(
+  selectedIndex: number,
+  showSeq?: number,
+): void {
+  if (showSeq != null && showSeq !== tabPageShowSeq) {
+    return
   }
-
-  sync()
-  // 部分机型上 TabBar 实例在 useDidShow 首帧尚未就绪，延迟再同步一次
-  setTimeout(sync, 0)
+  getTabBarFromTopPage()?.updateSelected?.(selectedIndex)
 }
 
 export function useCustomTabBarSelected(selectedIndex: number): void {
   useDidShow(() => {
-    syncCustomTabBarSelected(selectedIndex)
+    const seq = ++tabPageShowSeq
+    syncCustomTabBarSelected(selectedIndex, seq)
+    // TabBar 实例偶发晚于 useDidShow 就绪，补一次同序号的同步
+    setTimeout(() => {
+      syncCustomTabBarSelected(selectedIndex, seq)
+    }, 0)
   })
 }

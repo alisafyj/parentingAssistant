@@ -30,18 +30,10 @@ import {
 import { FONT_SCALE_CLASS_MAP } from '../../utils/font-scale'
 import { navigateToDisclaimer } from '../../utils/legal-page-nav'
 import { setEarlyEduTabIntent } from '../../utils/tab-navigation-intent'
+import { getWeappTopSafePaddingTop } from '../../utils/weapp-nav-layout'
 import styles from './index.module.scss'
 
 const DEFAULT_AVATAR = '/assets/mine/profile_gender_female.png'
-
-function getHeaderPaddingTop(): string {
-  try {
-    const height = Taro.getSystemInfoSync().statusBarHeight ?? 0
-    return `${height + 24}px`
-  } catch {
-    return '92rpx'
-  }
-}
 
 function formatBabyAge(baby?: BabyListItem | null): string {
   if (!baby) {
@@ -98,7 +90,7 @@ export default function MinePage() {
     setCurrentBaby,
   } = useAppContext()
   useCustomTabBarSelected(CUSTOM_TAB_BAR_INDEX.mine)
-  const headerPaddingTop = useMemo(getHeaderPaddingTop, [])
+  const pagePaddingTop = useMemo(getWeappTopSafePaddingTop, [])
   const [babies, setBabies] = useState<BabyListItem[]>([])
   const [latestReport, setLatestReport] = useState<ReportSummaryView | null>(null)
   const [scheduleSummary, setScheduleSummary] =
@@ -313,49 +305,58 @@ export default function MinePage() {
   if (isGuest) {
     return (
       <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
-        <View className={styles.headerWrap} style={{ paddingTop: headerPaddingTop }}>
-          <Text className={styles.title}>我的</Text>
-        </View>
-        <View className={styles.guestPanel}>
-          <Text className={styles.guestTitle}>登录后管理宝宝档案</Text>
-          <Text className={styles.guestText}>同步周龄、导出成长数据，也能安全保留 AI 问答历史。</Text>
+        <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
           <View
-            className={styles.loginButton}
-            onClick={() => void Taro.reLaunch({ url: '/pages/welcome/index' })}
+            className={styles.pageTopGradient}
+            style={{ paddingTop: pagePaddingTop }}
           >
-            <Text>微信一键登录</Text>
+            <View className={styles.scrollInnerInGradient}>
+            <View className={styles.guestPanel}>
+              <Text className={styles.guestTitle}>登录后管理宝宝档案</Text>
+              <Text className={styles.guestText}>
+                同步周龄、导出成长数据，也能安全保留 AI 问答历史。
+              </Text>
+              <View
+                className={styles.loginButton}
+                onClick={() => void Taro.reLaunch({ url: '/pages/welcome/index' })}
+              >
+                <Text>微信一键登录</Text>
+              </View>
+            </View>
+            </View>
           </View>
-        </View>
-        <View className={styles.card}>
-          <MenuRow
-            icon='/assets/mine/profile_help_blue_q.png'
-            title='帮助与反馈'
-            onClick={openHelp}
-          />
-          <MenuRow
-            icon='/assets/mine/profile_info_i_icon.png'
-            title='用户协议'
-            onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })}
-          />
-          <MenuRow
-            icon='/assets/mine/profile_disclaimer_icon_final.png'
-            title='免责声明'
-            onClick={navigateToDisclaimer}
-          />
-        </View>
+          <View className={styles.scrollInner}>
+            <View className={styles.card}>
+              <MenuRow
+                icon='/assets/mine/profile_help_blue_q.png'
+                title='帮助与反馈'
+                onClick={openHelp}
+              />
+              <MenuRow
+                icon='/assets/mine/profile_info_i_icon.png'
+                title='用户协议'
+                onClick={() => void Taro.navigateTo({ url: '/pages/legal/terms/index' })}
+              />
+              <MenuRow
+                icon='/assets/mine/profile_disclaimer_icon_final.png'
+                title='免责声明'
+                onClick={navigateToDisclaimer}
+              />
+            </View>
+          </View>
+        </ScrollView>
       </View>
     )
   }
 
   return (
     <View className={`${styles.page} ${FONT_SCALE_CLASS_MAP[fontScale]}`}>
-      <View className={styles.headerWrap} style={{ paddingTop: headerPaddingTop }}>
-        <Text className={styles.title}>我的</Text>
-      </View>
-
-      <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
-        <View className={styles.tabContent}>
-          <View className={styles.profileCard}>
+      <View
+        className={styles.pageTopGradient}
+        style={{ paddingTop: pagePaddingTop }}
+      >
+      <View className={styles.profileSection}>
+        <View className={styles.profileCard}>
             <View className={styles.avatarWrap} onClick={openBabyPicker}>
               <MediaImage className={styles.avatar} src={activeBaby?.avatarUrl || DEFAULT_AVATAR} mode='aspectFill' />
               <MediaImage className={styles.cameraIcon} src='/assets/mine/profile_camera_icon.png' mode='aspectFit' />
@@ -385,8 +386,12 @@ export default function MinePage() {
                 </View>
               </View>
             ) : null}
-          </View>
+        </View>
+      </View>
+      </View>
 
+      <ScrollView className={styles.contentScroll} scrollY enhanced showScrollbar={false}>
+        <View className={styles.scrollInner}>
           <View className={styles.reportCard}>
             <View className={styles.sectionTitleRow}>
               <Text className={styles.sectionIcon}>▥</Text>

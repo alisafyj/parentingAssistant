@@ -162,7 +162,7 @@ export default function PrenatalWeekDetailPage() {
         return
       }
       if (action.type === 'prenatal_edu') {
-        setEarlyEduTabIntent({ tab: 'weekly' })
+        setEarlyEduTabIntent({ tab: 'weekly', pregnancyWeek: week })
         void Taro.switchTab({ url: '/pages/early-edu/index' })
       }
     },

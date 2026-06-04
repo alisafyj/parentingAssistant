@@ -191,7 +191,10 @@ export class EducationService {
     const profileMode = resolveBabyProfileMode(baby);
     if (profileMode === BabyProfileMode.DUE) {
       const status = computeDueDateStatus(baby.expectedDate!);
-      const pregnancyWeek = status.pregnancyWeek ?? 20;
+      const pregnancyWeek = EducationService.resolveDuePregnancyWeek(
+        query.pregnancyWeek,
+        status.pregnancyWeek,
+      );
       const cacheKey = EducationService.dueWeeklyPlanCacheKey(
         baby.id,
         pregnancyWeek,
@@ -204,7 +207,7 @@ export class EducationService {
           await this.redis.del(cacheKey);
         }
       }
-      const view = this.buildDueWeeklyPlanView(baby);
+      const view = this.buildDueWeeklyPlanView(baby, pregnancyWeek);
       await this.redis.setex(cacheKey, 300, JSON.stringify(view));
       return view;
     }
@@ -560,9 +563,30 @@ export class EducationService {
     };
   }
 
-  private buildDueWeeklyPlanView(baby: Baby): WeeklyPlanView {
+  private static resolveDuePregnancyWeek(
+    requested: number | undefined,
+    computed: number | null | undefined,
+  ): number {
+    if (
+      typeof requested === 'number' &&
+      Number.isInteger(requested) &&
+      requested >= 1 &&
+      requested <= 40
+    ) {
+      return requested;
+    }
+    return computed ?? 20;
+  }
+
+  private buildDueWeeklyPlanView(
+    baby: Baby,
+    pregnancyWeekOverride?: number,
+  ): WeeklyPlanView {
     const status = computeDueDateStatus(baby.expectedDate!);
-    const pregnancyWeek = status.pregnancyWeek ?? 20;
+    const pregnancyWeek = EducationService.resolveDuePregnancyWeek(
+      pregnancyWeekOverride,
+      status.pregnancyWeek,
+    );
     const prenatalPlan = this.prenatalContent.getPrenatalEduPlan(pregnancyWeek);
     const today = new Date();
     const todayYmd = toYmd(today);

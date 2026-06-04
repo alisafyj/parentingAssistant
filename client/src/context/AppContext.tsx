@@ -25,6 +25,7 @@ import {
   syncCustomTabBarAccent,
   type AppAccent,
 } from '../utils/app-accent'
+import { syncCustomTabBarLabels } from '../utils/custom-tab-bar'
 import type { CurrentBabyState, UserInfo } from '../types/user'
 import {
   normalizeFontScale,
@@ -142,6 +143,7 @@ export function AppProvider({ children }: PropsWithChildren) {
     } else {
       Taro.removeStorageSync(STORAGE_CURRENT_BABY)
     }
+    syncCustomTabBarLabels()
   }, [])
 
   /** 登录态下校验本地 currentBaby，避免已删除宝宝 id 继续被各 Tab 使用 */

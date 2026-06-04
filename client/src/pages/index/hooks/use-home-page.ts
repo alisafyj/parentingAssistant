@@ -19,9 +19,9 @@ import {
   isDueProfileBaby,
 } from '../../../utils/baby-profile-mode'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
+import { pickValidPregnancyWeek } from '../../../utils/pregnancy-week-param'
 import { setEarlyEduTabIntent } from '../../../utils/tab-navigation-intent'
 import { resolveCurrentBaby } from '../../../utils/resolve-current-baby'
-import { pickValidPregnancyWeek } from '../../../utils/pregnancy-week-param'
 import {
   navigateFromDueTodayAction,
   navigateFromFaqAction,
@@ -304,7 +304,15 @@ export function useHomePage(): UseHomePageResult {
   }
 
   function navigatePrenatalEdu(): void {
-    setEarlyEduTabIntent({ tab: 'weekly' })
+    const pregnancyWeek =
+      dashboard && isDueHomeDashboard(dashboard)
+        ? pickValidPregnancyWeek(
+            selectedPregnancyWeek,
+            dashboard.baby.pregnancyWeek,
+            dashboard.prenatalEduSummary.pregnancyWeek,
+          )
+        : undefined
+    setEarlyEduTabIntent({ tab: 'weekly', pregnancyWeek })
     void Taro.switchTab({ url: '/pages/early-edu/index' })
   }
 

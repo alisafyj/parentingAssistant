@@ -1,7 +1,7 @@
 /**
  * 微信原生 custom-tab-bar。
  *
- * 使用 flex 布局保证点击区域稳定；Tab 页通过 getTabBar().setData 同步选中态。
+ * 点击时立即 updateSelected；pageLifetimes.show 不再用旧路由覆盖高亮。
  */
 const AI_ICON = '/assets/ai_assistant_guest_mode_illustration.png'
 
@@ -59,7 +59,6 @@ const TAB_BAR_TEMPLATE = [
   },
 ]
 
-/** 从本地档案解析早教 Tab 文案：有出生日期 → 早教，否则预产期 → 陪伴 */
 function resolveEarlyEduTabText() {
   try {
     const raw = wx.getStorageSync('xz_current_baby')
@@ -88,7 +87,7 @@ function buildTabBarList() {
   )
 }
 
-function getSelectedIndex(list) {
+function getSelectedIndexFromRoute(list) {
   const pages = getCurrentPages()
   const current = pages[pages.length - 1]
   const route = current && current.route
@@ -104,28 +103,51 @@ Component({
   },
   lifetimes: {
     attached() {
-      this.applyProfileLabels()
+      this.refreshTabBarList()
+      this.syncSelectedFromRoute()
     },
   },
   pageLifetimes: {
     show() {
-      this.applyProfileLabels()
+      this.refreshTabBarList()
+      // 用户点击切换后，优先用点击目标索引，避免路由尚未更新时把高亮打回旧 Tab
+      if (typeof this._pendingSelected === 'number') {
+        this.updateSelected(this._pendingSelected)
+        return
+      }
+      this.syncSelectedFromRoute()
     },
   },
   methods: {
-    applyProfileLabels() {
-      const list = buildTabBarList()
+    refreshTabBarList() {
       this.setData({
-        list,
-        selected: getSelectedIndex(list),
+        list: buildTabBarList(),
         accentColor: resolveAccentColor(),
       })
     },
-    syncSelected() {
+    syncSelectedFromRoute() {
       const list = this.data.list || buildTabBarList()
       this.setData({
-        selected: getSelectedIndex(list),
+        selected: getSelectedIndexFromRoute(list),
       })
+    },
+    updateSelected(index) {
+      const safeIndex = Number(index)
+      if (Number.isNaN(safeIndex) || safeIndex < 0) {
+        return
+      }
+      if (this.data.selected === safeIndex) {
+        return
+      }
+      this.setData({ selected: safeIndex })
+    },
+    applyProfileLabels() {
+      this.refreshTabBarList()
+      if (typeof this._pendingSelected === 'number') {
+        this.updateSelected(this._pendingSelected)
+      } else {
+        this.syncSelectedFromRoute()
+      }
     },
     switchTab(event) {
       const index = Number(event.currentTarget.dataset.index)
@@ -137,11 +159,23 @@ Component({
         return
       }
 
-      this.setData({ selected: index })
+      this._pendingSelected = index
+      this.updateSelected(index)
+
       wx.switchTab({
         url: item.pagePath,
+        success: () => {
+          this.updateSelected(index)
+        },
         fail: () => {
-          this.syncSelected()
+          this._pendingSelected = null
+          this.syncSelectedFromRoute()
+        },
+        complete: () => {
+          const self = this
+          setTimeout(() => {
+            self._pendingSelected = null
+          }, 300)
         },
       })
     },

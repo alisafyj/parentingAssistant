@@ -3,27 +3,23 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 8% 12%, rgba(255, 205, 218, 0.42), transparent 30%),
-    radial-gradient(circle at 92% 2%, rgba(255, 239, 244, 0.9), transparent 28%),
-    linear-gradient(180deg, #fff7f8 0%, #fffafa 44%, #ffffff 100%);
+  background: #fff;
   color: #262434;
 }
 
-.headerWrap {
+/* 状态栏 + 胶囊区 + 档案卡片：顶色与全页一致，底部过渡到 #fff */
+.pageTopGradient {
   flex-shrink: 0;
-  padding: 0 42rpx 18rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 205, 218, 0.42), transparent 30%),
+    radial-gradient(circle at 92% 2%, rgba(255, 239, 244, 0.9), transparent 28%),
+    linear-gradient(180deg, #fff7f8 0%, #fff 100%);
 }
 
-.title {
-  font-size: calc(40rpx * var(--app-font-scale, 1));
-  font-weight: 900;
-  color: #1f2130;
-  letter-spacing: 2rpx;
+.profileSection {
+  padding: 16rpx 28rpx 24rpx;
+  box-sizing: border-box;
 }
 
 .contentScroll {
@@ -32,8 +28,13 @@
   min-height: 0;
 }
 
-.tabContent {
-  padding: 0 28rpx calc(28rpx + var(--custom-tab-bar-offset));
+.scrollInner {
+  padding: 0 28rpx calc(36rpx + var(--custom-tab-bar-offset));
+  box-sizing: border-box;
+}
+
+.scrollInnerInGradient {
+  padding: 0 28rpx 20rpx;
   box-sizing: border-box;
 }
 
@@ -412,7 +413,7 @@
 }
 
 .guestPanel {
-  margin: 30rpx 28rpx 22rpx;
+  margin: 8rpx 0 22rpx;
   padding: 42rpx 34rpx;
   text-align: center;
 }

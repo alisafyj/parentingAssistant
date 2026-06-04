@@ -38,6 +38,8 @@ export interface EarlyEduGameSearchIntent {
 
 export interface EarlyEduTabIntent {
   tab: EarlyEduTabKey
+  /** 预产期模式：指定胎教孕周（1–40），与首页/孕周详情选中周对齐 */
+  pregnancyWeek?: number
   openGameId?: string
   openGameSearch?: EarlyEduGameSearchIntent
 }

@@ -25,12 +25,16 @@ import type { BabyProfileMode, CurrentBabyState } from '../../../types/user'
 import type { EarlyEduTabKey } from '../types'
 import { guessAgeRangeKey, resolveAgeRange } from '../utils/age-range'
 import { buildWeekCalendarDays, toYmd } from '../utils/week-calendar'
+import { isDueProfileBaby } from '../../../utils/baby-profile-mode'
 import { consumeBabyProfileChanged } from '../../../utils/baby-profile-changed'
+import { syncCustomTabBarLabels } from '../../../utils/custom-tab-bar'
 import { resolveEducationGameId } from '../../../utils/education-game-resolve'
+import { pickValidPregnancyWeek } from '../../../utils/pregnancy-week-param'
 import {
   consumeEarlyEduTabIntent,
   type EarlyEduGameSearchIntent,
 } from '../../../utils/tab-navigation-intent'
+import { getEarlyEduTabs } from '../constants'
 import {
   isDueEarlyEduProfile,
   resolveEarlyEduProfileMode,
@@ -95,6 +99,26 @@ function buildBabyStateFromWeeklyPlan(
       daysSinceBirth: data.baby.daysSinceBirth,
     }
   }
+  // 预产期档案：保留 expectedDate，避免底部 Tab 误显示「早教」
+  if (isDueProfileBaby(prev)) {
+    return {
+      ...prev,
+      id: data.baby.id,
+      name: data.baby.name,
+      gender: data.baby.gender,
+      profileMode: 'due',
+      weekNumber:
+        mode === 'due' ? data.baby.weekNumber : prev.weekNumber ?? data.baby.weekNumber,
+      dayInWeek:
+        mode === 'due' ? data.baby.dayInWeek : prev.dayInWeek ?? data.baby.dayInWeek,
+      daysSinceBirth: 0,
+      dueAgeLabel: mode === 'due' ? data.baby.ageLabel : prev.dueAgeLabel,
+      pregnancyWeek:
+        mode === 'due'
+          ? (data.prenatalPlan?.pregnancyWeek ?? data.baby.weekNumber)
+          : prev.pregnancyWeek,
+    }
+  }
   if (prev?.profileMode === 'due' && mode === 'born') {
     return prev
   }
@@ -103,6 +127,9 @@ function buildBabyStateFromWeeklyPlan(
     name: data.baby.name,
     gender: data.baby.gender,
     profileMode: mode,
+    birthDate: prev?.birthDate ?? null,
+    expectedDate: prev?.expectedDate ?? null,
+    daysUntilDue: prev?.daysUntilDue ?? null,
     weekNumber: data.baby.weekNumber,
     dayInWeek: data.baby.dayInWeek,
     daysSinceBirth: data.baby.daysSinceBirth,
@@ -138,6 +165,7 @@ function syncBabyFromWeeklyPlan(
     }
     return next
   })
+  syncCustomTabBarLabels()
 }
 
 export function useEarlyEduPage(): UseEarlyEduPageResult {
@@ -182,6 +210,8 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     openGameId?: string
     openGameSearch?: EarlyEduGameSearchIntent
   } | null>(null)
+  const requestedPregnancyWeekRef = useRef<number | undefined>(undefined)
+  const pendingTabIntentRef = useRef<EarlyEduTabKey | null>(null)
 
   const babyId = currentBaby?.id
   const { favorites: gameFavorites, isFavorite, toggleFavorite, toggleFavoriteBySnapshot } =
@@ -195,7 +225,15 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     (plan: WeeklyPlanView) => {
       setWeeklyPlan(plan)
       if (babyId) {
-        writeWeeklyPlanCache(babyId, plan)
+        const week =
+          plan.mode === 'due'
+            ? pickValidPregnancyWeek(
+                requestedPregnancyWeekRef.current,
+                plan.prenatalPlan?.pregnancyWeek,
+                plan.baby.weekNumber,
+              )
+            : undefined
+        writeWeeklyPlanCache(babyId, plan, week)
       }
     },
     [babyId],
@@ -206,11 +244,26 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     [currentBaby, weeklyPlan],
   )
 
+  const setActiveTabSafe = useCallback(
+    (tab: EarlyEduTabKey) => {
+      const allowed = getEarlyEduTabs(profileMode).map((item) => item.key)
+      setActiveTab(allowed.includes(tab) ? tab : 'weekly')
+    },
+    [profileMode],
+  )
+
   useEffect(() => {
-    if (profileMode === 'due') {
-      setActiveTab((tab) => (tab === 'mine' ? 'weekly' : tab))
+    if (profileMode === 'due' && activeTab === 'mine') {
+      setActiveTabSafe('weekly')
     }
-  }, [profileMode])
+  }, [activeTab, profileMode, setActiveTabSafe])
+
+  useEffect(() => {
+    if (pendingTabIntentRef.current) {
+      setActiveTabSafe(pendingTabIntentRef.current)
+      pendingTabIntentRef.current = null
+    }
+  }, [profileMode, setActiveTabSafe])
 
   const myPlanCalendarDays = useMemo(
     () => buildWeekCalendarDays(myPlanSelectedDate),
@@ -220,6 +273,8 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   const resetEduState = useCallback(() => {
     loadGenerationRef.current += 1
     libraryRequestIdRef.current += 1
+    requestedPregnancyWeekRef.current = undefined
+    pendingTabIntentRef.current = null
     setWeeklyPlan(null)
     setLibraryGames([])
     setLibraryPreviewNotice(null)
@@ -230,6 +285,15 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     setActiveTab('weekly')
     libraryLoadedRef.current = false
   }, [])
+
+  const resolveDuePregnancyWeekForRequest = useCallback((): number | undefined => {
+    return pickValidPregnancyWeek(
+      requestedPregnancyWeekRef.current,
+      currentBaby?.pregnancyWeek,
+      weeklyPlan?.prenatalPlan?.pregnancyWeek,
+      weeklyPlan?.baby.weekNumber,
+    )
+  }, [currentBaby?.pregnancyWeek, weeklyPlan])
 
   useEffect(() => {
     if (currentBaby?.profileMode === 'due') {
@@ -252,6 +316,7 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     loadGenerationRef.current += 1
     libraryRequestIdRef.current += 1
     libraryLoadedRef.current = false
+    requestedPregnancyWeekRef.current = undefined
     const cached = readWeeklyPlanCache(babyId)
     setWeeklyPlan(cached)
     setLibraryGames([])
@@ -350,7 +415,8 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
       }
       lastWeeklyLoadAtRef.current = now
       const generation = ++loadGenerationRef.current
-      const cachedPlan = readWeeklyPlanCache(babyId)
+      const dueWeek = resolveDuePregnancyWeekForRequest()
+      const cachedPlan = readWeeklyPlanCache(babyId, dueWeek)
       const isDueProfile = isDueEarlyEduProfile(currentBaby, cachedPlan ?? weeklyPlan)
       const hasDisplayableDuePlan =
         cachedPlan?.mode === 'due' && Boolean(cachedPlan.prenatalPlan)
@@ -362,7 +428,10 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
         applyWeeklyPlan(cachedPlan)
       }
       try {
-        const planData = await getWeeklyPlan(babyId)
+        const planData = await getWeeklyPlan(
+          babyId,
+          isDueProfile ? dueWeek : undefined,
+        )
         if (generation !== loadGenerationRef.current) {
           return
         }
@@ -432,6 +501,7 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
       loadLibrary,
       loadLibraryData,
       loadMyPlan,
+      resolveDuePregnancyWeekForRequest,
       setCurrentBaby,
     ],
   )
@@ -446,8 +516,12 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
       skipNextDidShowLoadRef.current = true
     }
     const intent = consumeEarlyEduTabIntent()
+    if (intent?.pregnancyWeek != null) {
+      requestedPregnancyWeekRef.current = pickValidPregnancyWeek(intent.pregnancyWeek)
+    }
     if (intent?.tab) {
-      setActiveTab(intent.tab)
+      pendingTabIntentRef.current = intent.tab
+      setActiveTabSafe(intent.tab)
     }
     if (intent?.openGameId || intent?.openGameSearch) {
       pendingGameIntentRef.current = {
@@ -466,11 +540,14 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     }
     if (skipNextDidShowLoadRef.current) {
       skipNextDidShowLoadRef.current = false
-      const cached = readWeeklyPlanCache(babyId)
+      const cached = readWeeklyPlanCache(
+        babyId,
+        resolveDuePregnancyWeekForRequest(),
+      )
       void loadAll({ background: Boolean(cached), debounce: true })
       return
     }
-    const cached = readWeeklyPlanCache(babyId)
+    const cached = readWeeklyPlanCache(babyId, resolveDuePregnancyWeekForRequest())
     if (cached) {
       setWeeklyPlan(cached)
     }
@@ -481,7 +558,8 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
     if (isGuest || !babyId) {
       return
     }
-    const cached = readWeeklyPlanCache(babyId)
+    const dueWeek = resolveDuePregnancyWeekForRequest()
+    const cached = readWeeklyPlanCache(babyId, dueWeek)
     const dueCached =
       cached?.mode === 'due' && Boolean(cached.prenatalPlan)
     void loadAll({
@@ -751,7 +829,7 @@ export function useEarlyEduPage(): UseEarlyEduPageResult {
   return {
     profileMode,
     activeTab,
-    setActiveTab,
+    setActiveTab: setActiveTabSafe,
     isGuest,
     weeklyPlan,
     libraryGames: decoratedLibraryGames,
